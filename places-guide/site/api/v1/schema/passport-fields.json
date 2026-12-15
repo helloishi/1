@@ -1,5 +1,7 @@
 {
  "count": 142,
+ "content_fields": 137,
+ "meta_fields": 5,
  "groups": [
   "identity",
   "location",
@@ -154,13 +156,13 @@
    "key": "station",
    "type": "s",
    "label": "Nearest station",
-   "schema_org": "hasMap"
+   "schema_org": "-"
   },
   {
    "group": "location",
    "key": "walk_minutes",
    "type": "n",
-   "label": "Walk from station (min)",
+   "label": "Walk from station",
    "schema_org": "-"
   },
   {

@@ -4,45 +4,218 @@
   "title": "Place passport (v1 draft)",
   "description": "One record per place. Written by the passport service (venue side); read-only for the public guide. Every fact carries its own provenance.",
   "type": "object",
-  "required": ["id", "slug", "passport_version", "facts", "modified"],
+  "required": [
+    "id",
+    "slug",
+    "passport_version",
+    "facts",
+    "modified"
+  ],
   "properties": {
-    "id": {"type": "string", "description": "Stable ID, never reused. Slug may change; id may not."},
-    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-    "passport_version": {"type": "integer", "minimum": 1},
-    "status": {"enum": ["owner", "visit", "external"], "description": "Highest verification layer present"},
-    "modified": {"type": "string", "format": "date"},
+    "id": {
+      "type": "string",
+      "description": "Stable ID, never reused. Slug may change; id may not."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "passport_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of this record. The demo uses 1 and does not claim a real owner-confirmed version."
+    },
+    "status": {
+      "enum": [
+        "owner",
+        "visit",
+        "external"
+      ],
+      "description": "Highest verification layer present"
+    },
+    "modified": {
+      "type": "string",
+      "format": "date"
+    },
     "facts": {
       "type": "object",
-      "description": "Keys come from data/field-registry.json (142 fields in 13 groups, extensible to 300).",
-      "additionalProperties": {"$ref": "#/$defs/fact"}
+      "description": "Keys come from data/registry.txt (source of truth: 142 fields = 137 content + 5 verification fields, 13 groups, extensible to 300). data/field-registry.json is generated from it.",
+      "additionalProperties": {
+        "$ref": "#/$defs/fact"
+      }
     },
-    "attestation": {"$ref": "#/$defs/attestation"}
+    "attestation": {
+      "$ref": "#/$defs/attestation"
+    },
+    "demo": {
+      "type": "boolean",
+      "description": "True for illustrative mock records"
+    },
+    "completeness_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "groups": {
+      "type": "array",
+      "description": "Per-group fill: Basics, Work, Access, Menu, Events",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "filled",
+          "total"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "filled": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "good_for": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sentence derived from facts by the generator, never hand-written"
+    }
   },
   "$defs": {
     "fact": {
       "type": "object",
-      "required": ["value", "layer", "date"],
+      "required": [
+        "value",
+        "layer",
+        "date"
+      ],
       "properties": {
         "value": {},
-        "layer": {"enum": ["owner", "visit", "external"]},
-        "date": {"type": "string", "format": "date", "description": "Date the layer vouched for this value"},
-        "source": {"type": "string", "description": "URL or note for external facts; reviewer for visit facts"},
-        "attestation_id": {"type": "string", "description": "Links an owner fact to the signed attestation that confirmed it"},
-        "disputed": {"type": "boolean", "description": "Owner marked an external/AI claim as wrong"}
-      }
+        "layer": {
+          "enum": [
+            "owner",
+            "visit",
+            "external"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the layer vouched for this value"
+        },
+        "source": {
+          "type": "string",
+          "description": "Required for layer=external (e.g. 'public listing, accessed 30 Nov 2026'); reviewer/team for visit facts",
+          "minLength": 1
+        },
+        "attestation_id": {
+          "type": "string",
+          "description": "Links an owner fact to the signed attestation that confirmed it"
+        },
+        "disputed": {
+          "type": "boolean",
+          "description": "Owner marked an external/AI claim as wrong"
+        },
+        "mock": {
+          "type": "boolean",
+          "description": "Illustrative mock value, not a statement by the venue"
+        },
+        "note": {
+          "type": "string"
+        },
+        "conflicting": {
+          "type": "object",
+          "description": "Owner statement that differs from the visit value; both are shown",
+          "required": [
+            "layer",
+            "value",
+            "date"
+          ],
+          "properties": {
+            "layer": {
+              "const": "owner"
+            },
+            "value": {},
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "external"
+              }
+            },
+            "required": [
+              "layer"
+            ]
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          }
+        }
+      ]
     },
     "attestation": {
       "type": "object",
-      "required": ["id", "signer_name", "signer_role", "signed_at", "facts_hash_sha256"],
+      "required": [
+        "id",
+        "signer_name",
+        "signer_role",
+        "signed_at",
+        "facts_hash_sha256"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "signer_name": {"type": "string"},
-        "signer_role": {"enum": ["Owner", "Manager", "Authorised staff"]},
-        "signed_at": {"type": "string", "format": "date-time"},
-        "facts_hash_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 over canonical JSON of the confirmed facts"},
-        "signature_strokes_ref": {"type": "string", "description": "Private storage key of the stroke data / PNG; never published"},
-        "verification_method": {"enum": ["magic_link_email", "magic_link_sms", "domain_email", "google_business_profile", "phone_callback"]}
-      }
+        "id": {
+          "type": "string"
+        },
+        "signer_name": {
+          "type": "string"
+        },
+        "signer_role": {
+          "enum": [
+            "Owner",
+            "Manager",
+            "Authorised staff"
+          ]
+        },
+        "signed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "facts_hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 over canonical JSON of the confirmed facts"
+        },
+        "signature_strokes_ref": {
+          "type": "string",
+          "description": "Private storage key of the stroke data / PNG; never published"
+        },
+        "verification_method": {
+          "enum": [
+            "magic_link_email",
+            "magic_link_sms",
+            "domain_email",
+            "google_business_profile",
+            "phone_callback"
+          ]
+        }
+      },
+      "description": "PRIVATE: stored by the passport service, never published. The public record exposes only 'confirmed by the venue' and the date; signer_name and signer_role must not appear in the public API."
     }
   }
 }

@@ -2,9 +2,37 @@
  "id": "fleet-river-bakery",
  "slug": "fleet-river-bakery",
  "status": "owner",
- "completeness_pct": 35,
- "filled_fields": 48,
+ "passport_version": 1,
+ "completeness_pct": 68,
+ "filled_fields": 93,
  "total_fields": 137,
+ "groups": [
+  {
+   "name": "Basics",
+   "filled": 47,
+   "total": 70
+  },
+  {
+   "name": "Work",
+   "filled": 11,
+   "total": 15
+  },
+  {
+   "name": "Access",
+   "filled": 10,
+   "total": 12
+  },
+  {
+   "name": "Menu",
+   "filled": 19,
+   "total": 27
+  },
+  {
+   "name": "Events",
+   "filled": 6,
+   "total": 13
+  }
+ ],
  "modified": "2026-12-12",
  "facts": {
   "name": {
@@ -107,42 +135,11 @@
    "layer": "owner",
    "date": "2026-12-12"
   },
-  "currency": {
-   "value": "GBP",
-   "layer": "owner",
-   "date": "2026-12-12"
-  },
-  "contactless": {
-   "value": "yes",
-   "layer": "owner",
-   "date": "2026-12-12"
-  },
-  "cash_accepted": {
-   "value": "yes",
-   "layer": "owner",
-   "date": "2026-12-12"
-  },
   "menu_items": {
    "value": [
     {
-     "name": "Espresso",
-     "price": 3.0,
-     "size": "double",
-     "allergens": "",
-     "tags": [
-      "vegan"
-     ]
-    },
-    {
-     "name": "Flat white",
-     "price": 3.8,
-     "size": "8 oz",
-     "allergens": "milk",
-     "tags": []
-    },
-    {
      "name": "Filter coffee",
-     "price": 3.5,
+     "price": 3.4,
      "size": "12 oz",
      "allergens": "",
      "tags": [
@@ -151,17 +148,51 @@
      ]
     },
     {
-     "name": "Almond croissant",
-     "price": 4.2,
+     "name": "Flat white",
+     "price": 3.9,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Cinnamon bun",
+     "price": 4.0,
      "size": "1 pc",
-     "allergens": "gluten, nuts, milk, egg",
+     "allergens": "gluten, milk, egg",
      "tags": [
       "vegetarian"
+     ]
+    },
+    {
+     "name": "Rye sandwich",
+     "price": 7.5,
+     "size": "1 pc",
+     "allergens": "gluten, milk",
+     "tags": [
+      "vegetarian"
+     ]
+    },
+    {
+     "name": "Seasonal fruit cake slice",
+     "price": 3.6,
+     "size": "1 slice",
+     "allergens": "nuts, egg, milk",
+     "tags": [
+      "vegetarian",
+      "gluten-free"
      ]
     }
    ],
    "layer": "owner",
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "mock": true,
+   "note": "Illustrative demo menu"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-12",
+   "mock": true
   },
   "wifi": {
    "value": "yes",
@@ -175,8 +206,8 @@
   },
   "sockets": {
    "value": "few",
-   "layer": "visit",
-   "date": "2026-12-02"
+   "layer": "owner",
+   "date": "2026-12-12"
   },
   "laptop_policy": {
    "value": "welcome",
@@ -186,7 +217,8 @@
   "quiet_level": {
    "value": "quiet",
    "layer": "visit",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
   },
   "calls_ok": {
    "value": "no",
@@ -270,8 +302,8 @@
   },
   "seats_total": {
    "value": 48,
-   "layer": "visit",
-   "date": "2026-12-02"
+   "layer": "owner",
+   "date": "2026-12-12"
   },
   "vibe_tags": {
    "value": [
@@ -280,34 +312,268 @@
     "park-view"
    ],
    "layer": "visit",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
   },
-  "takeaway": {
+  "entrance_description": {
+   "value": "Level entrance from the street",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "floor": {
+   "value": "Ground floor",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "hours_bank_holidays": {
+   "value": "Same hours as Sunday",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "kitchen_closes": {
+   "value": "15:30",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "last_orders": {
+   "value": "16:15",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "breakfast_until": {
+   "value": "10:30",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "filter_coffee": {
    "value": "yes",
    "layer": "owner",
    "date": "2026-12-12"
+  },
+  "decaf": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "soy_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "nut_free_options": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "bakery_in_house": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "breakfast_menu": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "lunch_menu": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "alcohol": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "kids_menu": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "beans_retail": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "allergen_policy": {
+   "value": "Ask staff about allergens before ordering.",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "calories_shown": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "sockets_count": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "communal_table": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "desk_seating": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "meeting_friendly": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "outdoor_seats": {
+   "value": 16,
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "heated_outdoor": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "lift": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "baby_changing": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "hearing_loop": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "large_print_menu": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "pram_friendly": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "wheelchair_table_space": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "birthday_parties": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "catering_offered": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "delivery": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "table_service": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "reservations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "walk_ins": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "group_bookings": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "gift_cards": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "click_and_collect": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "reusable_cup_discount": {
+   "value": "Discount when you bring your own cup",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "compostable_packaging": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "tea_selection": {
+   "value": "Loose-leaf and bagged tea",
+   "layer": "owner",
+   "date": "2026-12-12"
+  },
+  "music": {
+   "value": "Low background music",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
+  },
+  "lighting": {
+   "value": "Bright and daylight-led",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
+  },
+  "queue_typical": {
+   "value": "Short, under 5 minutes",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
+  },
+  "busiest_time": {
+   "value": "Saturday late morning",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
+  },
+  "crowd": {
+   "value": "Mixed locals and visitors",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
+  },
+  "best_time": {
+   "value": "Before 10:00",
+   "layer": "visit",
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
   },
   "owner_confirmed_at": {
    "value": "2026-12-12",
    "layer": "owner",
    "date": "2026-12-12"
   },
-  "owner_confirmed_by": {
-   "value": "Manager (demo)",
-   "layer": "owner",
-   "date": "2026-12-12"
-  },
-  "passport_version": {
-   "value": 8,
-   "layer": "owner",
-   "date": "2026-12-12"
-  },
   "last_visit": {
    "value": "2026-12-02",
    "layer": "visit",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "source": "iMPACS editorial visit"
   }
  },
  "demo": true,
- "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+ "note": "MOCK DATA for prototype. Illustrative demo data, not confirmed by the venue.",
+ "good_for": "Good for working on a laptop, a quiet coffee and gluten-free options."
 }

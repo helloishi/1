@@ -1,36 +1,3 @@
-# Search + on-demand agents allowed. Training bots (GPTBot, ClaudeBot) are an explicit business decision: edit here.
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
+# Prototype / demo host: illustrative data, nothing here should be indexed or used for training.
 User-agent: *
-Allow: /
-Disallow: /owner/
-
-Sitemap: https://impacs.example/sitemap.xml
+Disallow: /

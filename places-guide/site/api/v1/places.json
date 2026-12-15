@@ -1,5 +1,6 @@
 {
  "demo": true,
+ "note": "Illustrative demo data, not confirmed by the venue.",
  "count": 15,
  "places": [
   {
@@ -8,16 +9,20 @@
    "url": "https://impacs.example/london/place/climpson-and-sons/",
    "lat": 51.5365,
    "lng": -0.0617,
-   "area": "Hackney",
+   "area": "Broadway Market",
+   "borough": "Hackney",
    "tags": [
+    "gluten-free-some",
     "dog-friendly",
     "step-free",
     "outdoor",
     "lively",
-    "market"
+    "market",
+    "specialty"
    ],
+   "good_for": "Good for visiting with a dog, sitting outside and step-free access.",
    "status": "owner",
-   "completeness_pct": 35,
+   "completeness_pct": 67,
    "modified": "2026-12-09"
   },
   {
@@ -27,6 +32,7 @@
    "lat": 51.516,
    "lng": -0.117,
    "area": "Holborn",
+   "borough": "Camden",
    "tags": [
     "laptop-friendly",
     "gluten-free",
@@ -35,8 +41,9 @@
     "quiet",
     "bakery"
    ],
+   "good_for": "Good for working on a laptop, a quiet coffee and gluten-free options.",
    "status": "owner",
-   "completeness_pct": 35,
+   "completeness_pct": 68,
    "modified": "2026-12-12"
   },
   {
@@ -46,12 +53,14 @@
    "lat": 51.5054,
    "lng": -0.0911,
    "area": "Borough",
+   "borough": "Southwark",
    "tags": [
     "lively",
     "market"
    ],
+   "good_for": null,
    "status": "owner",
-   "completeness_pct": 35,
+   "completeness_pct": 66,
    "modified": "2026-12-03"
   },
   {
@@ -61,6 +70,7 @@
    "lat": 51.5247,
    "lng": -0.0803,
    "area": "Shoreditch",
+   "borough": "Hackney",
    "tags": [
     "laptop-friendly",
     "gluten-free",
@@ -68,10 +78,12 @@
     "step-free",
     "outdoor",
     "events",
-    "brunch"
+    "brunch",
+    "specialty"
    ],
+   "good_for": "Good for working on a laptop, gluten-free options and visiting with a dog.",
    "status": "owner",
-   "completeness_pct": 36,
+   "completeness_pct": 69,
    "modified": "2026-12-10"
   },
   {
@@ -81,15 +93,16 @@
    "lat": 51.5199,
    "lng": -0.1086,
    "area": "Holborn",
+   "borough": "Camden",
    "tags": [
-    "laptop-friendly",
     "gluten-free",
     "step-free",
     "events",
     "specialty"
    ],
+   "good_for": "Good for gluten-free options, step-free access and private hire.",
    "status": "owner",
-   "completeness_pct": 36,
+   "completeness_pct": 68,
    "modified": "2026-12-05"
   },
   {
@@ -99,12 +112,15 @@
    "lat": 51.519,
    "lng": -0.1397,
    "area": "Fitzrovia",
+   "borough": "Westminster",
    "tags": [
+    "gluten-free-some",
     "events",
     "date-spot"
    ],
+   "good_for": "Good for private hire.",
    "status": "owner",
-   "completeness_pct": 36,
+   "completeness_pct": 66,
    "modified": "2026-12-11"
   },
   {
@@ -114,14 +130,16 @@
    "lat": 51.5223,
    "lng": -0.1028,
    "area": "Clerkenwell",
+   "borough": "Islington",
    "tags": [
     "laptop-friendly",
     "gluten-free",
     "step-free",
     "events"
    ],
+   "good_for": "Good for working on a laptop, gluten-free options and step-free access.",
    "status": "owner",
-   "completeness_pct": 36,
+   "completeness_pct": 67,
    "modified": "2026-12-08"
   },
   {
@@ -131,12 +149,14 @@
    "lat": 51.5137,
    "lng": -0.1357,
    "area": "Soho",
+   "borough": "Westminster",
    "tags": [
     "step-free",
     "lively"
    ],
+   "good_for": "Good for step-free access.",
    "status": "visit",
-   "completeness_pct": 35,
+   "completeness_pct": 36,
    "modified": "2026-11-15"
   },
   {
@@ -146,13 +166,16 @@
    "lat": 51.5115,
    "lng": -0.1366,
    "area": "Soho",
+   "borough": "Westminster",
    "tags": [
+    "gluten-free-some",
     "step-free",
     "outdoor",
     "bakery"
    ],
+   "good_for": "Good for sitting outside and step-free access.",
    "status": "visit",
-   "completeness_pct": 35,
+   "completeness_pct": 37,
    "modified": "2026-11-12"
   },
   {
@@ -162,15 +185,16 @@
    "lat": 51.526,
    "lng": -0.0833,
    "area": "Shoreditch",
+   "borough": "Hackney",
    "tags": [
-    "laptop-friendly",
     "gluten-free",
     "step-free",
     "events",
     "groups"
    ],
+   "good_for": "Good for gluten-free options, step-free access and private hire.",
    "status": "visit",
-   "completeness_pct": 36,
+   "completeness_pct": 39,
    "modified": "2026-11-28"
   },
   {
@@ -180,14 +204,16 @@
    "lat": 51.5246,
    "lng": -0.0766,
    "area": "Shoreditch",
+   "borough": "Tower Hamlets",
    "tags": [
     "dog-friendly",
     "outdoor",
     "lively",
     "specialty"
    ],
+   "good_for": "Good for visiting with a dog and sitting outside.",
    "status": "external",
-   "completeness_pct": 35,
+   "completeness_pct": 31,
    "modified": "2026-11-30"
   },
   {
@@ -197,8 +223,8 @@
    "lat": 51.556,
    "lng": -0.178,
    "area": "Hampstead",
+   "borough": "Camden",
    "tags": [
-    "laptop-friendly",
     "gluten-free",
     "dog-friendly",
     "step-free",
@@ -206,8 +232,9 @@
     "quiet",
     "brunch"
    ],
+   "good_for": "Good for a quiet coffee, gluten-free options and visiting with a dog.",
    "status": "external",
-   "completeness_pct": 35,
+   "completeness_pct": 33,
    "modified": "2026-11-30"
   },
   {
@@ -217,25 +244,28 @@
    "lat": 51.5195,
    "lng": -0.1403,
    "area": "Fitzrovia",
+   "borough": "Westminster",
    "tags": [
+    "gluten-free-some",
     "dog-friendly",
     "step-free",
     "outdoor",
     "lively"
    ],
+   "good_for": "Good for visiting with a dog, sitting outside and step-free access.",
    "status": "external",
-   "completeness_pct": 35,
+   "completeness_pct": 31,
    "modified": "2026-11-30"
   },
   {
    "id": "lantana-fitzrovia",
-   "name": "Lantana Caf\u00e9, Fitzrovia",
+   "name": "Lantana Café, Fitzrovia",
    "url": "https://impacs.example/london/place/lantana-fitzrovia/",
    "lat": 51.5187,
    "lng": -0.1356,
    "area": "Fitzrovia",
+   "borough": "Camden",
    "tags": [
-    "laptop-friendly",
     "gluten-free",
     "step-free",
     "outdoor",
@@ -243,8 +273,9 @@
     "brunch",
     "groups"
    ],
+   "good_for": "Good for gluten-free options, sitting outside and step-free access.",
    "status": "external",
-   "completeness_pct": 36,
+   "completeness_pct": 34,
    "modified": "2026-11-30"
   },
   {
@@ -254,12 +285,14 @@
    "lat": 51.5206,
    "lng": -0.1318,
    "area": "Bloomsbury",
+   "borough": "Camden",
    "tags": [
-    "laptop-friendly",
+    "gluten-free-some",
     "step-free"
    ],
+   "good_for": "Good for step-free access.",
    "status": "external",
-   "completeness_pct": 35,
+   "completeness_pct": 33,
    "modified": "2026-11-30"
   }
  ]

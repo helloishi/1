@@ -2,147 +2,180 @@
  "id": "ozone-coffee-roasters",
  "slug": "ozone-coffee-roasters",
  "status": "visit",
- "completeness_pct": 36,
- "filled_fields": 50,
+ "passport_version": 1,
+ "completeness_pct": 39,
+ "filled_fields": 53,
  "total_fields": 137,
+ "groups": [
+  {
+   "name": "Basics",
+   "filled": 30,
+   "total": 70
+  },
+  {
+   "name": "Work",
+   "filled": 8,
+   "total": 15
+  },
+  {
+   "name": "Access",
+   "filled": 4,
+   "total": 12
+  },
+  {
+   "name": "Menu",
+   "filled": 6,
+   "total": 27
+  },
+  {
+   "name": "Events",
+   "filled": 5,
+   "total": 13
+  }
+ ],
  "modified": "2026-11-28",
  "facts": {
   "name": {
    "value": "Ozone Coffee Roasters",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "type": {
    "value": "CafeOrCoffeeShop",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "short_description": {
    "value": "Roastery with a full kitchen near Old Street; roomy seating and all-day menu.",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "address": {
    "value": "11 Leonard Street",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "postcode": {
    "value": "EC2A 4AQ",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "borough": {
    "value": "Hackney",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "area": {
    "value": "Shoreditch",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "lat": {
    "value": 51.526,
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "lng": {
    "value": -0.0833,
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "station": {
    "value": "Old Street",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "walk_minutes": {
    "value": 5,
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_mon": {
    "value": "08:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_tue": {
    "value": "08:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_wed": {
    "value": "08:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_thu": {
    "value": "08:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_fri": {
    "value": "08:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_sat": {
    "value": "09:00–22:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hours_sun": {
    "value": "09:00–18:00",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "price_level": {
    "value": "£££",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "avg_spend": {
    "value": 14,
    "layer": "external",
-   "date": "2026-11-30"
-  },
-  "currency": {
-   "value": "GBP",
-   "layer": "external",
-   "date": "2026-11-30"
-  },
-  "contactless": {
-   "value": "yes",
-   "layer": "external",
-   "date": "2026-11-30"
-  },
-  "cash_accepted": {
-   "value": "yes",
-   "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "menu_items": {
    "value": [
     {
-     "name": "Espresso",
-     "price": 3.0,
-     "size": "double",
+     "name": "Flat white",
+     "price": 4.4,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Oat flat white",
+     "price": 4.9,
+     "size": "8 oz",
      "allergens": "",
      "tags": [
       "vegan"
      ]
     },
     {
-     "name": "Flat white",
-     "price": 3.8,
-     "size": "8 oz",
-     "allergens": "milk",
-     "tags": []
-    },
-    {
      "name": "Filter coffee",
-     "price": 3.5,
+     "price": 4.0,
      "size": "12 oz",
      "allergens": "",
      "tags": [
@@ -151,132 +184,184 @@
      ]
     },
     {
-     "name": "Almond croissant",
-     "price": 4.2,
-     "size": "1 pc",
-     "allergens": "gluten, nuts, milk, egg",
+     "name": "Avocado on sourdough",
+     "price": 12.5,
+     "size": "1 plate",
+     "allergens": "gluten",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Eggs on sourdough",
+     "price": 11.5,
+     "size": "1 plate",
+     "allergens": "gluten, egg",
      "tags": [
       "vegetarian"
+     ]
+    },
+    {
+     "name": "Banana bread",
+     "price": 5.2,
+     "size": "1 slice",
+     "allergens": "gluten, egg, nuts",
+     "tags": [
+      "vegetarian",
+      "gluten-free"
      ]
     }
    ],
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026",
+   "mock": true,
+   "note": "Illustrative demo menu"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "external",
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026",
+   "mock": true
   },
   "wifi": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "wifi_free": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "sockets": {
    "value": "many",
-   "layer": "visit",
-   "date": "2026-11-28"
+   "layer": "external",
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "laptop_policy": {
    "value": "limited",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "quiet_level": {
    "value": "moderate",
    "layer": "visit",
-   "date": "2026-11-28"
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
   },
   "calls_ok": {
    "value": "partial",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "vegan_options": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "vegetarian_options": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "gluten_free_options": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "dairy_free_options": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "oat_milk": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "step_free": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "accessible_wc": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "dogs_allowed": {
    "value": "no",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "high_chairs": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "private_hire": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "corporate_events": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "weddings_celebrations": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "second_floor": {
    "value": "yes",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "coworking_space": {
    "value": "no",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "hire_capacity_standing": {
    "value": 120,
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "outdoor_seating": {
    "value": "no",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "seats_total": {
    "value": 110,
-   "layer": "visit",
-   "date": "2026-11-28"
+   "layer": "external",
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
   },
   "vibe_tags": {
    "value": [
@@ -285,24 +370,59 @@
     "groups"
    ],
    "layer": "visit",
-   "date": "2026-11-28"
-  },
-  "takeaway": {
-   "value": "yes",
-   "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
   },
   "laptop_time_limit": {
    "value": "3 hours at busy times",
    "layer": "external",
-   "date": "2026-11-30"
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026"
+  },
+  "music": {
+   "value": "Upbeat playlist",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
+  },
+  "lighting": {
+   "value": "Bright and daylight-led",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
+  },
+  "queue_typical": {
+   "value": "Can reach 10 minutes at peak",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
+  },
+  "busiest_time": {
+   "value": "Weekday lunchtime",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
+  },
+  "crowd": {
+   "value": "Locals and office workers",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
+  },
+  "best_time": {
+   "value": "Before 10:00",
+   "layer": "visit",
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
   },
   "last_visit": {
    "value": "2026-11-28",
    "layer": "visit",
-   "date": "2026-11-28"
+   "date": "2026-11-28",
+   "source": "iMPACS editorial visit"
   }
  },
  "demo": true,
- "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+ "note": "MOCK DATA for prototype. Illustrative demo data, not confirmed by the venue.",
+ "good_for": "Good for gluten-free options, step-free access and private hire."
 }

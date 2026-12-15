@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://impacs.example/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/about/data/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/for-work/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/gluten-free/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/dog-friendly/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/for-events/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://impacs.example/london/coffee/step-free/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://impacs.example/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/about/data/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/for-work/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/gluten-free/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/dog-friendly/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/for-events/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/step-free/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/quiet/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://impacs.example/london/coffee/bakeries/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://impacs.example/london/place/climpson-and-sons/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://impacs.example/london/place/fleet-river-bakery/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://impacs.example/london/place/monmouth-coffee-borough/</loc><lastmod>2026-12-03</lastmod></url>

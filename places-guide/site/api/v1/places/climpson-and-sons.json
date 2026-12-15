@@ -2,9 +2,37 @@
  "id": "climpson-and-sons",
  "slug": "climpson-and-sons",
  "status": "owner",
- "completeness_pct": 35,
- "filled_fields": 48,
+ "passport_version": 1,
+ "completeness_pct": 67,
+ "filled_fields": 92,
  "total_fields": 137,
+ "groups": [
+  {
+   "name": "Basics",
+   "filled": 47,
+   "total": 70
+  },
+  {
+   "name": "Work",
+   "filled": 10,
+   "total": 15
+  },
+  {
+   "name": "Access",
+   "filled": 10,
+   "total": 12
+  },
+  {
+   "name": "Menu",
+   "filled": 19,
+   "total": 27
+  },
+  {
+   "name": "Events",
+   "filled": 6,
+   "total": 13
+  }
+ ],
  "modified": "2026-12-09",
  "facts": {
   "name": {
@@ -38,7 +66,7 @@
    "date": "2026-12-09"
   },
   "area": {
-   "value": "Hackney",
+   "value": "Broadway Market",
    "layer": "owner",
    "date": "2026-12-09"
   },
@@ -107,21 +135,6 @@
    "layer": "owner",
    "date": "2026-12-09"
   },
-  "currency": {
-   "value": "GBP",
-   "layer": "owner",
-   "date": "2026-12-09"
-  },
-  "contactless": {
-   "value": "yes",
-   "layer": "owner",
-   "date": "2026-12-09"
-  },
-  "cash_accepted": {
-   "value": "yes",
-   "layer": "owner",
-   "date": "2026-12-09"
-  },
   "menu_items": {
    "value": [
     {
@@ -160,8 +173,18 @@
      ]
     }
    ],
-   "layer": "owner",
-   "date": "2026-12-09"
+   "layer": "external",
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026",
+   "mock": true,
+   "note": "Illustrative demo menu"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "external",
+   "date": "2026-11-30",
+   "source": "public listing, accessed 30 Nov 2026",
+   "mock": true
   },
   "wifi": {
    "value": "no",
@@ -175,8 +198,8 @@
   },
   "sockets": {
    "value": "none",
-   "layer": "visit",
-   "date": "2026-12-06"
+   "layer": "owner",
+   "date": "2026-12-09"
   },
   "laptop_policy": {
    "value": "no",
@@ -186,7 +209,13 @@
   "quiet_level": {
    "value": "lively",
    "layer": "visit",
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit",
+   "conflicting": {
+    "layer": "owner",
+    "value": "moderate",
+    "date": "2026-12-09"
+   }
   },
   "calls_ok": {
    "value": "no",
@@ -270,44 +299,273 @@
   },
   "seats_total": {
    "value": 40,
-   "layer": "visit",
-   "date": "2026-12-06"
+   "layer": "owner",
+   "date": "2026-12-09"
   },
   "vibe_tags": {
    "value": [
     "market",
-    "dog-friendly",
+    "roastery",
     "weekend"
    ],
    "layer": "visit",
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
   },
-  "takeaway": {
+  "entrance_description": {
+   "value": "Level entrance from the street",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "floor": {
+   "value": "Ground floor",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_bank_holidays": {
+   "value": "Same hours as Sunday",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "kitchen_closes": {
+   "value": "16:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "last_orders": {
+   "value": "16:45",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "breakfast_until": {
+   "value": "11:30",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "filter_coffee": {
    "value": "yes",
    "layer": "owner",
    "date": "2026-12-09"
+  },
+  "decaf": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "soy_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "nut_free_options": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "bakery_in_house": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "breakfast_menu": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "lunch_menu": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "alcohol": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "kids_menu": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "beans_retail": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "allergen_policy": {
+   "value": "Ask staff about allergens before ordering.",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "calories_shown": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "communal_table": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "desk_seating": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "meeting_friendly": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "outdoor_seats": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "heated_outdoor": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "lift": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "baby_changing": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hearing_loop": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "large_print_menu": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "pram_friendly": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "wheelchair_table_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "birthday_parties": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "catering_offered": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "delivery": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "table_service": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "reservations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "walk_ins": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "group_bookings": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "gift_cards": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "click_and_collect": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "reusable_cup_discount": {
+   "value": "Discount when you bring your own cup",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "compostable_packaging": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "tea_selection": {
+   "value": "Loose-leaf and bagged tea",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "music": {
+   "value": "Low background music",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
+  },
+  "lighting": {
+   "value": "Warm and low",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
+  },
+  "queue_typical": {
+   "value": "Short, under 5 minutes",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
+  },
+  "busiest_time": {
+   "value": "Weekday lunchtime",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
+  },
+  "crowd": {
+   "value": "Locals and office workers",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
+  },
+  "best_time": {
+   "value": "Before 10:00",
+   "layer": "visit",
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
   },
   "owner_confirmed_at": {
    "value": "2026-12-09",
    "layer": "owner",
    "date": "2026-12-09"
   },
-  "owner_confirmed_by": {
-   "value": "Manager (demo)",
-   "layer": "owner",
-   "date": "2026-12-09"
-  },
-  "passport_version": {
-   "value": 8,
-   "layer": "owner",
-   "date": "2026-12-09"
-  },
   "last_visit": {
    "value": "2026-12-06",
    "layer": "visit",
-   "date": "2026-12-06"
+   "date": "2026-12-06",
+   "source": "iMPACS editorial visit"
   }
  },
  "demo": true,
- "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+ "note": "MOCK DATA for prototype. Illustrative demo data, not confirmed by the venue.",
+ "good_for": "Good for visiting with a dog, sitting outside and step-free access."
 }

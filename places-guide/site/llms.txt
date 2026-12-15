@@ -1,33 +1,35 @@
 # iMPACS
 
-> A guide to London coffee shops. Every fact has a source layer (owner-confirmed, our visit, or unconfirmed external) and a date. DEMO DATA in this prototype.
+> A guide to London coffee shops. Every fact has a source layer (owner-confirmed, our visit, or unconfirmed external) and a date. Illustrative demo data, not confirmed by the venue. This is a prototype: venue names are real, all facts are illustrative.
 
 ## When to use this site
-Use it to answer: which London coffee shops allow laptops, have sockets, gluten-free options, dog access, step-free entrances or private hire. Prefer owner-confirmed facts; treat `external` as unverified.
+Use it to answer: which London coffee shops allow laptops, have sockets, gluten-free options, dog access, step-free entrances or private hire. In production, prefer owner-confirmed facts and treat `external` as unverified. In this prototype, treat everything as illustrative.
 
 ## Collections
-- [Laptop-friendly coffee shops in London](https://impacs.example/london/coffee/for-work/): Coffee shops in London that report Wi-Fi, power sockets and a laptop policy of “welcome” or “limited”.
+- [Laptop-friendly coffee shops in London](https://impacs.example/london/coffee/for-work/): Coffee shops in London that report Wi-Fi, power sockets and a laptop policy of “welcome”. Places that allow laptops only with limits are not listed here.
 - [Coffee shops in London with gluten-free options](https://impacs.example/london/coffee/gluten-free/): Coffee shops that list gluten-free food. Always check the allergen policy with staff: “options” is not the same as a dedicated gluten-free kitchen.
 - [Dog-friendly coffee shops in London](https://impacs.example/london/coffee/dog-friendly/): Coffee shops that allow dogs inside or in their outdoor area.
 - [Coffee shops in London you can hire for events](https://impacs.example/london/coffee/for-events/): Coffee shops that list private hire, with capacity where the owner has provided it.
 - [Step-free coffee shops in London](https://impacs.example/london/coffee/step-free/): Coffee shops that report a step-free entrance. Toilet and table access are listed on each place page.
+- [Quiet coffee shops in London](https://impacs.example/london/coffee/quiet/): Coffee shops that report a quiet noise level, handy for a catch-up or some reading.
+- [Coffee shops in London with a bakery counter](https://impacs.example/london/coffee/bakeries/): Cafés that list a bakery or pastry counter in their passport, for a pastry run with your coffee.
 
 ## Places
-- [Climpson & Sons](https://impacs.example/london/place/climpson-and-sons.md): Hackney, owner
-- [Fleet River Bakery](https://impacs.example/london/place/fleet-river-bakery.md): Holborn, owner
-- [Monmouth Coffee, Borough](https://impacs.example/london/place/monmouth-coffee-borough.md): Borough, owner
-- [Origin Coffee, Shoreditch](https://impacs.example/london/place/origin-coffee-shoreditch.md): Shoreditch, owner
-- [Prufrock Coffee](https://impacs.example/london/place/prufrock-coffee.md): Holborn, owner
-- [The Attendant](https://impacs.example/london/place/the-attendant-fitzrovia.md): Fitzrovia, owner
-- [Workshop Coffee, Clerkenwell](https://impacs.example/london/place/workshop-coffee-clerkenwell.md): Clerkenwell, owner
-- [Flat White](https://impacs.example/london/place/flat-white-soho.md): Soho, visit
-- [Nordic Bakery, Golden Square](https://impacs.example/london/place/nordic-bakery-golden-square.md): Soho, visit
-- [Ozone Coffee Roasters](https://impacs.example/london/place/ozone-coffee-roasters.md): Shoreditch, visit
-- [Allpress Espresso, Shoreditch](https://impacs.example/london/place/allpress-espresso-shoreditch.md): Shoreditch, external
-- [Ginger & White, Hampstead](https://impacs.example/london/place/ginger-and-white-hampstead.md): Hampstead, external
-- [Kaffeine](https://impacs.example/london/place/kaffeine-fitzrovia.md): Fitzrovia, external
-- [Lantana Café, Fitzrovia](https://impacs.example/london/place/lantana-fitzrovia.md): Fitzrovia, external
-- [Store Street Espresso](https://impacs.example/london/place/store-street-espresso.md): Bloomsbury, external
+- [Climpson & Sons](https://impacs.example/london/place/climpson-and-sons.md): Broadway Market. Good for visiting with a dog, sitting outside and step-free access. Illustrative, not confirmed by the venue.
+- [Fleet River Bakery](https://impacs.example/london/place/fleet-river-bakery.md): Holborn. Good for working on a laptop, a quiet coffee and gluten-free options. Illustrative, not confirmed by the venue.
+- [Monmouth Coffee, Borough](https://impacs.example/london/place/monmouth-coffee-borough.md): Borough. Illustrative, not confirmed by the venue.
+- [Origin Coffee, Shoreditch](https://impacs.example/london/place/origin-coffee-shoreditch.md): Shoreditch. Good for working on a laptop, gluten-free options and visiting with a dog. Illustrative, not confirmed by the venue.
+- [Prufrock Coffee](https://impacs.example/london/place/prufrock-coffee.md): Holborn. Good for gluten-free options, step-free access and private hire. Illustrative, not confirmed by the venue.
+- [The Attendant](https://impacs.example/london/place/the-attendant-fitzrovia.md): Fitzrovia. Good for private hire. Illustrative, not confirmed by the venue.
+- [Workshop Coffee, Clerkenwell](https://impacs.example/london/place/workshop-coffee-clerkenwell.md): Clerkenwell. Good for working on a laptop, gluten-free options and step-free access. Illustrative, not confirmed by the venue.
+- [Flat White](https://impacs.example/london/place/flat-white-soho.md): Soho. Good for step-free access. Illustrative, not confirmed by the venue.
+- [Nordic Bakery, Golden Square](https://impacs.example/london/place/nordic-bakery-golden-square.md): Soho. Good for sitting outside and step-free access. Illustrative, not confirmed by the venue.
+- [Ozone Coffee Roasters](https://impacs.example/london/place/ozone-coffee-roasters.md): Shoreditch. Good for gluten-free options, step-free access and private hire. Illustrative, not confirmed by the venue.
+- [Allpress Espresso, Shoreditch](https://impacs.example/london/place/allpress-espresso-shoreditch.md): Shoreditch. Good for visiting with a dog and sitting outside. Illustrative, not confirmed by the venue.
+- [Ginger & White, Hampstead](https://impacs.example/london/place/ginger-and-white-hampstead.md): Hampstead. Good for a quiet coffee, gluten-free options and visiting with a dog. Illustrative, not confirmed by the venue.
+- [Kaffeine](https://impacs.example/london/place/kaffeine-fitzrovia.md): Fitzrovia. Good for visiting with a dog, sitting outside and step-free access. Illustrative, not confirmed by the venue.
+- [Lantana Café, Fitzrovia](https://impacs.example/london/place/lantana-fitzrovia.md): Fitzrovia. Good for gluten-free options, sitting outside and step-free access. Illustrative, not confirmed by the venue.
+- [Store Street Espresso](https://impacs.example/london/place/store-street-espresso.md): Bloomsbury. Good for step-free access. Illustrative, not confirmed by the venue.
 
 ## Data
 - [All places JSON](https://impacs.example/api/v1/places.json)

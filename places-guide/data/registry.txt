@@ -19,8 +19,8 @@ location|borough|s|Borough|address.addressLocality
 location|area|s|Neighbourhood|containedInPlace
 location|lat|n|Latitude|geo.latitude
 location|lng|n|Longitude|geo.longitude
-location|station|s|Nearest station|hasMap
-location|walk_minutes|n|Walk from station (min)|-
+location|station|s|Nearest station|-
+location|walk_minutes|n|Walk from station|-
 location|entrance_description|s|How to find the entrance|-
 location|floor|s|Floor / level|-
 location|inside_market_or_building|s|Inside a market / building|containedInPlace
