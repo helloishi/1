@@ -1,0 +1,1014 @@
+{
+ "count": 142,
+ "groups": [
+  "identity",
+  "location",
+  "hours",
+  "money",
+  "menu",
+  "diet",
+  "work",
+  "atmosphere",
+  "access",
+  "events",
+  "services",
+  "sustain",
+  "meta"
+ ],
+ "fields": [
+  {
+   "group": "identity",
+   "key": "name",
+   "type": "s",
+   "label": "Name",
+   "schema_org": "name"
+  },
+  {
+   "group": "identity",
+   "key": "legal_name",
+   "type": "s",
+   "label": "Legal / trading name",
+   "schema_org": "legalName"
+  },
+  {
+   "group": "identity",
+   "key": "type",
+   "type": "e",
+   "label": "Venue type",
+   "schema_org": "@type"
+  },
+  {
+   "group": "identity",
+   "key": "short_description",
+   "type": "s",
+   "label": "One-sentence summary",
+   "schema_org": "description"
+  },
+  {
+   "group": "identity",
+   "key": "website",
+   "type": "u",
+   "label": "Official website",
+   "schema_org": "url"
+  },
+  {
+   "group": "identity",
+   "key": "instagram",
+   "type": "u",
+   "label": "Instagram",
+   "schema_org": "sameAs"
+  },
+  {
+   "group": "identity",
+   "key": "google_business_url",
+   "type": "u",
+   "label": "Google Business Profile",
+   "schema_org": "sameAs"
+  },
+  {
+   "group": "identity",
+   "key": "phone",
+   "type": "s",
+   "label": "Phone",
+   "schema_org": "telephone"
+  },
+  {
+   "group": "identity",
+   "key": "public_email",
+   "type": "s",
+   "label": "Public email",
+   "schema_org": "email"
+  },
+  {
+   "group": "identity",
+   "key": "opened_year",
+   "type": "n",
+   "label": "Year opened",
+   "schema_org": "foundingDate"
+  },
+  {
+   "group": "identity",
+   "key": "chain_status",
+   "type": "e",
+   "label": "Independent / small group / chain",
+   "schema_org": "parentOrganization"
+  },
+  {
+   "group": "identity",
+   "key": "roaster",
+   "type": "s",
+   "label": "Own roastery / roaster used",
+   "schema_org": "brand"
+  },
+  {
+   "group": "identity",
+   "key": "languages_spoken",
+   "type": "l",
+   "label": "Languages spoken by staff",
+   "schema_org": "knowsLanguage"
+  },
+  {
+   "group": "location",
+   "key": "address",
+   "type": "s",
+   "label": "Street address",
+   "schema_org": "address.streetAddress"
+  },
+  {
+   "group": "location",
+   "key": "postcode",
+   "type": "s",
+   "label": "Postcode",
+   "schema_org": "address.postalCode"
+  },
+  {
+   "group": "location",
+   "key": "borough",
+   "type": "s",
+   "label": "Borough",
+   "schema_org": "address.addressLocality"
+  },
+  {
+   "group": "location",
+   "key": "area",
+   "type": "s",
+   "label": "Neighbourhood",
+   "schema_org": "containedInPlace"
+  },
+  {
+   "group": "location",
+   "key": "lat",
+   "type": "n",
+   "label": "Latitude",
+   "schema_org": "geo.latitude"
+  },
+  {
+   "group": "location",
+   "key": "lng",
+   "type": "n",
+   "label": "Longitude",
+   "schema_org": "geo.longitude"
+  },
+  {
+   "group": "location",
+   "key": "station",
+   "type": "s",
+   "label": "Nearest station",
+   "schema_org": "hasMap"
+  },
+  {
+   "group": "location",
+   "key": "walk_minutes",
+   "type": "n",
+   "label": "Walk from station (min)",
+   "schema_org": "-"
+  },
+  {
+   "group": "location",
+   "key": "entrance_description",
+   "type": "s",
+   "label": "How to find the entrance",
+   "schema_org": "-"
+  },
+  {
+   "group": "location",
+   "key": "floor",
+   "type": "s",
+   "label": "Floor / level",
+   "schema_org": "-"
+  },
+  {
+   "group": "location",
+   "key": "inside_market_or_building",
+   "type": "s",
+   "label": "Inside a market / building",
+   "schema_org": "containedInPlace"
+  },
+  {
+   "group": "hours",
+   "key": "hours_mon",
+   "type": "h",
+   "label": "Monday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_tue",
+   "type": "h",
+   "label": "Tuesday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_wed",
+   "type": "h",
+   "label": "Wednesday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_thu",
+   "type": "h",
+   "label": "Thursday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_fri",
+   "type": "h",
+   "label": "Friday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_sat",
+   "type": "h",
+   "label": "Saturday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_sun",
+   "type": "h",
+   "label": "Sunday",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_bank_holidays",
+   "type": "s",
+   "label": "Bank holiday hours",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "hours_seasonal",
+   "type": "s",
+   "label": "Seasonal changes",
+   "schema_org": "openingHoursSpecification"
+  },
+  {
+   "group": "hours",
+   "key": "kitchen_closes",
+   "type": "s",
+   "label": "Kitchen closes",
+   "schema_org": "-"
+  },
+  {
+   "group": "hours",
+   "key": "last_orders",
+   "type": "s",
+   "label": "Last orders",
+   "schema_org": "-"
+  },
+  {
+   "group": "hours",
+   "key": "breakfast_until",
+   "type": "s",
+   "label": "Breakfast served until",
+   "schema_org": "-"
+  },
+  {
+   "group": "money",
+   "key": "price_level",
+   "type": "e",
+   "label": "Price level (\u00a3 to \u00a3\u00a3\u00a3\u00a3)",
+   "schema_org": "priceRange"
+  },
+  {
+   "group": "money",
+   "key": "avg_spend",
+   "type": "m",
+   "label": "Typical spend per person",
+   "schema_org": "priceRange"
+  },
+  {
+   "group": "money",
+   "key": "currency",
+   "type": "e",
+   "label": "Currency",
+   "schema_org": "currenciesAccepted"
+  },
+  {
+   "group": "money",
+   "key": "payment_methods",
+   "type": "l",
+   "label": "Payment methods",
+   "schema_org": "paymentAccepted"
+  },
+  {
+   "group": "money",
+   "key": "cash_accepted",
+   "type": "b",
+   "label": "Cash accepted",
+   "schema_org": "paymentAccepted"
+  },
+  {
+   "group": "money",
+   "key": "contactless",
+   "type": "b",
+   "label": "Contactless",
+   "schema_org": "paymentAccepted"
+  },
+  {
+   "group": "money",
+   "key": "service_charge",
+   "type": "s",
+   "label": "Service charge policy",
+   "schema_org": "-"
+  },
+  {
+   "group": "money",
+   "key": "surcharge_plant_milk",
+   "type": "s",
+   "label": "Plant-milk surcharge",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "menu_url",
+   "type": "u",
+   "label": "Menu page",
+   "schema_org": "hasMenu"
+  },
+  {
+   "group": "menu",
+   "key": "menu_items",
+   "type": "l",
+   "label": "Menu items (name, price, size, allergens, tags)",
+   "schema_org": "hasMenu.Menu.MenuItem"
+  },
+  {
+   "group": "menu",
+   "key": "signature_items",
+   "type": "l",
+   "label": "Signature items",
+   "schema_org": "hasMenu"
+  },
+  {
+   "group": "menu",
+   "key": "coffee_origin",
+   "type": "s",
+   "label": "Coffee origin / blend",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "filter_coffee",
+   "type": "b",
+   "label": "Filter coffee",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "decaf",
+   "type": "b",
+   "label": "Decaf",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "tea_selection",
+   "type": "s",
+   "label": "Tea selection",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "bakery_in_house",
+   "type": "b",
+   "label": "Baked in house",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "breakfast_menu",
+   "type": "b",
+   "label": "Breakfast menu",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "lunch_menu",
+   "type": "b",
+   "label": "Lunch menu",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "alcohol",
+   "type": "b",
+   "label": "Alcohol served",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "seasonal_specials",
+   "type": "s",
+   "label": "Seasonal specials",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "beans_retail",
+   "type": "b",
+   "label": "Beans sold to take home",
+   "schema_org": "-"
+  },
+  {
+   "group": "menu",
+   "key": "kids_menu",
+   "type": "b",
+   "label": "Kids menu",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "vegan_options",
+   "type": "b",
+   "label": "Vegan options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "vegetarian_options",
+   "type": "b",
+   "label": "Vegetarian options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "gluten_free_options",
+   "type": "b",
+   "label": "Gluten-free options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "gluten_free_dedicated_prep",
+   "type": "b",
+   "label": "Dedicated gluten-free preparation",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "dairy_free_options",
+   "type": "b",
+   "label": "Dairy-free options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "oat_milk",
+   "type": "b",
+   "label": "Oat milk",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "soy_milk",
+   "type": "b",
+   "label": "Soy milk",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "nut_free_options",
+   "type": "b",
+   "label": "Nut-free options",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "halal_options",
+   "type": "b",
+   "label": "Halal options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "kosher_options",
+   "type": "b",
+   "label": "Kosher options",
+   "schema_org": "suitableForDiet"
+  },
+  {
+   "group": "diet",
+   "key": "allergen_matrix_url",
+   "type": "u",
+   "label": "Allergen information link",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "allergen_policy",
+   "type": "s",
+   "label": "Allergen policy",
+   "schema_org": "-"
+  },
+  {
+   "group": "diet",
+   "key": "calories_shown",
+   "type": "b",
+   "label": "Calories shown",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "wifi",
+   "type": "b",
+   "label": "Wi-Fi",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "work",
+   "key": "wifi_free",
+   "type": "b",
+   "label": "Wi-Fi free for guests",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "work",
+   "key": "wifi_speed_mbps",
+   "type": "n",
+   "label": "Wi-Fi speed (Mbps, measured)",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "sockets",
+   "type": "e",
+   "label": "Power sockets (none / few / many)",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "work",
+   "key": "sockets_count",
+   "type": "n",
+   "label": "Seats with a socket",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "work",
+   "key": "laptop_policy",
+   "type": "e",
+   "label": "Laptop policy",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "work",
+   "key": "laptop_time_limit",
+   "type": "s",
+   "label": "Time limit for laptops",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "laptop_free_hours",
+   "type": "s",
+   "label": "Laptop-free hours",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "quiet_level",
+   "type": "e",
+   "label": "Noise level",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "calls_ok",
+   "type": "b",
+   "label": "Phone / video calls OK",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "communal_table",
+   "type": "b",
+   "label": "Communal table",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "desk_seating",
+   "type": "b",
+   "label": "Desk-style seating",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "meeting_friendly",
+   "type": "b",
+   "label": "Good for small meetings",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "coworking_space",
+   "type": "b",
+   "label": "Coworking space on site",
+   "schema_org": "-"
+  },
+  {
+   "group": "work",
+   "key": "day_pass_price",
+   "type": "m",
+   "label": "Coworking day pass price",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "vibe_tags",
+   "type": "l",
+   "label": "Vibe tags",
+   "schema_org": "keywords"
+  },
+  {
+   "group": "atmosphere",
+   "key": "music",
+   "type": "e",
+   "label": "Music",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "lighting",
+   "type": "e",
+   "label": "Lighting",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "seats_total",
+   "type": "n",
+   "label": "Seats (indoor)",
+   "schema_org": "maximumAttendeeCapacity"
+  },
+  {
+   "group": "atmosphere",
+   "key": "outdoor_seating",
+   "type": "b",
+   "label": "Outdoor seating",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "atmosphere",
+   "key": "outdoor_seats",
+   "type": "n",
+   "label": "Outdoor seats",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "heated_outdoor",
+   "type": "b",
+   "label": "Heated outdoor area",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "view",
+   "type": "s",
+   "label": "View",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "best_time",
+   "type": "s",
+   "label": "Best time to visit",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "busiest_time",
+   "type": "s",
+   "label": "Busiest time",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "queue_typical",
+   "type": "s",
+   "label": "Typical queue",
+   "schema_org": "-"
+  },
+  {
+   "group": "atmosphere",
+   "key": "crowd",
+   "type": "s",
+   "label": "Typical crowd",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "step_free",
+   "type": "b",
+   "label": "Step-free entrance",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "access",
+   "key": "accessible_wc",
+   "type": "b",
+   "label": "Accessible toilet",
+   "schema_org": "amenityFeature"
+  },
+  {
+   "group": "access",
+   "key": "lift",
+   "type": "b",
+   "label": "Lift",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "baby_changing",
+   "type": "b",
+   "label": "Baby changing",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "high_chairs",
+   "type": "b",
+   "label": "High chairs",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "pram_friendly",
+   "type": "b",
+   "label": "Pram-friendly",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "dogs_allowed",
+   "type": "b",
+   "label": "Dogs allowed",
+   "schema_org": "petsAllowed"
+  },
+  {
+   "group": "access",
+   "key": "hearing_loop",
+   "type": "b",
+   "label": "Hearing loop",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "large_print_menu",
+   "type": "b",
+   "label": "Large-print / accessible menu",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "quiet_hours",
+   "type": "s",
+   "label": "Quiet / low-sensory hours",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "gender_neutral_wc",
+   "type": "b",
+   "label": "Gender-neutral toilets",
+   "schema_org": "-"
+  },
+  {
+   "group": "access",
+   "key": "wheelchair_table_space",
+   "type": "b",
+   "label": "Wheelchair-accessible tables",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "private_hire",
+   "type": "b",
+   "label": "Private hire",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "hire_capacity_seated",
+   "type": "n",
+   "label": "Hire capacity, seated",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "hire_capacity_standing",
+   "type": "n",
+   "label": "Hire capacity, standing",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "corporate_events",
+   "type": "b",
+   "label": "Corporate events",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "weddings_celebrations",
+   "type": "b",
+   "label": "Weddings / celebrations",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "birthday_parties",
+   "type": "b",
+   "label": "Birthday parties",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "min_spend",
+   "type": "m",
+   "label": "Minimum spend for hire",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "av_equipment",
+   "type": "b",
+   "label": "Screen / projector / mic",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "catering_offered",
+   "type": "b",
+   "label": "Event catering",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "second_floor",
+   "type": "b",
+   "label": "Second floor / separate room",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "events_contact",
+   "type": "s",
+   "label": "Events contact",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "workshops_classes",
+   "type": "b",
+   "label": "Workshops / cuppings",
+   "schema_org": "-"
+  },
+  {
+   "group": "events",
+   "key": "live_music",
+   "type": "b",
+   "label": "Live music",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "takeaway",
+   "type": "b",
+   "label": "Takeaway",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "delivery",
+   "type": "b",
+   "label": "Delivery",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "table_service",
+   "type": "b",
+   "label": "Table service",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "reservations",
+   "type": "e",
+   "label": "Reservations (no / optional / required)",
+   "schema_org": "acceptsReservations"
+  },
+  {
+   "group": "services",
+   "key": "reservation_url",
+   "type": "u",
+   "label": "Booking link",
+   "schema_org": "acceptsReservations"
+  },
+  {
+   "group": "services",
+   "key": "walk_ins",
+   "type": "b",
+   "label": "Walk-ins welcome",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "loyalty_scheme",
+   "type": "s",
+   "label": "Loyalty scheme",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "gift_cards",
+   "type": "b",
+   "label": "Gift cards",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "group_bookings",
+   "type": "b",
+   "label": "Group bookings",
+   "schema_org": "-"
+  },
+  {
+   "group": "services",
+   "key": "click_and_collect",
+   "type": "b",
+   "label": "Click and collect",
+   "schema_org": "-"
+  },
+  {
+   "group": "sustain",
+   "key": "reusable_cup_discount",
+   "type": "s",
+   "label": "Reusable cup discount",
+   "schema_org": "-"
+  },
+  {
+   "group": "sustain",
+   "key": "compostable_packaging",
+   "type": "b",
+   "label": "Compostable packaging",
+   "schema_org": "-"
+  },
+  {
+   "group": "sustain",
+   "key": "ethical_sourcing",
+   "type": "s",
+   "label": "Sourcing / certifications",
+   "schema_org": "-"
+  },
+  {
+   "group": "sustain",
+   "key": "food_waste_policy",
+   "type": "s",
+   "label": "Food waste policy",
+   "schema_org": "-"
+  },
+  {
+   "group": "meta",
+   "key": "passport_version",
+   "type": "n",
+   "label": "Passport version",
+   "schema_org": "-"
+  },
+  {
+   "group": "meta",
+   "key": "owner_confirmed_at",
+   "type": "d",
+   "label": "Owner confirmation date",
+   "schema_org": "dateModified"
+  },
+  {
+   "group": "meta",
+   "key": "owner_confirmed_by",
+   "type": "s",
+   "label": "Confirmed by (name, role)",
+   "schema_org": "-"
+  },
+  {
+   "group": "meta",
+   "key": "last_visit",
+   "type": "d",
+   "label": "Our last visit",
+   "schema_org": "-"
+  },
+  {
+   "group": "meta",
+   "key": "disputed_claims",
+   "type": "l",
+   "label": "AI / third-party claims disputed by owner",
+   "schema_org": "-"
+  }
+ ]
+}

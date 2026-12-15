@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://impacs.example/schema/passport.v1.json",
+  "title": "Place passport (v1 draft)",
+  "description": "One record per place. Written by the passport service (venue side); read-only for the public guide. Every fact carries its own provenance.",
+  "type": "object",
+  "required": ["id", "slug", "passport_version", "facts", "modified"],
+  "properties": {
+    "id": {"type": "string", "description": "Stable ID, never reused. Slug may change; id may not."},
+    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "passport_version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["owner", "visit", "external"], "description": "Highest verification layer present"},
+    "modified": {"type": "string", "format": "date"},
+    "facts": {
+      "type": "object",
+      "description": "Keys come from data/field-registry.json (142 fields in 13 groups, extensible to 300).",
+      "additionalProperties": {"$ref": "#/$defs/fact"}
+    },
+    "attestation": {"$ref": "#/$defs/attestation"}
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "required": ["value", "layer", "date"],
+      "properties": {
+        "value": {},
+        "layer": {"enum": ["owner", "visit", "external"]},
+        "date": {"type": "string", "format": "date", "description": "Date the layer vouched for this value"},
+        "source": {"type": "string", "description": "URL or note for external facts; reviewer for visit facts"},
+        "attestation_id": {"type": "string", "description": "Links an owner fact to the signed attestation that confirmed it"},
+        "disputed": {"type": "boolean", "description": "Owner marked an external/AI claim as wrong"}
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "required": ["id", "signer_name", "signer_role", "signed_at", "facts_hash_sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "signer_name": {"type": "string"},
+        "signer_role": {"enum": ["Owner", "Manager", "Authorised staff"]},
+        "signed_at": {"type": "string", "format": "date-time"},
+        "facts_hash_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 over canonical JSON of the confirmed facts"},
+        "signature_strokes_ref": {"type": "string", "description": "Private storage key of the stroke data / PNG; never published"},
+        "verification_method": {"enum": ["magic_link_email", "magic_link_sms", "domain_email", "google_business_profile", "phone_callback"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+ "id": "ozone-coffee-roasters",
+ "slug": "ozone-coffee-roasters",
+ "status": "visit",
+ "completeness_pct": 36,
+ "filled_fields": 50,
+ "total_fields": 137,
+ "modified": "2026-11-28",
+ "facts": {
+  "name": {
+   "value": "Ozone Coffee Roasters",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "short_description": {
+   "value": "Roastery with a full kitchen near Old Street; roomy seating and all-day menu.",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "address": {
+   "value": "11 Leonard Street",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "postcode": {
+   "value": "EC2A 4AQ",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "borough": {
+   "value": "Hackney",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "area": {
+   "value": "Shoreditch",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "lat": {
+   "value": 51.526,
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "lng": {
+   "value": -0.0833,
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "station": {
+   "value": "Old Street",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "walk_minutes": {
+   "value": 5,
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_mon": {
+   "value": "08:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_tue": {
+   "value": "08:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_wed": {
+   "value": "08:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_thu": {
+   "value": "08:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_fri": {
+   "value": "08:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_sat": {
+   "value": "09:00–22:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hours_sun": {
+   "value": "09:00–18:00",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "price_level": {
+   "value": "£££",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "avg_spend": {
+   "value": 14,
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "wifi": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "wifi_free": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "sockets": {
+   "value": "many",
+   "layer": "visit",
+   "date": "2026-11-28"
+  },
+  "laptop_policy": {
+   "value": "limited",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "quiet_level": {
+   "value": "moderate",
+   "layer": "visit",
+   "date": "2026-11-28"
+  },
+  "calls_ok": {
+   "value": "partial",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "gluten_free_options": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "step_free": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "accessible_wc": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "dogs_allowed": {
+   "value": "no",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "high_chairs": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "private_hire": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "corporate_events": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "weddings_celebrations": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "second_floor": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "hire_capacity_standing": {
+   "value": 120,
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "outdoor_seating": {
+   "value": "no",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "seats_total": {
+   "value": 110,
+   "layer": "visit",
+   "date": "2026-11-28"
+  },
+  "vibe_tags": {
+   "value": [
+    "all-day-menu",
+    "evening",
+    "groups"
+   ],
+   "layer": "visit",
+   "date": "2026-11-28"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "laptop_time_limit": {
+   "value": "3 hours at busy times",
+   "layer": "external",
+   "date": "2026-11-30"
+  },
+  "last_visit": {
+   "value": "2026-11-28",
+   "layer": "visit",
+   "date": "2026-11-28"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}

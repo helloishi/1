@@ -1,0 +1,313 @@
+{
+ "id": "climpson-and-sons",
+ "slug": "climpson-and-sons",
+ "status": "owner",
+ "completeness_pct": 35,
+ "filled_fields": 48,
+ "total_fields": 137,
+ "modified": "2026-12-09",
+ "facts": {
+  "name": {
+   "value": "Climpson & Sons",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "short_description": {
+   "value": "Broadway Market institution: roastery bar, weekend market energy, dogs welcome.",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "address": {
+   "value": "67 Broadway Market",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "postcode": {
+   "value": "E8 4PH",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "borough": {
+   "value": "Hackney",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "area": {
+   "value": "Hackney",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "lat": {
+   "value": 51.5365,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "lng": {
+   "value": -0.0617,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "station": {
+   "value": "London Fields",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "walk_minutes": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_mon": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_tue": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_wed": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_thu": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_fri": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_sat": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "hours_sun": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "price_level": {
+   "value": "££",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "avg_spend": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "wifi": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "wifi_free": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "sockets": {
+   "value": "none",
+   "layer": "visit",
+   "date": "2026-12-06"
+  },
+  "laptop_policy": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "quiet_level": {
+   "value": "lively",
+   "layer": "visit",
+   "date": "2026-12-06"
+  },
+  "calls_ok": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "gluten_free_options": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "step_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "accessible_wc": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "dogs_allowed": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "high_chairs": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "private_hire": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "corporate_events": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "weddings_celebrations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "second_floor": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "outdoor_seating": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "seats_total": {
+   "value": 40,
+   "layer": "visit",
+   "date": "2026-12-06"
+  },
+  "vibe_tags": {
+   "value": [
+    "market",
+    "dog-friendly",
+    "weekend"
+   ],
+   "layer": "visit",
+   "date": "2026-12-06"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "owner_confirmed_at": {
+   "value": "2026-12-09",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "owner_confirmed_by": {
+   "value": "Manager (demo)",
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "passport_version": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-09"
+  },
+  "last_visit": {
+   "value": "2026-12-06",
+   "layer": "visit",
+   "date": "2026-12-06"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}

@@ -1,0 +1,318 @@
+{
+ "id": "prufrock-coffee",
+ "slug": "prufrock-coffee",
+ "status": "owner",
+ "completeness_pct": 36,
+ "filled_fields": 50,
+ "total_fields": 137,
+ "modified": "2026-12-05",
+ "facts": {
+  "name": {
+   "value": "Prufrock Coffee",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "short_description": {
+   "value": "Specialty café on Leather Lane with long bar seating and a coffee-training space.",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "address": {
+   "value": "23–25 Leather Lane",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "postcode": {
+   "value": "EC1N 7TE",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "borough": {
+   "value": "Camden",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "area": {
+   "value": "Holborn",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "lat": {
+   "value": 51.5199,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "lng": {
+   "value": -0.1086,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "station": {
+   "value": "Farringdon",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "walk_minutes": {
+   "value": 6,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_mon": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_tue": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_wed": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_thu": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_fri": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_sat": {
+   "value": "09:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hours_sun": {
+   "value": "09:00–16:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "price_level": {
+   "value": "££",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "avg_spend": {
+   "value": 7,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "wifi": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "wifi_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "sockets": {
+   "value": "few",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "laptop_policy": {
+   "value": "limited",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "quiet_level": {
+   "value": "moderate",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "calls_ok": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "gluten_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "step_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "accessible_wc": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "dogs_allowed": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "high_chairs": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "private_hire": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "corporate_events": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "weddings_celebrations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "second_floor": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "hire_capacity_standing": {
+   "value": 40,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "outdoor_seating": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "seats_total": {
+   "value": 45,
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "vibe_tags": {
+   "value": [
+    "specialty",
+    "training-space",
+    "bar-seating"
+   ],
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "laptop_free_hours": {
+   "value": "Weekdays 12:00–14:00",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "owner_confirmed_at": {
+   "value": "2026-12-05",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "owner_confirmed_by": {
+   "value": "Manager (demo)",
+   "layer": "owner",
+   "date": "2026-12-05"
+  },
+  "passport_version": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-05"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}

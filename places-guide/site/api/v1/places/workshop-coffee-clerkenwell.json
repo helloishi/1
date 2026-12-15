@@ -1,0 +1,318 @@
+{
+ "id": "workshop-coffee-clerkenwell",
+ "slug": "workshop-coffee-clerkenwell",
+ "status": "owner",
+ "completeness_pct": 36,
+ "filled_fields": 49,
+ "total_fields": 137,
+ "modified": "2026-12-08",
+ "facts": {
+  "name": {
+   "value": "Workshop Coffee, Clerkenwell",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "short_description": {
+   "value": "Bright roastery café with communal tables, filter flights and a weekday lunch counter.",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "address": {
+   "value": "27 Clerkenwell Road",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "postcode": {
+   "value": "EC1M 5RN",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "borough": {
+   "value": "Islington",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "area": {
+   "value": "Clerkenwell",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "lat": {
+   "value": 51.5223,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "lng": {
+   "value": -0.1028,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "station": {
+   "value": "Farringdon",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "walk_minutes": {
+   "value": 5,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_mon": {
+   "value": "07:30–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_tue": {
+   "value": "07:30–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_wed": {
+   "value": "07:30–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_thu": {
+   "value": "07:30–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_fri": {
+   "value": "07:30–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_sat": {
+   "value": "09:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hours_sun": {
+   "value": "09:00–16:00",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "price_level": {
+   "value": "££",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "avg_spend": {
+   "value": 9,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "wifi": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "wifi_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "sockets": {
+   "value": "many",
+   "layer": "visit",
+   "date": "2026-12-01"
+  },
+  "laptop_policy": {
+   "value": "welcome",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "quiet_level": {
+   "value": "moderate",
+   "layer": "visit",
+   "date": "2026-12-01"
+  },
+  "calls_ok": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "gluten_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "step_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "accessible_wc": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "dogs_allowed": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "high_chairs": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "private_hire": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "corporate_events": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "weddings_celebrations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "second_floor": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "hire_capacity_standing": {
+   "value": 30,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "outdoor_seating": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "seats_total": {
+   "value": 60,
+   "layer": "visit",
+   "date": "2026-12-01"
+  },
+  "vibe_tags": {
+   "value": [
+    "laptop-friendly",
+    "communal-table",
+    "lunch"
+   ],
+   "layer": "visit",
+   "date": "2026-12-01"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "owner_confirmed_at": {
+   "value": "2026-12-08",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "owner_confirmed_by": {
+   "value": "Manager (demo)",
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "passport_version": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-08"
+  },
+  "last_visit": {
+   "value": "2026-12-01",
+   "layer": "visit",
+   "date": "2026-12-01"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}

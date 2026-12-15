@@ -1,0 +1,144 @@
+# group|key|type|label|schema.org
+# type: b=yes/no/partial tri-state, s=string, n=number, e=enum, l=list, h=hours, m=money, u=url, d=date
+identity|name|s|Name|name
+identity|legal_name|s|Legal / trading name|legalName
+identity|type|e|Venue type|@type
+identity|short_description|s|One-sentence summary|description
+identity|website|u|Official website|url
+identity|instagram|u|Instagram|sameAs
+identity|google_business_url|u|Google Business Profile|sameAs
+identity|phone|s|Phone|telephone
+identity|public_email|s|Public email|email
+identity|opened_year|n|Year opened|foundingDate
+identity|chain_status|e|Independent / small group / chain|parentOrganization
+identity|roaster|s|Own roastery / roaster used|brand
+identity|languages_spoken|l|Languages spoken by staff|knowsLanguage
+location|address|s|Street address|address.streetAddress
+location|postcode|s|Postcode|address.postalCode
+location|borough|s|Borough|address.addressLocality
+location|area|s|Neighbourhood|containedInPlace
+location|lat|n|Latitude|geo.latitude
+location|lng|n|Longitude|geo.longitude
+location|station|s|Nearest station|hasMap
+location|walk_minutes|n|Walk from station (min)|-
+location|entrance_description|s|How to find the entrance|-
+location|floor|s|Floor / level|-
+location|inside_market_or_building|s|Inside a market / building|containedInPlace
+hours|hours_mon|h|Monday|openingHoursSpecification
+hours|hours_tue|h|Tuesday|openingHoursSpecification
+hours|hours_wed|h|Wednesday|openingHoursSpecification
+hours|hours_thu|h|Thursday|openingHoursSpecification
+hours|hours_fri|h|Friday|openingHoursSpecification
+hours|hours_sat|h|Saturday|openingHoursSpecification
+hours|hours_sun|h|Sunday|openingHoursSpecification
+hours|hours_bank_holidays|s|Bank holiday hours|openingHoursSpecification
+hours|hours_seasonal|s|Seasonal changes|openingHoursSpecification
+hours|kitchen_closes|s|Kitchen closes|-
+hours|last_orders|s|Last orders|-
+hours|breakfast_until|s|Breakfast served until|-
+money|price_level|e|Price level (£ to ££££)|priceRange
+money|avg_spend|m|Typical spend per person|priceRange
+money|currency|e|Currency|currenciesAccepted
+money|payment_methods|l|Payment methods|paymentAccepted
+money|cash_accepted|b|Cash accepted|paymentAccepted
+money|contactless|b|Contactless|paymentAccepted
+money|service_charge|s|Service charge policy|-
+money|surcharge_plant_milk|s|Plant-milk surcharge|-
+menu|menu_url|u|Menu page|hasMenu
+menu|menu_items|l|Menu items (name, price, size, allergens, tags)|hasMenu.Menu.MenuItem
+menu|signature_items|l|Signature items|hasMenu
+menu|coffee_origin|s|Coffee origin / blend|-
+menu|filter_coffee|b|Filter coffee|-
+menu|decaf|b|Decaf|-
+menu|tea_selection|s|Tea selection|-
+menu|bakery_in_house|b|Baked in house|-
+menu|breakfast_menu|b|Breakfast menu|-
+menu|lunch_menu|b|Lunch menu|-
+menu|alcohol|b|Alcohol served|-
+menu|seasonal_specials|s|Seasonal specials|-
+menu|beans_retail|b|Beans sold to take home|-
+menu|kids_menu|b|Kids menu|-
+diet|vegan_options|b|Vegan options|suitableForDiet
+diet|vegetarian_options|b|Vegetarian options|suitableForDiet
+diet|gluten_free_options|b|Gluten-free options|suitableForDiet
+diet|gluten_free_dedicated_prep|b|Dedicated gluten-free preparation|-
+diet|dairy_free_options|b|Dairy-free options|suitableForDiet
+diet|oat_milk|b|Oat milk|-
+diet|soy_milk|b|Soy milk|-
+diet|nut_free_options|b|Nut-free options|-
+diet|halal_options|b|Halal options|suitableForDiet
+diet|kosher_options|b|Kosher options|suitableForDiet
+diet|allergen_matrix_url|u|Allergen information link|-
+diet|allergen_policy|s|Allergen policy|-
+diet|calories_shown|b|Calories shown|-
+work|wifi|b|Wi-Fi|amenityFeature
+work|wifi_free|b|Wi-Fi free for guests|amenityFeature
+work|wifi_speed_mbps|n|Wi-Fi speed (Mbps, measured)|-
+work|sockets|e|Power sockets (none / few / many)|amenityFeature
+work|sockets_count|n|Seats with a socket|amenityFeature
+work|laptop_policy|e|Laptop policy|amenityFeature
+work|laptop_time_limit|s|Time limit for laptops|-
+work|laptop_free_hours|s|Laptop-free hours|-
+work|quiet_level|e|Noise level|-
+work|calls_ok|b|Phone / video calls OK|-
+work|communal_table|b|Communal table|-
+work|desk_seating|b|Desk-style seating|-
+work|meeting_friendly|b|Good for small meetings|-
+work|coworking_space|b|Coworking space on site|-
+work|day_pass_price|m|Coworking day pass price|-
+atmosphere|vibe_tags|l|Vibe tags|keywords
+atmosphere|music|e|Music|-
+atmosphere|lighting|e|Lighting|-
+atmosphere|seats_total|n|Seats (indoor)|maximumAttendeeCapacity
+atmosphere|outdoor_seating|b|Outdoor seating|amenityFeature
+atmosphere|outdoor_seats|n|Outdoor seats|-
+atmosphere|heated_outdoor|b|Heated outdoor area|-
+atmosphere|view|s|View|-
+atmosphere|best_time|s|Best time to visit|-
+atmosphere|busiest_time|s|Busiest time|-
+atmosphere|queue_typical|s|Typical queue|-
+atmosphere|crowd|s|Typical crowd|-
+access|step_free|b|Step-free entrance|amenityFeature
+access|accessible_wc|b|Accessible toilet|amenityFeature
+access|lift|b|Lift|-
+access|baby_changing|b|Baby changing|-
+access|high_chairs|b|High chairs|-
+access|pram_friendly|b|Pram-friendly|-
+access|dogs_allowed|b|Dogs allowed|petsAllowed
+access|hearing_loop|b|Hearing loop|-
+access|large_print_menu|b|Large-print / accessible menu|-
+access|quiet_hours|s|Quiet / low-sensory hours|-
+access|gender_neutral_wc|b|Gender-neutral toilets|-
+access|wheelchair_table_space|b|Wheelchair-accessible tables|-
+events|private_hire|b|Private hire|-
+events|hire_capacity_seated|n|Hire capacity, seated|-
+events|hire_capacity_standing|n|Hire capacity, standing|-
+events|corporate_events|b|Corporate events|-
+events|weddings_celebrations|b|Weddings / celebrations|-
+events|birthday_parties|b|Birthday parties|-
+events|min_spend|m|Minimum spend for hire|-
+events|av_equipment|b|Screen / projector / mic|-
+events|catering_offered|b|Event catering|-
+events|second_floor|b|Second floor / separate room|-
+events|events_contact|s|Events contact|-
+events|workshops_classes|b|Workshops / cuppings|-
+events|live_music|b|Live music|-
+services|takeaway|b|Takeaway|-
+services|delivery|b|Delivery|-
+services|table_service|b|Table service|-
+services|reservations|e|Reservations (no / optional / required)|acceptsReservations
+services|reservation_url|u|Booking link|acceptsReservations
+services|walk_ins|b|Walk-ins welcome|-
+services|loyalty_scheme|s|Loyalty scheme|-
+services|gift_cards|b|Gift cards|-
+services|group_bookings|b|Group bookings|-
+services|click_and_collect|b|Click and collect|-
+sustain|reusable_cup_discount|s|Reusable cup discount|-
+sustain|compostable_packaging|b|Compostable packaging|-
+sustain|ethical_sourcing|s|Sourcing / certifications|-
+sustain|food_waste_policy|s|Food waste policy|-
+meta|passport_version|n|Passport version|-
+meta|owner_confirmed_at|d|Owner confirmation date|dateModified
+meta|owner_confirmed_by|s|Confirmed by (name, role)|-
+meta|last_visit|d|Our last visit|-
+meta|disputed_claims|l|AI / third-party claims disputed by owner|-

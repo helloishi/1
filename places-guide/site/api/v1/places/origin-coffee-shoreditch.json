@@ -1,0 +1,313 @@
+{
+ "id": "origin-coffee-shoreditch",
+ "slug": "origin-coffee-shoreditch",
+ "status": "owner",
+ "completeness_pct": 36,
+ "filled_fields": 49,
+ "total_fields": 137,
+ "modified": "2026-12-10",
+ "facts": {
+  "name": {
+   "value": "Origin Coffee, Shoreditch",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "short_description": {
+   "value": "Roastery café with large tables, brunch menu and a weekday laptop crowd.",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "address": {
+   "value": "65 Charlotte Road",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "postcode": {
+   "value": "EC2A 3PE",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "borough": {
+   "value": "Hackney",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "area": {
+   "value": "Shoreditch",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "lat": {
+   "value": 51.5247,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "lng": {
+   "value": -0.0803,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "station": {
+   "value": "Old Street",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "walk_minutes": {
+   "value": 7,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_mon": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_tue": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_wed": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_thu": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_fri": {
+   "value": "08:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_sat": {
+   "value": "09:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hours_sun": {
+   "value": "09:00–17:00",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "price_level": {
+   "value": "££",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "avg_spend": {
+   "value": 11,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "wifi": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "wifi_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "sockets": {
+   "value": "many",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "laptop_policy": {
+   "value": "welcome",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "quiet_level": {
+   "value": "moderate",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "calls_ok": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "gluten_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "step_free": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "accessible_wc": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "dogs_allowed": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "high_chairs": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "private_hire": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "corporate_events": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "weddings_celebrations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "second_floor": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "hire_capacity_standing": {
+   "value": 60,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "outdoor_seating": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "seats_total": {
+   "value": 70,
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "vibe_tags": {
+   "value": [
+    "laptop-friendly",
+    "brunch",
+    "large-tables"
+   ],
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "owner_confirmed_at": {
+   "value": "2026-12-10",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "owner_confirmed_by": {
+   "value": "Manager (demo)",
+   "layer": "owner",
+   "date": "2026-12-10"
+  },
+  "passport_version": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-10"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}

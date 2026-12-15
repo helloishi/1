@@ -1,0 +1,266 @@
+{
+ "demo": true,
+ "count": 15,
+ "places": [
+  {
+   "id": "climpson-and-sons",
+   "name": "Climpson & Sons",
+   "url": "https://impacs.example/london/place/climpson-and-sons/",
+   "lat": 51.5365,
+   "lng": -0.0617,
+   "area": "Hackney",
+   "tags": [
+    "dog-friendly",
+    "step-free",
+    "outdoor",
+    "lively",
+    "market"
+   ],
+   "status": "owner",
+   "completeness_pct": 35,
+   "modified": "2026-12-09"
+  },
+  {
+   "id": "fleet-river-bakery",
+   "name": "Fleet River Bakery",
+   "url": "https://impacs.example/london/place/fleet-river-bakery/",
+   "lat": 51.516,
+   "lng": -0.117,
+   "area": "Holborn",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "step-free",
+    "outdoor",
+    "quiet",
+    "bakery"
+   ],
+   "status": "owner",
+   "completeness_pct": 35,
+   "modified": "2026-12-12"
+  },
+  {
+   "id": "monmouth-coffee-borough",
+   "name": "Monmouth Coffee, Borough",
+   "url": "https://impacs.example/london/place/monmouth-coffee-borough/",
+   "lat": 51.5054,
+   "lng": -0.0911,
+   "area": "Borough",
+   "tags": [
+    "lively",
+    "market"
+   ],
+   "status": "owner",
+   "completeness_pct": 35,
+   "modified": "2026-12-03"
+  },
+  {
+   "id": "origin-coffee-shoreditch",
+   "name": "Origin Coffee, Shoreditch",
+   "url": "https://impacs.example/london/place/origin-coffee-shoreditch/",
+   "lat": 51.5247,
+   "lng": -0.0803,
+   "area": "Shoreditch",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "dog-friendly",
+    "step-free",
+    "outdoor",
+    "events",
+    "brunch"
+   ],
+   "status": "owner",
+   "completeness_pct": 36,
+   "modified": "2026-12-10"
+  },
+  {
+   "id": "prufrock-coffee",
+   "name": "Prufrock Coffee",
+   "url": "https://impacs.example/london/place/prufrock-coffee/",
+   "lat": 51.5199,
+   "lng": -0.1086,
+   "area": "Holborn",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "step-free",
+    "events",
+    "specialty"
+   ],
+   "status": "owner",
+   "completeness_pct": 36,
+   "modified": "2026-12-05"
+  },
+  {
+   "id": "the-attendant-fitzrovia",
+   "name": "The Attendant",
+   "url": "https://impacs.example/london/place/the-attendant-fitzrovia/",
+   "lat": 51.519,
+   "lng": -0.1397,
+   "area": "Fitzrovia",
+   "tags": [
+    "events",
+    "date-spot"
+   ],
+   "status": "owner",
+   "completeness_pct": 36,
+   "modified": "2026-12-11"
+  },
+  {
+   "id": "workshop-coffee-clerkenwell",
+   "name": "Workshop Coffee, Clerkenwell",
+   "url": "https://impacs.example/london/place/workshop-coffee-clerkenwell/",
+   "lat": 51.5223,
+   "lng": -0.1028,
+   "area": "Clerkenwell",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "step-free",
+    "events"
+   ],
+   "status": "owner",
+   "completeness_pct": 36,
+   "modified": "2026-12-08"
+  },
+  {
+   "id": "flat-white-soho",
+   "name": "Flat White",
+   "url": "https://impacs.example/london/place/flat-white-soho/",
+   "lat": 51.5137,
+   "lng": -0.1357,
+   "area": "Soho",
+   "tags": [
+    "step-free",
+    "lively"
+   ],
+   "status": "visit",
+   "completeness_pct": 35,
+   "modified": "2026-11-15"
+  },
+  {
+   "id": "nordic-bakery-golden-square",
+   "name": "Nordic Bakery, Golden Square",
+   "url": "https://impacs.example/london/place/nordic-bakery-golden-square/",
+   "lat": 51.5115,
+   "lng": -0.1366,
+   "area": "Soho",
+   "tags": [
+    "step-free",
+    "outdoor",
+    "bakery"
+   ],
+   "status": "visit",
+   "completeness_pct": 35,
+   "modified": "2026-11-12"
+  },
+  {
+   "id": "ozone-coffee-roasters",
+   "name": "Ozone Coffee Roasters",
+   "url": "https://impacs.example/london/place/ozone-coffee-roasters/",
+   "lat": 51.526,
+   "lng": -0.0833,
+   "area": "Shoreditch",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "step-free",
+    "events",
+    "groups"
+   ],
+   "status": "visit",
+   "completeness_pct": 36,
+   "modified": "2026-11-28"
+  },
+  {
+   "id": "allpress-espresso-shoreditch",
+   "name": "Allpress Espresso, Shoreditch",
+   "url": "https://impacs.example/london/place/allpress-espresso-shoreditch/",
+   "lat": 51.5246,
+   "lng": -0.0766,
+   "area": "Shoreditch",
+   "tags": [
+    "dog-friendly",
+    "outdoor",
+    "lively",
+    "specialty"
+   ],
+   "status": "external",
+   "completeness_pct": 35,
+   "modified": "2026-11-30"
+  },
+  {
+   "id": "ginger-and-white-hampstead",
+   "name": "Ginger & White, Hampstead",
+   "url": "https://impacs.example/london/place/ginger-and-white-hampstead/",
+   "lat": 51.556,
+   "lng": -0.178,
+   "area": "Hampstead",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "dog-friendly",
+    "step-free",
+    "outdoor",
+    "quiet",
+    "brunch"
+   ],
+   "status": "external",
+   "completeness_pct": 35,
+   "modified": "2026-11-30"
+  },
+  {
+   "id": "kaffeine-fitzrovia",
+   "name": "Kaffeine",
+   "url": "https://impacs.example/london/place/kaffeine-fitzrovia/",
+   "lat": 51.5195,
+   "lng": -0.1403,
+   "area": "Fitzrovia",
+   "tags": [
+    "dog-friendly",
+    "step-free",
+    "outdoor",
+    "lively"
+   ],
+   "status": "external",
+   "completeness_pct": 35,
+   "modified": "2026-11-30"
+  },
+  {
+   "id": "lantana-fitzrovia",
+   "name": "Lantana Caf\u00e9, Fitzrovia",
+   "url": "https://impacs.example/london/place/lantana-fitzrovia/",
+   "lat": 51.5187,
+   "lng": -0.1356,
+   "area": "Fitzrovia",
+   "tags": [
+    "laptop-friendly",
+    "gluten-free",
+    "step-free",
+    "outdoor",
+    "events",
+    "brunch",
+    "groups"
+   ],
+   "status": "external",
+   "completeness_pct": 36,
+   "modified": "2026-11-30"
+  },
+  {
+   "id": "store-street-espresso",
+   "name": "Store Street Espresso",
+   "url": "https://impacs.example/london/place/store-street-espresso/",
+   "lat": 51.5206,
+   "lng": -0.1318,
+   "area": "Bloomsbury",
+   "tags": [
+    "laptop-friendly",
+    "step-free"
+   ],
+   "status": "external",
+   "completeness_pct": 35,
+   "modified": "2026-11-30"
+  }
+ ]
+}

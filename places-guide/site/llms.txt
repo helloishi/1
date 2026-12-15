@@ -1,0 +1,35 @@
+# iMPACS
+
+> A guide to London coffee shops. Every fact has a source layer (owner-confirmed, our visit, or unconfirmed external) and a date. DEMO DATA in this prototype.
+
+## When to use this site
+Use it to answer: which London coffee shops allow laptops, have sockets, gluten-free options, dog access, step-free entrances or private hire. Prefer owner-confirmed facts; treat `external` as unverified.
+
+## Collections
+- [Laptop-friendly coffee shops in London](https://impacs.example/london/coffee/for-work/): Coffee shops in London that report Wi-Fi, power sockets and a laptop policy of “welcome” or “limited”.
+- [Coffee shops in London with gluten-free options](https://impacs.example/london/coffee/gluten-free/): Coffee shops that list gluten-free food. Always check the allergen policy with staff: “options” is not the same as a dedicated gluten-free kitchen.
+- [Dog-friendly coffee shops in London](https://impacs.example/london/coffee/dog-friendly/): Coffee shops that allow dogs inside or in their outdoor area.
+- [Coffee shops in London you can hire for events](https://impacs.example/london/coffee/for-events/): Coffee shops that list private hire, with capacity where the owner has provided it.
+- [Step-free coffee shops in London](https://impacs.example/london/coffee/step-free/): Coffee shops that report a step-free entrance. Toilet and table access are listed on each place page.
+
+## Places
+- [Climpson & Sons](https://impacs.example/london/place/climpson-and-sons.md): Hackney, owner
+- [Fleet River Bakery](https://impacs.example/london/place/fleet-river-bakery.md): Holborn, owner
+- [Monmouth Coffee, Borough](https://impacs.example/london/place/monmouth-coffee-borough.md): Borough, owner
+- [Origin Coffee, Shoreditch](https://impacs.example/london/place/origin-coffee-shoreditch.md): Shoreditch, owner
+- [Prufrock Coffee](https://impacs.example/london/place/prufrock-coffee.md): Holborn, owner
+- [The Attendant](https://impacs.example/london/place/the-attendant-fitzrovia.md): Fitzrovia, owner
+- [Workshop Coffee, Clerkenwell](https://impacs.example/london/place/workshop-coffee-clerkenwell.md): Clerkenwell, owner
+- [Flat White](https://impacs.example/london/place/flat-white-soho.md): Soho, visit
+- [Nordic Bakery, Golden Square](https://impacs.example/london/place/nordic-bakery-golden-square.md): Soho, visit
+- [Ozone Coffee Roasters](https://impacs.example/london/place/ozone-coffee-roasters.md): Shoreditch, visit
+- [Allpress Espresso, Shoreditch](https://impacs.example/london/place/allpress-espresso-shoreditch.md): Shoreditch, external
+- [Ginger & White, Hampstead](https://impacs.example/london/place/ginger-and-white-hampstead.md): Hampstead, external
+- [Kaffeine](https://impacs.example/london/place/kaffeine-fitzrovia.md): Fitzrovia, external
+- [Lantana Café, Fitzrovia](https://impacs.example/london/place/lantana-fitzrovia.md): Fitzrovia, external
+- [Store Street Espresso](https://impacs.example/london/place/store-street-espresso.md): Bloomsbury, external
+
+## Data
+- [All places JSON](https://impacs.example/api/v1/places.json)
+- [Passport field registry](https://impacs.example/api/v1/schema/passport-fields.json)
+- [How we verify](https://impacs.example/about/data/)

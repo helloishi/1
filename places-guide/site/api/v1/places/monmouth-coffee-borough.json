@@ -1,0 +1,313 @@
+{
+ "id": "monmouth-coffee-borough",
+ "slug": "monmouth-coffee-borough",
+ "status": "owner",
+ "completeness_pct": 35,
+ "filled_fields": 48,
+ "total_fields": 137,
+ "modified": "2026-12-03",
+ "facts": {
+  "name": {
+   "value": "Monmouth Coffee, Borough",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "type": {
+   "value": "CafeOrCoffeeShop",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "short_description": {
+   "value": "Roastery café beside Borough Market: filter and espresso, takeaway focus, no laptops.",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "address": {
+   "value": "2 Park Street",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "postcode": {
+   "value": "SE1 9AB",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "borough": {
+   "value": "Southwark",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "area": {
+   "value": "Borough",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "lat": {
+   "value": 51.5054,
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "lng": {
+   "value": -0.0911,
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "station": {
+   "value": "London Bridge",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "walk_minutes": {
+   "value": 4,
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_mon": {
+   "value": "07:30–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_tue": {
+   "value": "07:30–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_wed": {
+   "value": "07:30–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_thu": {
+   "value": "07:30–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_fri": {
+   "value": "07:30–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_sat": {
+   "value": "08:00–18:00",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "hours_sun": {
+   "value": "closed",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "price_level": {
+   "value": "££",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "avg_spend": {
+   "value": 6,
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "currency": {
+   "value": "GBP",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "contactless": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "cash_accepted": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "menu_items": {
+   "value": [
+    {
+     "name": "Espresso",
+     "price": 3.0,
+     "size": "double",
+     "allergens": "",
+     "tags": [
+      "vegan"
+     ]
+    },
+    {
+     "name": "Flat white",
+     "price": 3.8,
+     "size": "8 oz",
+     "allergens": "milk",
+     "tags": []
+    },
+    {
+     "name": "Filter coffee",
+     "price": 3.5,
+     "size": "12 oz",
+     "allergens": "",
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ]
+    },
+    {
+     "name": "Almond croissant",
+     "price": 4.2,
+     "size": "1 pc",
+     "allergens": "gluten, nuts, milk, egg",
+     "tags": [
+      "vegetarian"
+     ]
+    }
+   ],
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "wifi": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "wifi_free": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "sockets": {
+   "value": "none",
+   "layer": "visit",
+   "date": "2026-11-20"
+  },
+  "laptop_policy": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "quiet_level": {
+   "value": "lively",
+   "layer": "visit",
+   "date": "2026-11-20"
+  },
+  "calls_ok": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "vegan_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "vegetarian_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "gluten_free_options": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "dairy_free_options": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "oat_milk": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "step_free": {
+   "value": "partial",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "accessible_wc": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "dogs_allowed": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "high_chairs": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "private_hire": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "corporate_events": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "weddings_celebrations": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "second_floor": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "coworking_space": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "outdoor_seating": {
+   "value": "no",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "seats_total": {
+   "value": 12,
+   "layer": "visit",
+   "date": "2026-11-20"
+  },
+  "vibe_tags": {
+   "value": [
+    "takeaway",
+    "beans-to-go",
+    "market"
+   ],
+   "layer": "visit",
+   "date": "2026-11-20"
+  },
+  "takeaway": {
+   "value": "yes",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "owner_confirmed_at": {
+   "value": "2026-12-03",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "owner_confirmed_by": {
+   "value": "Manager (demo)",
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "passport_version": {
+   "value": 8,
+   "layer": "owner",
+   "date": "2026-12-03"
+  },
+  "last_visit": {
+   "value": "2026-11-20",
+   "layer": "visit",
+   "date": "2026-11-20"
+  }
+ },
+ "demo": true,
+ "note": "MOCK DATA for prototype. Values are illustrative, not statements by the venue."
+}
