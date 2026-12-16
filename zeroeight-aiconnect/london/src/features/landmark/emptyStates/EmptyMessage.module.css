@@ -1,0 +1,21 @@
+/* An empty tab body: the sentence in body text, then secondary buttons that wrap (t:1519-1523). */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sentence {
+  composes: text from '../../../styles/type.module.css';
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.buttons:empty {
+  display: none;
+}

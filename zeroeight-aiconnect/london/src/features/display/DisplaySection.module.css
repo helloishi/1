@@ -1,0 +1,12 @@
+/* A group of Display rows: the label in the group-label style (CSS uppercases it, like `Filters`, t:1480), then the
+   rows with a little air between them. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  composes: groupLabel from '../../styles/type.module.css';
+}

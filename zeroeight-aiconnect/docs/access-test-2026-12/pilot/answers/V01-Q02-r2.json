@@ -1,0 +1,11 @@
+{
+ "venue": "V01",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does Wigmore Hall in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:50:55+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Wigmore Hall has step-free access to the auditorium, wheelchair spaces, and an accessible toilet. I can't confirm exactly where the toilet is or its current specifications (size, grab rails, transfer side, and so on) from memory, and I haven't checked the website live.\n\nFor details to rely on, especially if you have specific access needs, you can:\n\n- **Check the Accessibility page** on wigmore-hall.org.uk, which covers step-free routes, wheelchair spaces, and facilities.\n- **Contact the Box Office** (+44 20 7935 2141) or the front-of-house team. They can tell you where the accessible toilet is, which seats or spaces suit your needs, and whether anything is out of order on the day.\n- **Check AccessAble** (accessable.co.uk), which publishes detailed access guides for many UK venues, including toilet layouts and measurements.\n\nI can also help draft a message to the venue about your access requirements if that would be useful.",
+ "stderr": ""
+}

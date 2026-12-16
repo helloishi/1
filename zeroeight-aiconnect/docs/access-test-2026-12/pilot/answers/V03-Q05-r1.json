@@ -1,0 +1,11 @@
+{
+ "venue": "V03",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does the Royal Opera House in Covent Garden, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:08+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't check live information from here, so please confirm with the venue. From what I know, the Royal Opera House has assistive listening, but the technology depends on the space.\n\n- **Main Auditorium:** It has historically used an **infrared** system rather than a loop. You borrow a receiver (headset or neckloop) from the venue, usually for free or for a refundable deposit. A neckloop lets you use it with a hearing aid set to the T-setting.\n- **Other spaces:** The Linbury Theatre and the box office or information points have been reported to have **induction loops**, but I'm less sure of the current setup.\n- **Captions and other access:** The ROH also offers captioned performances and BSL-interpreted events on selected dates.\n\nTo confirm the current setup and where to collect equipment, contact the ROH Access team through the Access section of roh.org.uk or the box office. Tell them which performance and seat area you're booking, because coverage can vary by seat, and they can advise on the best position.",
+ "stderr": ""
+}

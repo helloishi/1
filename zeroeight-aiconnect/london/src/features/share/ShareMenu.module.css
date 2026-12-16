@@ -1,0 +1,49 @@
+/* `Share ▾` (L-2e §4.10): the header's text button with a chevron, and a small popover under it on --surface with the
+   Display popover's radius, rule and shadow. */
+
+.share {
+  position: relative;
+}
+
+.button {
+  white-space: nowrap;
+}
+
+.chevronOpen {
+  rotate: 180deg;
+}
+
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: var(--z-panel-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 200px;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.item {
+  justify-content: flex-start;
+  white-space: nowrap;
+}
+
+.item[aria-disabled='true'] {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.note {
+  composes: service from '../../styles/type.module.css';
+  padding-inline: var(--space-2);
+}

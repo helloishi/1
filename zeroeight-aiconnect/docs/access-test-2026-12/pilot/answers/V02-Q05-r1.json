@@ -1,0 +1,11 @@
+{
+ "venue": "V02",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does Soho Theatre on Dean Street in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:02+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I'm not certain, and I can't check their current accessibility information from here. Soho Theatre (21 Dean Street) has historically offered assistive listening support for hearing-impaired visitors, and it regularly runs captioned and BSL-interpreted performances. But I don't want to state the exact setup for each space (Downstairs, Upstairs, the Terrace Theatre) from memory, since it can differ by room and change over time.\n\nTo confirm:\n- **Soho Theatre's website:** the Access page lists the current provisions and the dates of captioned or BSL-interpreted shows.\n- **The box office:** they can tell you which rooms have a loop or other system and whether you need to request a receiver in advance. Their contact details are on the website.\n- **Your booking:** mention your access needs when booking, as they can often help with seat choice, which matters for loop coverage.\n\nI can also draft a short email to the box office asking about the loop for a specific show.",
+ "stderr": ""
+}

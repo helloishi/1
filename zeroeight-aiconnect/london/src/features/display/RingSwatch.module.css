@@ -1,0 +1,24 @@
+/* The ring swatches (L-2c §4.1): each in its --ring-* token, as on the map. */
+
+.swatch {
+  flex: none;
+  inline-size: 12px;
+  block-size: 4px;
+  fill: none;
+}
+
+.ring200 {
+  stroke: var(--ring-200);
+}
+
+.ring500 {
+  stroke: var(--ring-500);
+}
+
+.ring1000 {
+  stroke: var(--ring-1000);
+}
+
+.ring2000 {
+  stroke: var(--ring-2000);
+}

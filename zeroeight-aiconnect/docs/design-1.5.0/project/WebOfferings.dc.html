@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From your website</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#141413}a:hover{color:#4D4B46}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1160px; box-sizing: border-box; background: #FAF9F6; color: #141413; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden;">
+
+  <!-- ===================== GATE BANNER ===================== -->
+  <div style="position: absolute; left: 0; top: 0; width: 1440px; height: 28px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed #CFCAC0; background: #FAF9F6; font-size: 12px; line-height: 16px; color: #72706B;">
+    <span>Release gate: drawn now, shipped only after the backend confirms the site is really read.</span>
+    <span>From your website panel (gated) · every word on this board is new and needs approval</span>
+  </div>
+
+  <!-- ===================== FRAME 1440 x 900 ===================== -->
+  <div style="position: absolute; left: 0; top: 28px; width: 1440px; height: 900px; overflow: hidden; border-bottom: 1px solid #CFCAC0; box-sizing: border-box;">
+
+    <!-- ---------- LEFT ASIDE: INSIGHTS ---------- -->
+    <aside aria-label="Insights" style="position: absolute; left: 0; top: 0; width: 200px; height: 900px; box-sizing: border-box; border-right: 1px solid #E6E3DC; background: #FAF9F6;">
+      <div style="height: 56px; box-sizing: border-box; border-bottom: 1px solid #CFCAC0; display: flex; align-items: center; padding: 0 16px;">
+        <h2 style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4D4B46;">Insights</h2>
+      </div>
+
+      <div style="margin: 16px 0 4px; padding: 0 16px;">
+        <h3 style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">Your business</h3>
+      </div>
+
+      <button type="button" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600;">Suggested from AI answers<span aria-hidden="true" style="font-weight: 400; color: #4D4B46;">&nbsp;·&nbsp;5</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, 5 suggestions</span></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: #72706B;"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+
+      <!-- Pressed + gated: tint, 3px ink bar, dashed outline kept -->
+      <div style="position: relative; margin-top: 2px; outline: 1px dashed #CFCAC0; outline-offset: -3px;">
+        <button type="button" aria-expanded="true" aria-controls="web-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border: 0; border-left: 3px solid #141413; background: #F1EFE9; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+          <span style="font-size: 14px; line-height: 20px; font-weight: 600;">From your website<span aria-hidden="true" style="font-weight: 400; color: #4D4B46;">&nbsp;·&nbsp;4</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, 4 to review</span></span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: #4D4B46;"><path d="M7.5 2.5 L4 6 L7.5 9.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+
+      <div style="margin: 24px 0 0; padding: 0 16px;">
+        <h3 style="margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">This question</h3>
+        <p style="margin: 2px 0 4px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 13px; line-height: 18px; color: #72706B; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">“Which hotels in Richmond, London have the best reviews?”</p>
+      </div>
+      <button type="button" aria-haspopup="dialog" style="display: flex; align-items: center; width: 100%; min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600;">Summary of AI answers</span>
+      </button>
+    </aside>
+
+    <!-- ---------- SIDE PANEL 360px: FROM YOUR WEBSITE ---------- -->
+    <section id="web-panel" aria-labelledby="web-panel-title" style="position: absolute; left: 200px; top: 0; width: 360px; height: 900px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E6E3DC;">
+      <div style="height: 56px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E6E3DC;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <h2 id="web-panel-title" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #141413;">From your website</h2>
+          <span style="display: inline-block; padding: 1px 4px; border: 1px solid #CFCAC0; border-radius: 2px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">Experimental</span>
+        </div>
+        <button type="button" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; cursor: pointer;"><span style="text-decoration: underline; text-underline-offset: 3px;">Close</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 L9 9 M9 1 L1 9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path></svg></button>
+      </div>
+
+      <div style="padding: 16px 20px 0;">
+        <p style="margin: 0; font-size: 13px; line-height: 18px; color: #4D4B46;">What AI found on petershamhotel.co.uk. Add the ones that are true.</p>
+        <p role="status" aria-live="polite" style="margin: 0;"></p>
+        <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #141413; font-variant-numeric: tabular-nums;"><span style="white-space: nowrap;">Found 6<span aria-hidden="true" style="color: #72706B;">&nbsp;·</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, </span></span> <span style="white-space: nowrap;">2 already in What you offer<span aria-hidden="true" style="color: #72706B;">&nbsp;·</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, </span></span> <span style="white-space: nowrap;">4 to review</span></p>
+        <p style="margin: 4px 0 0; font-size: 12px; line-height: 16px; color: #72706B;">Listed on 10 Nov 2026</p>
+
+        <div role="region" aria-label="From your website, to review" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #E6E3DC;">
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
+            <li><button type="button" aria-expanded="true" aria-controls="web-detail-1" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #141413; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #141413; cursor: pointer;">Rooms with Thames views</button></li>
+
+            <!-- Open chip's detail: a full-width row right after its chip -->
+            <li id="web-detail-1" style="flex: 0 0 100%; box-sizing: border-box; padding: 16px; background: #F1EFE9; border-radius: 2px;">
+              <p id="web-detail-1-title" lang="en" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #141413;">Rooms with Thames views</p>
+              <blockquote lang="en" style="margin: 8px 0 0; padding-left: 12px; border-left: 2px solid #CFCAC0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 14px; line-height: 21px; color: #4D4B46; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">Many rooms look over the Thames from Richmond Hill, and the Meadow rooms face Petersham Meadows. The rooms page lists river-view rooms as their own category and says they are booked first at weekends.</blockquote>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                <button type="button" aria-expanded="false" style="min-height: 32px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 13px; line-height: 18px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">More</button>
+                <button type="button" aria-label="Add “Rooms with Thames views” to what you offer" aria-describedby="web-detail-1-title" style="height: 32px; box-sizing: border-box; padding: 0 12px; border: 1px solid #141413; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #141413; cursor: pointer;">Add</button>
+              </div>
+            </li>
+
+            <li><button type="button" aria-expanded="false" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 13px; line-height: 18px; color: #141413; cursor: pointer;">Wedding licence</button></li>
+            <li><button type="button" aria-expanded="false" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 13px; line-height: 18px; color: #141413; cursor: pointer;">Private dining room</button></li>
+            <li><button type="button" aria-expanded="false" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 13px; line-height: 18px; color: #141413; cursor: pointer;">Free parking</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="position: absolute; left: 20px; right: 20px; bottom: 16px; padding-top: 8px; border-top: 1px solid #E6E3DC;">
+        <button type="button" style="min-height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Check again</button>
+      </div>
+    </section>
+
+    <!-- ---------- MAIN (shifted right by menu + panel) ---------- -->
+    <main style="position: absolute; left: 576px; top: 0; width: 848px;">
+      <header style="height: 56px; box-sizing: border-box; border-bottom: 1px solid #141413; display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 17px; line-height: 22px; font-weight: 600;">AI check 08 / 1110</div>
+        <nav aria-label="Account" style="display: flex; gap: 20px; font-size: 14px; line-height: 20px;">
+          <a href="#">Back to start</a>
+          <a href="#">Sign out</a>
+        </nav>
+      </header>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: 32px;">
+        <div style="max-width: 620px;">
+          <h1 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 34px; line-height: 42px; color: #141413;">How AI names your business</h1>
+          <p style="margin: 10px 0 0; font-size: 15px; line-height: 22px; color: #4D4B46;">Each dot on the chart is one answer: the higher the dot, the higher the AI assistant ranked your business.</p>
+        </div>
+        <div style="text-align: right; flex: none;">
+          <div style="font-size: 15px; line-height: 22px; font-weight: 600; color: #141413;">The Petersham Hotel</div>
+          <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px; font-size: 13px; line-height: 18px; color: #72706B;">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>
+            <span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Website: </span>petershamhotel.co.uk</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 190px 230px 380px; column-gap: 24px; margin-top: 18px; align-items: start;">
+
+        <!-- STEP 1 -->
+        <section aria-labelledby="s1-h">
+          <h2 id="s1-h" style="margin: 0; display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>1</span><span>What you offer</span></h2>
+          <ul style="list-style: none; margin: 4px 0 0; padding: 0;">
+            <li><button type="button" aria-pressed="false" style="display: block; width: 100%; height: 46px; box-sizing: border-box; padding: 0 16px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; background: transparent; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; color: #141413; cursor: pointer;">Afternoon tea</button></li>
+            <li><button type="button" aria-pressed="true" style="display: block; width: 100%; height: 46px; box-sizing: border-box; padding: 0 16px; border: 0; border-left: 3px solid #141413; border-bottom: 1px solid #E6E3DC; background: #F1EFE9; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; font-weight: 600; color: #141413; cursor: pointer;">River views</button></li>
+            <li><button type="button" aria-pressed="false" style="display: block; width: 100%; height: 46px; box-sizing: border-box; padding: 0 16px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; background: transparent; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; color: #141413; cursor: pointer;">Wedding venue</button></li>
+          </ul>
+          <div style="margin-top: 24px; font-size: 15px; line-height: 22px;"><a href="#">Edit what you offer</a></div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section aria-labelledby="s2-h">
+          <h2 id="s2-h" style="margin: 0; display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>2</span><span>Questions</span></h2>
+          <p id="tagf" style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: #72706B;">Filter questions by tag</p>
+          <div role="group" aria-labelledby="tagf" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+            <button type="button" aria-pressed="true" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #141413; border-radius: 2px; background: #141413; color: #FFFFFF; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer;">All<span style="font-weight: 400; color: #E6E3DC; font-variant-numeric: tabular-nums;">&nbsp;·&nbsp;4</span></button>
+            <button type="button" aria-pressed="false" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFCAC0; border-radius: 2px; background: transparent; color: #4D4B46; font-family: inherit; font-size: 13px; line-height: 18px; cursor: pointer;">short<span style="color: #72706B; font-variant-numeric: tabular-nums;">&nbsp;·&nbsp;2</span></button>
+            <button type="button" aria-pressed="false" style="height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid #CFCAC0; border-radius: 2px; background: transparent; color: #4D4B46; font-family: inherit; font-size: 13px; line-height: 18px; cursor: pointer;">long<span style="color: #72706B; font-variant-numeric: tabular-nums;">&nbsp;·&nbsp;2</span></button>
+          </div>
+          <ul style="list-style: none; margin: 12px 0 0; padding: 0;">
+            <li><button type="button" aria-pressed="true" style="display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-left: 3px solid #141413; border-bottom: 1px solid #E6E3DC; background: #F1EFE9; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; font-weight: 600; color: #141413; cursor: pointer;">Which hotels in Richmond, London have the best reviews?</button></li>
+            <li><button type="button" aria-pressed="false" style="display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; background: transparent; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; color: #141413; cursor: pointer;">best historic hotels to stay in richmond london</button></li>
+            <li><button type="button" aria-pressed="false" style="display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; background: transparent; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; color: #141413; cursor: pointer;">Is there a hotel near Richmond Park with river views?</button></li>
+            <li><button type="button" aria-pressed="false" style="display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; background: transparent; text-align: left; font-family: inherit; font-size: 15px; line-height: 22px; color: #141413; cursor: pointer;">Romantic hotel for a weekend in Richmond<span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #72706B;">Paused</span></button></li>
+          </ul>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 24px; font-size: 15px; line-height: 22px;">
+            <a href="#">Create a question</a>
+            <a href="#">Compare all questions</a>
+          </div>
+        </section>
+
+        <!-- STEPS 3-4 -->
+        <section aria-labelledby="s3-h">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC;">
+            <h2 id="s3-h" style="margin: 0; display: flex; gap: 14px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>3</span><span>AI assistant</span></h2>
+            <span style="font-size: 12px; line-height: 16px; color: #72706B;">Choose one or more</span>
+          </div>
+          <div role="group" aria-labelledby="s3-h" style="border-bottom: 1px solid #E6E3DC; padding: 2px 0;">
+            <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141413; cursor: pointer;">
+              <input type="checkbox" name="assistant" value="chatgpt" checked="checked" style="margin: 0; width: 13px; height: 13px; accent-color: #141413;">
+              <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; box-sizing: border-box; border: 1px solid #141413; border-radius: 50%; font-size: 10px; line-height: 1; font-weight: 500; color: #141413;">Ch</span>
+              <span>ChatGPT · gpt-4o</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; line-height: 22px; font-weight: 500; color: #4D4B46; cursor: pointer;">
+              <input type="checkbox" name="assistant" value="claude" style="margin: 0; width: 13px; height: 13px; accent-color: #141413;">
+              <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; box-sizing: border-box; border: 1px solid #72706B; border-radius: 50%; font-size: 10px; line-height: 1; font-weight: 500; color: #4D4B46;">Cl</span>
+              <span>Claude · claude-opus-5-5</span>
+            </label>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 24px; border-bottom: 1px solid #E6E3DC;">
+            <h2 style="margin: 0; display: flex; gap: 14px; padding-bottom: 7px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>4</span><span>Answers over time</span></h2>
+            <div role="group" aria-label="Period" style="display: flex; align-items: flex-end; font-size: 13px; line-height: 16px;">
+              <button type="button" aria-pressed="false" style="padding: 0 0 7px; border: 0; background: transparent; font-family: inherit; font-size: 13px; line-height: 16px; color: #4D4B46; cursor: pointer;">7 days</button>
+              <span aria-hidden="true" style="padding: 0 8px 7px; color: #CFCAC0;">·</span>
+              <button type="button" aria-pressed="false" style="padding: 0 0 7px; border: 0; background: transparent; font-family: inherit; font-size: 13px; line-height: 16px; color: #4D4B46; cursor: pointer;">30 days</button>
+              <span aria-hidden="true" style="padding: 0 8px 7px; color: #CFCAC0;">·</span>
+              <button type="button" aria-pressed="true" style="padding: 0 6px 5px; margin-bottom: -1px; border: 0; border-bottom: 2px solid #141413; background: transparent; font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 600; color: #141413; cursor: pointer;">All</button>
+            </div>
+          </div>
+
+          <p style="margin: 14px 0 0; font-size: 17px; line-height: 26px; color: #141413;">ChatGPT named The Petersham Hotel in <b style="font-weight: 700;">4 of its 6</b> answers to this question.</p>
+          <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Best 2nd · Answered on 6 different days</p>
+          <div style="text-align: right; font-size: 13px; line-height: 18px;"><a href="#" style="font-weight: 600;">Who else gets named</a></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; margin-top: 10px; border-top: 1px solid #E6E3DC; border-bottom: 1px solid #E6E3DC; font-size: 13px; line-height: 18px;">
+            <span style="font-weight: 500; color: #141413;">Latest answer · 11 Nov, 01:15 · <b style="font-weight: 600;">named 3rd</b></span>
+            <a href="#" style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap;">Read the latest answer</a>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: center; margin-top: 20px; font-size: 13px; line-height: 18px; color: #4D4B46;">
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#5188CD"></circle></svg>Named</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#5188CD" stroke-width="2"></circle></svg>Not named</span>
+          </div>
+
+          <svg width="380" height="284" viewBox="0 0 380 284" role="img" aria-label="ChatGPT's 6 answers from 1 Nov to 11 Nov: named 4 times, best 2nd; 2 not named. The latest, 11 Nov 01:15, named 3rd, is marked." style="display: block; margin-top: 10px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+            <text x="300" y="13" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">Latest</text>
+            <line x1="300.5" y1="20" x2="300.5" y2="210" stroke="#CFCAC0" stroke-width="1" stroke-dasharray="2 3"></line>
+            <line x1="0" y1="32.5" x2="324" y2="32.5" stroke="#E6E3DC" stroke-width="1"></line>
+            <line x1="0" y1="105.5" x2="324" y2="105.5" stroke="#E6E3DC" stroke-width="1"></line>
+            <line x1="0" y1="196.5" x2="324" y2="196.5" stroke="#E6E3DC" stroke-width="1"></line>
+            <text x="332" y="36" font-size="12" fill="#4D4B46">1st</text>
+            <text x="332" y="109" font-size="12" fill="#4D4B46">5th</text>
+            <text x="332" y="200" font-size="12" fill="#4D4B46">10th</text>
+            <rect x="0" y="210" width="380" height="32" fill="#F1EFE9"></rect>
+            <text x="332" y="223" font-size="12" fill="#4D4B46">Not</text>
+            <text x="332" y="237" font-size="12" fill="#4D4B46">ranked</text>
+            <!-- 1 Nov not named -->
+            <circle cx="12" cy="226" r="4" fill="#F1EFE9" stroke="#5188CD" stroke-width="2"></circle>
+            <!-- 3 Nov 4th -->
+            <circle cx="70" cy="87" r="5.5" fill="#5188CD" stroke="#FFFFFF" stroke-width="1"></circle>
+            <!-- 5 Nov 2nd -->
+            <circle cx="127" cy="51" r="5.5" fill="#5188CD" stroke="#FFFFFF" stroke-width="1"></circle>
+            <!-- 7 Nov not named -->
+            <circle cx="185" cy="226" r="4" fill="#F1EFE9" stroke="#5188CD" stroke-width="2"></circle>
+            <!-- 9 Nov 3rd -->
+            <circle cx="242" cy="69" r="5.5" fill="#5188CD" stroke="#FFFFFF" stroke-width="1"></circle>
+            <!-- 11 Nov 3rd, latest -->
+            <circle cx="300" cy="69" r="5.5" fill="#5188CD" stroke="#FFFFFF" stroke-width="1"></circle>
+            <circle cx="300" cy="69" r="9" fill="none" stroke="#141413" stroke-width="1.5"></circle>
+            <text x="4" y="262" font-size="12" fill="#4D4B46">1 Nov</text>
+            <text x="4" y="276" font-size="12" fill="#4D4B46">21:16</text>
+            <text x="300" y="262" text-anchor="middle" font-size="12" fill="#4D4B46">11 Nov</text>
+            <text x="300" y="276" text-anchor="middle" font-size="12" fill="#4D4B46">01:15</text>
+          </svg>
+          <p style="margin: 8px 0 0; font-size: 12px; line-height: 16px; color: #72706B;">Times are in your time zone (GMT).</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== STATES STRIP ===================== -->
+  <h2 style="position: absolute; left: 32px; top: 940px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">States of the panel</h2>
+
+  <!-- 1. No website -->
+  <section aria-labelledby="st1" style="position: absolute; left: 32px; top: 960px; width: 256px; height: 200px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+    <h3 id="st1" style="margin: 0; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">1&nbsp;&nbsp;No website</h3>
+    <div style="margin-top: 10px; outline: 1px dashed #CFCAC0; outline-offset: -2px; background: #FAF9F6;">
+      <button type="button" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 6px 10px 6px 9px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600;">From your website<span aria-hidden="true" style="font-weight: 400; color: #4D4B46;"> · add your website</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, add your website</span></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: #72706B;"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+    <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Add your website so AI check can read what you offer there.</p>
+    <div style="margin-top: 6px; font-size: 14px; line-height: 20px;"><a href="#" style="display: inline-block; padding: 4px 0;">Add your website</a></div>
+  </section>
+
+  <!-- 2. Nothing yet -->
+  <section aria-labelledby="st2" style="position: absolute; left: 312px; top: 960px; width: 256px; height: 200px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+    <h3 id="st2" style="margin: 0; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">2&nbsp;&nbsp;Nothing yet</h3>
+    <div style="margin-top: 10px; outline: 1px dashed #CFCAC0; outline-offset: -2px; background: #FAF9F6;">
+      <button type="button" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 6px 10px 6px 9px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600;">From your website<span aria-hidden="true" style="font-weight: 400; color: #4D4B46;"> · nothing yet</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, nothing yet</span></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: #72706B;"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+    <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Nothing from your website yet. It's checked by hand for now, so it can take a while.</p>
+    <button type="button" style="margin-top: 2px; min-height: 32px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Check again</button>
+  </section>
+
+  <!-- 3. Added -->
+  <section aria-labelledby="st3" style="position: absolute; left: 592px; top: 960px; width: 256px; height: 200px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+    <h3 id="st3" style="margin: 0; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">3&nbsp;&nbsp;Added</h3>
+    <p role="status" style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: #141413;">“Rooms with Thames views” is now in What you offer (step 1).</p>
+    <p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: #141413; font-variant-numeric: tabular-nums;"><span style="white-space: nowrap;">Found 6<span aria-hidden="true" style="color: #72706B;">&nbsp;·</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, </span></span> <span>3 already in What you offer<span aria-hidden="true" style="color: #72706B;">&nbsp;·</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, </span></span> <span style="white-space: nowrap;">3 to review</span></p>
+    <ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px;">
+      <li><button type="button" aria-expanded="false" style="height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 16px; color: #141413; outline: 2px solid #141413; outline-offset: 1px; cursor: pointer;">Wedding licence</button></li>
+      <li><button type="button" aria-expanded="false" style="height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 16px; color: #141413; cursor: pointer;">Private dining room</button></li>
+      <li><button type="button" aria-expanded="false" style="height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid #CFCAC0; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 12px; line-height: 16px; color: #141413; cursor: pointer;">Free parking</button></li>
+    </ul>
+  </section>
+
+  <!-- 4. All added -->
+  <section aria-labelledby="st4" style="position: absolute; left: 872px; top: 960px; width: 256px; height: 200px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+    <h3 id="st4" style="margin: 0; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">4&nbsp;&nbsp;All added</h3>
+    <div style="margin-top: 10px; outline: 1px dashed #CFCAC0; outline-offset: -2px; background: #FAF9F6;">
+      <button type="button" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 6px 10px 6px 9px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; font-family: inherit; color: #141413; cursor: pointer;">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600;">From your website<span aria-hidden="true" style="font-weight: 400; color: #4D4B46;"> · all added</span><span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">, all added</span></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: #72706B;"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+    <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Everything AI found on your website is already in What you offer.</p>
+  </section>
+
+  <!-- 5. Source rule (annotation) -->
+  <section aria-labelledby="st5" style="position: absolute; left: 1152px; top: 960px; width: 256px; height: 200px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+    <h3 id="st5" style="margin: 0; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">5&nbsp;&nbsp;Source rule</h3>
+    <div style="margin-top: 8px; padding: 8px 10px; background: #F1EFE9; border-radius: 2px; font-size: 12px; line-height: 16px; color: #4D4B46; overflow-wrap: anywhere;">Source: https://www.visitrichmond.co.uk/stay/petersham-hotel</div>
+    <p style="margin: 10px 0 0; font-size: 12px; line-height: 16px; color: #72706B;">‘Source: &lt;url as sent&gt;’ shows only when the row's address is not your website. Counts and hiding use title matches with What you offer, never the already_included flags.</p>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

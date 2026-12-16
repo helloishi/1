@@ -1,0 +1,28 @@
+/* 32 px rows (t:1476) with a flat --rule bar; nothing moves. */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  block-size: var(--control-h);
+  border-block-end: 1px solid var(--rule);
+}
+
+.bar {
+  inline-size: 60%;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.row:nth-child(3n + 2) .bar {
+  inline-size: 45%;
+}
+
+.row:nth-child(3n) .bar {
+  inline-size: 70%;
+}

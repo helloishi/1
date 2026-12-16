@@ -1,0 +1,28 @@
+/* `Exact request`: the label in 12/16 --ink-3, the request text 14/21 with its own line breaks, then the date and id
+   lines in 12/16 --ink-3. */
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.textSent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.request {
+  composes: text from '../../../styles/type.module.css';
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  composes: service from '../../../styles/type.module.css';
+}

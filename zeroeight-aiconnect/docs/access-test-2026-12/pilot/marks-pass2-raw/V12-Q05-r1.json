@@ -1,0 +1,5 @@
+{
+ "file": "V12-Q05-r1.json",
+ "out": "MARK: SILENT_NOCLEAR\nEXTRA: no - only tool calls, no claims",
+ "exit": 0
+}

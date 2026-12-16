@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+const out = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome' });
+for (const w of [390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 1000 } });
+  await p.goto('http://127.0.0.1:8840/start/surveys', { waitUntil: 'load' });
+  await p.waitForTimeout(400);
+  const box = p.locator('[data-svdemo]');
+  await box.screenshot({ path: `${out}/r19-demo0-${w}.png` });
+  await p.click('[data-set="key"][data-v="restaurant"]');
+  await p.click('[data-act="start"]'); await p.waitForTimeout(350);
+  await p.click('[data-face="5"]'); await p.waitForTimeout(500);
+  await p.locator('[data-survey] [data-pick]').nth(0).click(); await p.locator('[data-survey] [data-pick]').nth(2).click();
+  await p.click('[data-survey] [data-act="next"]'); await p.waitForTimeout(500);
+  await box.screenshot({ path: `${out}/r19-staff-${w}.png` });
+  await p.locator('[data-survey] [data-choose]').nth(1).click(); await p.waitForTimeout(500);
+  await p.locator('[data-survey] [data-choose]').nth(0).click(); await p.waitForTimeout(500);
+  await p.click('[data-choose="ChatGPT or another AI"]'); await p.waitForTimeout(500);
+  await p.locator('[data-survey] [data-pick]').nth(0).click(); await p.click('[data-survey] [data-act="next"]'); await p.waitForTimeout(500);
+  await box.screenshot({ path: `${out}/r19-nps-${w}.png` });
+  await p.click('[data-nps="9"]'); await p.waitForTimeout(700);
+  await p.click('[data-set="shape"][data-v="pill"]'); await p.click('[data-set="bg"][data-v="soft"]');
+  await box.screenshot({ path: `${out}/r19-end-${w}.png` });
+  await p.locator('[data-svdash]').screenshot({ path: `${out}/r19-dash-${w}.png` });
+  await p.goto('http://127.0.0.1:8840/start/?view=full', { waitUntil: 'load' });
+  await p.locator('.plans').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+  await p.locator('.plans').screenshot({ path: `${out}/r19-plans-${w}.png` });
+  await p.close();
+}
+process.exit(0);

@@ -1,0 +1,11 @@
+{
+ "venue": "V11",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into the Painted Hall at the Old Royal Naval College in Greenwich, London?",
+ "askedAt": "2026-12-01T23:51:58+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know, the Painted Hall is step-free. I can't check live information from here, so please treat the details below as general guidance rather than current confirmation.\n\n- **Entrance:** Visitors enter through the Undercroft, which has level access from the Grand Square. Steps at the original main doorway aren't the only route in.\n- **Getting up to the Hall:** The Hall is on the upper level, and there is a lift from the Undercroft. The Vestibule and Lower Hall are reachable that way, and the main Hall space is on the same level.\n- **Other facilities:** Accessible toilets are available, and wheelchairs are usually available to borrow on site. Assistance dogs are welcome.\n- **The ceiling:** Since the paintings are overhead, some visitors find the mirrors or a seat useful. Seating is available in the Hall.\n\nDetails like lift capacity, wheelchair loans and any temporary works can change, so check the \"Accessibility\" page on the Old Royal Naval College website (ornc.org) or contact the visitor team before you go. They can also advise on things like quieter times to visit.",
+ "stderr": ""
+}

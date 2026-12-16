@@ -1,0 +1,30 @@
+/* The Places table: full width, radius 0 (t:1524), rows 32 px between --rule lines (t:1476), a sticky header on
+   --surface so rows slide under it, the totals row in 12/16 --ink-3 (t:1617). */
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+/* Every header cell, the sortable ones too (SortHeader.module.css composes it). */
+.stickyHead {
+  composes: columnHead from '../../../styles/type.module.css';
+  position: sticky;
+  z-index: var(--z-sticky);
+  inset-block-start: 0;
+  block-size: var(--control-h);
+  border-block-end: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.numberHead {
+  composes: stickyHead;
+  inline-size: var(--control-h);
+  padding-inline-end: var(--space-2);
+  text-align: end;
+}
+
+.total {
+  composes: service from '../../../styles/type.module.css';
+  padding-block-start: var(--space-2);
+}

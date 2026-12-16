@@ -1,0 +1,11 @@
+{
+ "venue": "V03",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does the Royal Opera House in Covent Garden, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:09+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I believe the main auditorium uses an infrared hearing enhancement system rather than a loop. I'm going from memory, so please confirm before you go.\n\n- **Main auditorium:** Infrared headsets are available, typically free with a deposit or ID. They work from anywhere in the auditorium and are collected from a designated point on the day.\n- **Other spaces:** The Linbury Theatre and the box office or information points have had assistive listening support, including portable loop systems. I'm less sure of the current details.\n- **Captions:** Some performances have captioning or surtitles, which can help if you have hearing loss.\n\nPolicies and equipment change, so I'd check the access page on the ROH website (roh.org.uk) or contact their access team through the box office. They can tell you what's available for your specific performance and seat, and whether you need to book a headset in advance.\n\nI can't browse the web from here, so I haven't been able to check their current information.",
+ "stderr": ""
+}

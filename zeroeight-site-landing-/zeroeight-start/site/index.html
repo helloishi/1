@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>/* /start → /start/ so relative paths resolve inside the folder */if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname.replace(/^\/+/,'/')+'/'+location.search+location.hash)</script>
+<script>/* which version opens: ?view=, else the visitor's last choice, else the short one; a link to a part of the detailed page opens that one */(function(){var v="short";try{v=localStorage.getItem("zeroeight-view")||v}catch(e){}var q=/[?&]view=(full|short)(&|$)/.exec(location.search);if(q)v=q[1];if(/^#(how|findings|steps|prices|ai-demo|faq|check|latest|pilot)$/.test(location.hash))v="full";document.documentElement.setAttribute("data-view",v==="full"?"full":"short")})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zeroeight – Does AI recommend your business?</title>
+<meta name="description" content="We ask ChatGPT and Claude 12 questions your customers might ask, twice each. See who they name instead of you, what they get wrong and what to fix first.">
+<meta name="theme-color" content="#FFFCF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232B2B2B'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-family='Arial' font-size='44' font-weight='700' fill='%23FCF6E6'%3E08%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+</svg>
+
+<div class="page">
+
+  <!-- 01 Header -->
+  <header class="header">
+    <a class="logo" href="#top"><span class="logo__mark">08</span><span class="logo__name">zeroeight</span></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav__link nav__dd" type="button" aria-expanded="false" aria-controls="dd-for" data-dd="for">Who it’s for<svg class="ico ico--16"><use href="#i-chev"/></svg></button>
+      <div class="dd" id="dd-for" hidden>
+        <div class="dd__main">
+          <p class="dd__label">Who it’s for <span>The page shows examples for the business you pick</span></p>
+          <div class="dd__grid">
+            <button class="dd__item" type="button" data-type="hotels"><span class="dd__t">Hotels</span><span class="dd__d">Independent London hotels, 15–80 rooms. Pilot open.</span></button>
+            <button class="dd__item" type="button" data-type="cafes"><span class="dd__t">Coffee shops, cafés and restaurants</span><span class="dd__d">Free AI check</span></button>
+            <button class="dd__item" type="button" data-type="salons"><span class="dd__t">Salons and barbers</span><span class="dd__d">Free AI check</span></button>
+            <button class="dd__item" type="button" data-type="shops"><span class="dd__t">Shops and brands</span><span class="dd__d">Free AI check</span></button>
+          </div>
+        </div>
+        <div class="dd__side">
+          <span class="t-label">Free AI check</span>
+          <span class="dd__side-t">See what ChatGPT and Claude tell people about your business.</span>
+          <button class="btn btn--m btn--filled btn--inv" type="button" data-open="quick"><span>Get my free AI check</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <button class="nav__link nav__dd" type="button" aria-expanded="false" aria-controls="dd-sol" data-dd="sol">Solutions<svg class="ico ico--16"><use href="#i-chev"/></svg></button>
+      <div class="dd" id="dd-sol" hidden>
+        <div class="dd__main">
+          <p class="dd__label">Solutions</p>
+          <div class="dd__grid dd__grid--3">
+            <a class="dd__item" href="#top" data-go="top" aria-current="page"><span class="dd__t">AI visibility</span><span class="dd__d">How ChatGPT and Claude describe your business, and what to fix first.</span></a>
+            <a class="dd__item" href="surveys"><span class="dd__t">Guest surveys</span><span class="dd__d">A few quick questions by QR code. Hear from guests while you can still fix things.</span></a>
+            <a class="dd__item" href="staff-surveys"><span class="dd__t">Staff surveys</span><span class="dd__d">Ask your team how things are going, on their phones.</span></a>
+          </div>
+        </div>
+        <div class="dd__side">
+          <span class="t-label">Not sure which one?</span>
+          <span class="dd__side-t">Tell us about your business and we’ll suggest where to begin.</span>
+          <a class="btn btn--m btn--filled btn--inv" href="https://wa.me/447586533390" target="_blank" rel="noopener"><span>WhatsApp us</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <a class="nav__link" href="#steps" data-go="steps">How it works</a>
+      <a class="nav__link" href="#pilot" data-go="pilot">Pilot</a>
+      <a class="nav__link" href="#faq" data-go="faq">FAQ</a>
+      <a class="nav__link" href="news">News</a>
+      <a class="nav__link" href="https://wa.me/447586533390" target="_blank" rel="noopener">WhatsApp us</a>
+      <button class="btn btn--m btn--outline" type="button" data-open="quick"><span>Free AI check</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+    </nav>
+    <div class="header__mob">
+      <button class="btn btn--s btn--outline" type="button" data-open="quick"><span>Free AI check</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+      <span class="mnav__label">Who it’s for</span>
+      <div class="mnav__types">
+        <button class="mnav__type" type="button" data-type="hotels">Hotels</button>
+        <button class="mnav__type" type="button" data-type="cafes">Coffee shops, cafés and restaurants</button>
+        <button class="mnav__type" type="button" data-type="salons">Salons and barbers</button>
+        <button class="mnav__type" type="button" data-type="shops">Shops and brands</button>
+      </div>
+      <span class="mnav__label">Solutions</span>
+      <a class="mnav__link" href="#top" data-go="top" aria-current="page">AI visibility</a>
+      <a class="mnav__link" href="surveys">Guest surveys</a>
+      <a class="mnav__link mnav__link--end" href="staff-surveys">Staff surveys</a>
+      <a class="mnav__link" href="#steps" data-go="steps">How it works</a>
+      <a class="mnav__link" href="#pilot" data-go="pilot">Pilot</a>
+      <a class="mnav__link" href="#faq" data-go="faq">FAQ</a>
+      <a class="mnav__link" href="news">News</a>
+      <a class="mnav__link" href="https://wa.me/447586533390" target="_blank" rel="noopener">WhatsApp us: +44 7586 533390</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 02 Hero with form -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="t-label t-muted" data-bind="eyebrow">For independent London businesses: see what AI tells your customers</p>
+        <h1 class="hero__title" id="hero-title" data-bind="h1">Does AI recommend your business?</h1>
+        <div class="view-switch" role="group" aria-label="How much do you want to read?">
+          <button class="view-switch__btn" type="button" data-view-set="short">Short version</button>
+          <button class="view-switch__btn" type="button" data-view-set="full">Full version</button>
+        </div>
+        <p class="hero__sub view-short" data-bind="subShort">We ask ChatGPT and Claude, two AI assistants, what your customers might ask. See if they recommend you – and what to fix.</p>
+        <p class="hero__sub view-full" data-bind="sub">We ask ChatGPT and Claude 12 questions your customers might ask. We ask each twice, in the languages locals and visitors use. See who they name instead of you, what they get wrong and what to fix first.</p>
+        <div class="hero__ask only-desk">
+          <span class="t-label t-muted">How your free AI check works:</span>
+          <div class="morph" data-morph data-open="quick" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="hero__panel">
+        <span class="hero__glow" aria-hidden="true"></span>
+        <form class="form form--hero" data-form="hero" novalidate>
+          <div class="field">
+            <label class="t-label" for="hero-biz" data-bind="field">Business name and street</label>
+            <input class="input input--dark" id="hero-biz" name="biz" autocomplete="organization" aria-invalid="false" aria-describedby="hero-biz-err">
+            <span class="field__err field__err--dark" id="hero-biz-err" hidden></span>
+          </div>
+          <div class="field">
+            <label class="t-label" for="hero-email">Email</label>
+            <input class="input input--dark" id="hero-email" name="email" type="email" autocomplete="email" enterkeyhint="send" aria-invalid="false" aria-describedby="hero-email-err">
+            <span class="field__err field__err--dark" id="hero-email-err" hidden></span>
+          </div>
+          <p class="form__note">By sending, you agree we use these details to send your check. <a class="link-inv" href="#privacy" data-open="privacy">Privacy notice</a></p>
+          <div class="form__submit form__submit--tight">
+            <button class="btn btn--l btn--filled btn--inv btn--full" type="submit"><span data-label>Get my free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+        <div class="sent sent--hero" data-sent="hero" aria-live="polite" hidden>
+          <p class="sent__title" data-bind="hero-done"></p>
+          <p class="sent__text" data-bind="hero-by"></p>
+          <p class="sent__after">It's yours to keep. <span data-bind="noCard">No card, nothing to cancel.</span></p>
+          <div class="try">
+            <span class="t-label-s try__label">Try it yourself</span>
+            <span class="try__q" data-bind="tryIt"></span>
+            <span class="try__note">Are you named? Ask again tomorrow – the list can change. That's why we ask many times.</span>
+          </div>
+          <p class="sent__q">Questions? Call or WhatsApp me on <a class="link-inv" href="tel:+447586533390">+44 7586 533390</a>. – Kirill</p>
+          <div class="notify" data-notify hidden>
+            <span class="notify__q" data-bind="ntQ"></span>
+            <button class="btn btn--m btn--outline btn--inv" type="button" data-notify-yes><span>Yes, email me once</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+            <span class="notify__done" aria-live="polite" hidden>✓ Done. One email when we open – nothing else.</span>
+          </div>
+          <a class="link-inv t-label sent__pilot" href="#pilot" data-go="pilot" data-hotel-only>Pilot terms ↓</a>
+        </div>
+        <div class="hero__note">
+          <span><b data-bind="free">Free, no card. In your inbox within 2 working days.</b> I read every check myself – Kirill, founder. <a class="link-inv hero__sample" href="#findings" data-sample>See a sample report ↓</a></span>
+        </div>
+        <svg class="px px--hero" viewBox="0 0 46 38" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path class="px__l px__l0 px__k" d="M4 0h0.8v0.8h-0.8zM8 0h0.8v0.8h-0.8zM12 0h0.8v0.8h-0.8zM16 0h0.8v0.8h-0.8zM20 0h0.8v0.8h-0.8zM24 0h0.8v0.8h-0.8zM6 2h0.8v0.8h-0.8zM8 2h0.8v0.8h-0.8zM10 2h0.8v0.8h-0.8zM12 2h0.8v0.8h-0.8zM14 2h0.8v0.8h-0.8zM16 2h0.8v0.8h-0.8zM18 2h0.8v0.8h-0.8zM20 2h0.8v0.8h-0.8zM22 2h0.8v0.8h-0.8zM24 2h0.8v0.8h-0.8zM26 2h0.8v0.8h-0.8zM0 4h0.8v0.8h-0.8zM2 4h0.8v0.8h-0.8zM4 4h0.8v0.8h-0.8zM6 4h0.8v0.8h-0.8zM8 4h0.8v0.8h-0.8zM10 4h0.8v0.8h-0.8zM12 4h0.8v0.8h-0.8zM14 4h0.8v0.8h-0.8zM16 4h0.8v0.8h-0.8zM18 4h0.8v0.8h-0.8zM20 4h0.8v0.8h-0.8zM22 4h0.8v0.8h-0.8zM24 4h0.8v0.8h-0.8zM26 4h0.8v0.8h-0.8zM28 4h0.8v0.8h-0.8zM2 6h0.8v0.8h-0.8zM4 6h0.8v0.8h-0.8zM6 6h0.8v0.8h-0.8zM8 6h0.8v0.8h-0.8zM10 6h0.8v0.8h-0.8zM12 6h0.8v0.8h-0.8zM14 6h0.8v0.8h-0.8zM16 6h0.8v0.8h-0.8zM18 6h0.8v0.8h-0.8zM20 6h0.8v0.8h-0.8zM22 6h0.8v0.8h-0.8zM24 6h0.8v0.8h-0.8zM26 6h0.8v0.8h-0.8zM28 6h0.8v0.8h-0.8zM30 6h0.8v0.8h-0.8zM0 8h0.8v0.8h-0.8zM2 8h0.8v0.8h-0.8zM4 8h0.8v0.8h-0.8zM6 8h0.8v0.8h-0.8zM8 8h0.8v0.8h-0.8zM10 8h0.8v0.8h-0.8zM12 8h0.8v0.8h-0.8zM14 8h0.8v0.8h-0.8zM16 8h0.8v0.8h-0.8zM18 8h0.8v0.8h-0.8zM20 8h0.8v0.8h-0.8zM22 8h0.8v0.8h-0.8zM24 8h0.8v0.8h-0.8zM26 8h0.8v0.8h-0.8zM28 8h0.8v0.8h-0.8zM30 8h0.8v0.8h-0.8zM32 8h0.8v0.8h-0.8zM2 10h0.8v0.8h-0.8zM4 10h0.8v0.8h-0.8zM6 10h0.8v0.8h-0.8zM8 10h0.8v0.8h-0.8zM10 10h0.8v0.8h-0.8zM12 10h0.8v0.8h-0.8zM14 10h0.8v0.8h-0.8zM16 10h0.8v0.8h-0.8zM18 10h0.8v0.8h-0.8zM20 10h0.8v0.8h-0.8zM22 10h0.8v0.8h-0.8zM24 10h0.8v0.8h-0.8zM26 10h0.8v0.8h-0.8zM28 10h0.8v0.8h-0.8zM30 10h0.8v0.8h-0.8zM0 12h0.8v0.8h-0.8zM2 12h0.8v0.8h-0.8zM4 12h0.8v0.8h-0.8zM6 12h0.8v0.8h-0.8zM8 12h0.8v0.8h-0.8zM10 12h0.8v0.8h-0.8zM12 12h0.8v0.8h-0.8zM14 12h0.8v0.8h-0.8zM16 12h0.8v0.8h-0.8zM18 12h0.8v0.8h-0.8zM2 14h0.8v0.8h-0.8zM4 14h0.8v0.8h-0.8zM6 14h0.8v0.8h-0.8zM8 14h0.8v0.8h-0.8zM10 14h0.8v0.8h-0.8zM12 14h0.8v0.8h-0.8zM14 14h0.8v0.8h-0.8zM16 14h0.8v0.8h-0.8zM0 16h0.8v0.8h-0.8zM2 16h0.8v0.8h-0.8zM4 16h0.8v0.8h-0.8zM6 16h0.8v0.8h-0.8zM8 16h0.8v0.8h-0.8zM10 16h0.8v0.8h-0.8zM12 16h0.8v0.8h-0.8zM14 16h0.8v0.8h-0.8zM16 16h0.8v0.8h-0.8zM2 18h0.8v0.8h-0.8zM4 18h0.8v0.8h-0.8zM6 18h0.8v0.8h-0.8zM8 18h0.8v0.8h-0.8zM10 18h0.8v0.8h-0.8zM12 18h0.8v0.8h-0.8zM14 18h0.8v0.8h-0.8zM0 20h0.8v0.8h-0.8zM2 20h0.8v0.8h-0.8zM4 20h0.8v0.8h-0.8zM6 20h0.8v0.8h-0.8zM8 20h0.8v0.8h-0.8zM10 20h0.8v0.8h-0.8zM12 20h0.8v0.8h-0.8zM14 20h0.8v0.8h-0.8zM4 22h0.8v0.8h-0.8zM6 22h0.8v0.8h-0.8zM8 22h0.8v0.8h-0.8zM10 22h0.8v0.8h-0.8zM12 22h0.8v0.8h-0.8zM14 22h0.8v0.8h-0.8zM4 24h0.8v0.8h-0.8zM6 24h0.8v0.8h-0.8zM8 24h0.8v0.8h-0.8zM10 24h0.8v0.8h-0.8zM12 24h0.8v0.8h-0.8zM14 24h0.8v0.8h-0.8zM6 26h0.8v0.8h-0.8zM8 26h0.8v0.8h-0.8zM4 28h0.8v0.8h-0.8zM6 28h0.8v0.8h-0.8zM4 30h0.8v0.8h-0.8z"/><path class="px__l px__l1 px__k" d="M7 3h0.8v0.8h-0.8zM9 3h0.8v0.8h-0.8zM11 3h0.8v0.8h-0.8zM13 3h0.8v0.8h-0.8zM15 3h0.8v0.8h-0.8zM17 3h0.8v0.8h-0.8zM19 3h0.8v0.8h-0.8zM21 3h0.8v0.8h-0.8zM23 3h0.8v0.8h-0.8zM5 5h0.8v0.8h-0.8zM7 5h0.8v0.8h-0.8zM9 5h0.8v0.8h-0.8zM11 5h0.8v0.8h-0.8zM13 5h0.8v0.8h-0.8zM15 5h0.8v0.8h-0.8zM17 5h0.8v0.8h-0.8zM19 5h0.8v0.8h-0.8zM21 5h0.8v0.8h-0.8zM23 5h0.8v0.8h-0.8zM25 5h0.8v0.8h-0.8zM27 5h0.8v0.8h-0.8zM3 7h0.8v0.8h-0.8zM5 7h0.8v0.8h-0.8zM7 7h0.8v0.8h-0.8zM9 7h0.8v0.8h-0.8zM11 7h0.8v0.8h-0.8zM13 7h0.8v0.8h-0.8zM15 7h0.8v0.8h-0.8zM17 7h0.8v0.8h-0.8zM19 7h0.8v0.8h-0.8zM21 7h0.8v0.8h-0.8zM23 7h0.8v0.8h-0.8zM25 7h0.8v0.8h-0.8zM27 7h0.8v0.8h-0.8zM3 9h0.8v0.8h-0.8zM5 9h0.8v0.8h-0.8zM7 9h0.8v0.8h-0.8zM9 9h0.8v0.8h-0.8zM11 9h0.8v0.8h-0.8zM13 9h0.8v0.8h-0.8zM15 9h0.8v0.8h-0.8zM17 9h0.8v0.8h-0.8zM19 9h0.8v0.8h-0.8zM21 9h0.8v0.8h-0.8zM23 9h0.8v0.8h-0.8zM25 9h0.8v0.8h-0.8zM27 9h0.8v0.8h-0.8zM29 9h0.8v0.8h-0.8zM3 11h0.8v0.8h-0.8zM5 11h0.8v0.8h-0.8zM7 11h0.8v0.8h-0.8zM9 11h0.8v0.8h-0.8zM11 11h0.8v0.8h-0.8zM13 11h0.8v0.8h-0.8zM15 11h0.8v0.8h-0.8zM17 11h0.8v0.8h-0.8zM19 11h0.8v0.8h-0.8zM21 11h0.8v0.8h-0.8zM3 13h0.8v0.8h-0.8zM5 13h0.8v0.8h-0.8zM7 13h0.8v0.8h-0.8zM9 13h0.8v0.8h-0.8zM11 13h0.8v0.8h-0.8zM13 13h0.8v0.8h-0.8zM15 13h0.8v0.8h-0.8zM17 13h0.8v0.8h-0.8zM3 15h0.8v0.8h-0.8zM5 15h0.8v0.8h-0.8zM7 15h0.8v0.8h-0.8zM9 15h0.8v0.8h-0.8zM11 15h0.8v0.8h-0.8zM13 15h0.8v0.8h-0.8zM15 15h0.8v0.8h-0.8zM3 17h0.8v0.8h-0.8zM5 17h0.8v0.8h-0.8zM7 17h0.8v0.8h-0.8zM9 17h0.8v0.8h-0.8zM11 17h0.8v0.8h-0.8zM13 17h0.8v0.8h-0.8zM15 17h0.8v0.8h-0.8zM3 19h0.8v0.8h-0.8zM5 19h0.8v0.8h-0.8zM7 19h0.8v0.8h-0.8zM9 19h0.8v0.8h-0.8zM11 19h0.8v0.8h-0.8zM13 19h0.8v0.8h-0.8zM15 19h0.8v0.8h-0.8zM5 21h0.8v0.8h-0.8zM7 21h0.8v0.8h-0.8zM9 21h0.8v0.8h-0.8zM11 21h0.8v0.8h-0.8zM13 21h0.8v0.8h-0.8zM15 21h0.8v0.8h-0.8zM11 23h0.8v0.8h-0.8zM13 23h0.8v0.8h-0.8zM15 23h0.8v0.8h-0.8zM5 25h0.8v0.8h-0.8zM9 25h0.8v0.8h-0.8zM5 29h0.8v0.8h-0.8z"/><path class="px__l px__l2 px__k" d="M9 4h0.8v0.8h-0.8zM13 4h0.8v0.8h-0.8zM17 4h0.8v0.8h-0.8zM21 4h0.8v0.8h-0.8zM7 6h0.8v0.8h-0.8zM9 6h0.8v0.8h-0.8zM11 6h0.8v0.8h-0.8zM13 6h0.8v0.8h-0.8zM15 6h0.8v0.8h-0.8zM17 6h0.8v0.8h-0.8zM19 6h0.8v0.8h-0.8zM21 6h0.8v0.8h-0.8zM23 6h0.8v0.8h-0.8zM25 6h0.8v0.8h-0.8zM5 8h0.8v0.8h-0.8zM7 8h0.8v0.8h-0.8zM9 8h0.8v0.8h-0.8zM11 8h0.8v0.8h-0.8zM13 8h0.8v0.8h-0.8zM15 8h0.8v0.8h-0.8zM17 8h0.8v0.8h-0.8zM19 8h0.8v0.8h-0.8zM21 8h0.8v0.8h-0.8zM23 8h0.8v0.8h-0.8zM25 8h0.8v0.8h-0.8zM27 8h0.8v0.8h-0.8zM5 10h0.8v0.8h-0.8zM7 10h0.8v0.8h-0.8zM9 10h0.8v0.8h-0.8zM11 10h0.8v0.8h-0.8zM13 10h0.8v0.8h-0.8zM15 10h0.8v0.8h-0.8zM17 10h0.8v0.8h-0.8zM19 10h0.8v0.8h-0.8zM21 10h0.8v0.8h-0.8zM23 10h0.8v0.8h-0.8zM25 10h0.8v0.8h-0.8zM27 10h0.8v0.8h-0.8zM5 12h0.8v0.8h-0.8zM7 12h0.8v0.8h-0.8zM9 12h0.8v0.8h-0.8zM11 12h0.8v0.8h-0.8zM13 12h0.8v0.8h-0.8zM15 12h0.8v0.8h-0.8zM17 12h0.8v0.8h-0.8zM19 12h0.8v0.8h-0.8zM5 14h0.8v0.8h-0.8zM7 14h0.8v0.8h-0.8zM9 14h0.8v0.8h-0.8zM11 14h0.8v0.8h-0.8zM13 14h0.8v0.8h-0.8zM15 14h0.8v0.8h-0.8zM17 14h0.8v0.8h-0.8zM5 16h0.8v0.8h-0.8zM7 16h0.8v0.8h-0.8zM9 16h0.8v0.8h-0.8zM11 16h0.8v0.8h-0.8zM13 16h0.8v0.8h-0.8zM15 16h0.8v0.8h-0.8zM7 18h0.8v0.8h-0.8zM9 18h0.8v0.8h-0.8zM11 18h0.8v0.8h-0.8zM13 18h0.8v0.8h-0.8zM15 18h0.8v0.8h-0.8zM5 20h0.8v0.8h-0.8zM7 20h0.8v0.8h-0.8zM9 20h0.8v0.8h-0.8zM11 20h0.8v0.8h-0.8zM13 20h0.8v0.8h-0.8zM15 20h0.8v0.8h-0.8zM15 22h0.8v0.8h-0.8z"/><path class="px__l px__l3 px__k" d="M10 7h0.8v0.8h-0.8zM14 7h0.8v0.8h-0.8zM18 7h0.8v0.8h-0.8zM22 7h0.8v0.8h-0.8zM8 9h0.8v0.8h-0.8zM12 9h0.8v0.8h-0.8zM16 9h0.8v0.8h-0.8zM20 9h0.8v0.8h-0.8zM24 9h0.8v0.8h-0.8zM10 11h0.8v0.8h-0.8zM14 11h0.8v0.8h-0.8zM18 11h0.8v0.8h-0.8zM8 13h0.8v0.8h-0.8zM12 13h0.8v0.8h-0.8zM16 13h0.8v0.8h-0.8zM10 15h0.8v0.8h-0.8zM14 15h0.8v0.8h-0.8zM8 17h0.8v0.8h-0.8zM12 17h0.8v0.8h-0.8zM14 19h0.8v0.8h-0.8z"/><path class="px__l px__l0 px__o" d="M22 12h0.8v0.8h-0.8zM24 12h0.8v0.8h-0.8zM26 12h0.8v0.8h-0.8zM28 12h0.8v0.8h-0.8zM30 12h0.8v0.8h-0.8zM32 12h0.8v0.8h-0.8zM34 12h0.8v0.8h-0.8zM36 12h0.8v0.8h-0.8zM38 12h0.8v0.8h-0.8zM20 14h0.8v0.8h-0.8zM22 14h0.8v0.8h-0.8zM24 14h0.8v0.8h-0.8zM26 14h0.8v0.8h-0.8zM28 14h0.8v0.8h-0.8zM30 14h0.8v0.8h-0.8zM32 14h0.8v0.8h-0.8zM34 14h0.8v0.8h-0.8zM36 14h0.8v0.8h-0.8zM38 14h0.8v0.8h-0.8zM40 14h0.8v0.8h-0.8zM42 14h0.8v0.8h-0.8zM18 16h0.8v0.8h-0.8zM20 16h0.8v0.8h-0.8zM22 16h0.8v0.8h-0.8zM24 16h0.8v0.8h-0.8zM26 16h0.8v0.8h-0.8zM28 16h0.8v0.8h-0.8zM30 16h0.8v0.8h-0.8zM32 16h0.8v0.8h-0.8zM34 16h0.8v0.8h-0.8zM36 16h0.8v0.8h-0.8zM38 16h0.8v0.8h-0.8zM40 16h0.8v0.8h-0.8zM42 16h0.8v0.8h-0.8zM18 18h0.8v0.8h-0.8zM20 18h0.8v0.8h-0.8zM22 18h0.8v0.8h-0.8zM24 18h0.8v0.8h-0.8zM26 18h0.8v0.8h-0.8zM28 18h0.8v0.8h-0.8zM30 18h0.8v0.8h-0.8zM32 18h0.8v0.8h-0.8zM34 18h0.8v0.8h-0.8zM36 18h0.8v0.8h-0.8zM38 18h0.8v0.8h-0.8zM40 18h0.8v0.8h-0.8zM42 18h0.8v0.8h-0.8zM44 18h0.8v0.8h-0.8zM18 20h0.8v0.8h-0.8zM20 20h0.8v0.8h-0.8zM22 20h0.8v0.8h-0.8zM24 20h0.8v0.8h-0.8zM26 20h0.8v0.8h-0.8zM28 20h0.8v0.8h-0.8zM30 20h0.8v0.8h-0.8zM32 20h0.8v0.8h-0.8zM34 20h0.8v0.8h-0.8zM36 20h0.8v0.8h-0.8zM38 20h0.8v0.8h-0.8zM40 20h0.8v0.8h-0.8zM42 20h0.8v0.8h-0.8zM44 20h0.8v0.8h-0.8zM18 22h0.8v0.8h-0.8zM20 22h0.8v0.8h-0.8zM22 22h0.8v0.8h-0.8zM24 22h0.8v0.8h-0.8zM26 22h0.8v0.8h-0.8zM28 22h0.8v0.8h-0.8zM30 22h0.8v0.8h-0.8zM32 22h0.8v0.8h-0.8zM34 22h0.8v0.8h-0.8zM36 22h0.8v0.8h-0.8zM38 22h0.8v0.8h-0.8zM40 22h0.8v0.8h-0.8zM42 22h0.8v0.8h-0.8zM44 22h0.8v0.8h-0.8zM18 24h0.8v0.8h-0.8zM20 24h0.8v0.8h-0.8zM22 24h0.8v0.8h-0.8zM24 24h0.8v0.8h-0.8zM26 24h0.8v0.8h-0.8zM28 24h0.8v0.8h-0.8zM30 24h0.8v0.8h-0.8zM32 24h0.8v0.8h-0.8zM34 24h0.8v0.8h-0.8zM36 24h0.8v0.8h-0.8zM38 24h0.8v0.8h-0.8zM40 24h0.8v0.8h-0.8zM42 24h0.8v0.8h-0.8zM44 24h0.8v0.8h-0.8zM18 26h0.8v0.8h-0.8zM20 26h0.8v0.8h-0.8zM22 26h0.8v0.8h-0.8zM24 26h0.8v0.8h-0.8zM26 26h0.8v0.8h-0.8zM28 26h0.8v0.8h-0.8zM30 26h0.8v0.8h-0.8zM32 26h0.8v0.8h-0.8zM34 26h0.8v0.8h-0.8zM36 26h0.8v0.8h-0.8zM38 26h0.8v0.8h-0.8zM40 26h0.8v0.8h-0.8zM42 26h0.8v0.8h-0.8zM44 26h0.8v0.8h-0.8zM18 28h0.8v0.8h-0.8zM20 28h0.8v0.8h-0.8zM22 28h0.8v0.8h-0.8zM24 28h0.8v0.8h-0.8zM26 28h0.8v0.8h-0.8zM28 28h0.8v0.8h-0.8zM30 28h0.8v0.8h-0.8zM32 28h0.8v0.8h-0.8zM34 28h0.8v0.8h-0.8zM36 28h0.8v0.8h-0.8zM38 28h0.8v0.8h-0.8zM40 28h0.8v0.8h-0.8zM42 28h0.8v0.8h-0.8zM20 30h0.8v0.8h-0.8zM22 30h0.8v0.8h-0.8zM24 30h0.8v0.8h-0.8zM26 30h0.8v0.8h-0.8zM28 30h0.8v0.8h-0.8zM30 30h0.8v0.8h-0.8zM32 30h0.8v0.8h-0.8zM34 30h0.8v0.8h-0.8zM36 30h0.8v0.8h-0.8zM38 30h0.8v0.8h-0.8zM40 30h0.8v0.8h-0.8zM40 32h0.8v0.8h-0.8zM42 32h0.8v0.8h-0.8zM42 34h0.8v0.8h-0.8zM44 36h0.8v0.8h-0.8z"/><path class="px__l px__l1 px__o" d="M21 13h0.8v0.8h-0.8zM23 13h0.8v0.8h-0.8zM25 13h0.8v0.8h-0.8zM27 13h0.8v0.8h-0.8zM29 13h0.8v0.8h-0.8zM31 13h0.8v0.8h-0.8zM33 13h0.8v0.8h-0.8zM35 13h0.8v0.8h-0.8zM37 13h0.8v0.8h-0.8zM39 13h0.8v0.8h-0.8zM41 13h0.8v0.8h-0.8zM19 15h0.8v0.8h-0.8zM21 15h0.8v0.8h-0.8zM23 15h0.8v0.8h-0.8zM25 15h0.8v0.8h-0.8zM27 15h0.8v0.8h-0.8zM29 15h0.8v0.8h-0.8zM31 15h0.8v0.8h-0.8zM33 15h0.8v0.8h-0.8zM35 15h0.8v0.8h-0.8zM37 15h0.8v0.8h-0.8zM39 15h0.8v0.8h-0.8zM41 15h0.8v0.8h-0.8zM43 15h0.8v0.8h-0.8zM17 17h0.8v0.8h-0.8zM19 17h0.8v0.8h-0.8zM21 17h0.8v0.8h-0.8zM23 17h0.8v0.8h-0.8zM25 17h0.8v0.8h-0.8zM27 17h0.8v0.8h-0.8zM29 17h0.8v0.8h-0.8zM31 17h0.8v0.8h-0.8zM33 17h0.8v0.8h-0.8zM35 17h0.8v0.8h-0.8zM37 17h0.8v0.8h-0.8zM39 17h0.8v0.8h-0.8zM41 17h0.8v0.8h-0.8zM43 17h0.8v0.8h-0.8zM17 19h0.8v0.8h-0.8zM19 19h0.8v0.8h-0.8zM21 19h0.8v0.8h-0.8zM23 19h0.8v0.8h-0.8zM25 19h0.8v0.8h-0.8zM27 19h0.8v0.8h-0.8zM29 19h0.8v0.8h-0.8zM31 19h0.8v0.8h-0.8zM33 19h0.8v0.8h-0.8zM35 19h0.8v0.8h-0.8zM37 19h0.8v0.8h-0.8zM39 19h0.8v0.8h-0.8zM41 19h0.8v0.8h-0.8zM43 19h0.8v0.8h-0.8zM17 21h0.8v0.8h-0.8zM19 21h0.8v0.8h-0.8zM21 21h0.8v0.8h-0.8zM23 21h0.8v0.8h-0.8zM25 21h0.8v0.8h-0.8zM27 21h0.8v0.8h-0.8zM29 21h0.8v0.8h-0.8zM31 21h0.8v0.8h-0.8zM33 21h0.8v0.8h-0.8zM35 21h0.8v0.8h-0.8zM37 21h0.8v0.8h-0.8zM39 21h0.8v0.8h-0.8zM41 21h0.8v0.8h-0.8zM43 21h0.8v0.8h-0.8zM17 23h0.8v0.8h-0.8zM19 23h0.8v0.8h-0.8zM21 23h0.8v0.8h-0.8zM23 23h0.8v0.8h-0.8zM25 23h0.8v0.8h-0.8zM27 23h0.8v0.8h-0.8zM29 23h0.8v0.8h-0.8zM31 23h0.8v0.8h-0.8zM33 23h0.8v0.8h-0.8zM35 23h0.8v0.8h-0.8zM37 23h0.8v0.8h-0.8zM39 23h0.8v0.8h-0.8zM41 23h0.8v0.8h-0.8zM43 23h0.8v0.8h-0.8zM17 25h0.8v0.8h-0.8zM19 25h0.8v0.8h-0.8zM21 25h0.8v0.8h-0.8zM23 25h0.8v0.8h-0.8zM25 25h0.8v0.8h-0.8zM27 25h0.8v0.8h-0.8zM29 25h0.8v0.8h-0.8zM31 25h0.8v0.8h-0.8zM33 25h0.8v0.8h-0.8zM35 25h0.8v0.8h-0.8zM37 25h0.8v0.8h-0.8zM39 25h0.8v0.8h-0.8zM41 25h0.8v0.8h-0.8zM43 25h0.8v0.8h-0.8zM19 27h0.8v0.8h-0.8zM21 27h0.8v0.8h-0.8zM23 27h0.8v0.8h-0.8zM25 27h0.8v0.8h-0.8zM27 27h0.8v0.8h-0.8zM29 27h0.8v0.8h-0.8zM31 27h0.8v0.8h-0.8zM33 27h0.8v0.8h-0.8zM35 27h0.8v0.8h-0.8zM37 27h0.8v0.8h-0.8zM39 27h0.8v0.8h-0.8zM41 27h0.8v0.8h-0.8zM43 27h0.8v0.8h-0.8zM19 29h0.8v0.8h-0.8zM21 29h0.8v0.8h-0.8zM23 29h0.8v0.8h-0.8zM25 29h0.8v0.8h-0.8zM27 29h0.8v0.8h-0.8zM29 29h0.8v0.8h-0.8zM31 29h0.8v0.8h-0.8zM33 29h0.8v0.8h-0.8zM35 29h0.8v0.8h-0.8zM37 29h0.8v0.8h-0.8zM39 29h0.8v0.8h-0.8zM41 29h0.8v0.8h-0.8zM23 31h0.8v0.8h-0.8zM25 31h0.8v0.8h-0.8zM27 31h0.8v0.8h-0.8zM29 31h0.8v0.8h-0.8zM31 31h0.8v0.8h-0.8zM33 31h0.8v0.8h-0.8zM35 31h0.8v0.8h-0.8zM37 31h0.8v0.8h-0.8zM39 31h0.8v0.8h-0.8zM41 31h0.8v0.8h-0.8zM41 33h0.8v0.8h-0.8zM43 33h0.8v0.8h-0.8zM43 35h0.8v0.8h-0.8z"/><path class="px__l px__l2 px__o" d="M21 14h0.8v0.8h-0.8zM23 14h0.8v0.8h-0.8zM25 14h0.8v0.8h-0.8zM27 14h0.8v0.8h-0.8zM29 14h0.8v0.8h-0.8zM31 14h0.8v0.8h-0.8zM33 14h0.8v0.8h-0.8zM35 14h0.8v0.8h-0.8zM37 14h0.8v0.8h-0.8zM39 14h0.8v0.8h-0.8zM19 16h0.8v0.8h-0.8zM21 16h0.8v0.8h-0.8zM23 16h0.8v0.8h-0.8zM25 16h0.8v0.8h-0.8zM27 16h0.8v0.8h-0.8zM29 16h0.8v0.8h-0.8zM31 16h0.8v0.8h-0.8zM33 16h0.8v0.8h-0.8zM35 16h0.8v0.8h-0.8zM37 16h0.8v0.8h-0.8zM39 16h0.8v0.8h-0.8zM41 16h0.8v0.8h-0.8zM19 18h0.8v0.8h-0.8zM21 18h0.8v0.8h-0.8zM23 18h0.8v0.8h-0.8zM25 18h0.8v0.8h-0.8zM27 18h0.8v0.8h-0.8zM29 18h0.8v0.8h-0.8zM31 18h0.8v0.8h-0.8zM33 18h0.8v0.8h-0.8zM35 18h0.8v0.8h-0.8zM37 18h0.8v0.8h-0.8zM39 18h0.8v0.8h-0.8zM41 18h0.8v0.8h-0.8zM43 18h0.8v0.8h-0.8zM19 20h0.8v0.8h-0.8zM21 20h0.8v0.8h-0.8zM23 20h0.8v0.8h-0.8zM25 20h0.8v0.8h-0.8zM27 20h0.8v0.8h-0.8zM29 20h0.8v0.8h-0.8zM31 20h0.8v0.8h-0.8zM33 20h0.8v0.8h-0.8zM35 20h0.8v0.8h-0.8zM37 20h0.8v0.8h-0.8zM39 20h0.8v0.8h-0.8zM41 20h0.8v0.8h-0.8zM43 20h0.8v0.8h-0.8zM19 22h0.8v0.8h-0.8zM21 22h0.8v0.8h-0.8zM23 22h0.8v0.8h-0.8zM25 22h0.8v0.8h-0.8zM27 22h0.8v0.8h-0.8zM29 22h0.8v0.8h-0.8zM31 22h0.8v0.8h-0.8zM33 22h0.8v0.8h-0.8zM35 22h0.8v0.8h-0.8zM37 22h0.8v0.8h-0.8zM39 22h0.8v0.8h-0.8zM41 22h0.8v0.8h-0.8zM43 22h0.8v0.8h-0.8zM19 24h0.8v0.8h-0.8zM21 24h0.8v0.8h-0.8zM23 24h0.8v0.8h-0.8zM25 24h0.8v0.8h-0.8zM27 24h0.8v0.8h-0.8zM29 24h0.8v0.8h-0.8zM31 24h0.8v0.8h-0.8zM33 24h0.8v0.8h-0.8zM35 24h0.8v0.8h-0.8zM37 24h0.8v0.8h-0.8zM39 24h0.8v0.8h-0.8zM41 24h0.8v0.8h-0.8zM43 24h0.8v0.8h-0.8zM19 26h0.8v0.8h-0.8zM21 26h0.8v0.8h-0.8zM23 26h0.8v0.8h-0.8zM25 26h0.8v0.8h-0.8zM27 26h0.8v0.8h-0.8zM29 26h0.8v0.8h-0.8zM31 26h0.8v0.8h-0.8zM33 26h0.8v0.8h-0.8zM35 26h0.8v0.8h-0.8zM37 26h0.8v0.8h-0.8zM39 26h0.8v0.8h-0.8zM41 26h0.8v0.8h-0.8zM21 28h0.8v0.8h-0.8zM23 28h0.8v0.8h-0.8zM25 28h0.8v0.8h-0.8zM27 28h0.8v0.8h-0.8zM29 28h0.8v0.8h-0.8zM31 28h0.8v0.8h-0.8zM33 28h0.8v0.8h-0.8zM35 28h0.8v0.8h-0.8zM37 28h0.8v0.8h-0.8zM39 28h0.8v0.8h-0.8zM41 28h0.8v0.8h-0.8zM23 30h0.8v0.8h-0.8zM25 30h0.8v0.8h-0.8zM27 30h0.8v0.8h-0.8zM29 30h0.8v0.8h-0.8zM31 30h0.8v0.8h-0.8zM33 30h0.8v0.8h-0.8zM35 30h0.8v0.8h-0.8zM37 30h0.8v0.8h-0.8zM39 30h0.8v0.8h-0.8zM41 30h0.8v0.8h-0.8zM39 32h0.8v0.8h-0.8zM41 32h0.8v0.8h-0.8zM41 34h0.8v0.8h-0.8zM43 34h0.8v0.8h-0.8z"/><path class="px__l px__l3 px__o" d="M24 13h0.8v0.8h-0.8zM28 13h0.8v0.8h-0.8zM32 13h0.8v0.8h-0.8zM36 13h0.8v0.8h-0.8zM22 15h0.8v0.8h-0.8zM26 15h0.8v0.8h-0.8zM30 15h0.8v0.8h-0.8zM34 15h0.8v0.8h-0.8zM38 15h0.8v0.8h-0.8zM20 17h0.8v0.8h-0.8zM22 17h0.8v0.8h-0.8zM24 17h0.8v0.8h-0.8zM26 17h0.8v0.8h-0.8zM28 17h0.8v0.8h-0.8zM30 17h0.8v0.8h-0.8zM32 17h0.8v0.8h-0.8zM34 17h0.8v0.8h-0.8zM36 17h0.8v0.8h-0.8zM38 17h0.8v0.8h-0.8zM40 17h0.8v0.8h-0.8zM22 19h0.8v0.8h-0.8zM26 19h0.8v0.8h-0.8zM30 19h0.8v0.8h-0.8zM34 19h0.8v0.8h-0.8zM38 19h0.8v0.8h-0.8zM42 19h0.8v0.8h-0.8zM20 21h0.8v0.8h-0.8zM22 21h0.8v0.8h-0.8zM24 21h0.8v0.8h-0.8zM26 21h0.8v0.8h-0.8zM28 21h0.8v0.8h-0.8zM30 21h0.8v0.8h-0.8zM32 21h0.8v0.8h-0.8zM34 21h0.8v0.8h-0.8zM36 21h0.8v0.8h-0.8zM38 21h0.8v0.8h-0.8zM40 21h0.8v0.8h-0.8zM42 21h0.8v0.8h-0.8zM22 23h0.8v0.8h-0.8zM26 23h0.8v0.8h-0.8zM30 23h0.8v0.8h-0.8zM34 23h0.8v0.8h-0.8zM38 23h0.8v0.8h-0.8zM42 23h0.8v0.8h-0.8zM20 25h0.8v0.8h-0.8zM22 25h0.8v0.8h-0.8zM24 25h0.8v0.8h-0.8zM26 25h0.8v0.8h-0.8zM28 25h0.8v0.8h-0.8zM30 25h0.8v0.8h-0.8zM32 25h0.8v0.8h-0.8zM34 25h0.8v0.8h-0.8zM36 25h0.8v0.8h-0.8zM38 25h0.8v0.8h-0.8zM40 25h0.8v0.8h-0.8zM42 25h0.8v0.8h-0.8zM22 27h0.8v0.8h-0.8zM26 27h0.8v0.8h-0.8zM30 27h0.8v0.8h-0.8zM34 27h0.8v0.8h-0.8zM38 27h0.8v0.8h-0.8zM24 29h0.8v0.8h-0.8zM26 29h0.8v0.8h-0.8zM28 29h0.8v0.8h-0.8zM30 29h0.8v0.8h-0.8zM32 29h0.8v0.8h-0.8zM34 29h0.8v0.8h-0.8zM36 29h0.8v0.8h-0.8zM38 29h0.8v0.8h-0.8zM40 29h0.8v0.8h-0.8zM40 33h0.8v0.8h-0.8z"/><rect class="px__dot px__d0" x="24" y="21" width="2" height="2"/><rect class="px__dot px__d1" x="30" y="21" width="2" height="2"/><rect class="px__dot px__d2" x="36" y="21" width="2" height="2"/></svg>
+      </div>
+      <div class="hero__ask hero__ask--mob only-mob">
+        <span class="t-label-s t-muted">How your free AI check works:</span>
+        <div class="morph" data-morph data-open="quick" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 02b In short: the quick version of the page (opens first) -->
+    <section class="sec qv view-short" id="in-short" aria-labelledby="qv-title">
+      <div class="sec-head"><h2 class="sec-title" id="qv-title" data-bind="qvTitle">In short</h2></div>
+      <ol class="qv__list">
+        <li class="qv__item" data-rise><span class="qv__n">01</span><h3 class="qv__t" data-bind="qv1t">How it works</h3><p class="qv__p" data-bind="qv1">We ask ChatGPT and Claude the questions your customers ask. Do they recommend you?</p></li>
+        <li class="qv__item" data-rise><span class="qv__n">02</span><h3 class="qv__t" data-bind="qv2t">What you get</h3><p class="qv__p" data-bind="qv2">Where AI names you, who it picks instead, and what to fix. From £189, we write the fixes for you.</p><p class="qv__p" data-bind="qv2b">If AI gets anything about you wrong, we fix that too.</p></li>
+        <li class="qv__item" data-rise><span class="qv__n">03</span><h3 class="qv__t" data-bind="qv3t">What it costs</h3><p class="qv__p" data-bind="qv3">Your first check is free. Want more? £149 setup, then £99–£979 a month. Best place to start: £99. Big business? Talk to us.</p></li>
+      </ol>
+      <!-- 1b · we connect the dots -->
+      <div class="hub" data-rise>
+        <svg class="hub__svg hub__svg--d" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false"><path id="hubd0" class="hub__line" d="M280 70C380 70 380 150 438 150"/><path id="hubd1" class="hub__line" d="M280 230C380 230 380 150 438 150"/><path id="hubd2" class="hub__line" d="M720 230C620 230 620 150 562 150"/><path id="hubd3" class="hub__line" d="M562 150C620 150 620 70 720 70"/><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-0.00s" repeatCount="indefinite"><mpath href="#hubd0" xlink:href="#hubd0"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-0.80s" repeatCount="indefinite"><mpath href="#hubd1" xlink:href="#hubd1"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-1.60s" repeatCount="indefinite"><mpath href="#hubd2" xlink:href="#hubd2"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-2.40s" repeatCount="indefinite"><mpath href="#hubd3" xlink:href="#hubd3"/></animateMotion></circle><rect class="hub__card" x="0" y="20" width="280" height="100" rx="20"/><text class="hub__k" x="24" y="56">People ask</text><text class="hub__q" x="24" y="90">Brunch in Soho?</text><rect class="hub__card" x="0" y="180" width="280" height="100" rx="20"/><text class="hub__k" x="24" y="216">AI answers</text><text class="hub__q" x="24" y="250">Names 3 places</text><rect class="hub__card hub__card--you" x="720" y="20" width="280" height="100" rx="20"/><text class="hub__k" x="744" y="56">Your business</text><text class="hub__q" x="744" y="90">More guests find you</text><rect class="hub__card" x="720" y="180" width="280" height="100" rx="20"/><text class="hub__k" x="744" y="216">What AI reads</text><text class="hub__q" x="744" y="250">Reviews, maps, sites</text><circle class="hub__core" cx="500" cy="150" r="62"/><text class="hub__core-t" x="500" y="150" text-anchor="middle" dominant-baseline="central">zeroeight</text></svg>
+        <svg class="hub__svg hub__svg--m" viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false"><path id="hubm0" class="hub__line" d="M82 96C82 150 170 140 170 160"/><path id="hubm1" class="hub__line" d="M258 96C258 150 170 140 170 160"/><path id="hubm2" class="hub__line" d="M82 324C82 270 170 280 170 260"/><path id="hubm3" class="hub__line" d="M170 260C170 280 258 270 258 324"/><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-0.00s" repeatCount="indefinite"><mpath href="#hubm0" xlink:href="#hubm0"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-0.80s" repeatCount="indefinite"><mpath href="#hubm1" xlink:href="#hubm1"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-1.60s" repeatCount="indefinite"><mpath href="#hubm2" xlink:href="#hubm2"/></animateMotion></circle><circle class="hub__mote" r="4.5"><animateMotion dur="3.2s" begin="-2.40s" repeatCount="indefinite"><mpath href="#hubm3" xlink:href="#hubm3"/></animateMotion></circle><rect class="hub__card" x="0" y="0" width="164" height="96" rx="20"/><text class="hub__k" x="16" y="30">People ask</text><text class="hub__q" x="16" y="60">Brunch in Soho?</text><rect class="hub__card" x="176" y="0" width="164" height="96" rx="20"/><text class="hub__k" x="192" y="30">AI answers</text><text class="hub__q" x="192" y="60">Names 3 places</text><rect class="hub__card" x="0" y="324" width="164" height="96" rx="20"/><text class="hub__k" x="16" y="354">What AI reads</text><text class="hub__q" x="16" y="382">Reviews, maps</text><text class="hub__q" x="16" y="402">and sites</text><rect class="hub__card hub__card--you" x="176" y="324" width="164" height="96" rx="20"/><text class="hub__k" x="192" y="354">Your business</text><text class="hub__q" x="192" y="382">More guests</text><text class="hub__q" x="192" y="402">find you</text><circle class="hub__core" cx="170" cy="210" r="50"/><text class="hub__core-t" x="170" y="210" text-anchor="middle" dominant-baseline="central">zeroeight</text></svg>
+        <p class="hub__cap"><b>We bring guests to you.</b> We see what people ask AI and what it answers – then fix what stops AI naming you.</p>
+      </div>
+      <!-- 2 · the phone: what guests ask AI, and what we see in the answers -->
+      <div class="qs" data-qs>
+        <div class="qv__bh"><h3 class="qv__h" data-bind="qsTitle">What people ask AI</h3></div>
+        <div class="qs__grid">
+          <div class="qs__phone" aria-hidden="true">
+            <div class="ph">
+              <div class="ph__screen">
+                <div class="ph__bar"><span>9:41</span><span class="ph__isl"></span><span class="ph__bat"></span></div>
+                <div class="ph__head"><span class="ph__ava" data-ph="ava">C</span><span class="ph__name" data-ph="name">ChatGPT</span><span class="ph__lang" data-ph="lang">English · local</span></div>
+                <div class="ph__chat" data-ph="chat"></div>
+                <div class="ph__input"><span class="ph__typed" data-ph="typed" dir="auto"></span><span class="ph__caret"></span><span class="ph__send">↑</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="qs__side">
+            <div class="qs__top"><span class="t-label">What we see</span><span class="tag-ex">Made-up example</span></div>
+            <p class="qs__hint">Locals and tourists ask in their own language. We do too.</p>
+            <div class="qs__langs" role="group" aria-label="Show an example in this language"><button class="qs__lang" type="button" data-ph-lang="0" aria-pressed="true">English</button><button class="qs__lang" type="button" data-ph-lang="1" aria-pressed="false">Spanish</button><button class="qs__lang" type="button" data-ph-lang="2" aria-pressed="false">French</button><button class="qs__lang" type="button" data-ph-lang="3" aria-pressed="false">German</button><button class="qs__lang" type="button" data-ph-lang="4" aria-pressed="false">Italian</button><button class="qs__lang" type="button" data-ph-lang="5" aria-pressed="false">Chinese</button><button class="qs__lang" type="button" data-ph-lang="6" aria-pressed="false">Arabic</button></div>
+            <ol class="qs__rows">
+              <li class="qs__row" data-qs-row="0" data-rise><span class="qs__q">Best coffee near London Bridge?</span><span class="qs__meta">English · local</span><span class="qs__res qs__res--yes">Named, 2nd</span></li>
+              <li class="qs__row" data-qs-row="1" data-rise><span class="qs__q">Dinner near Leicester Square?</span><span class="qs__meta">Spanish · tourist</span><span class="qs__res qs__res--no">Not named</span></li>
+              <li class="qs__row" data-qs-row="2" data-rise><span class="qs__q">A good pub in Soho?</span><span class="qs__meta">French · tourist</span><span class="qs__res qs__res--old">Wrong hours</span></li>
+              <li class="qs__row" data-qs-row="3" data-rise><span class="qs__q">Good breakfast in Covent Garden?</span><span class="qs__meta">German · tourist</span><span class="qs__res qs__res--yes">Named, 1st</span></li>
+              <li class="qs__row" data-qs-row="4" data-rise><span class="qs__q">A good restaurant in Covent Garden?</span><span class="qs__meta">Italian · tourist</span><span class="qs__res qs__res--yes">Named, 2nd</span></li>
+              <li class="qs__row" data-qs-row="5" data-rise><span class="qs__q">Quiet hotel near King’s Cross?</span><span class="qs__meta">Chinese · tourist</span><span class="qs__res qs__res--yes">Named, 3rd</span></li>
+              <li class="qs__row" data-qs-row="6" data-rise><span class="qs__q">Halal restaurant near Oxford Street?</span><span class="qs__meta">Arabic · tourist</span><span class="qs__res qs__res--no">Not named</span></li>
+            </ol>
+            <p class="qs__src"><span class="qs__k">Where AI looks</span>Google Maps, Tripadvisor, Booking.com, Instagram, TikTok, Time Out, Reddit, OpenTable, your website <b>+20 more</b></p>
+            <p class="qs__value"><b>What this means:</b> AI names you in some answers, not in others – and sometimes gets facts wrong. We show you where, and what to fix.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · what the business gets: one leads to the next -->
+      <div class="gain" data-gain>
+        <div class="qv__bh"><div class="qv__bt"><h3 class="qv__h">What you get from it</h3><span class="tag-ex">Example</span></div><p class="qv__bs">When AI names you more often, more people can find you.</p></div>
+        <ol class="gain__list">
+          <li class="gain__item" data-rise><div class="gain__viz" aria-hidden="true"><div class="gain__chart"><span class="gain__col" style="--h:22%;--d:0ms"><span class="gain__v">15%</span><span class="gain__bar"></span></span><span class="gain__col" style="--h:29%;--d:70ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:41%;--d:140ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:52%;--d:210ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:65%;--d:280ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:80%;--d:350ms"><span class="gain__v">55%</span><span class="gain__bar"></span></span></div><div class="gain__axis"><span>Month 1</span><span>Month 6</span></div></div><h4 class="gain__t">Named more often</h4><p class="gain__p">Named in 55% of AI answers. Before: 15%.</p></li>
+          <li class="gain__item" data-rise><div class="gain__viz" aria-hidden="true"><div class="gain__chart"><span class="gain__col" style="--h:44%;--d:650ms"><span class="gain__v">250</span><span class="gain__bar"></span></span><span class="gain__col" style="--h:50%;--d:720ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:57%;--d:790ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:64%;--d:860ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:71%;--d:930ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:80%;--d:1000ms"><span class="gain__v">450</span><span class="gain__bar"></span></span></div><div class="gain__axis"><span>Month 1</span><span>Month 6</span></div></div><h4 class="gain__t">More clicks and calls</h4><p class="gain__p">450 clicks and calls a month. Before: 250.</p></li>
+          <li class="gain__item" data-rise><div class="gain__viz" aria-hidden="true"><div class="gain__chart"><span class="gain__col" style="--h:27%;--d:1300ms"><span class="gain__v">30</span><span class="gain__bar"></span></span><span class="gain__col" style="--h:34%;--d:1370ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:43%;--d:1440ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:53%;--d:1510ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:66%;--d:1580ms"><span class="gain__v"></span><span class="gain__bar"></span></span><span class="gain__col" style="--h:80%;--d:1650ms"><span class="gain__v">90</span><span class="gain__bar"></span></span></div><div class="gain__axis"><span>Month 1</span><span>Month 6</span></div></div><h4 class="gain__t" data-bind="gain3t">More guests</h4><p class="gain__p" data-bind="gain3">90 new guests a month from AI. Before: 30.</p></li>
+        </ol>
+        <p class="gain__note">Your numbers depend on your business, what you sell, where you are and the work put in.</p>
+      </div>
+
+      <!-- 3b · guest surveys: try one here, build your own on the surveys page -->
+      <div class="svhome" data-rise>
+        <div class="svhome__text">
+          <div class="qv__bt"><h3 class="qv__h">Guest surveys</h3><span class="tag-ex">Example</span></div>
+          <p class="qv__bs">Guests answer in 30 seconds. Tap through the example.</p>
+          <ul class="svhome__stats" aria-label="What you see – example numbers"><li><b>4.5</b><span>Average rating</span></li><li><b>60%</b><span>Would recommend you</span></li><li><b>7%</b><span>Found you through AI</span></li></ul>
+          <a class="btn btn--l btn--filled" href="surveys"><span>Try a guest survey</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div data-svdemo data-sv-case="cafe" data-sv-start="instagram hours"><div class="svphone"><div class="svphone__screen"><div class="sv sv--phone" data-survey aria-label="Example guest survey"></div></div></div></div>
+      </div>
+
+      <!-- 4 · let's talk -->
+      <div class="talk" data-rise>
+        <div class="talk__text">
+          <h3 class="talk__title">Let’s talk</h3>
+          <p class="talk__p">Book a demo: we’d be glad to come to you in London. We’ll show you how it works in a short presentation and talk in person. Or message us on WhatsApp.</p>
+        </div>
+        <div class="talk__cta">
+          <button class="btn btn--l btn--filled btn--inv" type="button" data-buy="demo"><span>Book a demo</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn--l btn--outline btn--inv" href="https://wa.me/447586533390" target="_blank" rel="noopener"><span>WhatsApp us</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="talk__links">
+          <button class="qv__more" type="button" data-to-form>Get my free AI check ↑</button>
+          <button class="qv__more" type="button" data-view-set="full" data-view-go="how"><span data-bind="qvMore">See details</span> ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 What it looks like for your business: tabs and cards 01–05 -->
+    <section class="sec view-full" id="how" aria-labelledby="how-title">
+      <div class="sec-head sec-head--flex"><h2 class="sec-title" id="how-title" data-bind="howTitle">For a business like yours</h2></div>
+      <div class="ex">
+        <span class="t-label t-muted" id="ex-label">Examples for:</span>
+        <div class="type-tabs" role="tablist" aria-labelledby="ex-label">
+          <button class="type-tab" type="button" role="tab" aria-selected="true" data-type="hotels"><span class="type-tab__label">Hotels</span><span class="type-tab__sub only-mob">Pilot open</span></button>
+          <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="cafes"><span class="type-tab__label">Coffee shops, cafés and restaurants</span><span class="type-tab__sub only-mob">Free AI check</span></button>
+          <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="salons"><span class="type-tab__label">Salons and barbers</span><span class="type-tab__sub only-mob">Free AI check</span></button>
+          <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="shops"><span class="type-tab__label">Shops and brands</span><span class="type-tab__sub only-mob">Free AI check</span></button>
+        </div>
+      </div>
+
+      <ol class="cards" role="tabpanel" aria-label="What zeroeight does, step by step">
+        <li class="card">
+          <div class="card__head"><span class="card__num">01</span><h3 class="card__title" data-bind="c01Title">Who AI suggests</h3></div>
+          <p class="card__text" data-bind="c01Text">‘Quiet hotel near Paddington?’ Does AI name you, or another hotel?</p>
+          <div class="mini" aria-hidden="true">
+            <div class="slot" data-mini="chat"></div>
+            <div class="mini__foot">Asked in: ChatGPT · Claude</div>
+          </div>
+          <span class="card__arrow only-desk" aria-hidden="true">→</span>
+        </li>
+        <li class="card">
+          <div class="card__head"><span class="card__num">02</span><h3 class="card__title" data-bind="c02Title">What guests say</h3></div>
+          <p class="card__text" data-bind="c02Text">Guests answer five questions by QR code in the room. You see problems before check-out.</p>
+          <div class="mini" aria-hidden="true">
+            <div class="slot" data-mini="survey"></div>
+          </div>
+          <span class="card__arrow only-desk" aria-hidden="true">→</span>
+        </li>
+        <li class="card">
+          <div class="card__head"><span class="card__num">03</span><h3 class="card__title" data-bind="c03Title">What people love</h3></div>
+          <p class="card__text" data-bind="c03Text">We sort Google and Tripadvisor reviews by topic. With your OK, the best go on your fact page.</p>
+          <div class="mini" aria-hidden="true">
+            <div class="slot" data-mini="review"></div>
+          </div>
+          <span class="card__arrow only-desk" aria-hidden="true">→</span>
+        </li>
+        <li class="card card--dark">
+          <div class="card__head"><span class="card__num">04</span><h3 class="card__title" data-bind="c04Title">The right facts</h3></div>
+          <p class="card__text" data-bind="c04Text">Breakfast, lift, quiet rooms, Heathrow Express. A weekly 10-&#8288;minute fix puts them where AI often looks.</p>
+          <div class="mini mini--dark" aria-hidden="true">
+            <div class="slot" data-mini="pass"></div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="card05">
+        <div class="card05__head">
+          <div class="card__head"><span class="card__num">05</span><h3 class="card__title" data-bind="c05Title">Re-check</h3></div>
+          <p class="card05__text" data-bind="c05Text">Every month: new numbers, next steps.</p>
+        </div>
+        <div class="card05__tables">
+          <div class="tbl" aria-label="Made-up example">
+            <div class="tbl__head"><span class="tbl__name" data-bind="c05CapAI">In ChatGPT and Claude</span><span class="pill-ex">Made-up example</span></div>
+            <div class="tbl__cols"><span></span><span data-bind="c05ColA">Month 1</span><span></span><span data-bind="c05ColB">Month 3</span></div>
+            <div class="slot" data-rows="d90"></div>
+          </div>
+          <div class="tbl" aria-label="Made-up example">
+            <div class="tbl__head"><span class="tbl__name" data-bind="c05CapCust">From your guests</span><span class="pill-ex">Made-up example</span></div>
+            <div class="tbl__cols"><span></span><span data-bind="c05ColA">Month 1</span><span></span><span data-bind="c05ColB">Month 3</span></div>
+            <div class="slot" data-rows="m3"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note-sm" data-bind="madeUp">Made-up hotel and numbers.</p>
+
+      <div class="promise promise--cta">
+        <div class="promise__row">
+          <button class="btn btn--l btn--filled btn--inv" type="button" data-open="quick"><span data-bind="ctaButton">Get your free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+          <span class="ki"><span class="ki__photo" aria-hidden="true">K</span><span class="ki__text" data-bind="ctaCaption">Hi, I’m Kirill. I read every check myself.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04b How it works for you: five steps over time -->
+    <section class="sec view-full" id="steps" aria-labelledby="steps-title">
+      <div class="sec-head sec-head--flex">
+        <div class="sec-head__text">
+        <h2 class="sec-title" id="steps-title">How it works for you</h2>
+        <p class="sec-sub" data-bind="stepsSub">You run your business. We help AI get your facts right, so guests can find you.</p>
+        </div>
+        <button class="btn btn--m btn--outline" type="button" data-open="steps"><span>Learn more</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="an only-desk" aria-hidden="true">
+        <span class="an__line"></span>
+        <span class="an__chip"><span class="an__bars"><span></span><span></span><span></span><span></span></span><span class="an__text">Your progress</span></span>
+      </div>
+      <div class="steps">
+        <div class="step" data-step="0">
+          <span class="step__bg" aria-hidden="true"></span>
+          <span class="step__base" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">01</span>
+          <span class="step__prog" aria-hidden="true"><span></span></span>
+          <div class="step__body">
+            <span class="step__when">Week 1</span>
+            <h3 class="step__title"><span>What AI says</span></h3>
+            <p class="step__text">We ask ChatGPT and Claude 12 questions. Do they name you?</p>
+            <p class="step__roles"><span><b>You:</b> <span>a 15-minute call.</span></span><span><b>Us:</b> the rest.</span></p>
+          </div>
+        </div>
+        <span class="step-arrow" aria-hidden="true"><span><svg class="ico ico--20"><use href="#i-arrow"/></svg></span></span>
+        <div class="step" data-step="1">
+          <span class="step__bg" aria-hidden="true"></span>
+          <span class="step__base" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">02</span>
+          <span class="step__prog" aria-hidden="true"><span></span></span>
+          <div class="step__body">
+            <div class="step__opt">
+              <button class="opt" type="button" aria-expanded="false" aria-controls="opt-ask">Optional<span class="opt__icon" aria-hidden="true">i</span></button>
+              <div class="opt-note" id="opt-ask" role="note" hidden>
+                <span class="opt-note__title">You can skip this</span>
+                <span class="opt-note__text">But it helps. Real answers from your <span data-bind="mWho">guests</span> show us what to fix.</span>
+                <span class="opt-note__small">You can turn it on later.</span>
+              </div>
+            </div>
+            <h3 class="step__title"><span data-bind="step2Title">What guests think</span></h3>
+            <p class="step__text" data-bind="step2Text">Guests scan a QR code and say what was good or bad.</p>
+            <p class="step__roles"><span><b>You:</b> <span data-bind="step2You">QR cards in the rooms.</span></span><span><b>Us:</b> questions and report.</span></p>
+          </div>
+        </div>
+        <span class="step-arrow" aria-hidden="true"><span><svg class="ico ico--20"><use href="#i-arrow"/></svg></span></span>
+        <div class="step" data-step="2">
+          <span class="step__bg" aria-hidden="true"></span>
+          <span class="step__base" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">03</span>
+          <span class="step__prog" aria-hidden="true"><span></span></span>
+          <div class="step__body">
+            <span class="step__when">Week 2</span>
+            <h3 class="step__title"><span>What to fix</span></h3>
+            <p class="step__text">One page: AI answers, reviews, feedback. Most important first.</p>
+            <p class="step__roles"><span><b>You:</b> <span>read it.</span></span><span><b>Us:</b> write it.</span></p>
+          </div>
+        </div>
+        <span class="step-arrow" aria-hidden="true"><span><svg class="ico ico--20"><use href="#i-arrow"/></svg></span></span>
+        <div class="step" data-step="3">
+          <span class="step__bg" aria-hidden="true"></span>
+          <span class="step__base" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">04</span>
+          <span class="step__prog" aria-hidden="true"><span></span></span>
+          <div class="step__body">
+            <span class="step__when">Every week</span>
+            <h3 class="step__title"><span>Weekly fix</span></h3>
+            <p class="step__text">We write the text for Google or your site. You say OK and paste it.</p>
+            <p class="step__roles"><span><b>You:</b> <span>about 10 minutes.</span></span><span><b>Us:</b> writing and checking.</span></p>
+          </div>
+        </div>
+        <span class="step-arrow" aria-hidden="true"><span><svg class="ico ico--20"><use href="#i-arrow"/></svg></span></span>
+        <span class="step-plaque" aria-hidden="true">Your progress</span>
+        <div class="step" data-step="4">
+          <span class="step__bg" aria-hidden="true"></span>
+          <span class="step__base" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">05</span>
+          <span class="step__prog" aria-hidden="true"><span></span></span>
+          <div class="step__body">
+            <span class="step__when">Every month</span>
+            <h3 class="step__title"><span>Re-check</span></h3>
+            <p class="step__text">We check again and show you the numbers.</p>
+            <span class="step__rot" aria-hidden="true">↻</span>
+            <p class="step__roles"><span><b>You:</b> <span>read the update.</span></span><span><b>Us:</b> next fixes.</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="steps__foot" data-bind="stepsFoot">Less guessing. More time for your guests.</p>
+    </section>
+
+    <!-- 07d Prices after the pilot -->
+    <section class="sec prices view-full" id="prices" aria-labelledby="prices-title">
+      <span class="prices__corner prices__corner--tl" aria-hidden="true"></span>
+      <span class="prices__corner prices__corner--tr" aria-hidden="true"></span>
+      <span class="prices__corner prices__corner--bl" aria-hidden="true"></span>
+      <span class="prices__corner prices__corner--br" aria-hidden="true"></span>
+      <div class="sec-head"><h2 class="prices__title" id="prices-title">Prices after the pilot</h2></div>
+      <div class="prices__lead">
+        <div class="prices__lead-in">
+          <p class="prices__claim">Not a dashboard. A person who works with you.</p>
+          <p class="prices__claim-sub">Kirill explains results and helps with fixes.</p>
+        </div>
+      </div>
+      <div class="strip strip--setup">
+        <span class="strip__text"><b>Setup – £149 once.</b> Pilot hotels keep £149 a month for 12 months.</span>
+        <button class="btn btn--m btn--filled" type="button" data-buy="pilot"><span>Ask about a pilot place</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="strip strip--free">
+        <span class="strip__free">Free AI check for any business. No card.</span>
+        <button class="btn btn--m btn--outline" type="button" data-to-form><span>Get my free AI check</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="plans">
+        <article class="plan plan--dark" data-reveal-card="0">
+          <div class="plan__head plan__head--badge"><h3 class="plan__name">Check</h3><span class="plan__badge">Best place to start</span></div>
+          <div class="plan__price-wrap"><div class="plan__price"><span class="plan__amount">£99</span><span class="plan__per">a month</span></div></div>
+          <div class="plan__body">
+            <p class="plan__text">Your AI check every month, in the languages your guests use. Your reviews, grouped by topic. You make the fixes – I help on WhatsApp.</p>
+            <div class="plan__cta"><button class="btn btn--l btn--filled btn--inv btn--full" type="button" data-buy="basic"><span>Start</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+        <article class="plan" data-reveal-card="1">
+          <div class="plan__head"><h3 class="plan__name">Check + Guests</h3></div>
+          <div class="plan__price-wrap"><div class="plan__price"><span class="plan__then">Setup £149, then</span><span class="plan__amount">£189</span><span class="plan__per">a month</span></div></div>
+          <div class="plan__body">
+            <p class="plan__text">Everything in Check, plus guest surveys and alerts, your fact page and one fix a week.</p>
+            <div class="plan__cta"><button class="btn btn--l btn--filled btn--full" type="button" data-buy="listen"><span>Choose</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+        <article class="plan" data-reveal-card="2">
+          <div class="plan__head"><h3 class="plan__name">Growth</h3></div>
+          <div class="plan__price-wrap"><div class="plan__price"><span class="plan__amount">£489</span><span class="plan__per">a month</span></div></div>
+          <div class="plan__body">
+            <p class="plan__text">Everything in Check + Guests, plus checks in more languages, help with your website, and creatives for Google and Instagram.</p>
+            <div class="plan__cta"><button class="btn btn--l btn--filled btn--full" type="button" data-buy="growth"><span>Choose</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+        <article class="plan" data-reveal-card="3">
+          <div class="plan__head"><h3 class="plan__name">Done for you</h3></div>
+          <div class="plan__price-wrap"><div class="plan__price"><span class="plan__amount">£979</span><span class="plan__per">a month</span></div></div>
+          <div class="plan__body">
+            <p class="plan__text">Everything in Check + Guests, and we make the changes: Google Business Profile, replies to reviews, your fact page, Tripadvisor. A call once a month.</p>
+            <span class="plan__flag">Includes £200 a month for ads in ChatGPT</span>
+            <p class="plan__small">We set up and run the ads for you. The ad budget is already in the price, so ads run from month one.</p>
+            <div class="plan__cta"><button class="btn btn--l btn--filled btn--full" type="button" data-buy="fixes"><span>Choose</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+        <article class="plan plan--big" data-reveal-card="4">
+          <div class="plan__big-l"><h3 class="plan__name">Big business</h3><span class="plan__big-t">Special prices · Let’s talk</span></div>
+          <p class="plan__text">Many locations or a bigger brand? We’ll make you a special offer and price.</p>
+          <button class="btn btn--l btn--outline" type="button" data-buy="group"><span>Talk to us</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+      <p class="prices__yearly">Pay yearly and get 2 months free: you pay for 10 months, not 12 (£990 for Check, £1,890 for Check + Guests).</p>
+      <p class="prices__nobuy">Nobody can buy a place in AI answers, and we don’t sell one.</p>
+    </section>
+
+    <!-- 04c What AI answers -->
+    <section class="sec cdemo view-full" id="ai-demo" aria-labelledby="langs-title">
+      <div class="sec-head sec-head--flex">
+        <div class="sec-head__text">
+          <h2 class="sec-title" id="langs-title">In their languages too</h2>
+          <p class="sec-sub">Locals and visitors ask AI in their own language. We do too.</p>
+        </div>
+        <span class="tag-ex">Made-up example</span>
+      </div>
+      <div class="cdemo__panel" role="tabpanel">
+        <div class="chat">
+          <div class="chat__main" data-chat-main>
+            <div class="chat__head">
+              <div class="chat__who"><span class="chat__avatar" data-chat="initial">C</span><span class="chat__name" data-chat="name">ChatGPT</span><span class="chat__region" data-chat="region">Global</span></div>
+              <span class="chat__date"><span>6 Oct 2026</span><span class="chat__date-sep" aria-hidden="true"> · </span><span>answer <span data-chat="ans">1</span> of <span data-chat="ansN">48</span></span></span>
+            </div>
+            <div class="chat__body">
+              <div class="chat__q" data-can="1" data-bind="chatQ">Quiet hotel near King's Cross?</div>
+              <div class="chat__answer">
+                <div class="typing" data-can-dots aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chat__lead" data-can="3" data-chat="lead">Here are a few good options:</span>
+                <ol class="chat__list" data-chat="list"></ol>
+                <div class="chat__sources" data-can="7"><span class="chat__k">Sources</span><span class="slot" data-chat="sources"></span></div>
+                <span class="chat__status" data-can="8" data-chat="status"></span>
+              </div>
+              <div class="chat__fu" aria-live="polite">
+                <div class="chat__q" data-fu="1" data-bind="fuQ"></div>
+                <div class="chat__fu-a">
+                  <div class="typing" data-fu-dots aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="chat__fu-text" data-fu="3" data-bind="fuA"></span>
+                </div>
+                <div class="chat__tags" data-fu="4"><span class="chat__k">Tracked for your report</span><span class="slot" data-chat="tags"></span></div>
+              </div>
+            </div>
+            <div class="chat__input">
+              <div class="chat__typed"><span dir="auto" data-chat="q2"></span><span class="chat__caret" aria-hidden="true"></span></div>
+              <div class="chat__input-row">
+                <div class="langs" data-chat="langs"></div>
+                <span class="chat__send" aria-hidden="true">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat__side">
+            <div class="chat__col">
+              <div class="chat__side-head"><span class="t-label">Assistants</span></div>
+              <p class="chat__why">We ask ChatGPT, the assistant most people in the UK use, and Claude as a second opinion.</p>
+              <details class="chat__all">
+                <summary>See all assistants</summary>
+                <div class="ais" data-ais></div>
+                <p class="chat__legend"><span class="ais__dot" aria-hidden="true"></span> works in this language  <span class="ais__dot ais__dot--half" aria-hidden="true"></span> partly: the chat works, the app isn't translated  · empty: no, or the maker doesn't say. From each maker's help pages and app store listings, checked 5 and 21 Nov 2026.</p>
+              </details>
+            </div>
+            <div class="chat__col">
+              <div class="chat__side-head"><span class="t-label">Languages</span><span class="chat__count" data-chat="count"></span></div>
+              <div class="models" role="tablist" aria-label="Language" aria-orientation="vertical" data-chat="langList"></div>
+              <span class="chat__legend">● names you  ○ doesn't. People ask mostly in their own language – and often from home, before the trip. Both change the answer.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 FAQ and repeat form -->
+    <section class="sec view-full" id="faq" aria-labelledby="faq-title">
+      <div class="faq">
+        <div class="faq__head">
+          <h2 class="faq__title" id="faq-title">Questions owners ask</h2>
+          <a class="faq__cta" href="#top" data-to-form>Get my free AI check ↑</a>
+        </div>
+        <div class="faq__grid">
+          <div class="faq__tabs" role="tablist" aria-label="Question topics">
+            <button class="faq__tab" type="button" role="tab" aria-selected="true"><span>The free AI check</span><span class="faq__count">05</span></button>
+            <button class="faq__tab" type="button" role="tab" aria-selected="false"><span>Results and your time</span><span class="faq__count">05</span></button>
+            <button class="faq__tab" type="button" role="tab" aria-selected="false"><span>Reviews, data and price</span><span class="faq__count">06</span></button>
+          </div>
+          <div class="faq__list">
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-0"><span class="faq__n">01</span><span class="faq__qt">Can't I just ask ChatGPT myself?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-0" hidden>You can, and it's worth a try: ask tonight, then again tomorrow – the list often changes. One answer can be luck. Many show a pattern. So we ask 12 questions a guest might ask, twice in ChatGPT and twice in Claude. Then we read all 48 answers by hand. You see what one chat misses: who AI keeps naming instead of your hotel, which wrong facts keep coming back and what to fix first.</p>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-1"><span class="faq__n">02</span><span class="faq__qt">What's in the free AI check?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-1" hidden>One PDF by email within 2 working days. It shows how often AI names your hotel and who it names instead. You also see which sites it quotes and what it gets wrong. Then you get the three fixes to make first, with the text ready to paste. You can make them yourself, in accounts you already have. Every answer is at the back, word for word and dated, so you can check any of it.</p>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-2"><span class="faq__n">03</span><span class="faq__qt">What's the catch?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-2" hidden>Not a hidden one. The check is how owners get to know us, and I hope some will want help with the fixes later. No card, nothing to cancel, one PDF. You learn what AI tells guests about your hotel today. The three fixes are yours to keep, even if you never join. If it shows nothing worth fixing, I'll say so. Either way, I won't keep emailing you.</p>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-3"><span class="faq__n">04</span><span class="faq__qt">Which AI assistants do you check?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-3" hidden>ChatGPT and Claude. We ask each of them the same 12 questions twice, in the languages locals and visitors use. We turn on web search and use a new chat for each question, like a guest on their phone. So you see the kind of answers guests get, not one lucky or unlucky reply. Your PDF shows which assistant gave each answer, and when.</p>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-4"><span class="faq__n">05</span><span class="faq__qt">You're new. Why should I trust you?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-4" hidden>You don't have to, yet. The service is new, so there are no other owners' results to show you. I can show you your own check: every answer about your hotel, word for word and dated. Ask the same question and see for yourself. I read every check myself. If you'd rather talk first, WhatsApp me on +44 7586 533390 – you'll get me, not a sales team. The check costs nothing. Then you decide.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-5"><span class="faq__n">01</span><span class="faq__qt">Will this bring more people through the door?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-5" hidden>Doing the steps every week can move the numbers. Here's the work. Wrong facts get fixed on pages AI often reads. What guests praise goes where new guests look. If a guest flags a problem, your team hears in time to put it right. That's worth having, whatever AI says. Every month you see the same 12 questions counted the same way, plus how many guests ticked “Asked an AI”.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-6"><span class="faq__n">02</span><span class="faq__qt">Can you change what ChatGPT says about me?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-6" hidden>Not directly – no one can edit its answers. We work on the pages it often reads: your site, your Google profile and Booking.com. We find what's wrong about your hotel and write the fix. You paste it in. Guests read those pages too. So anyone checking before they come sees the right facts, whatever AI does next. Then we ask again and show you what it says now. If AI tells guests breakfast costs extra when it's included, you get the fix for Booking.com and Google.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-7"><span class="faq__n">03</span><span class="faq__qt">Do people really ask AI about a hotel like mine?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-7" hidden>Some do. We don't guess how many. Your free AI check shows what they're told: whether your hotel comes up, who comes up instead and why – before you pay anything. A wrong fact there often starts on a page guests read anyway, like your Google profile or Booking.com. So it's worth fixing either way. In the pilot, the guest survey counts it too. One answer to “How did you first find us?” is “Asked an AI”.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-8"><span class="faq__n">04</span><span class="faq__qt">How much of my time does it take?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-8" hidden>About ten minutes a week. We do the reading, checking and writing. You get one email with one job: a link to the right page and the text to paste. Over a month, that's four small jobs, like fixing a wrong fact or adding a missing detail. No dashboard to learn. Stuck? WhatsApp me and we'll do it together. Miss a week and nothing piles up. In the pilot, a 15-minute setup call comes first.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-9"><span class="faq__n">05</span><span class="faq__qt">Is this just SEO?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-9" hidden>Not quite. SEO is about where you rank in a list of links. AI gives one short answer: a few names, each with a reason. We look at who it names, what it gets wrong and which sites it quotes. Then we fix the facts behind it. We take what your guests already praise in surveys and reviews, and put it where AI often looks. If someone already does your SEO, this works with it.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-10"><span class="faq__n">01</span><span class="faq__qt">What do my guests see?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-10" hidden>A card in the room or at the desk with a QR code: five questions, about a minute, no app, no login. A guest might flag a hot room or noise next door. Your team gets an alert while the guest is still with you, in time to put it right. Each month you see what guests praise and how they first found you. In the pilot I print the room cards and bring them round.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-11"><span class="faq__n">02</span><span class="faq__qt">Do you filter, write or pay for reviews?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-11" hidden>No. Everyone who answers the survey sees the same review link, whatever they said. That includes an unhappy guest. If they flagged a problem, your team has already had the alert. If someone writes a review, it's in their own words. We never offer anything for a review, so your reviews stay real, the kind guests believe. Instead, we read your recent Google and Tripadvisor reviews and sort them by theme. We write replies for you to edit and post.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-12"><span class="faq__n">03</span><span class="faq__qt">What happens to my guests' answers?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-12" hidden>They stay yours. The survey doesn't ask for names or emails. A guest can leave one if they want a reply. So you can answer them, and the rest can speak freely. We use answers only for your reports: what guests praise, what went wrong and how they found you. We never sell them or show them to other businesses. Your reports stay with you. When you leave, we delete the answers.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-13"><span class="faq__n">04</span><span class="faq__qt">Do you need my passwords?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-13" hidden>No, we never need them. You make each change in your own accounts, with the text ready to paste. So nothing about your hotel goes online before you see it. On a plan where we make the fixes, you add us as a user in each account. No password needed. You can remove us at any time. There's nothing to connect to your PMS. If you leave, the corrected facts on your site, Google and Booking.com stay yours.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-14"><span class="faq__n">05</span><span class="faq__qt">Will you work with the hotel next door?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-14" hidden>I may work with other hotels on your street, and I'd rather say so now. They never see what you tell me, your numbers or your guests' answers. And you never see theirs. Your weekly jobs are written for your hotel alone. What you do see is public: which hotels AI names instead of you, and why.</p>
+            </div>
+            <div class="faq__item" hidden>
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-15"><span class="faq__n">06</span><span class="faq__qt">How does paying work?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+              <p class="faq__a" id="faq-a-15" hidden>£149 to start: setup, room cards and your first month. Then £149 a month by Direct Debit, paid in advance. Pilot hotels keep this price for 12 months. There's no minimum term. If it stops being worth it, reply “stop” to any email from me. Then we won't charge you again. The free AI check needs no card, so you see what there is to fix before you pay anything.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check" id="check">
+        <span class="check__glow" aria-hidden="true"></span>
+        <span class="check__mark" aria-hidden="true">08</span>
+        <div class="check__intro">
+          <span class="t-label check__eyebrow">Free AI check</span>
+          <h2 class="check__title">Does AI recommend your business?</h2>
+        </div>
+        <div class="check__body">
+          <form class="form" data-form="again" novalidate>
+            <div class="form__grid">
+              <div class="field">
+                <label class="t-label" for="again-biz"><span data-bind="field">Business name and street</span><span class="req" aria-hidden="true">*</span></label>
+                <input class="input input--dark" id="again-biz" name="biz" required aria-required="true" autocomplete="organization" aria-invalid="false" aria-describedby="again-biz-err">
+                <span class="field__err field__err--dark" id="again-biz-err" hidden></span>
+              </div>
+              <div class="field">
+                <label class="t-label" for="again-email">Email<span class="req" aria-hidden="true">*</span></label>
+                <input class="input input--dark" id="again-email" name="email" type="email" required aria-required="true" autocomplete="email" enterkeyhint="send" aria-invalid="false" aria-describedby="again-email-err">
+                <span class="field__err field__err--dark" id="again-email-err" hidden></span>
+              </div>
+              <div class="field">
+                <label class="t-label" for="again-pname">Your name <span class="opt-mark">(optional)</span></label>
+                <input class="input input--dark" id="again-pname" name="pname" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="t-label" for="again-phone">Phone or WhatsApp <span class="opt-mark">(optional)</span></label>
+                <input class="input input--dark" id="again-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <p class="form__note">By sending, you agree we use these details to send your check. <a class="link-inv" href="#privacy" data-open="privacy">Privacy notice</a></p>
+            <div class="form__submit">
+              <button class="btn btn--l btn--filled btn--inv" type="submit"><span data-label>Get my free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+          <div class="sent sent--again" data-sent="again" aria-live="polite" hidden>
+            <p class="sent__title sent__title--sm" data-bind="again-done"></p>
+            <p class="sent__text" data-bind="again-by"></p>
+            <p class="sent__q">Questions? Call or WhatsApp me on <a class="link-inv" href="tel:+447586533390">+44 7586 533390</a>. – Kirill</p>
+          </div>
+          <div class="check__note"><span>Free, no card, within 2 working days. I read every check myself. Nothing to fix? I’ll say so. No pressure. – Kirill</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Latest news from the admin: cards in a row (hidden until there are some) -->
+    <section class="sec ncar view-full" id="latest" aria-labelledby="latest-title" hidden>
+      <div class="sec-head sec-head--flex">
+        <h2 class="sec-title" id="latest-title">Latest news</h2>
+        <div class="ncar__nav">
+          <a class="t-label ncar__all" href="news">All news ↗</a>
+          <button class="car__arrow" type="button" aria-label="Previous news" data-ncar="-1"><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+          <button class="car__arrow car__arrow--next" type="button" aria-label="Next news" data-ncar="1"><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <ul class="ncar__track" data-ncar-track></ul>
+    </section>
+
+    <!-- 07c Pilot and what you get (carousel) -->
+    <section class="sec car view-full" id="pilot" aria-labelledby="car-title">
+      <div class="car__intro sec-head sec-head--flex">
+        <div class="sec-head__text">
+          <h2 class="sec-title" id="car-title">The pilot and what you get</h2>
+          <p class="sec-sub" data-bind="carLead">We fix things with you, so new guests can find you more easily.</p>
+        </div>
+        <button class="btn btn--m btn--outline car__toggle" type="button" aria-expanded="false" aria-controls="pilot-more" data-pilot-toggle><span>See what you get</span><svg class="ico ico--16"><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="car__more" id="pilot-more" hidden>
+      <div class="together">
+        <h3 class="together__t">How we fix it together</h3>
+        <ol class="together__list">
+          <li><span class="together__n">1</span><span><b>We check</b> what ChatGPT and Claude say about you.</span></li>
+          <li><span class="together__n">2</span><span><b>We pick</b> one thing to fix first and write the text for you.</span></li>
+          <li><span class="together__n">3</span><span><b>You say OK</b> and paste it in – about 10 minutes.</span></li>
+          <li><span class="together__n">4</span><span><b>We check again</b> and show you what changed.</span></li>
+        </ol>
+      </div>
+      <div class="car__bar">
+        <div class="car__tabs" role="tablist" aria-label="Pilot and what you get">
+          <button class="car__tab" type="button" role="tab" aria-selected="true" aria-controls="slide-0" data-slide="0"><span class="car__n">01</span>The pilot<span class="car__prog" aria-hidden="true"></span></button>
+          <button class="car__tab" type="button" role="tab" aria-selected="false" aria-controls="slide-1" data-slide="1"><span class="car__n">02</span>Your AI check<span class="car__prog" aria-hidden="true"></span></button>
+          <button class="car__tab" type="button" role="tab" aria-selected="false" aria-controls="slide-2" data-slide="2"><span class="car__n">03</span>Guest surveys<span class="car__prog" aria-hidden="true"></span></button>
+          <button class="car__tab" type="button" role="tab" aria-selected="false" aria-controls="slide-3" data-slide="3"><span class="car__n">04</span>Reviews<span class="car__prog" aria-hidden="true"></span></button>
+          <button class="car__tab" type="button" role="tab" aria-selected="false" aria-controls="slide-4" data-slide="4"><span class="car__n">05</span>Your monthly report<span class="car__prog" aria-hidden="true"></span></button>
+        </div>
+        <div class="car__nav">
+          <span class="car__count" data-car-count>01 / 05</span>
+          <button class="car__arrow" type="button" aria-label="Previous" data-car-prev><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+          <button class="car__arrow car__arrow--next" type="button" aria-label="Next" data-car-next><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="car__stage">
+        <!-- Slide 1: the pilot -->
+        <div class="car__slide is-active" id="slide-0" role="tabpanel" aria-hidden="false" data-slide-panel="0">
+          <div class="pilot">
+            <div class="pilot__main">
+              <span class="t-label t-muted">Pilot</span>
+              <h2 class="pilot__title">Pilot: 10 independent London hotels, 15–&#8288;80 rooms, 90 days</h2>
+              <div class="stats">
+                <div class="stat rv"><span class="stat__v">10</span><span class="t-label-s t-muted">hotels</span></div>
+                <div class="stat rv"><span class="stat__v">15–80</span><span class="t-label-s t-muted">rooms</span></div>
+                <div class="stat rv"><span class="stat__v">90</span><span class="t-label-s t-muted">days</span></div>
+              </div>
+              <div class="tl">
+                <span class="t-label-s t-muted">How the 90 days run</span>
+                <div class="tl__bar"><span class="tl__dash"></span><span class="tl__fill" data-tl-fill></span></div>
+                <div class="tl__days">
+                  <div class="tl__day" data-tl-day="0"><span class="tl__d">Day 1</span><span class="tl__t">You start: £149 · room cards go in</span></div>
+                  <div class="tl__day" data-tl-day="1"><span class="tl__d">Day 25</span><span class="tl__t">Email: your next payment date</span></div>
+                  <div class="tl__day" data-tl-day="2"><span class="tl__d">Day 31</span><span class="tl__t">£149 a month</span></div>
+                  <div class="tl__day" data-tl-day="3"><span class="tl__d">Day 90</span><span class="tl__t">Month to month</span></div>
+                </div>
+              </div>
+              <p class="pilot__terms">£149 to start: setup, room cards and your first month. Then £149 a month by Direct Debit, paid in advance. Pilot hotels keep this price for 12 months. No minimum term: reply “stop” to any email from me and you won't be charged again. A 15-minute setup call, then about ten minutes a week.</p>
+              <div class="pilot__first">
+                <span class="t-label-s t-muted">Your first month, from day one:</span>
+                <ul class="pilot__list">
+                  <li class="rv"><span class="pilot__n">01</span><span>Room cards with your survey QR code, printed and brought to you by Kirill.</span></li>
+                  <li class="rv"><span class="pilot__n">02</span><span>An AI check of your hotel: every answer from ChatGPT and Claude, read by hand.</span></li>
+                  <li class="rv"><span class="pilot__n">03</span><span>A five-question guest survey. Your team gets alerts about problems.</span></li>
+                  <li class="rv"><span class="pilot__n">04</span><span>Your recent Google and Tripadvisor reviews, read and grouped by topic.</span></li>
+                  <li class="rv"><span class="pilot__n">05</span><span>Your fact page: the facts about your business, confirmed by you.</span></li>
+                  <li class="rv"><span class="pilot__n">06</span><span>Each week, one 10-&#8288;minute job, with the link and the text ready.</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="pilot__side">
+              <div class="founder">
+                <div class="founder__head">
+                  <span class="t-label">The founder, London</span>
+                  <span class="founder__title">A person to talk to, not a help desk.</span>
+                  <a class="founder__wa" href="https://wa.me/447586533390" target="_blank" rel="noopener">WhatsApp <span>+44 7586 533390</span></a>
+                </div>
+                <p class="founder__p">For now zeroeight is just me, in London. I print the room cards and bring them round. If something goes wrong, you call me, not a help desk.</p>
+                <p class="founder__p">Message me on WhatsApp any working day – I'll help you get each fix done, not just send you a list.</p>
+                <p class="founder__small">I may work with other hotels on your street. What you tell me is never shown to them.</p>
+              </div>
+              <form class="form" data-form="pilot" novalidate>
+                <div class="form__grid">
+                  <div class="field">
+                    <label class="t-label" for="pilot-name">Your name</label>
+                    <input class="input input--light" id="pilot-name" name="name" autocomplete="name" aria-invalid="false" aria-describedby="pilot-name-err">
+                    <span class="field__err" id="pilot-name-err" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="t-label" for="pilot-hotel">Hotel name</label>
+                    <input class="input input--light" id="pilot-hotel" name="hotel" autocomplete="organization" aria-invalid="false" aria-describedby="pilot-hotel-err">
+                    <span class="field__err" id="pilot-hotel-err" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="t-label" for="pilot-email">Email</label>
+                    <input class="input input--light" id="pilot-email" name="email" type="email" autocomplete="email" aria-invalid="false" aria-describedby="pilot-email-err">
+                    <span class="field__err" id="pilot-email-err" hidden></span>
+                  </div>
+                  <div class="field">
+                    <label class="t-label" for="pilot-phone">Phone (optional)</label>
+                    <input class="input input--light" id="pilot-phone" name="phone" type="tel" autocomplete="tel">
+                  </div>
+                </div>
+                <div class="form__submit">
+                  <button class="btn btn--l btn--outline" type="submit"><span data-label>Ask about a pilot place</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+                </div>
+                <span class="form__promise">You can still say no. I'll call or email to talk it through.</span>
+                <span class="form__legal">We use these details to reply about the pilot. <a href="#privacy" data-open="privacy">Privacy notice</a></span>
+              </form>
+              <div class="sent sent--pilot" data-sent="pilot" aria-live="polite" hidden>
+                <span class="sent__line" data-bind="pilot-done"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: your AI check -->
+        <div class="car__slide" id="slide-1" role="tabpanel" aria-hidden="true" data-slide-panel="1">
+          <div class="gal">
+            <div class="gal__head">
+              <div class="gal__intro"><h3 class="gal__title">Your AI check</h3><p class="gal__text" data-bind="carAiIntro">Every answer from ChatGPT and Claude, word for word and dated: who they name instead of you, and the fix for each.</p></div>
+              <span class="pill-made" data-bind="carMade">Example · made-up hotel</span>
+            </div>
+            <div class="gal__sheet gal__sheet--split">
+              <div class="gal__col">
+                <div class="aic__head"><span class="aic__title">Your AI check</span><span class="pill-ex pill-ex--ink">Made-up example</span></div>
+                <div class="aic__count"><span class="aic__n" data-gc>0</span><span class="aic__of">of 48 answers name you</span></div>
+                <div class="runs">
+                  <div class="slot" data-runs></div>
+                  <div class="runs__legend"><span><span class="runs__dot runs__dot--on"></span>Named</span><span><span class="runs__dot"></span>Not named</span></div>
+                </div>
+                <div class="rivals">
+                  <span class="t-label-s">Named instead of you</span>
+                  <div class="slot" data-rivals="4"></div>
+                </div>
+                <span class="gal__sample" data-bind="carAiSample">Sample: 12 questions, 48 answers · 6 Oct 2026 · Made-up hotels</span>
+              </div>
+              <div class="gal__col gal__col--side">
+                <span class="t-label-s qa__head">Questions and answers · 4 of 12</span>
+                <div class="slot" data-qa></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: your data, analysed -->
+        <div class="car__slide" id="slide-4" role="tabpanel" aria-hidden="true" data-slide-panel="4">
+          <div class="gal">
+            <div class="gal__head">
+              <div class="gal__intro"><h3 class="gal__title">Your month on one page</h3><p class="gal__text" data-bind="carM-intro">What changed and what didn't, what guests said, and three jobs for next month.</p></div>
+              <span class="pill-made" data-bind="carMade">Example · made-up hotel</span>
+            </div>
+            <div class="gal__sheet">
+              <div class="month__top">
+                <span class="month__title" data-bind="carM-title">October: named in 7 of 48 answers. Breakfast is fixed on Google.</span>
+                <span class="month__hi" data-bind="carM-hi">Hi, team. Here's what changed in October and three jobs for November.</span>
+              </div>
+              <div class="tiles">
+                <div class="tile">
+                  <span class="t-label-s t-muted-6">AI mentions</span>
+                  <div class="tile__big"><span class="tile__n" data-bind="carM-oct">7</span><span class="tile__of">of 48 answers</span></div>
+                  <div class="months" data-months></div>
+                  <span class="tile__note" data-bind="carM-mentionsNote">September: 4. Changes like this are normal between checks.</span>
+                </div>
+                <div class="tile">
+                  <span class="t-label-s t-muted-6">By assistant</span>
+                  <div class="asst" data-asst></div>
+                  <span class="tile__note tile__note--end"><span>Out of 24 answers from each.</span></span>
+                </div>
+                <div class="tile">
+                  <span class="t-label-s t-muted-6" data-bind="carM-groupLabel">Guests</span>
+                  <div class="tile__big tile__big--wrap"><span class="tile__n" data-bind="carM-big">37</span><span class="tile__of" data-bind="carM-bigOf">of 40 liked their stay</span></div>
+                  <div class="stack" data-stack></div>
+                  <div class="stack-legend" data-stack-legend></div>
+                  <span class="tile__note" data-bind="carM-stackNote">From 40 guest surveys this month.</span>
+                </div>
+                <div class="tile tile--last">
+                  <span class="t-label-s t-muted-6">Named instead of you</span>
+                  <div class="rivals3" data-rivals="3"></div>
+                  <span class="tile__note tile__note--end">Same 12 questions, same two assistants.</span>
+                </div>
+              </div>
+              <div class="month__bottom">
+                <div class="month__left">
+                  <div class="wins">
+                    <span class="t-label-s t-muted-6">Wins this month</span>
+                    <div class="slot" data-wins></div>
+                  </div>
+                  <div class="jobs">
+                    <span class="t-label-s t-muted-6" data-bind="carM-jobsLabel">Three jobs for November</span>
+                    <ol class="jobs__list" data-jobs></ol>
+                  </div>
+                </div>
+                <div class="month__right">
+                  <span class="t-label-s t-muted-6" data-bind="carM-quoteLabel">Your guests, in their words</span>
+                  <span class="month__quote" data-bind="carM-quote">“So quiet, I slept like a baby.”</span>
+                  <span class="month__by" data-bind="carM-quoteBy">Guest, room 7 · 4 October</span>
+                  <div class="themes">
+                    <span class="t-label-s t-muted-6">Top themes</span>
+                    <div class="slot" data-themes></div>
+                    <span class="themes__note" data-bind="carM-themesNote">What guests mention most in surveys and reviews. Your weekly jobs add these words to your Google profile, site and fact page.</span>
+                  </div>
+                </div>
+              </div>
+              <span class="month__foot" data-bind="carM-foot">Made-up hotel and numbers.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: guest surveys -->
+        <div class="car__slide" id="slide-2" role="tabpanel" aria-hidden="true" data-slide-panel="2">
+          <div class="gal gal--survey" data-svdemo data-sv-case="cafe" data-sv-start="instagram hours">
+            <div class="gal__survey-intro">
+              <div class="gal__head">
+                <div class="gal__intro"><h3 class="gal__title" data-bind="carS-title">Your guest survey</h3><p class="gal__text" data-bind="carS-sub">Five questions on the guest's phone.</p></div>
+                <span class="pill-made">Example · made-up café</span>
+              </div>
+              <ul class="sv-why">
+                <li><span class="sv-why__i"></span><span>Problems reach your team at once – before a bad review.</span></li>
+                <li><span class="sv-why__i"></span><span>You see who found you through AI, and what they asked.</span></li>
+                <li><span class="sv-why__i"></span><span>Guests’ own words go on your site and Google. AI reads them.</span></li>
+              </ul>
+              <div class="sv-themes" role="group" aria-label="Survey style"><span class="sv-themes__k">Any style:</span><button class="sv-theme" type="button" data-sv-theme="light" aria-pressed="true"><i style="--c:#AFC4D6"></i>Light</button><button class="sv-theme" type="button" data-sv-theme="warm" aria-pressed="false"><i style="--c:#E6D3A3"></i>Warm</button><button class="sv-theme" type="button" data-sv-theme="dark" aria-pressed="false"><i style="--c:#1F1F1F"></i>Dark</button></div>
+            </div>
+            <div class="sv" data-survey aria-label="Example guest survey"></div>
+            <div class="sv-owner" data-sv-owner aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Slide 4: reviews -->
+        <div class="car__slide" id="slide-3" role="tabpanel" aria-hidden="true" data-slide-panel="3">
+          <div class="gal gal--light">
+            <div class="gal__head">
+              <div class="gal__intro"><h3 class="gal__title">Your reviews</h3><p class="gal__text" data-bind="carR-intro">Your recent Google and Tripadvisor reviews and guest survey answers, sorted by theme. We write a reply that sounds like you.</p></div>
+              <span class="pill-made" data-bind="carMade">Example · made-up hotel</span>
+            </div>
+            <div class="gal__sheet gal__sheet--split">
+              <div class="gal__col gal__col--revs">
+                <span class="t-label-s" data-bind="carR-head">New this month · 56 reviews and comments from 3 places</span>
+                <div class="plats" data-plats></div>
+                <div class="slot" data-revs></div>
+              </div>
+              <div class="gal__col gal__col--side gal__col--themes">
+                <div class="rthemes">
+                  <span class="t-label-s">Themes · praise and complaints</span>
+                  <div class="slot" data-rthemes></div>
+                  <div class="rthemes__axis"><span></span><span>Complaints</span><span>Praise</span></div>
+                </div>
+                <div class="reply rv" data-reply>
+                  <span class="t-label-s" data-bind="carR-replyLabel">Reply ready · Tripadvisor</span>
+                  <span class="reply__text" data-bind="carR-reply">Thank you – we're glad you enjoyed your stay. Sorry about the shower in room 4: we've fixed the pressure, and hope to see you again.</span>
+                  <span class="reply__note">You edit it and post it yourself, in your own words.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <div class="next-row__main">
+          <span class="next-row__text">Not a hotel? Coffee shops, salons and shops come next, after the hotel pilot. The free AI check is open to you now.</span>
+          <label class="check-line"><input type="checkbox">Email me once when zeroeight opens to my kind of business.</label>
+        </div>
+        <a class="t-label next-row__cta" href="#top" data-to-form>Get my free AI check ↑</a>
+      </div>
+      </div>
+    </section>
+
+    <section class="sec view-full" id="findings-sec" aria-label="What AI says, and what you do about it">
+      <!-- What AI says, and what you do about it: the detailed example, last on the page -->
+      <div class="find" id="findings">
+      <h3 class="find__title">What AI says, and what you do about it</h3>
+      <div class="fpanel" data-fd="1">
+        <div class="fpanel__head" data-fd-toggle="1">
+          <div class="fpanel__info">
+            <span class="fpanel__biz" data-bind="bizLine">Your hotel · 32 rooms · Sussex Gardens, Paddington</span>
+            <span class="fpanel__named">Named in <span data-bind="nmN">7</span> of 48 answers</span>
+            <span class="fpanel__hint">What AI gets right, gets wrong – and what to do</span>
+          </div>
+          <div class="fpanel__ctl">
+            <span class="tag-ex">Made-up example</span>
+            <button class="round-toggle" type="button" aria-expanded="false" aria-label="Expand" aria-controls="fd-body-1" data-fd-btn="1"><span>+</span></button>
+          </div>
+        </div>
+        <div class="fpanel__body" id="fd-body-1" hidden>
+          <div class="nm">
+            <span class="nm__title">Where AI already names you</span>
+            <div class="nm__grid">
+              <div class="nm__big"><span class="nm__k">Named in</span><span class="nm__n" data-bind="nmN">7</span><span class="nm__of">of 48 answers</span></div>
+              <div class="nm__most"><span class="t-label-s t-muted-7">Most often</span><span class="nm__q"><span data-bind="nmQ"></span> <span class="nm__qn">– <span data-bind="nmQn"></span></span></span></div>
+              <div class="nm__break">
+                <div class="nm__tabs" role="tablist" aria-label="Break down by">
+                  <button class="nm__tab" type="button" role="tab" aria-selected="true" data-nm="ai">Assistants</button>
+                  <button class="nm__tab" type="button" role="tab" aria-selected="false" data-nm="lang">Languages</button>
+                </div>
+                <div class="slot" data-nm-list></div>
+              </div>
+            </div>
+          </div>
+          <div class="frows only-desk">
+            <div class="frows__head"><span></span><span>What AI says</span><span>What you do</span></div>
+            <div class="slot" data-frows="desk"></div>
+          </div>
+          <div class="fcards only-mob" data-frows="mob"></div>
+        </div>
+      </div>
+
+      <div class="fpanel fpanel--hs" data-fd="2">
+        <div class="fpanel__head" data-fd-toggle="2">
+          <div class="fpanel__info">
+            <span class="t-label-s t-muted-7">Hidden strengths</span>
+            <span class="hs__title" data-bind="hsTitle">AI already knows one of your strengths. Guests praise two more that AI barely mentions.</span>
+          </div>
+          <div class="fpanel__ctl">
+            <span class="hs__ex">Made-up example</span>
+            <button class="round-toggle" type="button" aria-expanded="false" aria-label="Expand" aria-controls="fd-body-2" data-fd-btn="2"><span>+</span></button>
+          </div>
+        </div>
+        <div class="fpanel__body hs" id="fd-body-2" hidden>
+          <ul class="hs__list">
+            <li class="hs__row hs__row--head"><span class="only-desk">Theme</span><span data-bind="hsSay">Guests say it (of 40)</span><span>AI says it (of 48)</span></li>
+          </ul>
+          <span class="hs__chip" data-bind="hsChip">Keep the first. Add the rest to Google, your site and your fact page.</span>
+        </div>
+      </div>
+
+      <p class="find__caption" data-bind="caption">Made-up hotel and numbers. Your free AI check uses real answers about your hotel, quoted word for word with dates.</p>
+      <div class="find__foot">
+        <a class="t-label find__pilot" href="#pilot" data-go="pilot" data-hotel-only>Pilot terms ↑</a>
+        <div class="find__notify" data-not-hotel hidden>
+          <label class="check-line"><input type="checkbox">Email me once when zeroeight opens to my kind of business.</label>
+        </div>
+        <button class="btn btn--l btn--filled" type="button" data-to-form data-not-hotel hidden><span>Get my free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 08 Footer -->
+  <footer class="footer">
+    <a class="footer__big" href="mailto:hello@zeroeight.app">hello@zeroeight.app</a>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="mailto:hello@zeroeight.app">Email us: hello@zeroeight.app</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="tel:+447586533390">Call or WhatsApp: +44 7586 533390</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="#method" data-open="method">How we count AI answers</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="#notes" data-open="notes">News</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="#privacy" data-open="privacy">Privacy</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="#cookies" data-open="cookies">Cookies</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="#terms" data-open="terms">Terms</a>
+    </nav>
+    <p class="footer__p">Not affiliated with or endorsed by OpenAI, Anthropic, Google, Tripadvisor, Booking.com, Trustpilot, Treatwell or Fresha.</p>
+    <p class="footer__p">Press and research: anonymised data on how AI names independent businesses, on request. <a class="link-inherit" href="mailto:hello@zeroeight.app?subject=Press">hello@zeroeight.app</a></p>
+  </footer>
+
+</div>
+
+<!-- Popups -->
+<div class="modal modal--buy" id="modal-buy" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <div class="modal__head modal__head--top">
+      <div class="modal__intro">
+        <span class="t-label t-muted-6" data-buy-plan>Check + Guests</span>
+        <span class="modal__title modal__title--buy" id="buy-title" data-buy-title>Start with Check + Guests</span>
+        <span class="modal__price" data-buy-price>Setup £149, then £189 a month</span>
+      </div>
+      <button class="modal__close" type="button" aria-label="Close" data-close>×</button>
+    </div>
+    <form class="form" data-form="buy" novalidate>
+      <div class="form__grid">
+        <div class="field">
+          <label class="t-label" for="buy-name">Your name<span class="req" aria-hidden="true">*</span></label>
+          <input class="input input--white" id="buy-name" name="name" autocomplete="name" required aria-required="true" aria-invalid="false" aria-describedby="buy-name-err">
+          <span class="field__err" id="buy-name-err" hidden></span>
+        </div>
+        <div class="field">
+          <label class="t-label" for="buy-biz">Business name<span class="req" aria-hidden="true">*</span></label>
+          <input class="input input--white" id="buy-biz" name="biz" autocomplete="organization" required aria-required="true" aria-invalid="false" aria-describedby="buy-biz-err">
+          <span class="field__err" id="buy-biz-err" hidden></span>
+        </div>
+        <div class="field">
+          <label class="t-label" for="buy-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <input class="input input--white" id="buy-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-invalid="false" aria-describedby="buy-email-err">
+          <span class="field__err" id="buy-email-err" hidden></span>
+        </div>
+        <div class="field">
+          <label class="t-label" for="buy-phone">Phone or WhatsApp <span class="opt-mark">(optional)</span></label>
+          <input class="input input--white" id="buy-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="form__submit">
+        <button class="btn btn--l btn--filled btn--full" type="submit"><span data-label data-buy-cta>Start Check + Guests</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+      </div>
+      <span class="form__promise form__promise--sm">You pay nothing now. Kirill will call or email to set it up.</span>
+      <span class="form__legal form__legal--buy">We use these details to reply about your plan. <a class="link-inherit" href="#privacy" data-open="privacy">Privacy notice</a></span>
+    </form>
+    <div class="sent sent--buy" data-sent="buy" aria-live="polite" hidden>
+      <span class="sent__thanks" data-bind="buy-thanks"></span>
+      <span class="sent__line-sm" data-bind="buy-done"></span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-steps" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="steps-m-title">
+    <div class="modal__head"><span class="modal__title" id="steps-m-title">How it works, step by step</span><button class="modal__close" type="button" aria-label="Close" data-close>×</button></div>
+    <p class="modal__lead">Not just a report. We work on it with you, one small step at a time.</p>
+    <div class="kv"><span class="kv__k">Week 1</span><span class="kv__v"><b>What AI says.</b> We ask ChatGPT and Claude 12 questions your <span data-bind="mWho">guests</span> might ask – twice each, in their languages. You see who they name instead of you and what they get wrong.<span class="kv__roles"><b>You:</b> a 15-&#8288;minute call. <b>Us:</b> everything else.</span></span></div>
+    <div class="kv"><span class="kv__k">Optional</span><span class="kv__v"><b><span data-bind="step2Title">What guests think</span>.</b> A short survey by QR code. It asks what they liked, what they missed and how they found you. If something went wrong, your team gets an alert. You can skip this or turn it on later.<span class="kv__roles"><b>You:</b> <span data-bind="step2You">QR cards in the rooms.</span> <b>Us:</b> questions and report.</span></span></div>
+    <div class="kv"><span class="kv__k">Week 2</span><span class="kv__v"><b>What to fix.</b> AI answers, reviews and <span data-bind="mFeedback">guest feedback</span> on one page, most important first.<span class="kv__roles"><b>You:</b> read one page. <b>Us:</b> we put it together.</span></span></div>
+    <div class="kv"><span class="kv__k">Every week</span><span class="kv__v"><b>Weekly fix.</b> We write the text for Google, your site or your fact page (one page with the true facts about your business). You say OK and paste it in. Nothing changes without your OK.<span class="kv__roles"><b>You:</b> about 10 minutes. <b>Us:</b> the writing and the checking.</span></span></div>
+    <div class="kv"><span class="kv__k">Every month</span><span class="kv__v"><b>Re-check.</b> We ask the same questions again and show you the numbers. Then we pick the next fixes with you. The weekly fixes can move these numbers.<span class="kv__roles"><b>You:</b> read the update. <b>Us:</b> next fixes.</span></span></div>
+    <div class="modal__cta">
+      <p class="modal__cta-t">Want to know more?</p>
+      <div class="modal__cta-row">
+        <a class="btn btn--m btn--filled" href="https://wa.me/447586533390" target="_blank" rel="noopener"><span>WhatsApp us</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></a>
+        <button class="btn btn--m btn--outline" type="button" data-open="quick" data-replace><span>Fill in the form</span><svg class="ico ico--16"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="modal__meta">Or call <span class="nowrap">+44 7586 533390</span>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-method" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="method-title">
+    <div class="modal__head"><span class="modal__title" id="method-title">How we count AI answers</span><button class="modal__close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="kv"><span class="kv__k">The count</span><span class="kv__v">12 questions, each asked twice in ChatGPT and twice in Claude: 48 answers.</span></div>
+    <div class="kv"><span class="kv__k">Why so many</span><span class="kv__v">Ask again tomorrow and the list can change. One answer can be luck. Many answers show a pattern.</span></div>
+    <div class="kv"><span class="kv__k">How we ask</span><span class="kv__v">In the languages locals and visitors use – the way they would ask.</span></div>
+    <div class="kv"><span class="kv__k">How we read</span><span class="kv__v">We read every answer by hand. We note if you are named, and what AI says about you.</span></div>
+    <div class="kv"><span class="kv__k">Day 90</span><span class="kv__v">We ask the same 12 questions again and compare the answers with day 1.</span></div>
+    <div class="kv"><span class="kv__k">Examples</span><span class="kv__v">Examples on this page use made-up businesses.</span></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-notes" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="notes-title">
+    <div class="modal__head"><span class="modal__title" id="notes-title">News</span><button class="modal__close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="kv"><span class="kv__k">What it is</span><span class="kv__v">What we're doing, how we count, and what we find. Newest first.</span></div>
+    <a class="modal__more" href="news">Read all news ↗</a>
+  </div>
+</div>
+<!-- design placeholders for the Notes popup, shown only in a local preview without the API (main.js); on zeroeight.app the notes come from the admin -->
+<template id="notes-popup-demo">
+    <div class="kv"><span class="kv__k">21.10.2026</span><span class="kv__v">Founding pilot: 10 places for London hotels</span></div>
+    <div class="kv"><span class="kv__k">21.10.2026</span><span class="kv__v">How we count: 12 questions, twice in ChatGPT and Claude, 48 answers</span></div>
+    <div class="kv"><span class="kv__k">Planned</span><span class="kv__v">What AI gets wrong about 20 King's Cross hotels</span></div>
+</template>
+
+<div class="modal" id="modal-cookies" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="cookies-title">
+    <div class="modal__head"><span class="modal__title" id="cookies-title">Cookies</span><button class="modal__close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="kv"><span class="kv__k">What we use</span><span class="kv__v">Only the cookies the site needs to work. No advertising cookies.</span></div>
+    <div class="kv"><span class="kv__k">Why</span><span class="kv__v">To keep the site running and remember what you typed into a form.</span></div>
+    <div class="kv"><span class="kv__k">Questions</span><span class="kv__v">hello@zeroeight.app</span></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-terms" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal__head"><span class="modal__title" id="terms-title">Terms</span><button class="modal__close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="kv"><span class="kv__k">Free AI check</span><span class="kv__v">Free, no card, nothing to cancel. Sent within 2 working days.</span></div>
+    <div class="kv"><span class="kv__k">Prices</span><span class="kv__v">Charged monthly. Setup is £149 once.</span></div>
+    <div class="kv"><span class="kv__k">Paying</span><span class="kv__v">By Direct Debit, paid in advance, month to month.</span></div>
+    <div class="kv"><span class="kv__k">Stopping</span><span class="kv__v">Reply “stop” to any email from us and you won't be charged again.</span></div>
+    <div class="kv"><span class="kv__k">Yearly</span><span class="kv__v">Every plan paid yearly comes with 2 months free: 10 months instead of 12.</span></div>
+    <div class="kv"><span class="kv__k">Reviews</span><span class="kv__v">We never filter, write or pay for reviews.</span></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-quick" hidden>
+  <div class="modal__card modal__card--dark" role="dialog" aria-modal="true" aria-labelledby="quick-title">
+    <div class="modal__head modal__head--top">
+      <div class="modal__intro"><span class="modal__title" id="quick-title">Free AI check</span><span class="modal__sub"><span data-bind="free">Free, no card. In your inbox within 2 working days.</span> I read every check myself – Kirill, founder.</span></div>
+      <button class="modal__close modal__close--inv" type="button" aria-label="Close" data-close>×</button>
+    </div>
+    <form class="form form--hero" data-form="quick" novalidate>
+      <div class="field">
+        <label class="t-label" for="quick-biz" data-bind="field">Business name and street</label>
+        <input class="input input--dark" id="quick-biz" name="biz" autocomplete="organization" aria-invalid="false" aria-describedby="quick-biz-err">
+        <span class="field__err field__err--dark" id="quick-biz-err" hidden></span>
+      </div>
+      <div class="field">
+        <label class="t-label" for="quick-email">Email</label>
+        <input class="input input--dark" id="quick-email" name="email" type="email" autocomplete="email" aria-invalid="false" aria-describedby="quick-email-err">
+        <span class="field__err field__err--dark" id="quick-email-err" hidden></span>
+      </div>
+      <p class="form__note">By sending, you agree we use these details to send your check. <a class="link-inv" href="#privacy" data-open="privacy">Privacy notice</a></p>
+      <div class="form__submit form__submit--tight">
+        <button class="btn btn--l btn--filled btn--inv btn--full" type="submit"><span data-label>Get my free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="sent sent--quick" data-sent="quick" aria-live="polite" hidden>
+      <p class="sent__title sent__title--sm" data-bind="quick-done"></p>
+      <p class="sent__text" data-bind="quick-by"></p>
+      <p class="sent__q">Questions? <a class="link-inv" href="https://wa.me/447586533390" target="_blank" rel="noopener">WhatsApp me on +44 7586 533390</a>. – Kirill</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-privacy" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal__head">
+      <div class="modal__intro modal__intro--tight"><span class="modal__title" id="privacy-title">Privacy notice</span><span class="modal__meta">Short version · Updated: 05.11.2026</span></div>
+      <button class="modal__close" type="button" aria-label="Close" data-close>×</button>
+    </div>
+    <div class="kv"><span class="kv__k">Who we are</span><span class="kv__v">zeroeight, run by Kirill in London. Contact: hello@zeroeight.app.</span></div>
+    <div class="kv"><span class="kv__k">What we collect</span><span class="kv__v">Your business name and street, your email, and – only if you add them – your name and phone or WhatsApp number.</span></div>
+    <div class="kv"><span class="kv__k">Why</span><span class="kv__v">To run your AI check, send it to you and reply to you. Nothing else. We use your details because you asked us to.</span></div>
+    <div class="kv"><span class="kv__k">Site use</span><span class="kv__v">Which parts of this page are seen and which buttons are pressed, the link you came from and, if you send a form, that it came from that visit. To see what helps. No cookies, nothing for advertising, never shared.</span></div>
+    <div class="kv"><span class="kv__k">Who sees it</span><span class="kv__v">Kirill, and the email and hosting services we use to send your check. We never sell your details or share them with other businesses on your street.</span></div>
+    <div class="kv"><span class="kv__k">How long</span><span class="kv__v">12 months after your last message, then we delete it. If you become a customer, for as long as you are one.</span></div>
+    <div class="kv"><span class="kv__k">Your rights</span><span class="kv__v">Ask to see, correct or delete your details at any time – just email us. You can also complain to the ICO (ico.org.uk).</span></div>
+  </div>
+</div>
+
+<div class="sticky-cta only-mob" hidden>
+  <button class="btn btn--l btn--filled btn--full" type="button" data-to-form><span>Get my free AI check</span><svg class="ico ico--20"><use href="#i-arrow"/></svg></button>
+</div>
+
+</body>
+</html>

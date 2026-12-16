@@ -1,0 +1,77 @@
+n,Point,Topic,Style,Active,Text,Original
+1,Seven Dials,Coffee,named,YES,Where can I get a good coffee near Seven Dials in Covent Garden?,Where can I get a really good coffee near Seven Dials in Covent Garden?
+2,Seven Dials,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Seven Dials in Covent Garden? Nothing too fancy.
+3,Seven Dials,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Seven Dials in Covent Garden?
+4,Seven Dials,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Seven Dials in Covent Garden?
+5,Seven Dials,Vegan,named,NO,Where can I get good vegan food near Seven Dials in Covent Garden?,Where can I get good vegan food near Seven Dials in Covent Garden?
+6,Seven Dials,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Seven Dials in Covent Garden?
+7,Soho Square,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Soho Square?
+8,Soho Square,Restaurant,named,YES,Where's good for dinner near Soho Square? Nothing too fancy.,Where's a good place for dinner near Soho Square? Nothing too fancy.
+9,Soho Square,Pizza,named,NO,Where's the best pizza near Soho Square?,Where can I get great pizza near Soho Square?
+10,Soho Square,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Soho Square?
+11,Soho Square,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Soho Square?
+12,Soho Square,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Soho Square?
+13,Marylebone High Street,Coffee,named,YES,Where can I get a good coffee near Marylebone High Street?,Where can I get a really good coffee near Marylebone High Street?
+14,Marylebone High Street,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Marylebone High Street? Nothing too fancy.
+15,Marylebone High Street,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Marylebone High Street?
+16,Marylebone High Street,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Marylebone High Street?
+17,Marylebone High Street,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Marylebone High Street?
+18,Marylebone High Street,Desserts,named,NO,Where's the best dessert near Marylebone High Street?,Where can I get a great dessert near Marylebone High Street?
+19,Portobello Road,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Portobello Road?
+20,Portobello Road,Restaurant,named,YES,Where's good for dinner near Portobello Road? Nothing too fancy.,Where's a good place for dinner near Portobello Road? Nothing too fancy.
+21,Portobello Road,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Portobello Road?
+22,Portobello Road,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Portobello Road?
+23,Portobello Road,Vegan,named,NO,Where can I get good vegan food near Portobello Road?,Where can I get good vegan food near Portobello Road?
+24,Portobello Road,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Portobello Road?
+25,Borough Market,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Borough Market?
+26,Borough Market,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Borough Market? Nothing too fancy.
+27,Borough Market,Pizza,named,NO,Where's the best pizza near Borough Market?,Where can I get great pizza near Borough Market?
+28,Borough Market,Burger,named,NO,Where's the best burger near Borough Market?,Where's the best burger near Borough Market?
+29,Borough Market,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Borough Market?
+30,Borough Market,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Borough Market?
+31,Shoreditch High Street Station,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Shoreditch High Street station?
+32,Shoreditch High Street Station,Restaurant,named,YES,Where's good for dinner near Shoreditch High Street station? Nothing too fancy.,Where's a good place for dinner near Shoreditch High Street station? Nothing too fancy.
+33,Shoreditch High Street Station,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Shoreditch High Street station?
+34,Shoreditch High Street Station,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Shoreditch High Street station?
+35,Shoreditch High Street Station,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Shoreditch High Street station?
+36,Shoreditch High Street Station,Desserts,named,NO,Where's the best dessert near Shoreditch High Street station?,Where can I get a great dessert near Shoreditch High Street station?
+37,Notting Hill Gate Station,Coffee,named,YES,Where can I get a good coffee near Notting Hill Gate?,Where can I get a really good coffee near Notting Hill Gate station?
+38,Notting Hill Gate Station,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Notting Hill Gate station? Nothing too fancy.
+39,Notting Hill Gate Station,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Notting Hill Gate station?
+40,Notting Hill Gate Station,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Notting Hill Gate station?
+41,Carnaby Street,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Carnaby Street?
+42,Carnaby Street,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Carnaby Street? Nothing too fancy.
+43,Carnaby Street,Burger,named,NO,Where's the best burger near Carnaby Street?,Where's the best burger near Carnaby Street?
+44,Carnaby Street,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Carnaby Street?
+45,Angel Station,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Angel station?
+46,Angel Station,Restaurant,named,YES,Where's good for dinner near Angel station? Nothing too fancy.,Where's a good place for dinner near Angel station? Nothing too fancy.
+47,Angel Station,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Angel station?
+48,Angel Station,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Angel station?
+49,Coal Drops Yard,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Coal Drops Yard in King's Cross?
+50,Coal Drops Yard,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Coal Drops Yard in King's Cross? Nothing too fancy.
+51,Coal Drops Yard,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Coal Drops Yard in King's Cross?
+52,Coal Drops Yard,Vegan,named,NO,Where can I get good vegan food near Coal Drops Yard?,Where can I get good vegan food near Coal Drops Yard in King's Cross?
+53,Camden Market,Coffee,named,YES,Where can I get a good coffee near Camden Market?,Where can I get a really good coffee near Camden Market?
+54,Camden Market,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Camden Market? Nothing too fancy.
+55,Camden Market,Burger,near me,NO,Where's the best burger near me?,Where's the best burger near Camden Market?
+56,Camden Market,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Camden Market?
+57,Broadway Market,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Broadway Market in Hackney?
+58,Broadway Market,Restaurant,named,YES,Where's good for dinner near Broadway Market in Hackney? Nothing too fancy.,Where's a good place for dinner near Broadway Market in Hackney? Nothing too fancy.
+59,Broadway Market,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Broadway Market in Hackney?
+60,Broadway Market,Vegan,near me,NO,Where can I get good vegan food near me?,Where can I get good vegan food near Broadway Market in Hackney?
+61,Brixton Village,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Brixton Village?
+62,Brixton Village,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Brixton Village? Nothing too fancy.
+63,Brixton Village,Pizza,near me,NO,Where's the best pizza near me?,Where can I get great pizza near Brixton Village?
+64,Brixton Village,Burger,named,NO,Where's the best burger near Brixton Village?,Where's the best burger near Brixton Village?
+65,Exmouth Market,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Exmouth Market?
+66,Exmouth Market,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Exmouth Market? Nothing too fancy.
+67,Exmouth Market,Vegan,named,NO,Where can I get good vegan food near Exmouth Market?,Where can I get good vegan food near Exmouth Market?
+68,Clapham Junction Station,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Clapham Junction station?
+69,Clapham Junction Station,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Clapham Junction station? Nothing too fancy.
+70,Clapham Junction Station,Pizza,named,NO,Where's the best pizza near Clapham Junction?,Where can I get great pizza near Clapham Junction station?
+71,Greenwich Market,Coffee,named,YES,Where can I get a good coffee near Greenwich Market?,Where can I get a really good coffee near Greenwich Market?
+72,Greenwich Market,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Greenwich Market? Nothing too fancy.
+73,Greenwich Market,Desserts,near me,NO,Where's the best dessert near me?,Where can I get a great dessert near Greenwich Market?
+74,Richmond Station,Coffee,near me,YES,Where can I get a good coffee near me?,Where can I get a really good coffee near Richmond station?
+75,Richmond Station,Restaurant,near me,YES,Where's good for dinner near me? Nothing too fancy.,Where's a good place for dinner near Richmond station? Nothing too fancy.
+76,Richmond Station,Desserts,named,NO,Where's the best dessert near Richmond station?,Where can I get a great dessert near Richmond station?

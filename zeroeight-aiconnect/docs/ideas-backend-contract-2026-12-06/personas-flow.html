@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персоны: турист и житель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: короткая рабочая схема
+   IDEA: лист процесса из методички
+   PICTURE: один вопрос раздваивается на две персоны и сходится в сравнение
+   COLOUR and TYPE: белые панели на сером, синий — персоны, зелёный/красный — итог; Instrument Sans
+   LAYOUT: заголовок, схема, правила и MVP */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#16181b);--panel:light-dark(#ffffff,#22252a);--ink:light-dark(#1b1d21,#eceef1);--muted:light-dark(#5d636c,#a3a9b2);--line:light-dark(#c9cdd3,#3a3f46);--us:light-dark(#2b4cc4,#8ea6ff);--usbg:light-dark(#eef1fd,#262d47);--ok:light-dark(#1f7a45,#5fd393);--okbg:light-dark(#e8f5ee,#1d3328);--bad:light-dark(#c2352a,#ff7a6e);--badbg:light-dark(#fbecea,#3a2422);--soft:light-dark(#f4f5f7,#1c1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);max-width:66ch;margin:0 0 24px}
+figure{margin:0;background:var(--panel);border-radius:18px;padding:clamp(10px,2.5vw,28px)}
+figure svg{display:block;width:100%;height:auto;max-width:780px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.us{fill:var(--usbg);stroke:var(--us);stroke-width:1.5}
+.ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}
+.bad{fill:var(--badbg);stroke:var(--bad);stroke-width:1.5}
+.night{fill:var(--ink)}
+.nt{fill:var(--bg);font-size:15px;font-weight:600}
+.t{fill:var(--ink);font-size:15px;font-weight:600}
+.s{fill:var(--muted);font-size:13px}
+.lab{fill:var(--us);font-size:13px;font-weight:600}
+.ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card h2{font-size:17px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.mark{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Персоны: турист и житель</h1>
+  <p class="lead">Задаём один и тот же вопрос от лица двух разных ситуаций и смотрим, кого ИИ называет каждой.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 700" role="img" aria-label="Блок-схема: один вопрос задаётся от двух персон, туриста и жителя; ночью модели отвечают; получаем два списка мест; сравниваем, сколько мест общих; если заведение есть в обоих списках — ИИ знает вас для обоих, если только у одной персоны — вывод, например «туристы через ИИ вас не находят»">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g style="color:var(--muted)">
+        <!-- Вопрос -->
+        <rect class="box" x="200" y="20" width="360" height="60" rx="12"/>
+        <text class="t" x="380" y="45" text-anchor="middle">Один вопрос</text>
+        <text class="s" x="380" y="66" text-anchor="middle">«Where should I eat near Clapham Junction tonight?»</text>
+        <line class="ln" x1="380" y1="80" x2="380" y2="100"/>
+        <line class="ln" x1="190" y1="100" x2="570" y2="100"/>
+        <line class="ln" x1="190" y1="100" x2="190" y2="128" marker-end="url(#a)"/>
+        <line class="ln" x1="570" y1="100" x2="570" y2="128" marker-end="url(#a)"/>
+
+        <!-- Персоны -->
+        <rect class="us" x="40" y="130" width="300" height="72" rx="12"/>
+        <text class="t" x="190" y="156" text-anchor="middle">Персона А: турист</text>
+        <text class="s" x="190" y="178" text-anchor="middle">«2 дня в Лондоне, первый раз,</text>
+        <text class="s" x="190" y="194" text-anchor="middle">бюджет средний»</text>
+        <rect class="us" x="420" y="130" width="300" height="72" rx="12"/>
+        <text class="t" x="570" y="156" text-anchor="middle">Персона Б: житель</text>
+        <text class="s" x="570" y="178" text-anchor="middle">«Живу в Battersea 10 лет,</text>
+        <text class="s" x="570" y="194" text-anchor="middle">хочу новое, не сетевое»</text>
+        <line class="ln" x1="190" y1="202" x2="190" y2="238" marker-end="url(#a)"/>
+        <line class="ln" x1="570" y1="202" x2="570" y2="238" marker-end="url(#a)"/>
+
+        <!-- Ночь -->
+        <rect class="night" x="40" y="240" width="680" height="50" rx="12"/>
+        <text class="nt" x="380" y="271" text-anchor="middle">Ночной прогон: те же модели, тот же вечер</text>
+        <line class="ln" x1="190" y1="290" x2="190" y2="318" marker-end="url(#a)"/>
+        <line class="ln" x1="570" y1="290" x2="570" y2="318" marker-end="url(#a)"/>
+
+        <!-- Списки -->
+        <rect class="box" x="40" y="320" width="300" height="60" rx="12"/>
+        <text class="t" x="190" y="345" text-anchor="middle">Список туриста</text>
+        <text class="s" x="190" y="366" text-anchor="middle">5 мест</text>
+        <rect class="box" x="420" y="320" width="300" height="60" rx="12"/>
+        <text class="t" x="570" y="345" text-anchor="middle">Список жителя</text>
+        <text class="s" x="570" y="366" text-anchor="middle">5 мест, среди них Pame Gyros</text>
+        <polyline class="ln" points="190,380 190,404 378,404 378,418" marker-end="url(#a)"/>
+        <polyline class="ln" points="570,380 570,404 382,404 382,418"/>
+
+        <!-- Сравнение -->
+        <rect class="box" x="200" y="420" width="360" height="60" rx="12"/>
+        <text class="t" x="380" y="445" text-anchor="middle">Сравниваем списки</text>
+        <text class="s" x="380" y="466" text-anchor="middle">общих мест: 1 из 9</text>
+        <line class="ln" x1="380" y1="480" x2="380" y2="498" marker-end="url(#a)"/>
+
+        <!-- Решение -->
+        <polygon class="box" points="380,500 520,545 380,590 240,545"/>
+        <text class="t" x="380" y="541" text-anchor="middle">Вас назвали</text>
+        <text class="t" x="380" y="559" text-anchor="middle">обеим персонам?</text>
+        <polyline class="ln" points="240,545 190,545 190,618" marker-end="url(#a)"/>
+        <text class="lab" x="226" y="537" text-anchor="end">да</text>
+        <polyline class="ln" points="520,545 570,545 570,618" marker-end="url(#a)"/>
+        <text class="lab" x="534" y="537">нет</text>
+
+        <!-- Итоги -->
+        <rect class="ok" x="40" y="620" width="300" height="60" rx="12"/>
+        <text class="t" x="190" y="645" text-anchor="middle">ИИ знает вас для обоих</text>
+        <text class="s" x="190" y="666" text-anchor="middle">и туристы, и местные вас найдут</text>
+        <rect class="bad" x="420" y="620" width="300" height="60" rx="12"/>
+        <text class="t" x="570" y="645" text-anchor="middle">Только жителю</text>
+        <text class="s" x="570" y="666" text-anchor="middle">«туристы через ИИ вас не находят»</text>
+      </g>
+    </svg>
+    <figcaption>Подпись к любому выводу: «симуляция, не настоящий пользователь». Одна ночь — наблюдение, не статистика.</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Правила</h2>
+      <ul>
+        <li>Персона — ситуация, а не пол и возраст: «турист на 2 дня», «с ребёнком», «бюджет £15», «живу рядом»</li>
+        <li>Настоящую память ChatGPT не воспроизвести: только описание человека в начале вопроса</li>
+        <li>Вывод — после нескольких ночей</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>MVP сейчас, без бэкенда</h2>
+      <ul>
+        <li>В админке 2–3 вопроса для Pame Gyros с ситуацией прямо в тексте: «I'm visiting London for 2 days, where to eat near…»</li>
+        <li>Через неделю сравниваем списки руками</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Потом, с бэкендом</h2>
+      <ul>
+        <li>Поле «персона» у вопроса</li>
+        <li>Текст персоны в запросе к модели</li>
+        <li>Сравнение списков: общих мест «k из n»</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mark">Числа в схеме — пример.</p>
+</main>
+</body>
+</html>

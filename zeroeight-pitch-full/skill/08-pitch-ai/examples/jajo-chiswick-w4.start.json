@@ -1,0 +1,45 @@
+{
+ "format": "start",
+ "slug": "jajo-chiswick-w4",
+ "name": "JAJO",
+ "word": "JAJO",
+ "for": "For Kevin at JAJO Chiswick",
+ "lede": "Your guests already love the coffee, the brunch and the garden. The first month turns what they say into what AI says.",
+ "weeks": [
+  [
+   "Week 1",
+   "Listen",
+   "I set up the guest survey: a small QR card on the table. What people love, why they came, what's missing. I read every review and sort it by theme.",
+   "Put the cards on the tables"
+  ],
+  [
+   "Week 2",
+   "Check",
+   "I ask ChatGPT, Gemini and Claude the everyday Chiswick questions, in English and in Spanish: the best coffee, brunch in a garden, gluten-free pancakes, somewhere to celebrate. Where JAJO is named, and which websites AI uses.",
+   "Nothing, I bring the results"
+  ],
+  [
+   "Week 3",
+   "Choose the focus",
+   "One short chat to pick where we start: coffee for your regulars, brunch, the garden, the gluten-free menu or events.",
+   "A little of your time"
+  ],
+  [
+   "Week 4",
+   "First fixes",
+   "Ready-to-use wording for Google and your website, and a step-by-step list. If any photos are missing, I come by with a camera.",
+   "Paste or approve"
+  ]
+ ],
+ "after": [
+  "The guest survey running, and the first answers in",
+  "A clear picture of what AI says about JAJO today",
+  "The focus we agreed, and the first fixes live",
+  "The starting numbers, to compare every month"
+ ],
+ "need": [
+  "Your yes",
+  "Who updates Google and the website: you, or someone on your team",
+  "A good day for me to bring the survey cards"
+ ]
+}

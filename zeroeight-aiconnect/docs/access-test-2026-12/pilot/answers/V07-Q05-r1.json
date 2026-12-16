@@ -1,0 +1,11 @@
+{
+ "venue": "V07",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does the Roundhouse in Camden, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:33+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I believe so, but I can't check their current accessibility information from here, so please confirm before you go.\n\nFrom what I recall, the Roundhouse offers assistive listening for Deaf and hard-of-hearing visitors, including hearing loop coverage in the Main Space and at the box office. Coverage can vary by venue area (Main Space, Studio Theatre, and so on) and by event, and some shows use portable systems instead.\n\nTo confirm:\n- **Accessibility page:** roundhouse.org.uk has an Access section with current details.\n- **Access team:** the Roundhouse box office or access team can tell you which areas and events are covered and whether you need to request a receiver or book anything in advance.\n- **Event listing:** for a specific show, check its page for access symbols, such as BSL-interpreted or captioned performances.\n\nIf you tell me which space or event you're attending, I can help you work out what to ask them.",
+ "stderr": ""
+}

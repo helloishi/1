@@ -1,0 +1,31 @@
+import { chromium } from 'playwright';
+const out = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome' });
+const errs = [];
+for (const w of [390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 1000 } });
+  p.on('pageerror', e => errs.push(w + ' ' + e.message));
+  await p.goto('http://127.0.0.1:8840/start/?view=full', { waitUntil: 'load' });
+  await p.click('[data-pilot-toggle]'); await p.waitForTimeout(600);
+  await p.click('.car__tab[data-slide="2"]'); await p.waitForTimeout(800);
+  const sl = p.locator('#slide-2'); await sl.scrollIntoViewIfNeeded();
+  await p.click('#slide-2 [data-act="start"]'); await p.waitForTimeout(400);
+  await p.click('#slide-2 [data-face="2"]'); await p.waitForTimeout(600);
+  await p.click('#slide-2 [data-pick="Waiting time"]');
+  await p.click('#slide-2 [data-sv-theme="bold"]');
+  await p.waitForTimeout(400);
+  await sl.screenshot({ path: `${out}/r18-slide-${w}.png` });
+  await p.waitForTimeout(9500);
+  console.log(w, 'still on slide 3 after 9.5s:', await p.getAttribute('.car__tab[data-slide="2"]', 'aria-selected'));
+  await p.click('#slide-2 [data-act="next"]'); await p.waitForTimeout(500);
+  await p.fill('#slide-2 [data-text]', 'Waited 20 minutes for a flat white.');
+  await p.click('#slide-2 [data-act="next"]'); await p.waitForTimeout(500);
+  await p.click('#slide-2 [data-choose="Yes, please"]'); await p.waitForTimeout(500);
+  await p.click('#slide-2 [data-choose="Google Maps"]'); await p.waitForTimeout(700);
+  await sl.screenshot({ path: `${out}/r18-slide-end-${w}.png` });
+  await p.goto('http://127.0.0.1:8840/start/surveys', { waitUntil: 'load' });
+  await p.locator('[data-svdemo]').screenshot({ path: `${out}/r18-sv0-${w}.png` });
+  await p.close();
+}
+console.log('errors', errs);
+process.exit(0);

@@ -1,0 +1,84 @@
+/* AI magnets' panel (L-2e §4.13): a native progress bar, then groups like `Where models disagree`: a column heading,
+   places as quiet disclosure rows, their landmarks as text buttons with fractions. No colour, no bars by count. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.progress {
+  inline-size: 100%;
+  block-size: 6px;
+  accent-color: var(--ink);
+}
+
+.line {
+  composes: phrase from '../../styles/type.module.css';
+}
+
+.note {
+  composes: service from '../../styles/type.module.css';
+}
+
+.button {
+  align-self: flex-start;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.groupHeading {
+  composes: columnHead from '../../styles/type.module.css';
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle {
+  composes: phrase from '../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.chevron {
+  flex: none;
+  rotate: -90deg;
+}
+
+.chevronOpen {
+  rotate: 0deg;
+}
+
+.landmarks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 0 var(--space-2) var(--space-5);
+  list-style: none;
+}
+
+.landmark {
+  text-align: start;
+}

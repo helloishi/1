@@ -1,0 +1,17 @@
+/* The Streets AI names caption (L-2e §4.9): one line at the top of the map, on the paper over the map, clear of the
+   drawer (it sits at the map's start edge). */
+
+.caption {
+  composes: service from '../styles/type.module.css';
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  max-inline-size: min(420px, calc(100% - var(--drawer-inset, 0px) - 2 * var(--space-3)));
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface-over-map);
+  color: var(--ink-2);
+  pointer-events: none;
+}

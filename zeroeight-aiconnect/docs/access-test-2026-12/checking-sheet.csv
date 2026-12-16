@@ -1,0 +1,2 @@
+row,venue_id,question_id,assistant and version,web search on?,asked_utc,repeat,answer_file,venue_page_url,venue_page_read_utc,venue_page_sha256,venue page quote (word for word or PAGE SILENT),checker_1_code,checker_1_mark (MATCH / DIFFERS / NO CLEAR / PAGE SILENT),checker_1_extra_detail_contradicts_page (yes/no + what),checker_2_code,checker_2_mark,checker_2_extra_detail_contradicts_page,agree (yes/no),third_checker_mark_if_disagree,final_mark,venue_reply (date + summary),venue_consents_to_be_named (yes/no/not asked),notes
+1,,,,,,,,,,,,,,,,,,,,,,,

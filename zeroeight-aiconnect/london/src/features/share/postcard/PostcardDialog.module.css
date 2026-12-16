@@ -1,0 +1,105 @@
+/* The postcard dialog (L-2e §4.11): the `How we count` sheet's frame, its body scrolls; the preview scales to fit. */
+
+.dialog {
+  margin: auto;
+  inline-size: min(520px, 100vw - 2 * var(--gutter));
+  max-block-size: calc(100dvh - 2 * var(--gutter));
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-max);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: rgb(26 26 26 / 0.24);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  composes: blockHeading from '../../../styles/type.module.css';
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.status {
+  composes: text from '../../../styles/type.module.css';
+  color: var(--ink-2);
+}
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.option {
+  composes: text from '../../../styles/type.module.css';
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.option input {
+  margin-block-start: 3px;
+  accent-color: var(--ink);
+}
+
+.preview {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 60dvh;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+}
+
+.alt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.altLabel {
+  composes: groupLabel from '../../../styles/type.module.css';
+}
+
+.altText {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.download {
+  composes: control from '../../../styles/type.module.css';
+  align-self: flex-start;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,0 +1,11 @@
+{
+ "venue": "V08",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does Hackney Empire in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:41+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm this from memory. Most large London theatres, including the Hackney Empire, offer some form of assistive listening, and I believe it has a hearing loop or similar system in the auditorium. But I don't know the details, such as which seating areas are covered or whether it's a loop or an infrared system, and they may have changed.\n\nTo check:\n- **Accessibility page:** The Hackney Empire website (hackneyempire.co.uk) has an access section.\n- **Box office:** They can tell you which seats have the best coverage and whether the system is working. Ask when booking, as the best loop-covered seats may be limited.\n- **Access bookings:** Many venues offer a free or discounted companion ticket and can note your needs on your booking.\n\nThey also run occasional captioned and BSL-interpreted performances, which may be useful if a loop doesn't suit you.",
+ "stderr": ""
+}

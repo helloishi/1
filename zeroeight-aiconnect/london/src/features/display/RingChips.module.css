@@ -1,0 +1,20 @@
+/* The radius chips (L-2 spec §2.8): one wrapping line under the row's explanation. The last ticked chip keeps the full
+   pressed look, with no pointer, since its click does nothing (as the model chips, ModelChips.module.css). */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.last {
+  cursor: default;
+}
+
+/* The swatch, then the radius (L-2c §4.1). */
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}

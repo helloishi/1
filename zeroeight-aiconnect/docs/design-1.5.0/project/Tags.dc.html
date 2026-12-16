@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tag filter options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#141413}a:hover{color:#4D4B46}
+</style>
+</helmet>
+<div style="width: 1440px; height: 820px; box-sizing: border-box; background: #FAF9F6; color: #141413; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden;">
+
+  <!-- ===================================================== BOARD HEAD -->
+  <div style="position: absolute; left: 60px; top: 12px; width: 680px;">
+    <h1 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 22px; line-height: 28px;">Tag filter options</h1>
+    <p style="margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #4D4B46;">Step 2, offer ‘River views’: 4 questions, tags short (2) and long (2). Tags only filter; nothing is sent.</p>
+  </div>
+  <div style="position: absolute; left: 780px; top: 14px; width: 600px; text-align: right; font-size: 12px; line-height: 16px; color: #4D4B46;">
+    <div><span style="font-weight: 600; color: #141413;">New words (need approval):</span> All · n, the counts, Showing n of m questions, not tagged “x”.</div>
+    <div style="margin-top: 2px; color: #72706B;">Kept as built: the label ‘Filter questions by tag’, 32px chips (44px on a phone), pressed = ink fill.</div>
+  </div>
+
+  <!-- ===================================================== OPTION A -->
+  <section aria-label="Option A, recommended" style="position: absolute; left: 60px; top: 60px; width: 400px; display: flex; flex-direction: column;">
+    <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em;">OPTION A — RECOMMENDED</div>
+    <h2 style="margin: 2px 0 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 17px; line-height: 22px;">Chips with All, counts and a status line</h2>
+
+    <div style="position: relative; margin-top: 8px;">
+      <div style="width: 312px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px; padding: 16px 16px 14px;">
+        <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; padding-bottom: 8px; border-bottom: 1px solid #CFCAC0;">2&nbsp;&nbsp;QUESTIONS</div>
+        <div id="tfA-label" style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #72706B;">Filter questions by tag</div>
+        <div role="group" aria-labelledby="tfA-label" style="margin-top: 6px; display: flex; gap: 8px;">
+          <button type="button" aria-pressed="false" style="height: 32px; padding: 0 10px; background: #FFFFFF; border: 1px solid #CFCAC0; border-radius: 2px; font: inherit; font-size: 13px; color: #141413; cursor: pointer;">All<span aria-hidden="true" style="color: #CFCAC0;"> · </span><span style="color: #72706B; font-variant-numeric: tabular-nums;">4</span></button>
+          <button type="button" aria-pressed="false" style="height: 32px; padding: 0 10px; background: #FFFFFF; border: 1px solid #CFCAC0; border-radius: 2px; font: inherit; font-size: 13px; color: #141413; cursor: pointer;">short<span aria-hidden="true" style="color: #CFCAC0;"> · </span><span style="color: #72706B; font-variant-numeric: tabular-nums;">2</span></button>
+          <button type="button" aria-pressed="true" style="height: 32px; padding: 0 10px; background: #141413; border: 1px solid #141413; border-radius: 2px; font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer;">long<span aria-hidden="true"> · </span><span style="font-variant-numeric: tabular-nums;">2</span></button>
+        </div>
+        <div role="status" aria-live="polite" style="margin-top: 8px; font-size: 12px; line-height: 16px; color: #4D4B46;">Showing 2 of 4 questions</div>
+        <div style="margin-top: 6px; padding: 4px 8px; border: 1px dashed #CFCAC0; border-radius: 2px; font-size: 12px; line-height: 16px; font-style: italic; color: #72706B;">[the tag's comment from the product owner]</div>
+        <ul style="list-style: none; margin: 8px 0 0; padding: 0;">
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Is there a hotel near Richmond Park with river views?</a></li>
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Where can I have afternoon tea with a view of the Thames?</a></li>
+        </ul>
+      </div>
+
+      <!-- margin notes -->
+      <div style="position: absolute; left: 322px; top: 57px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">The visible label names the group.</div>
+      <div style="position: absolute; left: 322px; top: 103px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">Press ‘long’ again, or All, to show all.</div>
+      <div style="position: absolute; left: 322px; top: 157px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">Polite live region. Comment slot stays empty until written.</div>
+      <div style="position: absolute; left: 322px; top: 240px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">The chosen question is filtered out: step 4 says so ↓</div>
+    </div>
+
+    <div style="margin-top: 8px; display: flex; gap: 12px; align-items: flex-start;">
+      <div style="width: 208px;">
+        <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; padding-bottom: 8px; border-bottom: 1px solid #CFCAC0;">4&nbsp;&nbsp;ANSWERS OVER TIME</div>
+        <div style="margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 600;">Which hotels in Richmond, London have the best reviews?<span style="font-weight: 400; color: #4D4B46;"><span aria-hidden="true"> · </span>not tagged “long”</span></div>
+        <div style="margin-top: 6px; font-size: 13px; line-height: 18px; color: #4D4B46;">ChatGPT named The Petersham Hotel in 3 of its 7 answers to this question.</div>
+      </div>
+
+      <!-- phone inset -->
+      <div style="position: relative; width: 180px; box-sizing: border-box; padding: 8px 8px 3px; background: #FAF9F6; border: 1px solid #CFCAC0; border-radius: 2px;">
+        <div style="position: absolute; left: 8px; top: -8px; padding: 0 4px; background: #FAF9F6; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.08em; color: #4D4B46;">PHONE</div>
+        <div id="tfA-phone-label" style="font-size: 13px; line-height: 18px; color: #72706B;">Filter questions by tag</div>
+        <div role="group" aria-labelledby="tfA-phone-label" style="margin-top: 6px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; gap: 8px;">
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 12px; background: #FAF9F6; border: 1px solid #CFCAC0; border-radius: 2px; font: inherit; font-size: 14px; color: #141413; white-space: nowrap;">All<span aria-hidden="true" style="color: #CFCAC0;"> · </span><span style="color: #72706B;">4</span></button>
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 12px; background: #FAF9F6; border: 1px solid #CFCAC0; border-radius: 2px; font: inherit; font-size: 14px; color: #141413; white-space: nowrap;">short<span aria-hidden="true" style="color: #CFCAC0;"> · </span><span style="color: #72706B;">2</span></button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" aria-pressed="true" style="height: 44px; padding: 0 12px; background: #141413; border: 1px solid #141413; border-radius: 2px; font: inherit; font-size: 14px; font-weight: 600; color: #FFFFFF; white-space: nowrap;">long<span aria-hidden="true"> · </span><span>2</span></button>
+          </div>
+        </div>
+        <div style="margin-top: 4px; font-size: 12px; line-height: 16px; color: #4D4B46; white-space: nowrap;">Showing 2 of 4 questions<span aria-hidden="true"> ·</span></div>
+        <a href="#" style="display: inline-flex; align-items: center; height: 44px; padding: 0 6px; margin-left: -6px; border: 1px dashed #CFCAC0; border-radius: 2px; font-size: 13px; color: #141413;">Show all</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== OPTION B -->
+  <section aria-label="Option B" style="position: absolute; left: 520px; top: 60px; width: 400px; display: flex; flex-direction: column;">
+    <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em;">OPTION B</div>
+    <h2 style="margin: 2px 0 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 17px; line-height: 22px;">Quiet text line, like the period switch</h2>
+
+    <div style="position: relative; margin-top: 8px;">
+      <div style="width: 312px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px; padding: 16px 16px 14px;">
+        <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; padding-bottom: 8px; border-bottom: 1px solid #CFCAC0;">2&nbsp;&nbsp;QUESTIONS</div>
+        <div id="tfB-label" style="margin-top: 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: #4D4B46;">TAGS</div>
+        <div role="group" aria-labelledby="tfB-label" style="margin-top: 6px; display: flex; align-items: baseline; font-size: 13px; line-height: 20px; color: #4D4B46; padding-bottom: 8px;">
+          <button type="button" aria-pressed="false" style="background: none; border: 0; padding: 0; font: inherit; color: #4D4B46; cursor: pointer;">All</button>
+          <span aria-hidden="true" style="color: #CFCAC0; padding: 0 6px;">·</span>
+          <button type="button" aria-pressed="false" style="background: none; border: 0; padding: 0; font: inherit; color: #4D4B46; cursor: pointer;">short <span style="color: #72706B;">2</span></button>
+          <span aria-hidden="true" style="color: #CFCAC0; padding: 0 6px;">·</span>
+          <button type="button" aria-pressed="true" style="background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #141413; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;">long <span style="color: #72706B; font-weight: 400;">2</span></button>
+        </div>
+        <div role="status" aria-live="polite" style="margin-top: 4px; font-size: 12px; line-height: 16px; color: #4D4B46;">Showing 2 of 4 questions</div>
+        <ul style="list-style: none; margin: 8px 0 0; padding: 0;">
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Is there a hotel near Richmond Park with river views?</a></li>
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Where can I have afternoon tea with a view of the Thames?</a></li>
+        </ul>
+      </div>
+      <div style="position: absolute; left: 322px; top: 59px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">Text targets are about 20px tall.</div>
+    </div>
+
+    <p style="margin: 12px 0 0; font-size: 14px; line-height: 20px;">Looks like the period switch, which changes data; harder to tap.</p>
+    <div style="margin-top: 12px; width: 312px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #E6E3DC; border-radius: 2px;">
+      <div style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; color: #72706B;">STEP 4'S PERIOD SWITCH (BUILT), FOR COMPARISON</div>
+      <div aria-hidden="true" style="margin-top: 6px; display: flex; align-items: baseline; font-size: 13px; line-height: 20px; color: #4D4B46; padding-bottom: 6px;">
+        <span>7 days</span><span style="color: #CFCAC0; padding: 0 6px;">·</span><span>30 days</span><span style="color: #CFCAC0; padding: 0 6px;">·</span><span style="font-weight: 600; color: #141413; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;">All</span>
+      </div>
+    </div>
+    <ul style="margin: 12px 0 0; padding: 0 0 0 16px; font-size: 12px; line-height: 17px; color: #4D4B46;">
+      <li>Lighter: no boxes over the list.</li>
+      <li>Two lines that look alike: one changes the data, this one only filters.</li>
+      <li>Changes approved work (the built chips).</li>
+      <li>No count for All, so the size of the whole list is hidden.</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================== OPTION C -->
+  <section aria-label="Option C, not recommended" style="position: absolute; left: 980px; top: 60px; width: 400px; display: flex; flex-direction: column;">
+    <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: #72706B;">OPTION C — NOT RECOMMENDED</div>
+    <h2 style="margin: 2px 0 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 17px; line-height: 22px; color: #72706B;">Tag cloud</h2>
+
+    <div style="position: relative; margin-top: 8px;">
+      <div style="width: 312px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px; padding: 16px 16px 14px;">
+        <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; padding-bottom: 8px; border-bottom: 1px solid #CFCAC0;">2&nbsp;&nbsp;QUESTIONS</div>
+        <div role="group" aria-label="Tags" style="position: relative; margin-top: 10px; width: 280px; height: 72px;">
+          <button type="button" style="position: absolute; left: 26px; top: 22px; background: none; border: 0; padding: 0; font: inherit; font-size: 22px; line-height: 28px; color: #141413;">short</button>
+          <button type="button" style="position: absolute; left: 138px; top: 38px; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; line-height: 18px; color: #4D4B46;">long</button>
+          <button type="button" style="position: absolute; left: 214px; top: 12px; background: none; border: 0; padding: 0; font: inherit; font-size: 11px; line-height: 14px; color: #72706B;">Ru</button>
+          <svg aria-hidden="true" width="280" height="72" viewBox="0 0 280 72" style="position: absolute; left: 0; top: 0;"><line x1="6" y1="68" x2="274" y2="4" stroke="#A3161A" stroke-width="1"></line></svg>
+        </div>
+        <ul style="list-style: none; margin: 8px 0 0; padding: 0;">
+          <li><a href="#" aria-current="true" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141413; text-decoration: none; background: #F1EFE9; box-shadow: inset 3px 0 0 #141413;">Which hotels in Richmond, London have the best reviews?</a></li>
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">best historic hotels to stay in richmond london</a></li>
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Is there a hotel near Richmond Park with river views?</a></li>
+          <li><a href="#" style="display: block; padding: 10px 18px; font-size: 15px; line-height: 22px; color: #141413; text-decoration: none; border-bottom: 1px solid #E6E3DC;">Where can I have afternoon tea with a view of the Thames?</a></li>
+        </ul>
+      </div>
+      <div style="position: absolute; left: 322px; top: 57px; width: 88px; padding-left: 7px; border-left: 1px solid #CFCAC0; font-size: 11px; line-height: 15px; color: #72706B;">No All, no counts, no pressed state.</div>
+    </div>
+
+    <p style="margin: 12px 0 0; font-size: 14px; line-height: 20px;">Sizes suggest an importance nobody has defined.</p>
+    <p style="margin: 6px 0 0; width: 380px; font-size: 12px; line-height: 17px; color: #4D4B46;">A cloud is usually built from every tag, so it shows ‘Ru’, which none of these questions carry. Small tags are hard to read and to tap.</p>
+  </section>
+
+  <!-- ===================================================== BOTTOM BAND: LATER -->
+  <section aria-label="Later, if tags become customer intents" style="position: absolute; left: 60px; top: 640px; width: 1320px; height: 160px; box-sizing: border-box; border: 1px dashed #CFCAC0; border-radius: 2px;">
+    <div style="position: absolute; left: 16px; top: 13px; width: 420px;">
+      <div style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em;">LATER, IF TAGS BECOME CUSTOMER INTENTS</div>
+      <div id="tfL-label" style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #4D4B46;">Topics</div>
+      <div role="group" aria-labelledby="tfL-label" style="margin-top: 6px; display: flex; gap: 8px;">
+        <button type="button" aria-pressed="true" disabled style="height: 32px; padding: 0 10px; background: #4D4B46; border: 1px solid #4D4B46; border-radius: 2px; font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF;">All<span aria-hidden="true"> · </span>9</button>
+        <button type="button" aria-pressed="false" disabled style="height: 32px; padding: 0 10px; background: transparent; border: 1px dashed #CFCAC0; border-radius: 2px; font: inherit; font-size: 13px; color: #4D4B46;">Price<span aria-hidden="true"> · </span>3</button>
+        <button type="button" aria-pressed="false" disabled style="height: 32px; padding: 0 10px; background: transparent; border: 1px dashed #CFCAC0; border-radius: 2px; font: inherit; font-size: 13px; color: #4D4B46;">Location<span aria-hidden="true"> · </span>4</button>
+        <button type="button" aria-pressed="false" disabled style="height: 32px; padding: 0 10px; background: transparent; border: 1px dashed #CFCAC0; border-radius: 2px; font: inherit; font-size: 13px; color: #4D4B46;">Occasion<span aria-hidden="true"> · </span>2</button>
+      </div>
+      <div style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #4D4B46;">Internal tags (Ru, short, long) hidden from owners.</div>
+      <div style="margin-top: 2px; font-size: 12px; line-height: 16px; color: #72706B;">Needs the product owner: tag meanings, a way to hide internal ones.</div>
+    </div>
+
+    <!-- matrix fragment -->
+    <div style="position: absolute; left: 459px; top: 13px; width: 845px;">
+      <div style="display: grid; grid-template-columns: 385px 230px 230px; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 2px;">
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4D4B46; border-bottom: 1px solid #CFCAC0;">COMPARE ALL QUESTIONS · QUESTION</div>
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4D4B46; border-bottom: 1px solid #CFCAC0;">CHATGPT</div>
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #4D4B46; border-bottom: 1px solid #CFCAC0;">CLAUDE</div>
+
+        <div style="height: 26px; display: flex; align-items: center; padding: 0 12px; background: #F1EFE9; font-size: 13px; font-weight: 600;">Location<span style="font-weight: 400; color: #4D4B46;">&nbsp;·&nbsp;named in 5 of 8 pairs</span></div>
+        <div style="height: 26px; display: flex; align-items: center; padding: 0 12px; background: #F1EFE9; font-size: 12px; font-weight: 600; color: #4D4B46;">Named in 2 of 4 questions</div>
+        <div style="height: 26px; display: flex; align-items: center; padding: 0 12px; background: #F1EFE9; font-size: 12px; font-weight: 600; color: #4D4B46;">Named in 3 of 4 questions</div>
+
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; border-bottom: 1px solid #E6E3DC; white-space: nowrap;">“Is there a hotel near Richmond Park with river views?”</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3.5" fill="#5188CD"></circle></svg>Named in 4 of 6</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><rect x="0.5" y="0.5" width="7" height="7" fill="#D26E00"></rect></svg>Named in 3 of 5</div>
+
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; border-bottom: 1px solid #E6E3DC; white-space: nowrap;">“hotels near kew gardens with parking”</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3.5" fill="#5188CD"></circle></svg>Named in 2 of 6</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; color: #4D4B46; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#D26E00" stroke-width="1.2"></rect></svg>Named in 0 of 5</div>
+
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; border-bottom: 1px solid #E6E3DC; white-space: nowrap;">“where to stay near richmond station”</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; color: #4D4B46; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="none" stroke="#5188CD" stroke-width="1.2"></circle></svg>Named in 0 of 6</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; border-bottom: 1px solid #E6E3DC;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><rect x="0.5" y="0.5" width="7" height="7" fill="#D26E00"></rect></svg>Named in 2 of 5</div>
+
+        <div style="height: 22px; display: flex; align-items: center; padding: 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; white-space: nowrap;">“boutique hotel within walking distance of richmond hill”</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; color: #4D4B46;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="none" stroke="#5188CD" stroke-width="1.2"></circle></svg>Named in 0 of 6</div>
+        <div style="height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px;"><svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><rect x="0.5" y="0.5" width="7" height="7" fill="#D26E00"></rect></svg>Named in 1 of 5</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

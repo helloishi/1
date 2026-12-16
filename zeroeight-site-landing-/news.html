@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — Zero Eight</title>
+  <meta name="description" content="Product updates, case studies and guides on guest feedback for independent venues — from Zero Eight.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #F2EFE9;
+      --ink:       #0F0E0C;
+      --ink-mid:   rgba(15,14,12,.5);
+      --ink-faint: rgba(15,14,12,.28);
+      --border:    rgba(15,14,12,.12);
+      --serif:     'Domine', Georgia, serif;
+      --sans:      'Inter', system-ui, sans-serif;
+      --mono:      'Courier New', 'Courier', monospace;
+      --green:     #22c55e;
+    }
+    html { font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ── */
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 40px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: var(--bg); z-index: 100;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+    .nav__back { font-size: 13px; color: var(--ink-mid); transition: color .18s; }
+    .nav__back:hover { color: var(--ink); }
+
+    /* ── Header ── */
+    .page-head {
+      max-width: 1160px; margin: 0 auto;
+      padding: 64px 40px 48px;
+    }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.4px;
+      color: var(--ink-mid);
+      border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .ai-badge__dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34,197,94,.4);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(34,197,94,.4); }
+      60%  { box-shadow: 0 0 0 5px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+    .head-row {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    }
+    .head-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -1px;
+    }
+    .head-sub {
+      font-size: 15px; color: var(--ink-mid); line-height: 1.65;
+      max-width: 320px; flex-shrink: 0;
+    }
+
+    /* ── Main wrap ── */
+    .main {
+      max-width: 1160px; margin: 0 auto;
+      padding: 0 40px 100px;
+    }
+
+    /* ── Hero (dark) ── */
+    .hero {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 16px;
+      padding: 48px 52px;
+      cursor: pointer;
+      transition: opacity .18s;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero:hover { opacity: .92; }
+    .hero__left { display: flex; flex-direction: column; gap: 0; }
+    .hero__meta {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.4px;
+      color: rgba(242,239,233,.4);
+      margin-bottom: 20px;
+    }
+    .hero__title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.6px;
+      color: var(--bg);
+      margin-bottom: 18px;
+    }
+    .hero__excerpt {
+      font-size: 15px; line-height: 1.65;
+      color: rgba(242,239,233,.6);
+      margin-bottom: 36px;
+    }
+    .hero__cta {
+      font-size: 13px; font-weight: 600;
+      color: var(--bg);
+      display: inline-flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid rgba(242,239,233,.25);
+      padding-bottom: 2px;
+      width: fit-content;
+    }
+    .hero__right {}
+    .hero__stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    }
+    .hero__stat {
+      background: rgba(242,239,233,.06);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .hero__stat:first-child {
+      grid-column: 1 / -1;
+      background: rgba(242,239,233,.09);
+    }
+    .hero__stat-n {
+      font-family: var(--serif);
+      font-size: 34px; font-weight: 700; letter-spacing: -1px; line-height: 1;
+      color: var(--bg);
+    }
+    .hero__stat-l {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px;
+      color: rgba(242,239,233,.4);
+      margin-top: 6px;
+    }
+
+    /* ── Grid ── */
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    /* Card */
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer;
+      transition: background .18s, border-color .2s;
+      background: transparent;
+    }
+    .card:hover { background: rgba(15,14,12,.03); border-color: rgba(15,14,12,.22); }
+
+    .card__top {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .card__tag {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--ink-mid);
+    }
+    .card__date {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.3px;
+      color: var(--ink-faint);
+    }
+    .card__title {
+      font-family: var(--serif);
+      font-size: 17px; font-weight: 700;
+      line-height: 1.3; letter-spacing: -0.2px;
+    }
+    .grid-2 .card__title { font-size: 19px; }
+
+    .card__excerpt {
+      font-size: 13.5px; color: var(--ink-mid); line-height: 1.6;
+      flex: 1;
+    }
+    .card__footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 6px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .card__read {
+      font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .card__time {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px;
+      color: var(--ink-faint);
+    }
+
+    /* ── Tabs (News / Updates) ── */
+    .tabs {
+      display: inline-flex; gap: 4px; padding: 4px;
+      border: 1px solid var(--border); border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      padding: 8px 20px; border-radius: 100px; cursor: pointer;
+      color: var(--ink-mid); background: transparent; border: none;
+      transition: color .18s, background .18s;
+    }
+    .tab.is-active { background: var(--ink); color: var(--bg); }
+    .tab:not(.is-active):hover { color: var(--ink); }
+    .tab-panel[hidden] { display: none; }
+    .updates-empty {
+      border: 1px dashed var(--border); border-radius: 14px;
+      padding: 44px 28px; text-align: center;
+      color: var(--ink-mid); font-size: 14px; line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 40px;
+      max-width: 1160px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 24px;
+    }
+    .footer__logo { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+    .footer__tagline {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.3px;
+      color: var(--ink-faint); margin-top: 5px;
+    }
+    .footer__cols { display: flex; gap: 48px; flex-wrap: wrap; }
+    .footer__col-label {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: 8px; }
+    .footer__links a {
+      font-size: 13px; color: var(--ink-mid); transition: color .18s;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .footer__links a:hover { color: var(--ink); }
+    .footer__links svg { flex-shrink: 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero__right { display: none; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .page-head { padding: 40px 20px 32px; }
+      .main { padding: 0 20px 72px; }
+      .hero { padding: 32px 28px; }
+      .head-row { flex-direction: column; align-items: flex-start; }
+      .head-sub { max-width: 100%; }
+    }
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav__logo" href="/start/index.html">zero eight</a>
+    <a class="nav__back" href="/start/index.html">← Home</a>
+  </nav>
+
+  <header class="page-head">
+    <div class="ai-badge">
+      <span class="ai-badge__dot"></span>
+      AI-powered guest intelligence
+    </div>
+    <div class="head-row">
+      <h1 class="head-title">News &<br>updates.</h1>
+      <p class="head-sub">Product updates, case studies and things worth knowing about guest feedback for independent venues.</p>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <div class="tabs" role="tablist">
+      <button class="tab is-active" data-target="news" role="tab">News</button>
+      <button class="tab" data-target="updates" role="tab">Updates</button>
+    </div>
+
+    <!-- ═══ NEWS panel ═══ -->
+    <div class="tab-panel" data-panel="news">
+
+    <!-- Hero -->
+    <div class="hero" onclick="location.href='/start/news-how-it-works.html'">
+      <div class="hero__left">
+        <p class="hero__meta">HOW IT WORKS · PART 1 · APRIL 2026 · 3 MIN READ</p>
+        <h2 class="hero__title">From scattered feedback to a clear pattern</h2>
+        <p class="hero__excerpt">Every night, our AI reads what your guests already say — across reviews, surveys and mentions — and turns the noise into one pattern worth acting on. Here's exactly how.</p>
+        <span class="hero__cta">Read Part 1 →</span>
+      </div>
+      <div class="hero__right">
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <p class="hero__stat-n">200+</p>
+            <p class="hero__stat-l">SIGNALS READ / WEEK</p>
+          </div>
+          <div class="hero__stat">
+            <p class="hero__stat-n">5</p>
+            <p class="hero__stat-l">PLATFORMS, ONE VIEW</p>
+          </div>
+          <div class="hero__stat">
+            <p class="hero__stat-n">1</p>
+            <p class="hero__stat-l">PATTERN THAT MATTERS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row of 2 -->
+    <div class="grid-2">
+
+      <div class="card" onclick="location.href='/start/news-why-surveys.html'">
+        <div class="card__top">
+          <span class="card__tag">Insight</span>
+          <span class="card__date">Apr 2026</span>
+        </div>
+        <p class="card__title">Why surveys matter — even when you already have reviews</p>
+        <p class="card__excerpt">Reviews come from the two loud ends. A survey lets you ask what you actually want to know — and hear the quiet middle who'd never post in public.</p>
+        <div class="card__footer">
+          <span class="card__read">Read →</span>
+          <span class="card__time">4 min</span>
+        </div>
+      </div>
+
+      <div class="card" onclick="location.href='/start/news-qr-placement.html'">
+        <div class="card__top">
+          <span class="card__tag">Guide</span>
+          <span class="card__date">May 2026</span>
+        </div>
+        <p class="card__title">A QR code is only as good as the moment you show it</p>
+        <p class="card__excerpt">It's less about the most visible spot and more about the right moment. Eight places worth testing, grouped by when your guest is ready to scan.</p>
+        <div class="card__footer">
+          <span class="card__read">Read →</span>
+          <span class="card__time">4 min</span>
+        </div>
+      </div>
+
+    </div>
+    </div><!-- /news panel -->
+
+    <!-- ═══ UPDATES panel ═══ -->
+    <div class="tab-panel" data-panel="updates" hidden>
+      <div class="grid-2">
+        <div class="card" onclick="location.href='/start/news-post-survey-actions.html'">
+          <div class="card__top">
+            <span class="card__tag">Update</span>
+            <span class="card__date">May 2026</span>
+          </div>
+          <p class="card__title">After the survey: invite a follow, or say thanks with a discount</p>
+          <p class="card__excerpt">The final screen now does more than say thank you. Whether the visit went well or not, you can invite the guest to follow you on social — or offer a small discount or bonus as a thank-you for their time. Set it per venue, per scenario.</p>
+          <div class="card__footer">
+            <span class="card__read">Read →</span>
+            <span class="card__time">5 min</span>
+          </div>
+        </div>
+      </div>
+    </div><!-- /updates panel -->
+
+  </div>
+
+  <footer>
+    <div class="site-footer">
+      <div>
+        <p class="footer__logo">zero eight</p>
+        <p class="footer__tagline">AI-powered guest intelligence · hello@zeroeight.app</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <p class="footer__col-label">Pages</p>
+          <div class="footer__links">
+            <a href="/start/index.html">Home</a>
+            <a href="/welcome">Survey demo</a>
+            <a href="/start/news.html">News</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-label">Get in touch</p>
+          <div class="footer__links">
+            <a href="mailto:hello@zeroeight.app">
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 4l6 4 6-4" stroke="currentColor" stroke-width="1.2"/></svg>
+              hello@zeroeight.app
+            </a>
+            <a href="https://instagram.com/zeroeight" target="_blank">
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="3" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="7" r="2.5" stroke="currentColor" stroke-width="1.2"/><circle cx="10.2" cy="3.8" r="0.7" fill="currentColor"/></svg>
+              Instagram
+            </a>
+            <a href="https://threads.net/@zeroeight" target="_blank">
+              <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M9.5 5.5C9 4.5 8 4 7 4c-2 0-3.5 1.3-3.5 3s1.5 3 3.5 3c1.5 0 2.8-.8 3.2-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9.5 5.5C9.8 6 10 6.5 10 7c0 2-1.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="9.5" cy="5.5" r="0.7" fill="currentColor"/></svg>
+              Threads
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('is-active', x === t); });
+        var target = t.getAttribute('data-target');
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== target;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

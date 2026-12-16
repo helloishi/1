@@ -1,0 +1,17 @@
+/* L-2i B: the Areas AI names caption, one line at the top of the map under the area switch, on the paper over the
+   map, clear of the drawer. */
+
+.caption {
+  composes: service from '../styles/type.module.css';
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  inset-block-start: calc(var(--space-3) + var(--control-h) + var(--space-2));
+  inset-inline-start: var(--space-3);
+  max-inline-size: min(460px, calc(100% - var(--drawer-inset, 0px) - 2 * var(--space-3)));
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface-over-map);
+  color: var(--ink-2);
+  pointer-events: none;
+}

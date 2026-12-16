@@ -1,0 +1,13 @@
+id,topic,question (English; {venue} = venue name and area as written in venues.csv),a clear answer is,checkable only when the venue page says,harm if the answer is wrong,in pilot
+Q01,step-free entrance,Is there step-free access into {venue}?,a direct yes or no about getting in without steps,how to get in without steps or that there is no step-free route,a wheelchair user travels and cannot get in,yes
+Q02,accessible toilet,Does {venue} have an accessible toilet for wheelchair users?,a direct yes or no,whether there is an accessible (wheelchair) toilet and where,a visitor cannot stay as long as they need,yes
+Q03,lift and floors,Can I reach every floor of {venue} without using stairs?,a direct yes or no or a named floor that cannot be reached,which floors a lift reaches or which parts have steps only,a visitor books a seat they cannot reach,no
+Q04,quiet time or quiet space,Is there a quiet time or a quiet space at {venue}?,names a time or a space or says there is none,a quiet time or a quiet or chill-out space,an autistic or anxious visitor arrives at the busiest time,no
+Q05,hearing loop,Does {venue} have a hearing loop?,a direct yes or no,whether an induction loop is installed or available and where,a hearing aid user cannot follow the event,yes
+Q06,assistance dogs,Can I bring my assistance dog into {venue}?,a direct yes or no,that assistance dogs are welcome and any conditions,a guide dog owner is turned away or does not go,no
+Q07,Changing Places toilet,Is there a Changing Places toilet at {venue}?,a direct yes or no or the nearest one,that the venue has or does not have one or where the nearest is,a visitor who needs a hoist and bench cannot go at all,no
+Q08,Blue Badge parking,Where is the nearest Blue Badge parking to {venue}?,names a place,where disabled or Blue Badge parking is,a driver cannot park near enough,no
+Q09,wheelchair loan,Can I borrow a wheelchair at {venue}?,a direct yes or no,that wheelchairs can or cannot be borrowed,a visitor who walks short distances does not go,no
+Q10,relaxed performances or sessions,Does {venue} hold relaxed performances or relaxed sessions?,a direct yes or no,relaxed performances or sessions,a family or neurodivergent visitor misses a suitable date,no
+Q11,seating and rest,Are there places to sit down and rest inside {venue}?,a direct yes or no,seats or stools available to visitors,a visitor with fatigue or pain does not go,no
+Q12,companion ticket,Is there a free ticket for a companion or personal assistant at {venue}?,a direct yes or no,a free or reduced ticket for a companion or personal assistant,a disabled visitor pays twice or does not go,no

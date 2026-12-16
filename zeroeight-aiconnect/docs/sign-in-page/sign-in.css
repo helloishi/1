@@ -1,0 +1,78 @@
+/* AI check — sign-in page in the AI check design (55-70). For the backend's Devise page /users/sign_in.
+   Same look as the "You are not signed in" card in /admin/: soft page, one white card, serif headline, pill button.
+   Fonts come from the AI check folder on the same server (/admin/fonts/), so no CDN. */
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/admin/fonts/instrumentsans-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/admin/fonts/sourceserif4-normal-latin.woff2') format('woff2'); }
+
+.ac-signin, .ac-signin * , .ac-signin *::before, .ac-signin *::after { box-sizing: border-box; }
+html:has(.ac-signin), body:has(.ac-signin) { margin: 0; background: #F3F3F1; }
+.ac-signin {
+  --ink: #2B2B2B; --ink-2: #5C5C5C; --ink-3: #6B6B6B; --hairline: #E3E3E3; --field-border: #8A8A8A;
+  --tint: #F6F6F6; --error: #A3161A; --accent: #0E6B66;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 16px 24px;
+  color: var(--ink);
+  font: 15px/22px var(--sans);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(700px 420px at 50% 112%, rgba(43, 43, 43, .045), rgba(43, 43, 43, 0) 70%),
+    #F3F3F1;
+}
+.ac-card {
+  width: 100%; max-width: 420px;
+  padding: 36px 40px 32px;
+  border: 1px solid var(--hairline); border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(13, 13, 13, .04), 0 18px 48px rgba(13, 13, 13, .08);
+}
+.ac-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 28px; color: var(--ink-2); font: 600 13px/16px var(--sans); letter-spacing: .02em; }
+.ac-brand::before { content: ''; width: 10px; height: 10px; border-radius: 999px; background: var(--ink); }
+.ac-card h1 { margin: 0 0 8px; font: 400 32px/38px var(--serif); letter-spacing: -.015em; }
+.ac-lead { margin: 0 0 24px; color: var(--ink-2); font: 400 16px/24px var(--sans); }
+
+.ac-flash { margin: 0 0 20px; padding: 12px 14px; border-radius: 12px; font: 400 14px/20px var(--sans); }
+.ac-flash-alert { background: #FBECEC; color: var(--error); }
+.ac-flash-notice { background: var(--tint); color: var(--ink); }
+
+.ac-field { margin: 0 0 16px; }
+.ac-field label { display: block; margin: 0 0 6px; font: 600 13px/18px var(--sans); }
+.ac-field input {
+  display: block; width: 100%; min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-border); border-radius: 12px;
+  background: #fff; color: var(--ink);
+  font: 400 16px/22px var(--sans); /* 16px: no zoom on iPhone */
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ac-field input:hover { border-color: var(--ink); }
+.ac-field input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(43, 43, 43, .12); }
+.ac-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 24px; }
+.ac-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink-2); font: 400 14px/20px var(--sans); cursor: pointer; }
+.ac-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.ac-link { color: var(--ink); font: 400 14px/20px var(--sans); text-decoration: underline; text-decoration-color: var(--field-border); text-underline-offset: 3px; }
+.ac-link:hover { text-decoration-color: var(--ink); }
+.ac-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px; padding: 12px 20px;
+  border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: #fff;
+  font: 600 16px/20px var(--sans); letter-spacing: .01em;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.ac-button:hover { background: #2E2D2A; }
+.ac-button:active { transform: scale(.99); }
+.ac-button:focus-visible, .ac-link:focus-visible, .ac-check input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ac-alt { margin: 20px 0 0; color: var(--ink-2); font: 400 14px/20px var(--sans); text-align: center; }
+.ac-foot { margin: 28px 0 0; color: var(--ink-3); font: 400 12px/16px var(--sans); letter-spacing: .02em; }
+
+@media (max-width: 479px) {
+  .ac-signin { justify-content: flex-start; padding-top: 10vh; }
+  .ac-card { padding: 28px 24px 24px; border-radius: 16px; }
+  .ac-card h1 { font-size: 28px; line-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .ac-button, .ac-field input { transition: none; } .ac-button:active { transform: none; } }

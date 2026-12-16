@@ -1,0 +1,145 @@
+<title>zeroeight One Location Offer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one A4 offer sheet. Price first, then what's included, where the money goes, who we work with, the first month and the terms. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #CFCFCF;
+  --fill: #E6E6E6;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 860px; margin-inline: auto; padding: 40px 44px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 22px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: end; }
+h1 { font-size: 36px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.price { border: 2px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.price.alt { border-style: dashed; }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sub { font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+.price .from { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+.price .amt { font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.price .per { font-size: 14px; color: var(--ink-2); }
+h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; }
+p { margin: 0; }
+.grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.grid5 > div { padding: 12px 12px 12px 0; min-width: 0; }
+.grid5 > div + div { padding-left: 12px; border-left: 1px solid var(--rule); }
+.grid5 b { display: block; font-size: 15px; margin-bottom: 4px; }
+.grid5 p { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.split { display: flex; height: 34px; border: 1.5px solid var(--ink); }
+.split .a { flex: 55; background: var(--ink); color: var(--paper); display: flex; align-items: center; padding-left: 10px; font-size: 13px; font-weight: 700; }
+.split .b { flex: 45; display: flex; align-items: center; padding-left: 10px; font-size: 13px; font-weight: 700; }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cols > div { min-width: 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.weeks { display: grid; grid-template-columns: 5.5em 1fr; gap: 5px 10px; font-size: 14px; }
+.weeks b { font-variant-numeric: tabular-nums; }
+.box { border: 1.5px dashed var(--ink); padding: 14px 16px; }
+.foot { padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  .hero, .cols, .legend, .tiers { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+  .grid5 { grid-template-columns: 1fr; }
+  .grid5 > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+  .split .a, .split .b { font-size: 11.5px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; font-size: 10pt; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 15px; }
+  h1 { font-size: 24pt; } .price .amt { font-size: 30pt; }
+  .grid5 p { font-size: 8.5pt; } .grid5 b { font-size: 10pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Offer</span><span>Per location · November 2026</span></div>
+
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1>AI visibility and guest feedback for your locations</h1>
+    <p class="sub">Monthly, per location, plus VAT. Or tell us your budget and we’ll shape the work around it.</p>
+  </div>
+
+  <div class="tiers">
+    <div class="price">
+      <span class="from">One location, from</span>
+      <span class="amt">£250</span>
+      <span class="per">Visibility, guest and team surveys, reviews and data.</span>
+    </div>
+    <div class="price">
+      <span class="from">Central London or Twickenham, from</span>
+      <span class="amt">£350</span>
+      <span class="per">More neighbours, more tourist questions and more languages to check every month.</span>
+    </div>
+    <div class="price alt">
+      <span class="from">Central London with ads</span>
+      <span class="amt">£500</span>
+      <span class="per">The same work, plus part of the budget for paid ads: Google, Instagram and AI ad placements where available. Ad spend is shown separately in your report.</span>
+    </div>
+  </div>
+
+  <div>
+    <h3>What’s included</h3>
+    <div class="grid5">
+      <div><b>AI visibility</b><p>12 real questions asked in ChatGPT and Claude every month. What they say about you, who they name instead, what to fix.</p></div>
+      <div><b>Guest surveys</b><p>A short QR survey that adapts to each guest, in their language. Problems reach you while the guest is still there.</p></div>
+      <div><b>Team surveys</b><p>Quick, anonymous check-ins with your staff: what guests ask, what slows service, what to improve.</p></div>
+      <div><b>Reviews</b><p>Google and Tripadvisor reviews sorted by theme, reply drafts for you to approve, the same invitation for every guest.</p></div>
+      <div><b>Data</b><p>A page of confirmed facts about you, and a one-page monthly report: what changed and the next three tasks.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h3>Where your money goes</h3>
+    <div class="split" role="img" aria-label="About half or more goes to AI checks and analysis, the rest to our work">
+      <div class="a">AI checks and analysis: half or more</div>
+      <div class="b">Our work</div>
+    </div>
+    <div class="legend">
+      <p>Half of the work budget, often more, pays for AI usage, data and analysis tools. Each answer we collect has a real cost. In the £500 plan, the ad budget is part of the price and reported separately.</p>
+      <p>The rest pays for our time: writing texts and replies, checking facts and meeting you.</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h3>We work closely with your team</h3>
+      <ul>
+        <li><b>Whoever makes your content</b> (social media, photos, menu): we give them confirmed facts and ready text.</li>
+        <li><b>Whoever runs your website and bookings</b>: we give them the exact changes and check they worked.</li>
+        <li>Please name one contact for each. Nothing goes live without your OK.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Your first month</h3>
+      <div class="weeks">
+        <b>Week 1</b><span>First AI check and your page of facts</span>
+        <b>Week 2</b><span>Guest and team surveys go live</span>
+        <b>Weeks 3–4</b><span>The first fixes, with your content and website people</span>
+        <b>Month end</b><span>One-page report: what changed, what’s next</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3>Terms</h3>
+    <ul>
+      <li>Monthly. No minimum term. Stop anytime.</li>
+      <li>We don’t promise rankings or bookings. We report what we measure, and a change smaller than 8 in 48 answers is noise.</li>
+      <li>We never buy, filter or reward reviews. Every guest is invited the same way.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>zeroeight · zeroeight.app · Instagram @zeroeight.app</span><span>Prices exclude VAT</span></div>
+</section>

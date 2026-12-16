@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero Eight — AI business partner for independent venues</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+
+    /* ═══════════════════════════════════════════
+       VARIABLES
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg:           #F7F4EF;
+      --ink:          #0F0E0C;
+      --ink-mid:      rgba(15,14,12,.52);
+      --ink-faint:    rgba(15,14,12,.16);
+      --border:       1px solid #0F0E0C;
+      --border-faint: 1px solid rgba(15,14,12,.16);
+      --accent:       #E85440;
+      --serif:        'Domine', Georgia, serif;
+      --sans:         'Inter', -apple-system, sans-serif;
+      --r:            16px;
+      --r-sm:         10px;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+    img  { display: block; max-width: 100%; }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════ */
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ═══════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════ */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg);
+      border-bottom: var(--border-faint);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: var(--serif);
+      font-size: 17px; font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+    .btn-pill {
+      display: inline-block;
+      background: var(--ink); color: var(--bg);
+      border: none; cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 13px; font-weight: 600;
+      letter-spacing: -0.2px;
+      transition: opacity .15s;
+    }
+    .btn-pill:hover { opacity: .75; }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      padding: 72px 24px 64px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero__label {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 20px;
+    }
+    .hero__title {
+      font-family: var(--serif);
+      font-size: clamp(38px, 9vw, 60px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero__sub {
+      font-size: 18px; line-height: 1.6;
+      color: var(--ink-mid);
+      letter-spacing: -0.3px;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+    .hero__actions {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .btn-cta {
+      background: var(--ink); color: var(--bg);
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-size: 16px; font-weight: 600;
+      letter-spacing: -0.3px;
+      transition: opacity .15s;
+      display: inline-block;
+    }
+    .btn-cta:hover { opacity: .75; }
+    .hero__link {
+      font-size: 15px; color: var(--ink-mid);
+      letter-spacing: -0.2px;
+    }
+    .hero__link:hover { color: var(--ink); }
+
+    /* ═══════════════════════════════════════════
+       SECTION COMMON
+    ═══════════════════════════════════════════ */
+    .sec {
+      padding: 80px 0;
+      border-top: var(--border-faint);
+    }
+    .sec__eyebrow {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 12px;
+    }
+    .sec__title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -1px; line-height: 1.08;
+      margin-bottom: 40px;
+    }
+
+    /* ═══════════════════════════════════════════
+       DEMO SECTION
+    ═══════════════════════════════════════════ */
+    .demo {
+      padding: 0 0 96px;
+      border-top: var(--border-faint);
+    }
+    .demo__header {
+      text-align: center;
+      padding: 72px 24px 40px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .demo__title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -1px; line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .demo__sub {
+      font-size: 16px;
+      color: var(--ink-mid);
+      letter-spacing: -0.2px;
+    }
+
+    .demo__customise {
+      text-align: center;
+      font-size: 12px; color: var(--ink-faint);
+      letter-spacing: -0.1px;
+      padding: 0 24px 28px;
+      max-width: 540px; margin: -16px auto 0;
+    }
+    .demo__customise em {
+      font-style: normal;
+      border-bottom: 1px solid var(--ink-faint);
+    }
+
+    /* Venue pills */
+    .venue-row {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+      padding: 0 24px 32px;
+      max-width: 680px; margin: 0 auto;
+    }
+    .venue-pill {
+      padding: 9px 20px;
+      border-radius: 100px;
+      border: var(--border-faint);
+      font-size: 14px; font-weight: 500;
+      letter-spacing: -0.2px;
+      transition: all .15s;
+    }
+    .venue-pill:hover { border-color: var(--ink); }
+    .venue-pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* Stage bar */
+    .stage-bar {
+      display: flex; align-items: center; gap: 0;
+      padding: 0 24px 24px;
+      max-width: 480px; margin: 0 auto;
+    }
+    .stage-lbl {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .5px; text-transform: uppercase;
+      color: var(--ink-faint);
+      transition: color .3s; white-space: nowrap;
+    }
+    .stage-lbl.on { color: var(--ink); }
+    .stage-track {
+      flex: 1; height: 1px;
+      background: var(--ink-faint);
+      margin: 0 12px; position: relative;
+    }
+    .stage-fill {
+      position: absolute; top: 0; left: 0;
+      height: 100%; background: var(--ink);
+      width: 0; transition: width .6s ease;
+    }
+
+    /* Phone + side panels grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 880px) {
+      .demo-grid {
+        grid-template-columns: 200px 360px 200px;
+        max-width: 800px;
+        gap: 0;
+        align-items: start;
+        padding: 0 24px;
+      }
+    }
+
+    /* Side panels — hidden on mobile */
+    .side {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 32px;
+    }
+    @media (min-width: 880px) { .side { display: flex; } }
+    .side--right { padding-left: 24px; }
+    .side--left  { padding-right: 24px; }
+    .side__lbl {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+    .side__card {
+      border: var(--border-faint); border-radius: var(--r-sm);
+      padding: 14px;
+      opacity: 0; transform: translateX(-10px);
+      transition: all .4s ease;
+    }
+    .side--right .side__card { transform: translateX(10px); }
+    .side__card.show { opacity: 1; transform: translateX(0); }
+    .side__card h4 { font-size: 13px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 5px; }
+    .side__card p  { font-size: 12px; color: var(--ink-mid); line-height: 1.5; }
+
+    /* Phone frame */
+    .phone {
+      background: var(--bg);
+      border-radius: 28px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(15,14,12,.13);
+      position: relative;
+      min-height: 540px;
+    }
+
+    /* Screens */
+    .screen {
+      position: absolute; inset: 0;
+      padding: 28px 22px;
+      opacity: 0; pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .3s ease, transform .3s ease;
+      overflow-y: auto;
+    }
+    .screen.on {
+      opacity: 1; pointer-events: auto;
+      transform: translateY(0);
+      position: relative;
+    }
+
+    /* ── Survey screen ── */
+    .s-progress {
+      display: flex; gap: 5px; margin-bottom: 28px;
+    }
+    .s-dot {
+      flex: 1; height: 3px; border-radius: 2px;
+      background: var(--ink-faint);
+      transition: background .3s;
+    }
+    .s-dot.done { background: var(--ink); }
+
+    .q-wrap { display: none; }
+    .q-wrap.on { display: block; }
+
+    .q-title {
+      font-family: var(--serif);
+      font-size: 21px; font-weight: 700;
+      letter-spacing: -0.5px; line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .q-hint { font-size: 13px; color: var(--ink-mid); margin-bottom: 22px; }
+
+    /* Why annotation — appears after each answer */
+    .q-why {
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 12px; color: var(--ink-mid); line-height: 1.55;
+      border-radius: 10px;
+      background: rgba(15,14,12,.05);
+      border-left: 2px solid var(--ink-faint);
+      overflow: hidden;
+      max-height: 0; opacity: 0; margin-top: 0; padding: 0 12px;
+      transition: max-height .45s ease, opacity .35s ease, padding .35s ease, margin-top .3s ease;
+    }
+    .q-why.show { max-height: 180px; opacity: 1; padding: 10px 12px; margin-top: 12px; }
+    .why-icon { flex-shrink: 0; color: var(--ink-faint); font-style: normal; font-size: 13px; line-height: 1.4; }
+
+    /* Rating */
+    .faces {
+      display: flex; justify-content: space-between; gap: 6px;
+      margin-bottom: 6px;
+    }
+    .face {
+      flex: 1; aspect-ratio: 1; border-radius: 50%;
+      border: var(--border-faint);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; cursor: pointer;
+      transition: all .15s;
+    }
+    .face:hover, .face.on {
+      border-color: var(--ink);
+      background: rgba(15,14,12,.07);
+      transform: scale(1.08);
+    }
+    .face-labels {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--ink-mid);
+      margin-bottom: 26px;
+    }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tag {
+      padding: 8px 15px; border-radius: 100px;
+      border: var(--border-faint);
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all .15s;
+    }
+    .tag:hover { border-color: var(--ink); }
+    .tag.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* Next btn */
+    .btn-next {
+      width: 100%; padding: 13px;
+      border-radius: 12px;
+      background: var(--ink); color: var(--bg);
+      font-size: 15px; font-weight: 600;
+      letter-spacing: -0.3px;
+      transition: opacity .15s;
+    }
+    .btn-next:disabled { opacity: .28; cursor: default; }
+    .btn-next:not(:disabled):hover { opacity: .8; }
+    .btn-back-survey {
+      display: block; width: 100%; text-align: center;
+      font-size: 12px; color: var(--ink-faint);
+      margin-top: 8px; cursor: pointer;
+      background: none; border: none; font-family: inherit;
+      transition: color .15s; letter-spacing: -0.1px;
+    }
+    .btn-back-survey:hover { color: var(--ink); }
+
+    /* ── Processing screen ── */
+    .proc {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 480px; text-align: center;
+      padding: 40px 22px;
+    }
+    .proc__icon {
+      font-size: 44px; margin-bottom: 22px;
+      animation: throb 1.6s ease-in-out infinite;
+    }
+    @keyframes throb {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.06); opacity: .65; }
+    }
+    .proc__title {
+      font-family: var(--serif);
+      font-size: 21px; font-weight: 700;
+      letter-spacing: -0.5px; margin-bottom: 6px;
+    }
+    .proc__sub { font-size: 13px; color: var(--ink-mid); margin-bottom: 30px; }
+    .proc__steps { display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; max-width: 220px; }
+    .proc__step {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--ink-faint);
+      opacity: 0; transform: translateY(5px);
+      transition: all .4s ease;
+    }
+    .proc__step.vis { opacity: 1; transform: translateY(0); color: var(--ink-mid); }
+    .proc__step.done { color: var(--ink); }
+    .proc__dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ink-faint); flex-shrink: 0;
+      transition: background .4s;
+    }
+    .proc__step.done .proc__dot { background: var(--accent); }
+
+    /* ── Owner screen ── */
+    .owner { padding: 22px 20px; }
+    .owner__greet {
+      font-family: var(--serif);
+      font-size: 19px; font-weight: 700;
+      letter-spacing: -0.5px; margin-bottom: 2px;
+    }
+    .owner__venue { font-size: 13px; color: var(--ink-mid); margin-bottom: 16px; }
+    .owner__stats {
+      display: flex; border: var(--border-faint); border-radius: var(--r-sm);
+      overflow: hidden; margin-bottom: 18px;
+    }
+    .ostat {
+      flex: 1; padding: 10px 4px; text-align: center;
+      border-right: var(--border-faint);
+    }
+    .ostat:last-child { border-right: none; }
+    .ostat__n {
+      font-family: var(--serif);
+      font-size: 17px; font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .ostat__l { font-size: 10px; color: var(--ink-mid); line-height: 1.3; }
+
+    .owner__sec {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 8px;
+    }
+    .priority {
+      border: var(--border-faint); border-radius: var(--r-sm);
+      padding: 13px 13px 13px 15px; margin-bottom: 8px;
+      position: relative; overflow: hidden;
+      border-left: 3px solid var(--ink-faint);
+      background: transparent;
+    }
+    /* Fix: solid ink left border — strong presence, no color needed */
+    .priority.hi { border-left-color: var(--ink); }
+    .priority__tag {
+      display: inline-block;
+      font-size: 9px; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--ink-mid); background: transparent;
+      border: 1px solid var(--ink-faint);
+      padding: 2px 7px; border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    /* Action is the hero */
+    .priority__act {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.3px; margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .priority__txt { font-size: 12px; color: var(--ink-mid); margin-bottom: 3px; }
+    .priority__pct { font-size: 11px; color: var(--ink-faint); }
+
+    /* What's working — faint border, no color, differentiated by weight */
+    .strength-card {
+      display: flex; gap: 10px; align-items: flex-start;
+      border: var(--border-faint); border-radius: var(--r-sm);
+      border-left: 3px solid var(--ink-faint);
+      background: transparent;
+      padding: 12px 13px; margin-bottom: 8px;
+    }
+    .strength__icon { font-size: 13px; flex-shrink: 0; margin-top: 2px; color: var(--ink-mid); }
+    .strength__title { font-size: 13px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 3px; }
+    .strength__body  { font-size: 11.5px; color: var(--ink-mid); line-height: 1.5; }
+    .new-badge {
+      position: absolute; top: 9px; right: 9px;
+      background: var(--ink); color: var(--bg);
+      font-size: 9px; font-weight: 700;
+      padding: 2px 7px; border-radius: 100px;
+      letter-spacing: .5px;
+    }
+
+    .feed-card {
+      border: var(--border-faint); border-radius: var(--r-sm);
+      padding: 13px; margin-top: 16px;
+    }
+    .feed-tag {
+      display: inline-block;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase;
+      border: var(--border-faint); padding: 3px 7px;
+      border-radius: 100px; margin-bottom: 7px;
+    }
+    .feed-title { font-size: 13px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 5px; }
+    .feed-body  { font-size: 12px; color: var(--ink-mid); line-height: 1.55; margin-bottom: 11px; }
+    .btn-mark {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px; border: var(--border);
+      transition: all .15s;
+    }
+    .btn-mark:hover { background: var(--ink); color: var(--bg); }
+    .btn-mark.done  { background: var(--ink); color: var(--bg); opacity: .45; cursor: default; }
+
+    /* Restart row */
+    .restart-row {
+      text-align: center; padding: 14px 24px 0;
+      max-width: 400px; margin: 0 auto;
+      display: none;
+    }
+    .restart-row p { font-size: 13px; color: var(--ink-mid); }
+    .restart-row button {
+      font-size: 13px; font-weight: 600;
+      text-decoration: underline; color: var(--ink);
+    }
+
+    /* ═══════════════════════════════════════════
+       BEFORE / AFTER
+    ═══════════════════════════════════════════ */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: var(--border); border-radius: var(--r); overflow: hidden;
+    }
+    @media (min-width: 540px) { .ba-grid { grid-template-columns: 1fr 1fr; } }
+    .ba {
+      padding: 28px 26px;
+    }
+    .ba--after { background: var(--ink); color: var(--bg); }
+    .ba__lbl {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      opacity: .45; margin-bottom: 14px;
+    }
+    .ba__time {
+      font-family: var(--serif);
+      font-size: 15px; font-weight: 700; margin-bottom: 12px;
+    }
+    .ba__body { font-size: 14px; line-height: 1.65; opacity: .7; }
+    .ba__msg {
+      margin-top: 16px; padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: rgba(255,255,255,.07);
+      font-size: 13px; font-style: italic; line-height: 1.55;
+    }
+    .ba--before .ba__msg { background: rgba(15,14,12,.05); }
+
+    /* ═══════════════════════════════════════════
+       PROOF
+    ═══════════════════════════════════════════ */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: var(--ink-faint);
+      border: var(--border-faint); border-radius: var(--r);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    .stat-cell {
+      background: var(--bg); padding: 26px 16px; text-align: center;
+    }
+    .stat-cell__n {
+      font-family: var(--serif);
+      font-size: 30px; font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1; margin-bottom: 6px;
+    }
+    .stat-cell__l { font-size: 12px; color: var(--ink-mid); line-height: 1.4; }
+
+    .case { border: var(--border-faint); border-radius: var(--r); padding: 26px; }
+    .case__venue {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 18px;
+    }
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .t-event { display: flex; gap: 14px; align-items: flex-start; }
+    .t-marker {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: var(--border); flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px;
+    }
+    .t-marker.done { background: var(--ink); color: var(--bg); }
+    .t-week { font-size: 10px; font-weight: 700; color: var(--ink-mid); margin-bottom: 2px; letter-spacing: .5px; }
+    .t-text { font-size: 14px; letter-spacing: -0.2px; line-height: 1.45; }
+    .t-result { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 3px; }
+
+    /* ═══════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════ */
+    .steps { display: flex; flex-direction: column; }
+    .step {
+      display: flex; gap: 20px; padding: 22px 0;
+      border-top: var(--border-faint); align-items: flex-start;
+    }
+    .step:last-child { border-bottom: var(--border-faint); }
+    .step__n {
+      font-family: var(--serif);
+      font-size: 18px; font-weight: 700;
+      color: var(--ink-faint); width: 28px; flex-shrink: 0;
+    }
+    .step__h { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .step__b { font-size: 14px; color: var(--ink-mid); line-height: 1.55; }
+
+    /* ═══════════════════════════════════════════
+       PRICING
+    ═══════════════════════════════════════════ */
+    .plan-grid {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .plan-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    }
+    .plan {
+      border: var(--border-faint); border-radius: var(--r);
+      padding: 22px; position: relative;
+    }
+    .plan.featured { border: var(--border); }
+    .pop-badge {
+      position: absolute; top: -1px; right: 18px;
+      background: var(--ink); color: var(--bg);
+      font-size: 9px; font-weight: 700;
+      padding: 4px 10px; border-radius: 0 0 8px 8px;
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    .plan__name {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 8px;
+    }
+    .plan__price {
+      font-family: var(--serif);
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 4px;
+    }
+    .plan__price em { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink-mid); font-style: normal; }
+    .plan__desc { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 18px; }
+    .plan__feats { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+    .plan__feat { font-size: 13px; display: flex; gap: 7px; }
+    .plan__feat::before { content: '→'; color: var(--ink-mid); flex-shrink: 0; }
+    .plan__btn {
+      display: block; width: 100%; padding: 11px;
+      border-radius: 10px; border: var(--border);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.2px; text-align: center;
+      transition: all .15s;
+    }
+    .plan__btn:hover, .plan.featured .plan__btn {
+      background: var(--ink); color: var(--bg);
+    }
+    .pricing__note {
+      margin-top: 18px; font-size: 13px;
+      color: var(--ink-mid); text-align: center;
+    }
+
+    /* ═══════════════════════════════════════════
+       CALCULATOR
+    ═══════════════════════════════════════════ */
+    .calc-sec {
+      padding: 80px 0;
+      border-top: var(--border-faint);
+    }
+    .calc-sec .sec__eyebrow { margin-bottom: 10px; }
+    .calc-sec .sec__title { margin-bottom: 40px; }
+
+    /* Step progress dots */
+    .c-dots {
+      display: flex; gap: 6px; justify-content: center;
+      margin-bottom: 32px;
+    }
+    .c-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ink-faint); transition: background .3s;
+    }
+    .c-dot.on { background: var(--ink); }
+
+    /* Step card */
+    .c-card {
+      border: var(--border); border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+    }
+    .c-step {
+      position: absolute; inset: 0;
+      padding: 36px 32px;
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .c-step.on {
+      opacity: 1; pointer-events: auto;
+      transform: translateY(0); position: relative; z-index: 2;
+    }
+    .c-step__q {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px; line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    /* Option buttons */
+    .c-opts {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    @media (min-width: 500px) {
+      .c-opts { flex-direction: row; }
+    }
+    .c-opt {
+      flex: 1; padding: 16px 12px;
+      border: var(--border-faint); border-radius: 12px;
+      font-size: 15px; font-weight: 500;
+      text-align: center; cursor: pointer;
+      transition: all .15s; background: transparent;
+    }
+    .c-opt:hover { border-color: var(--ink); background: rgba(15,14,12,.04); }
+    .c-opt.on   { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+    /* Slider */
+    .slider-wrap { margin-bottom: 28px; }
+    .slider-labels {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--ink-mid);
+      margin-bottom: 10px;
+    }
+    .range-input {
+      width: 100%; -webkit-appearance: none; appearance: none;
+      height: 3px; background: var(--ink-faint); border-radius: 2px;
+      outline: none; cursor: pointer;
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--ink); cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,14,12,.2);
+    }
+    .slider-val {
+      display: flex; justify-content: center; align-items: baseline;
+      gap: 12px; margin-top: 18px;
+    }
+    .slider-now {
+      font-family: var(--serif);
+      font-size: 44px; font-weight: 700;
+      letter-spacing: -2px; line-height: 1;
+    }
+    .slider-arrow { font-size: 20px; color: var(--ink-mid); }
+    .slider-target {
+      font-family: var(--serif);
+      font-size: 44px; font-weight: 700;
+      letter-spacing: -2px; line-height: 1;
+      color: var(--accent);
+    }
+    .slider-hint { font-size: 12px; color: var(--ink-mid); text-align: center; margin-top: 6px; }
+
+    .btn-calc {
+      width: 100%; padding: 16px;
+      border-radius: 12px; background: var(--ink); color: var(--bg);
+      font-size: 16px; font-weight: 600; letter-spacing: -0.3px;
+      margin-top: 24px; transition: opacity .15s;
+    }
+    .btn-calc:hover { opacity: .8; }
+
+    /* Result screen */
+    .c-result { padding: 36px 32px; }
+    .result-intro {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 8px;
+    }
+    .result-loss {
+      font-family: var(--serif);
+      font-size: clamp(40px, 10vw, 64px);
+      font-weight: 700; letter-spacing: -2px;
+      color: var(--ink); line-height: 1;
+      margin-bottom: 4px;
+    }
+    .result-loss-sub {
+      font-size: 15px; color: var(--ink-mid);
+      margin-bottom: 28px; letter-spacing: -0.2px;
+    }
+    .result-divider {
+      border: none; border-top: var(--border-faint); margin-bottom: 24px;
+    }
+    .result-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 14px;
+    }
+    .result-rows { display: none; } /* hidden — replaced by steps */
+    .result-steps { margin-bottom: 24px; }
+    .result-step {
+      display: flex; gap: 16px;
+      padding: 14px 0;
+      border-bottom: var(--border-faint);
+    }
+    .result-step:last-child { border-bottom: none; }
+    .result-step__time {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--ink-mid);
+      min-width: 68px; padding-top: 2px; flex-shrink: 0;
+    }
+    .result-step__text {
+      font-size: 14px; line-height: 1.55;
+      color: var(--ink);
+    }
+    .result-payoff {
+      border: var(--border);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .result-payoff__label { font-size: 13px; color: var(--ink-mid); line-height: 1.4; }
+    .result-payoff__num {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.8px; white-space: nowrap;
+    }
+    .result-roi {
+      background: var(--ink); color: var(--bg);
+      border-radius: 12px; padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    .result-roi__label { font-size: 13px; opacity: .7; }
+    .result-roi__num {
+      font-family: var(--serif);
+      font-size: 28px; font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .btn-calc-cta {
+      display: block; width: 100%; padding: 16px;
+      border-radius: 12px; background: var(--ink); color: var(--bg);
+      font-size: 16px; font-weight: 600; letter-spacing: -0.3px;
+      text-align: center; transition: opacity .15s; margin-bottom: 10px;
+    }
+    .btn-calc-cta:hover { opacity: .85; }
+    .btn-calc-ghost {
+      display: block; width: 100%; padding: 12px;
+      border-radius: 12px; border: var(--border-faint);
+      font-size: 14px; font-weight: 500; text-align: center;
+      color: var(--ink-mid); transition: all .15s;
+    }
+    .btn-calc-ghost:hover { border-color: var(--ink); color: var(--ink); }
+    .c-restart {
+      display: block; text-align: center;
+      font-size: 12px; color: var(--ink-faint);
+      margin-top: 12px; cursor: pointer;
+      text-decoration: underline; background: none; border: none;
+      font-family: inherit;
+    }
+
+    /* Step 2 — dual sliders with live loss preview */
+    .c-slider-group { margin-bottom: 22px; }
+    .c-slider-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .c-slider-label { font-size: 13px; color: var(--ink-mid); font-weight: 500; }
+    .c-slider-num {
+      font-family: var(--serif);
+      font-size: 30px; font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1;
+    }
+    .c-slider-ticks {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--ink-faint); margin-top: 6px;
+    }
+    .c-live-preview {
+      background: rgba(232,84,64,.06);
+      border: 1px solid rgba(232,84,64,.2);
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 22px;
+    }
+    .c-live-label { font-size: 12px; color: var(--ink-mid); font-weight: 500; }
+    .c-live-num {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 700;
+      color: var(--accent); letter-spacing: -0.5px; line-height: 1;
+    }
+    .c-step-hint {
+      font-size: 12px; color: var(--ink-faint);
+      text-align: center; margin-top: -10px; margin-bottom: 16px;
+    }
+    .c-back {
+      display: block; width: 100%; text-align: center;
+      font-size: 12px; color: var(--ink-faint);
+      margin-top: 10px; cursor: pointer;
+      text-decoration: underline; background: none; border: none;
+      font-family: inherit;
+    }
+
+    /* Industry insight card on result screen */
+    .result-insight {
+      border: var(--border-faint); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 22px;
+      background: rgba(15,14,12,.02);
+    }
+    .result-insight__lbl {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 8px;
+    }
+    .result-insight__stat { font-size: 13px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 5px; }
+    .result-insight__text { font-size: 12.5px; color: var(--ink-mid); line-height: 1.55; margin-bottom: 7px; }
+    .result-insight__action { font-size: 12px; font-weight: 600; color: var(--ink); }
+
+    /* Venue grid — many options */
+    .c-opts--wrap { flex-wrap: wrap; flex-direction: row; }
+    .c-opts--wrap .c-opt { flex: 0 1 calc(50% - 5px); font-size: 14px; padding: 13px 8px; }
+    @media (min-width: 500px) { .c-opts--wrap .c-opt { flex: 0 1 calc(33.33% - 7px); } }
+
+    /* Hidden costs */
+    .hidden-costs {
+      margin-bottom: 22px; padding: 14px 16px;
+      border-radius: 12px; border: var(--border-faint);
+      background: rgba(232,84,64,.04);
+    }
+    .hidden-costs__lbl {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--ink-mid); margin-bottom: 10px;
+    }
+    .hc-item {
+      display: flex; gap: 8px;
+      font-size: 12.5px; color: var(--ink-mid);
+      line-height: 1.45; margin-bottom: 7px;
+    }
+    .hc-item:last-child { margin-bottom: 0; }
+    .hc-item span { flex: 1; }
+
+    /* ═══════════════════════════════════════════
+       FINAL CTA
+    ═══════════════════════════════════════════ */
+    .fcta {
+      padding: 96px 24px 120px;
+      text-align: center;
+      border-top: var(--border-faint);
+    }
+    .fcta__title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 7vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1.05;
+      max-width: 500px; margin: 0 auto 18px;
+    }
+    .fcta__sub {
+      font-size: 16px; color: var(--ink-mid);
+      max-width: 400px; margin: 0 auto 32px;
+    }
+    .fcta__note { margin-top: 14px; font-size: 13px; color: var(--ink-mid); }
+
+    /* ═══════════════════════════════════════════
+       MID-FUNNEL CTA
+    ═══════════════════════════════════════════ */
+    .mid-cta {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 72px 24px 80px;
+      text-align: center;
+    }
+    .mid-cta__inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .mid-cta__eyebrow {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      opacity: .45; margin-bottom: 18px;
+    }
+    .mid-cta__title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 6vw, 48px);
+      font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1.06;
+      margin-bottom: 14px;
+    }
+    .mid-cta__sub {
+      font-size: 16px; opacity: .6;
+      letter-spacing: -0.2px; margin-bottom: 32px;
+      line-height: 1.5;
+    }
+    .mid-cta__btn {
+      display: inline-block;
+      background: var(--bg); color: var(--ink);
+      border: none; cursor: pointer;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 16px; font-weight: 700;
+      letter-spacing: -0.3px;
+      transition: opacity .15s;
+      margin-bottom: 16px;
+    }
+    .mid-cta__btn:hover { opacity: .85; }
+    .mid-cta__price {
+      font-size: 13px; opacity: .45;
+      letter-spacing: 0;
+      margin-bottom: 28px;
+      margin-top: -18px;
+    }
+    .mid-cta__note {
+      font-size: 12px; opacity: .35;
+      letter-spacing: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       MODAL
+    ═══════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(15,14,12,.6);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; visibility: hidden;
+      transition: opacity .22s, visibility .22s;
+    }
+    .modal-overlay.open {
+      opacity: 1; visibility: visible;
+    }
+    .modal-card {
+      background: var(--bg);
+      border: var(--border);
+      border-radius: var(--r);
+      padding: 40px 36px 36px;
+      width: 100%; max-width: 440px;
+      position: relative;
+      transform: translateY(12px);
+      transition: transform .22s;
+    }
+    .modal-overlay.open .modal-card {
+      transform: translateY(0);
+    }
+    .modal__close {
+      position: absolute; top: 16px; right: 18px;
+      font-size: 22px; line-height: 1;
+      opacity: .35; transition: opacity .15s;
+    }
+    .modal__close:hover { opacity: .7; }
+    .modal__eyebrow {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      opacity: .4; margin-bottom: 10px;
+    }
+    .modal__title {
+      font-family: var(--serif);
+      font-size: 24px; font-weight: 700;
+      letter-spacing: -0.8px; line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .modal__field {
+      margin-bottom: 14px;
+    }
+    .modal__label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.4px; text-transform: uppercase;
+      opacity: .45; margin-bottom: 6px;
+    }
+    .modal__input,
+    .modal__select {
+      width: 100%;
+      padding: 12px 14px;
+      border: var(--border-faint);
+      border-radius: var(--r-sm);
+      background: transparent;
+      font: inherit; font-size: 15px;
+      color: var(--ink);
+      transition: border-color .15s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .modal__input:focus,
+    .modal__select:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+    .modal__select-wrap {
+      position: relative;
+    }
+    .modal__select-wrap::after {
+      content: '↓';
+      position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px; opacity: .4;
+      pointer-events: none;
+    }
+    .modal__submit {
+      width: 100%; margin-top: 8px;
+      padding: 15px;
+      background: var(--ink); color: var(--bg);
+      border-radius: 100px;
+      font-size: 16px; font-weight: 700;
+      letter-spacing: -0.3px;
+      transition: opacity .15s;
+      cursor: pointer;
+    }
+    .modal__submit:hover { opacity: .8; }
+    .modal__submit:disabled { opacity: .4; cursor: default; }
+    .modal__note {
+      font-size: 11px; opacity: .35;
+      text-align: center; margin-top: 12px;
+      letter-spacing: 0;
+    }
+    /* success state */
+    .modal-success {
+      text-align: center; padding: 16px 0;
+      display: none;
+    }
+    .modal-success__icon {
+      font-size: 40px; margin-bottom: 14px;
+    }
+    .modal-success__title {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.6px; margin-bottom: 8px;
+    }
+    .modal-success__sub {
+      font-size: 14px; opacity: .55; line-height: 1.5;
+    }
+    .modal-card.is-success .modal-form { display: none; }
+    .modal-card.is-success .modal-success { display: block; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      border-top: var(--border-faint);
+      padding: 28px 24px;
+      max-width: 680px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer__logo { font-family: var(--serif); font-size: 15px; font-weight: 700; }
+    .footer__links { display: flex; gap: 18px; font-size: 13px; color: var(--ink-mid); }
+    .footer__links a:hover { color: var(--ink); }
+
+    /* ═══════════════════════════════════════════
+       APPEAR ANIMATIONS
+    ═══════════════════════════════════════════ */
+    @keyframes up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .a1 { animation: up .4s ease both; }
+    .a2 { animation: up .4s .12s ease both; }
+    .a3 { animation: up .4s .24s ease both; }
+    .a4 { animation: up .4s .36s ease both; }
+    .a5 { animation: up .4s .50s ease both; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav class="nav">
+    <span class="nav__logo">zero eight</span>
+    <button class="btn-pill js-open-modal">Start free month</button>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <p class="hero__label">For independent cafés, restaurants &amp; bars</p>
+    <h1 class="hero__title">Right now, some of your guests are deciding not to come back.</h1>
+    <p class="hero__sub">You don't know who. You don't know why.<br>Zero Eight does — and every week it tells you exactly what to fix.</p>
+    <div class="hero__actions">
+      <a href="#calculator" class="btn-cta">Find out what it's costing you →</a>
+      <button class="hero__link js-open-modal" style="background:none;border:none;cursor:pointer;font:inherit;padding:0;">First month free →</button>
+    </div>
+  </section>
+
+  <!-- ═══════ CALCULATOR ═══════ -->
+  <section class="calc-sec" id="calculator">
+    <div class="wrap">
+      <p class="sec__eyebrow">The cost of not knowing</p>
+      <h2 class="sec__title">How much are you leaving<br>on the table?</h2>
+
+      <div class="c-dots">
+        <div class="c-dot on" id="cd1"></div>
+        <div class="c-dot"    id="cd2"></div>
+        <div class="c-dot"    id="cd3"></div>
+        <div class="c-dot"    id="cd4"></div>
+      </div>
+
+      <div class="c-card">
+
+        <!-- Step 1: Venue type -->
+        <div class="c-step on" id="cst1">
+          <p class="c-step__q">What kind of venue do you run?</p>
+          <div class="c-opts c-opts--wrap">
+            <button class="c-opt" data-cv="coffee">☕ Coffee shop</button>
+            <button class="c-opt" data-cv="bakery">🥐 Bakery</button>
+            <button class="c-opt" data-cv="delivery">🚗 Delivery</button>
+            <button class="c-opt" data-cv="restaurant">🍽 Restaurant</button>
+            <button class="c-opt" data-cv="beauty">💅 Beauty</button>
+            <button class="c-opt" data-cv="bar">🍺 Bar / Pub</button>
+            <button class="c-opt" data-cv="barber">💈 Barbershop</button>
+            <button class="c-opt" data-cv="florist">🌸 Florist</button>
+            <button class="c-opt" data-cv="other">🏪 Other</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Revenue sliders with live loss preview -->
+        <div class="c-step" id="cst2">
+          <p class="c-step__q">Tell us about your trade</p>
+
+          <div class="c-slider-group">
+            <div class="c-slider-row">
+              <span class="c-slider-label" data-for="covers">Transactions per day</span>
+              <span class="c-slider-num" id="coversVal">70</span>
+            </div>
+            <input type="range" class="range-input" id="coversSlider" min="20" max="200" value="70" step="5">
+            <div class="c-slider-ticks" data-for="covers"><span>20</span><span>200+</span></div>
+          </div>
+
+          <div class="c-slider-group">
+            <div class="c-slider-row">
+              <span class="c-slider-label" data-for="spend">Average spend per transaction</span>
+              <span class="c-slider-num" id="avgSpendVal">£5</span>
+            </div>
+            <input type="range" class="range-input" id="avgSpendSlider" min="3" max="12" value="5" step="1">
+            <div class="c-slider-ticks" data-for="spend"><span>£3</span><span>£12+</span></div>
+          </div>
+
+          <p class="c-step-hint">Approximate numbers work fine — this is just to calibrate the estimate</p>
+
+          <div class="c-live-preview">
+            <span class="c-live-label">Revenue at risk / month</span>
+            <span class="c-live-num" id="liveNum">~£1,500</span>
+          </div>
+
+          <button class="btn-calc" id="btnRevNext">Next →</button>
+          <button class="c-back" id="btnBack2">← Back</button>
+        </div>
+
+        <!-- Step 3: Rating slider -->
+        <div class="c-step" id="cst3">
+          <p class="c-step__q">Your current Google rating?</p>
+          <div class="slider-wrap">
+            <div class="slider-labels"><span>3.0</span><span>5.0</span></div>
+            <input type="range" class="range-input" id="ratingSlider"
+              min="30" max="50" value="41" step="1">
+            <div class="slider-val">
+              <span class="slider-now" id="sNow">4.1</span>
+              <span class="slider-arrow">→</span>
+              <span class="slider-target" id="sTarget">4.4</span>
+            </div>
+            <p class="slider-hint">Typical Zero Eight result in 90 days</p>
+          </div>
+          <button class="btn-calc" id="btnCalc">Calculate my loss →</button>
+          <button class="c-back" id="btnBack3">← Back</button>
+        </div>
+
+        <!-- Result -->
+        <div class="c-step" id="cst4">
+          <div class="c-result">
+            <p class="result-intro">You're losing approximately</p>
+            <p class="result-loss" id="rLoss">£0</p>
+            <p class="result-loss-sub" id="rSub">lost every month. Here's how to get it back.</p>
+
+            <div class="hidden-costs">
+              <p class="hidden-costs__lbl">This adds up from:</p>
+              <div class="hc-item">💸 <span>Product spoilage from guests who stopped ordering what disappointed them</span></div>
+              <div class="hc-item">📣 <span>Word of mouth — 1 unhappy guest tells 10, a happy one tells 3</span></div>
+              <div class="hc-item">🔄 <span>Missed upsells — unhappy guests spend 23% less per visit</span></div>
+            </div>
+
+            <hr class="result-divider">
+            <p class="result-label" id="rLabel">What we do in your coffee shop</p>
+            <div class="result-steps" id="rSteps">
+              <!-- populated by JS per venue -->
+            </div>
+            <div class="result-payoff">
+              <p class="result-payoff__label">Extra revenue per month<br>once the main issue is fixed</p>
+              <p class="result-payoff__num" id="rMonthly">+£0</p>
+            </div>
+            <!-- hidden elements kept for JS compatibility -->
+            <div style="display:none">
+              <span id="rRating"></span><span id="rVisibility"></span>
+              <span id="rAnnual"></span>
+            </div>
+            <div class="result-rows"></div>
+            <div class="result-insight">
+              <p class="result-insight__lbl" id="rInsightLbl">☕ Coffee shop insight</p>
+              <p class="result-insight__stat" id="rInsightStat">Your morning regulars</p>
+              <p class="result-insight__text" id="rInsightText">Daily regulars make up ~60% of coffee shop revenue.</p>
+              <p class="result-insight__action" id="rInsightAction">Each regular is worth ~£1,440/year. Recovering 10 is £14,400.</p>
+            </div>
+
+            <div class="result-roi">
+              <div>
+                <p class="result-roi__label">Zero Eight costs £39/month</p>
+                <p class="result-roi__label">Your estimated ROI</p>
+              </div>
+              <p class="result-roi__num" id="rRoi">0×</p>
+            </div>
+            <button class="btn-calc-cta js-open-modal">Start free month — no card needed</button>
+            <a href="#demo" class="btn-calc-ghost">See how it works ↓</a>
+            <button class="c-restart" id="cRestart">← Recalculate</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ DEMO ═══════ -->
+  <section class="demo" id="demo">
+
+    <div class="demo__header">
+      <p class="sec__eyebrow">Try the demo</p>
+      <h2 class="demo__title">Experience both sides of the loop</h2>
+      <p class="demo__sub">First you're the guest. Then you're the owner. See what changes.</p>
+    </div>
+
+    <!-- Venue selector -->
+    <div class="venue-row" id="venueRow">
+      <button class="venue-pill on" data-v="coffee">☕ Coffee</button>
+      <button class="venue-pill"    data-v="bakery">🥐 Bakery</button>
+      <button class="venue-pill"    data-v="restaurant">🍽 Restaurant</button>
+      <button class="venue-pill"    data-v="beauty">💅 Beauty</button>
+      <button class="venue-pill"    data-v="bar">🍺 Bar & Pub</button>
+    </div>
+    <p class="demo__customise">Every survey is matched to your brand — your colours, your tone, your logo. This is the default style.</p>
+
+    <!-- Stage bar -->
+    <div class="stage-bar">
+      <span class="stage-lbl on" id="lbl-guest">👤 Guest</span>
+      <div class="stage-track"><div class="stage-fill" id="sfill"></div></div>
+      <span class="stage-lbl"    id="lbl-owner">🏪 Owner</span>
+    </div>
+
+    <!-- Grid: side-left | phone | side-right -->
+    <div class="demo-grid">
+
+      <!-- Left panel -->
+      <div class="side side--left" id="sideL">
+        <p class="side__lbl">Guest sees</p>
+        <div class="side__card show" id="lc1">
+          <h4>Short &amp; personal</h4>
+          <p>5 questions. Under 90 seconds. Adapts to each answer in real time.</p>
+        </div>
+        <div class="side__card show" id="lc2">
+          <h4>62% complete it</h4>
+          <p>Industry average is 18%. Guests feel heard, not surveyed.</p>
+        </div>
+        <div class="side__card" id="lc3">
+          <h4>↑ Questions just adapted</h4>
+          <p>Their rating reshaped questions 3 and 4 in real time. Not a template — a personalised survey built from your answers.</p>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <div class="phone" id="phone">
+
+          <!-- SCREEN: Survey -->
+          <div class="screen on" id="sSurvey">
+            <div class="s-progress" id="sProgress"></div>
+            <div id="sQuestions"></div>
+            <button class="btn-next" id="btnNext" disabled>Next →</button>
+            <button class="btn-back-survey" id="btnBackSurvey" style="display:none">← Back</button>
+          </div>
+
+          <!-- SCREEN: Processing -->
+          <div class="screen" id="sProc">
+            <div class="proc">
+              <div class="proc__icon">✦</div>
+              <p class="proc__title" id="procTitle">Analysing your response</p>
+              <p class="proc__sub" id="procSub">Cross-referencing with existing data</p>
+              <div class="proc__steps">
+                <div class="proc__step" id="ps1"><span class="proc__dot"></span><span id="pt1">Collecting your response</span></div>
+                <div class="proc__step" id="ps2"><span class="proc__dot"></span><span id="pt2">Loading existing reviews</span></div>
+                <div class="proc__step" id="ps3"><span class="proc__dot"></span><span id="pt3">Spotting patterns across data</span></div>
+                <div class="proc__step" id="ps4"><span class="proc__dot"></span><span id="pt4">Building priority action</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: Owner -->
+          <div class="screen" id="sOwner">
+            <div class="owner">
+              <p class="owner__greet a1" id="oGreet">Welcome back, Alex</p>
+              <p class="owner__venue a2" id="oVenue">Wolk Coffee</p>
+              <div class="owner__stats a2">
+                <div class="ostat"><p class="ostat__n">4.4</p><p class="ostat__l">Avg<br>rating</p></div>
+                <div class="ostat"><p class="ostat__n">87%</p><p class="ostat__l">Positive<br>reviews</p></div>
+                <div class="ostat"><p class="ostat__n" id="oNew">+1</p><p class="ostat__l">New<br>response</p></div>
+              </div>
+              <p class="owner__sec">This week's action</p>
+              <div class="priority hi a3">
+                <span class="new-badge">new</span>
+                <span class="priority__tag">Quick fix</span>
+                <p class="priority__act" id="oAct">→ Check grinder settings &amp; calibration</p>
+                <p class="priority__txt" id="oTxt">Coffee taste is inconsistent</p>
+                <p class="priority__pct"><span id="oPct">22%</span> of guests flagged this</p>
+              </div>
+              <p class="owner__sec" style="margin-top:14px">What's working</p>
+              <div class="strength-card a4">
+                <span class="strength__icon">★</span>
+                <div>
+                  <p class="strength__title" id="sTitle">Staff loved by morning regulars</p>
+                  <p class="strength__body"  id="sBody">Mentioned positively in 6 responses this week — your strongest retention driver. Don't change the morning team.</p>
+                </div>
+              </div>
+              <p class="owner__sec" style="margin-top:14px">Feed</p>
+              <div class="feed-card a5">
+                <span class="feed-tag">Insight</span>
+                <p class="feed-title" id="fTitle">Grinder calibration needed</p>
+                <p class="feed-body"  id="fBody">4 guests mentioned uneven taste this week. Complaints peak before 10am. Check burr gap and dose — one 20-min session fixes it.</p>
+                <button class="btn-mark" id="btnMark">Mark as done</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /phone -->
+
+        <!-- Restart row (below phone) -->
+        <div class="restart-row" id="restartRow">
+          <p>That's the full loop. <button id="btnRestart">Try another venue →</button></p>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="side side--right" id="sideR">
+        <p class="side__lbl">Owner gets</p>
+        <div class="side__card" id="rc1">
+          <h4>Pattern, not complaint</h4>
+          <p>One review is noise. Four guests saying the same thing — that's a signal. Zero Eight knows the difference.</p>
+        </div>
+        <div class="side__card" id="rc2">
+          <h4>One action, not a report</h4>
+          <p>Not "your rating dropped." But: "Check the grinder before Monday." Something you can act on today.</p>
+        </div>
+        <div class="side__card" id="rc3">
+          <h4 id="rc3Title">Source logged</h4>
+          <p id="rc3Body">Zero Eight tracks where every guest came from — and weights their feedback differently depending on the channel.</p>
+        </div>
+        <div class="side__card" id="rc4">
+          <h4 id="rc4Title">Rating processed</h4>
+          <p id="rc4Body">The score just adapted the next question in real time. We're looking for one fixable issue — not a list.</p>
+        </div>
+        <div class="side__card" id="rc5">
+          <h4>Live cross-reference</h4>
+          <p id="rc5Body">This response is being matched against all existing data right now. If the same thing appears 3+ times — it becomes this week's priority.</p>
+        </div>
+      </div>
+
+    </div><!-- /demo-grid -->
+  </section>
+
+  <!-- ═══════ MID CTA ═══════ -->
+  <section class="mid-cta">
+    <div class="mid-cta__inner">
+      <p class="mid-cta__eyebrow">Ready to try it with your venue?</p>
+      <h2 class="mid-cta__title">First month free.<br>No card. No setup fee.</h2>
+      <p class="mid-cta__sub">We set everything up. You just put out the QR code.</p>
+      <button class="mid-cta__btn js-open-modal">Start free month →</button>
+      <p class="mid-cta__price">From £19/month after your free trial</p>
+      <p class="mid-cta__note">Setup in 24 hours &nbsp;·&nbsp; Cancel anytime &nbsp;·&nbsp; No contract</p>
+    </div>
+  </section>
+
+  <!-- ═══════ PROOF ═══════ -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__eyebrow">Real results</p>
+      <h2 class="sec__title">Wolk Coffee, London.<br>Two months in.</h2>
+      <div class="stats-row">
+        <div class="stat-cell">
+          <p class="stat-cell__n">4.1→4.4</p>
+          <p class="stat-cell__l">Rating in<br>90 days</p>
+        </div>
+        <div class="stat-cell">
+          <p class="stat-cell__n">27%</p>
+          <p class="stat-cell__l">Survey completion<br><span style="color:var(--ink-faint)">(avg: 18%)</span></p>
+        </div>
+        <div class="stat-cell">
+          <p class="stat-cell__n">20h</p>
+          <p class="stat-cell__l">Saved monthly on<br>review analysis</p>
+        </div>
+      </div>
+      <div class="case">
+        <p class="case__venue">☕ Wolk Coffee · Independent café · London</p>
+        <div class="timeline">
+          <div class="t-event">
+            <div class="t-marker done">✓</div>
+            <div>
+              <p class="t-week">Week 1</p>
+              <p class="t-text">89 survey responses. Turkish coffee preparation flagged in 2 negative reviews.</p>
+            </div>
+          </div>
+          <div class="t-event">
+            <div class="t-marker done">✓</div>
+            <div>
+              <p class="t-week">Week 2</p>
+              <p class="t-text">Zero Eight spots the pattern. Insight sent: "4 mentions — one training session closes this."</p>
+              <p class="t-result">→ 20-minute team session held before weekend</p>
+            </div>
+          </div>
+          <div class="t-event">
+            <div class="t-marker done">✓</div>
+            <div>
+              <p class="t-week">Month 2</p>
+              <p class="t-text">Turkish coffee complaints: 0. Rating 4.1 → 4.4. New insight: cheesecake guests return 2× more.</p>
+              <p class="t-result">→ "Made in-house daily" sign added at counter</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ HOW IT WORKS ═══════ -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec__eyebrow">How it works</p>
+      <h2 class="sec__title">Three steps.<br>One insight every Monday.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step__n">01</span>
+          <div>
+            <p class="step__h">We connect your reviews</p>
+            <p class="step__b">Google, TripAdvisor, and your QR survey — all in one place. Takes 30 seconds. No code, no manual work.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__n">02</span>
+          <div>
+            <p class="step__h">Guests scan, AI listens</p>
+            <p class="step__b">5 questions. Under 90 seconds. The survey adapts to each answer in real time — so every response is useful.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__n">03</span>
+          <div>
+            <p class="step__h">You get one thing to fix</p>
+            <p class="step__b">Not a dashboard. Not a report. One clear action — based on what your guests actually said this week.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- hidden anchor so old #pricing links land gracefully -->
+  <span id="pricing" style="display:block;height:0;overflow:hidden"></span>
+
+  <!-- ═══════ FINAL CTA ═══════ -->
+  <section class="fcta">
+    <div class="wrap">
+      <h2 class="fcta__title">Do you know why your last guest won't come back?</h2>
+      <p class="fcta__sub">Zero Eight does. And it'll tell you exactly what to do about it.</p>
+      <button class="btn-cta js-open-modal">Start free — no card needed</button>
+      <p class="fcta__note">hello@zeroeight.co</p>
+    </div>
+  </section>
+
+  <!-- ═══════ MODAL ═══════ -->
+  <div class="modal-overlay" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <button class="modal__close js-close-modal" aria-label="Close">×</button>
+
+      <div class="modal-form">
+        <p class="modal__eyebrow">Get started</p>
+        <h2 class="modal__title" id="modalTitle">First month free.<br>No card needed.</h2>
+
+        <div class="modal__field">
+          <label class="modal__label" for="mName">Your name</label>
+          <input class="modal__input" id="mName" type="text" placeholder="e.g. Sarah" autocomplete="given-name">
+        </div>
+
+        <div class="modal__field">
+          <label class="modal__label" for="mEmail">Email</label>
+          <input class="modal__input" id="mEmail" type="email" placeholder="you@yourplace.com" autocomplete="email">
+        </div>
+
+        <div class="modal__field">
+          <label class="modal__label" for="mVenue">Type of venue</label>
+          <div class="modal__select-wrap">
+            <select class="modal__select" id="mVenue">
+              <option value="" disabled selected>Select your venue type</option>
+              <option value="coffee">Coffee shop / café</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="bar">Bar / pub</option>
+              <option value="hotel">Hotel / B&B</option>
+              <option value="beauty">Beauty / wellness</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="modal__submit" id="mSubmit" type="button">Start my free month →</button>
+        <p class="modal__note">No credit card · Setup in 24 hours · Cancel anytime</p>
+      </div>
+
+      <div class="modal-success">
+        <div class="modal-success__icon">✓</div>
+        <p class="modal-success__title">You're on the list.</p>
+        <p class="modal-success__sub">We'll reach out within 24 hours to get everything set up for your venue.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer">
+      <span class="footer__logo">zero eight</span>
+      <div class="footer__links">
+        <a href="/welcome">Survey demo</a>
+        <a href="mailto:hello@zeroeight.co">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       DEMO JS
+  ═══════════════════════════════════════════ -->
+  <script>
+  /* ══════════════════════════════
+     CALCULATOR JS
+  ══════════════════════════════ */
+  (function() {
+    let cVenue = 'coffee', cCovers = 70, cAvgSpend = 5, cRating = 4.1, cStep = 1;
+    const PLAN_COST = 39 * 12;
+
+    // Smart defaults per venue type
+    const VENUE_DEFAULTS = {
+      coffee:     { covers: 70,  avg: 5,  minCovers: 20,  maxCovers: 200, stepCovers: 5,  minSpend: 3,  maxSpend: 12,  label: 'Transactions per day',    spendLabel: 'Average spend per transaction' },
+      bakery:     { covers: 80,  avg: 6,  minCovers: 20,  maxCovers: 200, stepCovers: 5,  minSpend: 3,  maxSpend: 12,  label: 'Transactions per day',    spendLabel: 'Average spend per transaction' },
+      delivery:   { covers: 35,  avg: 20, minCovers: 10,  maxCovers: 150, stepCovers: 5,  minSpend: 10, maxSpend: 40,  label: 'Orders per day',           spendLabel: 'Average order value' },
+      restaurant: { covers: 50,  avg: 32, minCovers: 10,  maxCovers: 120, stepCovers: 5,  minSpend: 15, maxSpend: 70,  label: 'Covers per day',           spendLabel: 'Average spend per cover' },
+      beauty:     { covers: 8,   avg: 55, minCovers: 2,   maxCovers: 30,  stepCovers: 1,  minSpend: 25, maxSpend: 120, label: 'Appointments per day',     spendLabel: 'Average treatment value' },
+      bar:        { covers: 80,  avg: 22, minCovers: 20,  maxCovers: 300, stepCovers: 10, minSpend: 10, maxSpend: 40,  label: 'Customers per day',        spendLabel: 'Average spend per customer' },
+      barber:     { covers: 10,  avg: 28, minCovers: 3,   maxCovers: 25,  stepCovers: 1,  minSpend: 15, maxSpend: 60,  label: 'Appointments per day',     spendLabel: 'Average cut value' },
+      florist:    { covers: 8,   avg: 30, minCovers: 2,   maxCovers: 40,  stepCovers: 1,  minSpend: 10, maxSpend: 80,  label: 'Transactions per day',    spendLabel: 'Average order value' },
+      other:      { covers: 30,  avg: 15, minCovers: 5,   maxCovers: 150, stepCovers: 5,  minSpend: 5,  maxSpend: 60,  label: 'Customers per day',        spendLabel: 'Average spend per customer' }
+    };
+
+    // Industry-specific insights on result screen
+    const VENUE_INSIGHTS = {
+      coffee: {
+        lbl: '☕ Coffee shop insight',
+        stat: 'Morning regulars are your backbone',
+        text: 'Daily regulars make up ~60% of coffee shop revenue. A 4.1 rating loses you 18 in every 100 potential regulars to the place nearby with a 4.4.',
+        action: 'Each regular is worth ~£1,440/year. Recovering 10 regulars = £14,400.'
+      },
+      restaurant: {
+        lbl: '🍽 Restaurant insight',
+        stat: 'Rating directly reduces online bookings',
+        text: 'A 0.1 rating drop reduces OpenTable and Google Reserve clicks by ~12%. At your revenue level, that\'s real tables sitting empty on Friday nights.',
+        action: 'Restaurants above 4.4 fill 94% of peak slots. Below 4.2: just 71%.'
+      },
+      bar: {
+        lbl: '🍸 Bar & pub insight',
+        stat: 'Weekend revenue is 65% of your week',
+        text: 'For bars, Thu–Sat drives most of the month. One bad Friday-night review on Google reaches ~400 people before Monday morning.',
+        action: 'A 4.4+ rating drives 34% more group bookings — your highest-spend visits.'
+      },
+      bakery: {
+        lbl: '🥐 Bakery insight',
+        stat: 'Basket size drops when trust drops',
+        text: 'Satisfied bakery guests buy 1.8 items on average. Disappointed ones buy 1 and leave. Every complaint is a missed add-on.',
+        action: 'Fixing your top issue could recover 20% of abandoned baskets this month.'
+      },
+      wine: {
+        lbl: '🍷 Wine shop insight',
+        stat: 'Guided guests spend 2.3× more',
+        text: 'Guests who receive staff guidance spend 2.3× more than those who browse alone. Every "unsure" guest is £15–40 of missed revenue walking out the door.',
+        action: 'Improving "expertise" perception takes 2 team sessions — not a hire.'
+      },
+      delivery: {
+        lbl: '🚗 Delivery insight',
+        stat: 'Rating = algorithm placement',
+        text: 'On Deliveroo and Uber Eats, a 4.5+ rating places you 2–3 positions higher in search results. That alone drives 22% more orders at zero extra cost.',
+        action: 'Every 0.1 rating improvement ≈ 8% more impressions on delivery platforms.'
+      },
+      beauty: {
+        lbl: '💅 Beauty insight',
+        stat: 'Rebooking beats acquisition every time',
+        text: 'A 10% drop in your rebooking rate costs more than acquiring 20 new clients. Retention is 5× cheaper — and loyal clients spend 67% more per visit.',
+        action: 'Studios with 4.5+ ratings see 73% rebooking vs 51% at 4.1.'
+      },
+      barber: {
+        lbl: '💈 Barbershop insight',
+        stat: 'A regular every 4 weeks = £400+/year',
+        text: 'One lost regular isn\'t a £30 haircut — it\'s £360–480 a year gone. First impressions drive rebooking, and reviews shape first impressions.',
+        action: 'A 4.4+ rating retains 23% more first-time clients as regulars.'
+      },
+      florist: {
+        lbl: '🌸 Florist insight',
+        stat: 'Event buyers check reviews first — always',
+        text: 'Wedding and event clients spend 10–20× more than walk-ins. They always compare reviews before committing. A 4.2 loses you to the 4.5 every time.',
+        action: 'Event bookings at 4.5+ venues are 2.4× more likely without a price comparison.'
+      },
+      other: {
+        lbl: '🏪 Local business insight',
+        stat: 'Reviews drive 23% of local discovery',
+        text: 'For local businesses, 23% of new customers come from Google Maps — and 91% of those won\'t visit a venue rated below 4.0.',
+        action: 'Moving from 4.1 to 4.4 increases Google profile clicks by ~31%.'
+      }
+    };
+
+    function gainMultiplier(r) {
+      if (r >= 4.5) return 0.04;
+      if (r >= 4.2) return 0.06;
+      if (r >= 3.8) return 0.10;
+      if (r >= 3.5) return 0.13;
+      return 0.16;
+    }
+    function visibilityBoost(r) {
+      if (r >= 4.5) return '+8%';
+      if (r >= 4.2) return '+15%';
+      if (r >= 3.8) return '+23%';
+      if (r >= 3.5) return '+31%';
+      return '+40%';
+    }
+    function fmt(n) { return '£' + n.toLocaleString('en-GB'); }
+
+    function goStep(n) {
+      cStep = n;
+      [1,2,3,4].forEach(i => {
+        document.getElementById('cst' + i).classList.toggle('on', i === n);
+        const dot = document.getElementById('cd' + i);
+        if (dot) dot.classList.toggle('on', i <= n);
+      });
+    }
+
+    // Live loss preview (updates as sliders move, uses default 4.1 rating)
+    function updateLivePreview() {
+      const monthly = Math.round(cCovers * cAvgSpend * 30 * gainMultiplier(cRating) / 10) * 10;
+      const el = document.getElementById('liveNum');
+      if (el) el.textContent = '~' + fmt(monthly);
+    }
+
+    const VENUE_COSTS = {
+      coffee:     ['☕ Lost regulars — a daily guest is worth £1,200–£1,800/year to a coffee shop', '📣 Word of mouth — 1 unhappy guest tells 10. A happy one tells 3', '🔄 Fewer add-ons — dissatisfied guests skip the pastry and just take the coffee'],
+      bakery:     ['🥐 Missed basket add-ons — unhappy guests buy 1 item, not 2–3', '📣 Community reputation — bakeries live and die on neighbourhood word of mouth', '🔗 Lost ritual — a daily bakery habit, once broken, rarely comes back'],
+      delivery:   ['📦 Platform ranking — lower ratings drop you 2–3 positions in search results', '📣 App reviews — one bad review is seen by hundreds before you can respond', '🔄 Repeat orders lost — dissatisfied customers switch to competitors in one click'],
+      restaurant: ['🍽 Empty tables at peak — a 0.1 rating drop reduces online bookings by ~12%', '📣 Group bookings lost — parties research ratings more carefully than couples', '🔄 Lunch revenue gap — regulars who stop coming for lunch are invisible losses'],
+      beauty:     ['💅 Rebooking gap — a client who doesn\'t rebook costs 5× more to replace than to retain', '📣 Referrals lost — beauty clients refer friends or warn them. Nothing in between', '🔄 Chair time empty — a cancellation without a rebook is permanent revenue lost'],
+      bar:        ['🍺 Friday/Saturday losses — one bad Friday night review reaches 400 people by Monday', '📣 Group bookings — groups research venues before choosing. Rating is the first filter', '🔄 Lost regulars — a weekly regular represents £1,000–£2,000/year in bar spend'],
+      barber:     ['💈 Lost regulars — a monthly regular is worth £300–£480/year', '📣 Men refer by habit — if they\'ve found "their barber", they tell everyone', '🔄 Chair time empty — gaps in the rota compound into thousands per year'],
+      florist:    ['🌸 Event clients lost — wedding/event spend is 10–20× walk-in spend', '📣 Local reputation — florists are hyperlocal. One unhappy event client tells many', '🔄 Repeat orders — regular flower buyers switch on service, not on price'],
+      other:      ['💸 Lost regulars — a loyal customer is worth 5–7× more than a new one', '📣 Word of mouth — 1 unhappy guest tells 10. A happy one tells 3', '🔄 Missed upsells — unhappy guests spend 23% less per visit']
+    };
+
+    const VENUE_STEPS = {
+      coffee: [
+        { time: 'Week 1',   text: 'Your QR code is live. Guests start telling you why they won\'t come back — in their own words, before they write a Google review.' },
+        { time: 'Month 1',  text: 'You get one specific thing to fix. Not a report. Something like: "Check the grinder before 9am" or "The queue at the till is losing regulars."' },
+        { time: 'Month 3',  text: 'Your morning regulars stop drifting away. Your Google rating moves up. New people find you — because the rating climbed.' }
+      ],
+      bakery: [
+        { time: 'Week 1',   text: 'You find out which items people came for but couldn\'t get — and when. You see exactly why people leave empty-handed.' },
+        { time: 'Month 1',  text: 'You fix your busiest morning. Stock levels, queue at 9am, the one thing guests keep mentioning. One change, one week.' },
+        { time: 'Month 3',  text: 'Fewer people leave empty-handed. Your best items sell more consistently. The neighbourhood talks about you more.' }
+      ],
+      delivery: [
+        { time: 'Week 1',   text: 'You find out exactly why customers don\'t reorder — wrong item, cold food, late arrival. In their words, not a star rating.' },
+        { time: 'Month 1',  text: 'You fix the top complaint. One operational change. Packaging, timing, portion — whatever the data shows.' },
+        { time: 'Month 3',  text: 'Your app rating improves. The algorithm puts you higher. More people see your listing. More orders come in.' }
+      ],
+      restaurant: [
+        { time: 'Week 1',   text: 'Guests tell you what slowed their meal down — the wait, a dish, a service moment. You know before it turns into a review.' },
+        { time: 'Month 1',  text: 'You fix the bottleneck at peak hours. One change to timing or floor roles — that\'s usually all it takes.' },
+        { time: 'Month 3',  text: 'Tables fill faster at lunch. Group bookings increase. Your Google rating catches up with how good your food actually is.' }
+      ],
+      beauty: [
+        { time: 'Week 1',   text: 'You see which clients almost didn\'t rebook — and exactly why they hesitated. You know before the chair sits empty.' },
+        { time: 'Month 1',  text: 'You fix the booking gap, the consultation miss, or the Tuesday slot problem. One clear action.' },
+        { time: 'Month 3',  text: 'More clients rebook before leaving. Referrals increase. Chair time fills weeks ahead instead of the night before.' }
+      ],
+      bar: [
+        { time: 'Week 1',   text: 'You find out what happened on Friday. What didn\'t land — service, drink, atmosphere. You know before it\'s a Google review.' },
+        { time: 'Month 1',  text: 'You fix the peak-hours gap. One floor change or one drink addition — based on what guests actually said.' },
+        { time: 'Month 3',  text: 'Your regular crowd grows. Group bookings increase. Friday and Saturday nights get more consistent.' }
+      ],
+      barber: [
+        { time: 'Week 1',   text: 'You find out why first-timers don\'t rebook. One specific reason — wait time, communication, the cut itself.' },
+        { time: 'Month 1',  text: 'You fix it. A brief consultation change or a rota adjustment. Small fix, big difference in rebooking.' },
+        { time: 'Month 3',  text: 'First-timers become regulars. Your rota fills further in advance. Word of mouth does the rest.' }
+      ],
+      florist: [
+        { time: 'Week 1',   text: 'You find out why people browse but don\'t buy — and why event enquiries don\'t convert. Real words, not guesses.' },
+        { time: 'Month 1',  text: 'You fix the gap — guidance, presentation, response time. One thing the data points to.' },
+        { time: 'Month 3',  text: 'Basket size grows. Event clients start choosing you over the rated competitor. Your reputation compounds.' }
+      ],
+      other: [
+        { time: 'Week 1',   text: 'Your first guests respond. You find out what\'s quietly pushing people away — before it shows up on Google.' },
+        { time: 'Month 1',  text: 'You get one specific thing to fix. Something your team can act on this week. Not a dashboard — one clear action.' },
+        { time: 'Month 3',  text: 'Fewer guests leave disappointed. More come back. Your rating improves. New people find you.' }
+      ]
+    };
+
+    function renderSteps(venue) {
+      const steps = VENUE_STEPS[venue] || VENUE_STEPS.other;
+      const container = document.getElementById('rSteps');
+      if (!container) return;
+      container.innerHTML = steps.map(s =>
+        '<div class="result-step">' +
+        '<span class="result-step__time">' + s.time + '</span>' +
+        '<span class="result-step__text">' + s.text + '</span>' +
+        '</div>'
+      ).join('');
+    }
+
+    function showResult() {
+      // Special case: 5.0 rating
+      if (cRating >= 5.0) {
+        document.getElementById('rLoss').textContent    = '5.0 ★';
+        document.getElementById('rSub').textContent     = 'Fewer than 3% of venues get here. Now the work is keeping it.';
+        document.getElementById('rRating').textContent  = '5.0 ★ — Perfect score';
+        document.getElementById('rVisibility').textContent = 'Maximum Google visibility';
+        document.getElementById('rMonthly').textContent  = 'Protect it';
+        document.getElementById('rAnnual').textContent   = 'Your reputation is your revenue';
+        document.getElementById('rRoi').textContent      = '∞';
+        const steps5 = [
+          { time: 'Week 1',   text: 'We connect your guest feedback. You see in real time what\'s making guests love you — so you can protect it deliberately.' },
+          { time: 'Month 1',  text: 'You get a weekly signal: what\'s still working, and the first small sign of any drift. Before it costs you a star.' },
+          { time: 'Month 3',  text: 'Your 5.0 holds. You know exactly why. And you can scale what\'s working — more guests, stronger word of mouth.' }
+        ];
+        const cont5 = document.getElementById('rSteps');
+        if (cont5) cont5.innerHTML = steps5.map(s =>
+          '<div class="result-step"><span class="result-step__time">' + s.time + '</span><span class="result-step__text">' + s.text + '</span></div>'
+        ).join('');
+        const ins5 = {
+          lbl:    '★ 5.0 — Rare territory',
+          stat:   'Fewer than 3% of venues hold a 5.0 rating',
+          text:   'You\'ve built something genuinely rare. But a 5.0 needs active maintenance — one rough month and it slips. The goal now is to understand exactly what\'s working, so you can protect and repeat it.',
+          action: 'Zero Eight helps you keep it: real-time guest signals before anything becomes a pattern that costs you that star.'
+        };
+        document.getElementById('rInsightLbl').textContent    = ins5.lbl;
+        document.getElementById('rInsightStat').textContent   = ins5.stat;
+        document.getElementById('rInsightText').textContent   = ins5.text;
+        document.getElementById('rInsightAction').textContent = ins5.action;
+
+        // Per-venue action label
+        const actionLabels = {
+          coffee:     'What we do in your coffee shop',
+          bakery:     'What we do in your bakery',
+          delivery:   'What we do for your delivery operation',
+          restaurant: 'What we do in your restaurant',
+          beauty:     'What we do in your studio',
+          bar:        'What we do in your bar',
+          barber:     'What we do in your barbershop',
+          florist:    'What we do in your florist',
+          other:      'What we do for your business'
+        };
+        const rl = document.getElementById('rLabel');
+        if (rl) rl.textContent = actionLabels[cVenue] || actionLabels.other;
+
+        // Hidden costs
+        const costs = VENUE_COSTS[cVenue] || VENUE_COSTS.other;
+        const hcContainer = document.querySelector('.hidden-costs');
+        if (hcContainer) {
+          const lbl = hcContainer.querySelector('.hidden-costs__lbl');
+          hcContainer.innerHTML = '';
+          if (lbl) hcContainer.appendChild(lbl);
+          else { const p = document.createElement('p'); p.className = 'hidden-costs__lbl'; p.textContent = 'This adds up from:'; hcContainer.appendChild(p); }
+          costs.forEach(c => {
+            const d = document.createElement('div'); d.className = 'hc-item';
+            const parts = c.split(' '); const icon = parts[0]; const text = parts.slice(1).join(' ');
+            d.innerHTML = icon + ' <span>' + text + '</span>';
+            hcContainer.appendChild(d);
+          });
+        }
+
+        goStep(4);
+        return;
+      }
+
+      const monthly = Math.round(cCovers * cAvgSpend * 30 * gainMultiplier(cRating) / 10) * 10;
+      const annual  = monthly * 12;
+      const roi     = Math.round(annual / PLAN_COST);
+      const target  = Math.min(cRating + 0.3, 5.0).toFixed(1);
+
+      document.getElementById('rLoss').textContent       = fmt(monthly);
+      document.getElementById('rSub').textContent        = 'lost every month. Here\'s how to get it back.';
+      document.getElementById('rRating').textContent     = cRating.toFixed(1) + ' → ' + target + ' ↑';
+      document.getElementById('rVisibility').textContent = visibilityBoost(cRating) + ' more impressions';
+      document.getElementById('rMonthly').textContent    = '+' + fmt(monthly);
+      document.getElementById('rAnnual').textContent     = '+' + fmt(annual) + ' / year';
+      document.getElementById('rRoi').textContent        = roi + '×';
+      renderSteps(cVenue);
+
+      // Industry insight card
+      const ins = VENUE_INSIGHTS[cVenue] || VENUE_INSIGHTS.other;
+      document.getElementById('rInsightLbl').textContent    = ins.lbl;
+      document.getElementById('rInsightStat').textContent   = ins.stat;
+      document.getElementById('rInsightText').textContent   = ins.text;
+      document.getElementById('rInsightAction').textContent = ins.action;
+
+      // Per-venue action label
+      const actionLabels = {
+        coffee:     'What changes in your coffee shop in 90 days',
+        bakery:     'What changes in your bakery in 90 days',
+        delivery:   'What changes for your delivery operation in 90 days',
+        restaurant: 'What changes in your restaurant in 90 days',
+        beauty:     'What changes in your studio in 90 days',
+        bar:        'What changes in your bar in 90 days',
+        barber:     'What changes in your barbershop in 90 days',
+        florist:    'What changes in your florist in 90 days',
+        other:      'What Zero Eight changes in 90 days'
+      };
+      const rl = document.querySelector('.result-label');
+      if (rl) rl.textContent = actionLabels[cVenue] || actionLabels.other;
+
+      // Hidden costs per venue
+      const costs = VENUE_COSTS[cVenue] || VENUE_COSTS.other;
+      const hcContainer = document.querySelector('.hidden-costs');
+      if (hcContainer) {
+        const lbl = hcContainer.querySelector('.hidden-costs__lbl');
+        hcContainer.innerHTML = '';
+        if (lbl) hcContainer.appendChild(lbl);
+        else { const p = document.createElement('p'); p.className = 'hidden-costs__lbl'; p.textContent = 'This adds up from:'; hcContainer.appendChild(p); }
+        costs.forEach(c => {
+          const d = document.createElement('div'); d.className = 'hc-item';
+          const parts = c.split(' '); const icon = parts[0]; const text = parts.slice(1).join(' ');
+          d.innerHTML = icon + ' <span>' + text + '</span>';
+          hcContainer.appendChild(d);
+        });
+      }
+
+      goStep(4);
+    }
+
+    // ── Step 1: venue type ──
+    document.querySelectorAll('[data-cv]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cv]').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        cVenue = btn.dataset.cv;
+        // Apply venue-specific slider defaults
+        const d = VENUE_DEFAULTS[cVenue] || VENUE_DEFAULTS.other;
+        cCovers   = d.covers;
+        cAvgSpend = d.avg;
+        const cSl = document.getElementById('coversSlider');
+        const aSl = document.getElementById('avgSpendSlider');
+        if (cSl) {
+          cSl.min = d.minCovers; cSl.max = d.maxCovers; cSl.step = d.stepCovers;
+          cSl.value = cCovers;
+          document.getElementById('coversVal').textContent = cCovers;
+          const lbl = document.querySelector('.c-slider-label[data-for="covers"]');
+          if (lbl) lbl.textContent = d.label;
+          const ticks = document.querySelector('.c-slider-ticks[data-for="covers"]');
+          if (ticks) ticks.innerHTML = '<span>' + d.minCovers + '</span><span>' + d.maxCovers + '+</span>';
+        }
+        if (aSl) {
+          aSl.min = d.minSpend; aSl.max = d.maxSpend;
+          aSl.value = cAvgSpend;
+          document.getElementById('avgSpendVal').textContent = '£' + cAvgSpend;
+          const lbl2 = document.querySelector('.c-slider-label[data-for="spend"]');
+          if (lbl2) lbl2.textContent = d.spendLabel;
+          const ticks2 = document.querySelector('.c-slider-ticks[data-for="spend"]');
+          if (ticks2) ticks2.innerHTML = '<span>£' + d.minSpend + '</span><span>£' + d.maxSpend + '+</span>';
+        }
+        updateLivePreview();
+        setTimeout(() => goStep(2), 220);
+      });
+    });
+
+    // ── Step 2: dual sliders ──
+    const coversSlider   = document.getElementById('coversSlider');
+    const avgSpendSlider = document.getElementById('avgSpendSlider');
+
+    coversSlider?.addEventListener('input', () => {
+      cCovers = +coversSlider.value;
+      document.getElementById('coversVal').textContent = cCovers;
+      updateLivePreview();
+    });
+    avgSpendSlider?.addEventListener('input', () => {
+      cAvgSpend = +avgSpendSlider.value;
+      document.getElementById('avgSpendVal').textContent = '£' + cAvgSpend;
+      updateLivePreview();
+    });
+    document.getElementById('btnRevNext')?.addEventListener('click', () => goStep(3));
+
+    // ── Back buttons ──
+    document.getElementById('btnBack2')?.addEventListener('click', () => goStep(1));
+    document.getElementById('btnBack3')?.addEventListener('click', () => goStep(2));
+
+    // ── Step 3: rating slider ──
+    const slider  = document.getElementById('ratingSlider');
+    const sNow    = document.getElementById('sNow');
+    const sTarget = document.getElementById('sTarget');
+
+    slider?.addEventListener('input', () => {
+      cRating = parseInt(slider.value) / 10;
+      sNow.textContent    = cRating.toFixed(1);
+      sTarget.textContent = cRating >= 5.0 ? 'Already perfect — protect it' : Math.min(cRating + 0.3, 5.0).toFixed(1);
+      updateLivePreview(); // keep preview in sync
+    });
+
+    document.getElementById('btnCalc')?.addEventListener('click', showResult);
+
+    // ── Restart ──
+    document.getElementById('cRestart')?.addEventListener('click', () => {
+      cVenue = 'coffee'; cCovers = 70; cAvgSpend = 5; cRating = 4.1;
+      if (slider)        { slider.value = 41; sNow.textContent = '4.1'; sTarget.textContent = '4.4'; }
+      if (coversSlider)  { coversSlider.min = 20; coversSlider.max = 200; coversSlider.step = 5; coversSlider.value = 70; document.getElementById('coversVal').textContent = '70'; }
+      if (avgSpendSlider){ avgSpendSlider.min = 3; avgSpendSlider.max = 12; avgSpendSlider.value = 5; document.getElementById('avgSpendVal').textContent = '£5'; }
+      document.querySelectorAll('[data-cv]').forEach(b => b.classList.remove('on'));
+      updateLivePreview();
+      goStep(1);
+    });
+
+    // Init
+    updateLivePreview();
+  })();
+
+  /* ══════════════════════════════
+     DEMO DATA  — 6 venues, 4 questions each
+     questions[0] = source (where did you find us)
+     questions[1] = rating (determines branch)
+     questions[2] = bad followup  (rating ≤ 3)
+     questions[3] = good followup (rating ≥ 4)
+  ══════════════════════════════ */
+  const DATA = {
+    coffee: {
+      ownerName: 'Welcome back, Alex',
+      venueName: 'Wolk Coffee',
+      stats: { reviews: 89, surveys: 23 },
+      questions: [
+        {
+          type: 'single',
+          title: 'Where did you find Wolk Coffee?',
+          hint: 'Question 1 of 5',
+          why: {
+            'Google Maps':   '68% of Google Maps visitors are first-timers. They form their entire impression in one visit — no second chances to earn a regular.',
+            "Friend's tip":  'Word-of-mouth guests spend 27% more and rebook 40% more often. This is your most valuable acquisition channel — worth protecting deliberately.',
+            'Instagram':     'Instagram visitors arrive with visual expectations. If the space matches the feed, they post for free. If it doesn\'t — they\'ll post that too.',
+            'Walked past':   'Walk-ins make a decision in 3 seconds from what they see through the window. Signage and first impression are the entire pitch.',
+            'TripAdvisor':   'TripAdvisor guests are comparing you with 5 other places right now. Less loyal upfront — but one great experience can convert them permanently.'
+          },
+          tags: ['Google Maps', "Friend's tip", 'Instagram', 'Walked past', 'TripAdvisor']
+        },
+        {
+          type: 'rating',
+          title: 'How was your experience today?',
+          hint: 'Your score shapes questions 3 and 4',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'A 1-star experience means they won\'t return — and most will leave a review. We need the exact moment it went wrong to prevent the next one.',
+            2: 'Disappointed but not furious. There\'s a specific gap between expectation and reality. Most of the time it\'s fixable in under a week.',
+            3: 'Average is the danger zone. Guests who feel "meh" don\'t complain — they just quietly stop coming back and never recommend you.',
+            4: 'Good, but not great. There\'s one thing that would\'ve made this a 5. That gap is exactly where loyalty is won or lost.',
+            5: 'This is the guest who becomes a regular and tells three friends. We\'ll find exactly what made it — so Alex can protect and repeat it.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What let you down today?',
+          hint: 'Question 3 of 5 — cross-referencing 89 reviews',
+          why: {
+            'Coffee taste':  'Taste complaints are the most damaging — it\'s the core product. If 3+ guests flag this this week, it\'s a calibration issue, not a one-off.',
+            'Wait time':     'Waits over 4 minutes at peak hurt rebooking. It\'s rarely a staffing issue — it\'s usually a workflow one. Fixable fast.',
+            'Service':       'Service friction is remembered longer than taste. A single awkward interaction can override an otherwise great coffee experience.',
+            'Pricing':       'When guests cite pricing, they often mean value. The coffee might be great — but something else didn\'t justify the cost in their mind.',
+            'Atmosphere':    'Atmosphere complaints are signals about comfort and belonging. If someone felt out of place, they won\'t be back.'
+          },
+          tags: ['Coffee taste', 'Wait time', 'Service', 'Pricing', 'Atmosphere']
+        },
+        {
+          type: 'single',
+          title: 'What made it stand out?',
+          hint: 'Question 3 of 5 — tracking what keeps guests coming back',
+          why: {
+            'Coffee quality': 'When guests name coffee quality specifically, they\'re telling Alex this is the competitive moat. Never cut corners on beans or calibration.',
+            'Staff':          'Guests who highlight staff are 3× more likely to return. People come back for people — not just for products.',
+            'Atmosphere':     'Atmosphere mentions predict loyalty. It means they felt comfortable staying — the highest predictor of a repeat visit.',
+            'Speed':          'Speed appreciation means you solved a real friction point for busy guests. This earns the "grab-and-go regular" — high lifetime value.',
+            'Value':          '"Value" means guests feel good about their spend — the best emotional state to end a visit. High predictor of rebooking and recommending.'
+          },
+          tags: ['Coffee quality', 'Staff', 'Atmosphere', 'Speed', 'Value']
+        },
+        {
+          type: 'single',
+          title: 'What could we have done to make it right?',
+          hint: 'This helps the team respond today — not next month',
+          why: {
+            'Remake my order':           'Offering a remake is the single most effective recovery gesture. Guests who have their order remade return at the same rate as happy guests.',
+            'More attention from staff': 'A moment of genuine attention — not scripted — can reset an entire experience. This is the highest-impact, lowest-cost fix.',
+            'A quieter or better spot':  'Environment discomfort is invisible to the team until someone says it. This is fixable in real time with almost no cost.',
+            'Help choosing':             'Guidance transforms an uncertain guest into a confident one. Confident guests spend 30% more and leave happier — even without the "perfect" item.',
+            'Nothing — it was beyond saving': 'Acknowledged. This signals a fundamental gap — a product or service failure serious enough to override any recovery attempt. The team needs to know.'
+          },
+          tags: ['Remake my order', 'More attention from staff', 'A quieter or better spot', 'Help choosing', 'Nothing — it was beyond saving']
+        },
+        {
+          type: 'single',
+          title: 'Which item was the highlight?',
+          hint: 'Your most-loved items shape what we protect for you',
+          why: {
+            'San Sebastian Cheesecake': 'Your signature pastry — mentioned more than any other item this month. This is the item guests photograph, share, and return for. Never quietly change it.',
+            'Almond Croissant':         'Croissant mentions signal morning loyalty. Guests who arrive for a specific pastry have built a ritual — the highest form of coffee shop loyalty.',
+            'Honey Cake':               'A standout cake mention is a gifting signal — these guests buy it for others too. A hidden revenue multiplier worth knowing.',
+            'Pour-over coffee':         'Pour-over appreciation signals a guest who values craft. These guests are your most vocal advocates — they recommend Wolk Coffee specifically for quality.',
+            'The pairing':              'Pairing appreciation is the strongest upsell signal. Guests who value the combination spend 40% more per visit and are most likely to bring a friend.'
+          },
+          tags: ['San Sebastian Cheesecake', 'Almond Croissant', 'Honey Cake', 'Pour-over coffee', 'The pairing']
+        }
+      ],
+      pct: '22%',
+      ptxt: 'Coffee taste is inconsistent',
+      pact: '→ Check grinder settings & calibration',
+      stitle: 'Staff is your biggest loyalty driver',
+      sbody: 'Mentioned positively in 6 of this week\'s responses. Your morning team is why regulars come back — protect it.',
+      ftitle: 'Grinder calibration needed',
+      fbody: '4 guests mentioned uneven taste this week. Complaints peak before 10am. Check burr gap and dose — one 20-minute session fixes it.'
+    },
+    restaurant: {
+      ownerName: 'Welcome back, Maria',
+      venueName: 'Trattoria Bello',
+      stats: { reviews: 124, surveys: 31 },
+      questions: [
+        {
+          type: 'single',
+          title: 'How did you find Trattoria Bello?',
+          hint: 'Question 1 of 5',
+          why: {
+            'Google Maps':   'Google Maps visitors arrive with photos and ratings on their minds. If the real experience doesn\'t match the listing, that\'s where trust breaks first.',
+            'TripAdvisor':   'TripAdvisor guests are actively comparing. One element that falls short gets disproportionate weight in their review — positive or negative.',
+            "Friend's tip":  'A referred guest walks in with trust already built. They spend 31% more on average and are 2× more likely to leave a positive review.',
+            'Instagram':     'Instagram visitors came for a specific dish or aesthetic. If you know what they saw, you can deliver it — and earn the post.',
+            'Walk-in':       'Walk-ins chose Trattoria Bello over 3–5 visible alternatives in under 60 seconds. Something about the frontage made the difference.'
+          },
+          tags: ['Google Maps', 'TripAdvisor', "Friend's tip", 'Instagram', 'Walk-in']
+        },
+        {
+          type: 'rating',
+          title: 'How was your meal today?',
+          hint: 'Your score shapes questions 3 and 4',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'A bad restaurant experience can affect 3 nearby tables through body language alone. Maria needs the exact reason to prevent it repeating tonight.',
+            2: 'Disappointed guests often don\'t return — but they tell two people. We\'ll identify the specific gap between what was promised and delivered.',
+            3: 'An average meal is forgettable. Forgettable restaurants don\'t build regulars — they fill tables randomly. There\'s one upgrade moment hiding here.',
+            4: 'Good visit. One specific improvement — a dish, a moment, an interaction — would have flipped this to a repeat diner. We\'ll find it.',
+            5: 'This guest will recommend Trattoria Bello. We\'ll identify the exact moment that earned it — so Maria can engineer it deliberately for every table.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What could have been better?',
+          hint: 'Question 3 of 5 — matched against 124 reviews',
+          why: {
+            'Wait time':    'Waits at peak hours are the #1 reason first-timers don\'t return. Under 12 minutes for the first course is the threshold worth measuring.',
+            'Food quality': 'A food quality complaint is the most review-worthy experience. More than twice this week means it\'s a pattern — not a one-off.',
+            'Service':      'Service is the amplifier. Great food with poor service gets a 3-star review. Poor food with warm service sometimes gets a 4.',
+            'Portions':     'Portion complaints usually mean value perception. It\'s rarely about hunger — it\'s about whether the price felt justified.',
+            'Noise level':  'Noise complaints peak in groups of 2. Couples and business diners are most sensitive — and often the highest-spending segment.'
+          },
+          tags: ['Wait time', 'Food quality', 'Service', 'Portions', 'Noise level']
+        },
+        {
+          type: 'single',
+          title: 'What stood out most?',
+          hint: 'Question 3 of 5 — tracking what keeps guests coming back',
+          why: {
+            'Food quality': 'When guests lead with food quality, they\'re likely to post, recommend, and return. This is the core signal Maria needs to hear and protect.',
+            'Atmosphere':   'Atmosphere praise predicts group bookings. Guests who loved the feel are 60% more likely to bring others on their next visit.',
+            'Service':      'Service mentions in positives are gold. These guests are the most loyal segment — and the best word-of-mouth ambassadors.',
+            'Value':        'Value appreciation means they felt good paying. This is the emotional state that converts first-timers into regulars.',
+            'Location':     'Location mentions often signal convenience loyalty — they\'ll default to Trattoria Bello because it\'s easy. Worth reinforcing with something memorable.'
+          },
+          tags: ['Food quality', 'Atmosphere', 'Service', 'Value', 'Location']
+        },
+        {
+          type: 'single',
+          title: 'What would have turned it around?',
+          hint: 'Question 4 of 5 — this reaches the team directly',
+          why: {
+            'A gesture from the team':   'A proactive gesture — a discount, a replacement, a genuine apology — converts 67% of disappointed guests into returners. Low cost, high impact.',
+            'Faster service':            'A specific fix to timing is the most actionable feedback a restaurant team can receive. Under 12 minutes to first course is the benchmark.',
+            'A different table':         'Seating discomfort is invisible to the team. One reassignment at the right moment can transform the entire experience — worth building a system for.',
+            'Better communication':      'Not knowing wait times, course timings, or dish details creates anxiety. Information is free — and it doubles perceived service quality.',
+            'Nothing — it was a one-off':'Noted. One-off issues still need logging — patterns emerge when enough guests say the same thing independently.'
+          },
+          tags: ['A gesture from the team', 'Faster service', 'A different table', 'Better communication', 'Nothing — it was a one-off']
+        },
+        {
+          type: 'single',
+          title: 'What specifically made it memorable?',
+          hint: 'Question 4 of 5 — we track this to protect it',
+          why: {
+            'A specific dish':              'Dish-specific praise is the most actionable positive feedback a restaurant gets. Maria can amplify it — feature it, describe it better, train the team to present it.',
+            'A moment with the team':       'A personal interaction that guests remember is the rarest thing in hospitality. These guests are your most loyal and vocal advocates — protect who creates it.',
+            'The overall atmosphere':       'Atmosphere praise predicts group bookings. Guests who loved the feel are 60% more likely to return with others — your biggest single revenue multiplier.',
+            'Feeling genuinely welcomed':   'Being made to feel welcome is the #1 predictor of rebooking in restaurants. It\'s intangible but entirely within the team\'s control.',
+            'Something unexpected and nice':'Surprise and delight moments create the stories guests tell friends. One unexpected gesture generates more word-of-mouth than a perfect meal.'
+          },
+          tags: ['A specific dish', 'A moment with the team', 'The overall atmosphere', 'Feeling genuinely welcomed', 'Something unexpected and nice']
+        }
+      ],
+      pct: '15%',
+      ptxt: 'Long waits at peak hours',
+      pact: '→ Split roles during lunch: one runner, one on pass',
+      stitle: 'Atmosphere is driving group bookings',
+      sbody: '8 guests praised it this week. Guests who cite atmosphere are 60% more likely to bring others — your biggest untapped revenue source.',
+      ftitle: 'Lunch rush bottleneck spotted',
+      fbody: 'Guests arriving 12–2pm wait 8–12 min for first course. Splitting roles during this window reduces complaints by ~70% at similar venues.'
+    },
+    bar: {
+      ownerName: 'Welcome back, James',
+      venueName: 'The Anchor',
+      stats: { reviews: 67, surveys: 18 },
+      questions: [
+        {
+          type: 'single',
+          title: 'How did you end up at The Anchor?',
+          hint: 'Question 1 of 5',
+          why: {
+            'Google Maps':      'A Google Maps bar visitor is usually looking for something nearby — not a destination. The challenge is converting a one-off into a local regular.',
+            'Regular here':     'A regular represents £1,200–£2,400/year in bar revenue. Knowing what keeps them loyal is as important as finding new guests.',
+            'Friend brought me':'Socially-brought guests have the highest regular conversion rate — 52%. They already trust the venue before they walk through the door.',
+            'Walked past':      'Walk-ins choose based on atmosphere visible from outside — music, lighting, crowd energy. James controls all three of those levers.',
+            'Event':            'Event visitors are the hardest to convert to regulars — but the easiest to bring back with the right follow-up occasion or invite.'
+          },
+          tags: ['Google Maps', 'Regular here', "Friend brought me", 'Walked past', 'Event']
+        },
+        {
+          type: 'rating',
+          title: 'How was your evening?',
+          hint: 'Your score shapes questions 3 and 4',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'A bad bar experience spreads fast in social groups. One unhappy person in a group of 4 affects all 4\'s likelihood of returning.',
+            2: 'Disappointed bar guests often cite one moment — a wait, a wrong order, a rude exchange. One specific fix prevents the next one.',
+            3: '"It was fine" is the enemy of regulars. Bars that feel unremarkable lose to the next new place that opens nearby.',
+            4: 'Good night out. One thing would\'ve made it great — drink quality, service speed, or atmosphere. We\'ll find which one.',
+            5: 'This guest is likely to return within 2 weeks — and bring someone. We\'ll find what made it so James can recreate it consistently.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What didn\'t hit the mark?',
+          hint: 'Question 3 of 5 — matched against 67 reviews',
+          why: {
+            'Drink selection': 'Selection complaints often mean guests couldn\'t find their preference. 2–3 targeted additions based on this feedback can close the gap fast.',
+            'Service speed':   'Slow service at busy periods is the #1 reason bar guests switch venues. Under 3 minutes to be served is the threshold.',
+            'Pricing':         'Pricing complaints spike when guests feel the atmosphere doesn\'t justify the spend. The answer is usually experience — not price.',
+            'Atmosphere':      'Atmosphere is everything in bars — music, lighting, crowd energy. These are all fixable levers James can adjust without spending money.',
+            'Music/noise':     'Music complaints are the most specific signal about crowd mismatch. Who James is playing for and who\'s actually showing up may be different people.'
+          },
+          tags: ['Drink selection', 'Service speed', 'Pricing', 'Atmosphere', 'Music/noise']
+        },
+        {
+          type: 'single',
+          title: 'What made tonight worth it?',
+          hint: 'Question 3 of 5 — tracking what keeps regulars returning',
+          why: {
+            'Drinks quality': 'Quality mentions are the core loyalty signal at bars. Guests who cite drinks quality return 2× more often than those who cite atmosphere.',
+            'Atmosphere':     'Atmosphere love means The Anchor has a vibe — rare and genuinely valuable. James should actively protect what creates it.',
+            'Staff':          'Guests who mention staff are the most loyal segment. They come for the people as much as the pint — very high retention potential.',
+            'Music':          'Music appreciation means James is hitting the right crowd fit. This is the hardest thing to get right — and a real competitive differentiator.',
+            'Value':          'Value satisfaction means the whole experience felt worth it. These guests are the least price-sensitive — and the most likely to spend more next visit.'
+          },
+          tags: ['Drinks quality', 'Atmosphere', 'Staff', 'Music', 'Value']
+        },
+        {
+          type: 'single',
+          title: 'What would have made tonight better?',
+          hint: 'Question 4 of 5 — James sees this by morning',
+          why: {
+            'Faster service at the bar':  'Bar wait time over 3 minutes at busy periods is the #1 reason guests switch venues. It\'s almost always a workflow problem — not a staffing one.',
+            'Better music or vibe':       'Music is a lever James controls entirely. Getting it right means the crowd self-selects — and the crowd shapes the vibe more than anything else.',
+            'A different drinks option':  '2–3 targeted additions based on specific guest requests converts "they didn\'t have what I wanted" into a retention fix.',
+            'Less noise or more space':   'Noise and crowding complaints often mask a layout issue — small adjustments can reduce complaints without losing the energy.',
+            'Nothing specific — just not my night': 'Sometimes it\'s external. But if more than one guest says this, a pattern is forming — worth logging to spot it early.'
+          },
+          tags: ['Faster service at the bar', 'Better music or vibe', 'A different drinks option', 'Less noise or more space', 'Nothing specific — just not my night']
+        },
+        {
+          type: 'single',
+          title: 'What made you stay longer than planned?',
+          hint: 'Question 4 of 5 — this is how regulars are made',
+          why: {
+            'The crowd and atmosphere':   'Crowd-driven satisfaction means The Anchor has a self-reinforcing community. The best bars are made by their regulars — James should actively cultivate this.',
+            'A great drink':              'Drink quality-driven loyalty is the most stable in bars. These guests will return specifically for what they had — James should know exactly what that was.',
+            'The bar staff':              'Staff-driven loyalty is the strongest and rarest form of bar loyalty. These guests come back for a person — extremely high retention and referral rate.',
+            'Good company was easy here': 'A venue where good company flows easily has something intangible — the layout, the noise level, the pace. Worth understanding what creates it.',
+            'Good value all round':       'Value satisfaction means the whole evening felt worth the spend. These guests are the most likely to bring a group next time — highest revenue upside.'
+          },
+          tags: ['The crowd and atmosphere', 'A great drink', 'The bar staff', 'Good company was easy here', 'Good value all round']
+        }
+      ],
+      pct: '18%',
+      ptxt: 'Guests want something new on the menu',
+      pact: '→ Add 2 seasonal cocktails — rotating menus get 34% more re-orders',
+      stitle: 'Your regular crowd is the real asset',
+      sbody: '3 new repeat visitors detected this week. Regulars spend 40% more and bring groups — your word-of-mouth is working. Keep it going.',
+      ftitle: 'Seasonal menu opportunity',
+      fbody: '6 guests asked about new or seasonal drinks this week. Bars with rotating cocktails get 34% more second orders. Two new drinks this month — low cost, high impact.'
+    },
+    bakery: {
+      ownerName: 'Welcome back, Sophie',
+      venueName: 'Flour & Stone',
+      stats: { reviews: 52, surveys: 14 },
+      questions: [
+        {
+          type: 'single',
+          title: 'How did you find Flour & Stone?',
+          hint: 'Question 1 of 5',
+          why: {
+            'Google Maps':          'A Google Maps bakery visitor was searching nearby — often hungry, often ready to spend. One great experience can turn a search into a daily ritual.',
+            'Instagram':            'Instagram visitors came for a specific visual — a croissant, a counter shot, a pastry colour. If reality matches the image, they post. Worth knowing.',
+            'Walked past':          'Walk-past visitors are the most convertible segment. They\'re already nearby regularly — one experience makes this part of their morning routine.',
+            'Local recommendation': 'A locally-recommended guest arrives with high expectations and high loyalty potential. They\'re already invested in Sophie\'s success.',
+            'Regular':              'A morning regular is worth £800–£1,500/year to a bakery. Knowing what keeps them coming back every day is Sophie\'s most valuable data point.'
+          },
+          tags: ['Google Maps', 'Instagram', 'Walked past', 'Local recommendation', 'Regular']
+        },
+        {
+          type: 'rating',
+          title: 'How was your visit today?',
+          hint: 'Your score shapes questions 3 and 4',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'A bad bakery experience usually comes down to one thing — product quality, empty shelves, or a rushed interaction. We\'ll identify exactly which.',
+            2: 'Disappointment often means one specific expectation went unmet — a sold-out item, an inconsistent quality. One fix prevents recurrence.',
+            3: 'An unremarkable visit means you\'re not yet part of someone\'s ritual. The goal is to find the one thing that would\'ve brought them back tomorrow.',
+            4: 'Good visit. One small upgrade to product, selection, or service would convert this into a daily habit. We\'ll find exactly what that upgrade is.',
+            5: 'A bakery guest who loves it becomes a morning anchor — they return daily. We\'ll identify what made it so Sophie can repeat it every single time.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What was the issue today?',
+          hint: 'Question 3 of 5 — cross-referencing 52 reviews',
+          why: {
+            'Sold out items': 'Sold-out complaints peak on weekends before noon. This is a production planning issue — not a demand problem. Sophie can solve it with data.',
+            'Quality':        'Quality consistency is the backbone of bakery loyalty. One off-day, if noticed, breaks trust built over months of morning visits.',
+            'Pricing':        'Pricing complaints in bakeries usually mean the item didn\'t justify the price — often a portion or quality perception issue in disguise.',
+            'Wait time':      'Bakery wait times over 5 minutes at peak drive walk-aways — often straight to a competitor. Queue flow is a winnable operational problem.',
+            'Variety':        'Variety requests often come from regulars who are starting to feel bored. Seasonal or rotating items are low cost with high loyalty return.'
+          },
+          tags: ['Sold out items', 'Quality', 'Pricing', 'Wait time', 'Variety']
+        },
+        {
+          type: 'single',
+          title: 'What brought you back (or will)?',
+          hint: 'Question 3 of 5 — tracking what keeps bakery guests loyal',
+          why: {
+            'A specific item':  'A guest returning for a specific item is the strongest loyalty signal in food retail. Sophie should never quietly discontinue it.',
+            'Quality overall':  'Overall quality praise means the guest trusts the product consistently — this is what turns a visit into a daily morning habit.',
+            'The atmosphere':   'Atmosphere loyalty is powerful in bakeries — it means this place feels like part of someone\'s day. Hard to build, very easy to lose.',
+            'Friendly staff':   'Staff mentions predict the strongest bakery loyalty. These guests are 3× more likely to visit daily and to recommend to their neighbours.',
+            'Location':         'Convenient loyalty is reliable — but fragile. A new competitor nearby could disrupt it. Product and staff loyalty make it stickier.'
+          },
+          tags: ['A specific item', 'Quality overall', 'The atmosphere', 'Friendly staff', 'Location']
+        },
+        {
+          type: 'single',
+          title: 'What one thing would bring you back?',
+          hint: 'Question 4 of 5 — Sophie reads this before opening',
+          why: {
+            'Stock my favourite item':         'An item specifically requested means a guest built their morning around it. That\'s a ritual — and you interrupted it. One operational fix can restore it.',
+            'More consistent quality':         'Quality inconsistency breaks trust faster than any other issue in food retail. Each inconsistency is a reason to try the competitor bakery nearby.',
+            'Shorter queue at peak times':     'A 5-minute queue is fine. A 12-minute queue at 8:30am is a reason to find somewhere faster. Queue flow is fixable without extra staff.',
+            'Something new on the menu':       'Boredom is the silent reason regulars drift away. Seasonal or rotating items are low-cost and create a reason to return and discover.',
+            'I need to think about it':        'Undecided guests are the most recoverable — they haven\'t written you off. One good experience on their next visit converts them.'
+          },
+          tags: ['Stock my favourite item', 'More consistent quality', 'Shorter queue at peak times', 'Something new on the menu', 'I need to think about it']
+        },
+        {
+          type: 'single',
+          title: 'What will you be coming back for?',
+          hint: 'Question 4 of 5 — this is your retention data',
+          why: {
+            'A specific pastry or bake':   'A returning guest with a specific item in mind is Sophie\'s most valuable customer. This item is their anchor — never discontinue it without warning.',
+            'The morning ritual':          'Ritual loyalty is the highest form of bakery loyalty. This guest has made Flour & Stone part of their day. The goal is to never give them a reason to break it.',
+            'The team':                    'Staff-driven loyalty means the guest comes back for more than the product. These regulars are your most resilient customers and your best word-of-mouth.',
+            'Trying something new':        'A guest returning out of curiosity is the best signal that your range is working. They trust Sophie enough to experiment — high lifetime value potential.',
+            'The neighbourhood feel':      'Local belonging is a powerful retention force. These guests aren\'t just buying bread — they\'re buying a connection to the neighbourhood. Very sticky loyalty.'
+          },
+          tags: ['A specific pastry or bake', 'The morning ritual', 'The team', 'Trying something new', 'The neighbourhood feel']
+        }
+      ],
+      pct: '31%',
+      ptxt: 'Sold out before noon — guests leave empty-handed',
+      pact: '→ Bake 20% more of your top 3 on Fri–Sun',
+      stitle: 'Morning ritual forming around your pastries',
+      sbody: '4 guests mentioned a specific item that brought them back. These are your highest-loyalty guests — don\'t quietly discontinue what they come for.',
+      ftitle: 'Weekend stock gap identified',
+      fbody: '9 guests this week arrived after 11am and found popular items gone. Fri–Sun demand is 40% higher than Mon–Thu. Scaling top-3 items prevents walk-aways.'
+    },
+    wine: {
+      ownerName: 'Welcome back, Luca',
+      venueName: 'Coravin & Cork',
+      stats: { reviews: 41, surveys: 12 },
+      questions: [
+        {
+          type: 'single',
+          title: 'What brought you to Coravin & Cork today?',
+          hint: 'Question 1 of 3',
+          why: {
+            'Buying a gift':       'Gift buyers spend 40% more per visit on average — but rarely rebook for themselves. The insight is converting them from gift-givers into regulars.',
+            'Tasting / exploring': 'Explorers are the highest-value long-term customers. If the experience matches their curiosity, they become the most loyal, highest-spending regulars.',
+            'Regular purchase':    'A regular purchase visit means there\'s already trust and a preference. The opportunity is to grow basket size with guided discovery — soft upsell.',
+            'Event':               'Event visitors come with social intent. If the format works, they\'ll bring groups next time — the highest-value format for a wine shop.',
+            'Recommendation':      'A recommendation means Luca\'s reputation is already working. These guests arrive with trust — and are the easiest to convert to regulars.'
+          },
+          tags: ['Buying a gift', 'Tasting / exploring', 'Regular purchase', 'Event', 'Recommendation']
+        },
+        {
+          type: 'rating',
+          title: 'How was your experience today?',
+          hint: 'Your score shapes question 3',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'For a wine shop, a 1-star experience is almost always about guidance or selection mismatch. We\'ll pinpoint which — the fix is specific and fast.',
+            2: 'Disappointment in wine retail often means the recommendation didn\'t land, or the expertise felt absent. Fixable at the team level.',
+            3: 'An average wine shop visit means the guest left without a discovery. No discovery = no story to tell = no recommendation to friends.',
+            4: 'Good experience. Usually one recommendation that really landed — or a tasting that clicked — would\'ve made this a 5. We\'ll find it.',
+            5: 'A wine shop guest who loves it becomes evangelical. They\'ll bring friends, host events, and spend 3× more per year. We\'ll find what made it.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What could have been better?',
+          hint: 'We\'ll check this against 41 existing reviews',
+          why: {
+            'Guidance / expertise': 'Guidance gaps are the most damaging in wine retail — guests leave feeling unsupported. The #1 reason first-timers don\'t return.',
+            'Selection range':      'Selection complaints often mean the guest\'s preference wasn\'t represented. One or two targeted additions can close this gap quickly.',
+            'Pricing':              'Pricing complaints in wine often hide a value perception issue. If guidance and storytelling were strong, the same bottle feels different.',
+            'Atmosphere':           'Wine shop atmosphere directly affects average spend. A comfortable, unhurried environment correlates with 30% higher basket size.',
+            'Wait time':            'Wait time complaints in wine shops suggest the space felt stretched. One person unavailable = one sale lost — and a story not told.'
+          },
+          tags: ['Guidance / expertise', 'Selection range', 'Pricing', 'Atmosphere', 'Wait time']
+        },
+        {
+          type: 'single',
+          title: 'What made it worth coming in?',
+          hint: 'We track what turns visitors into regulars',
+          why: {
+            'Staff knowledge':    'Staff knowledge mentions are the strongest loyalty signal in wine retail. These guests will request the same person and refer friends for the expertise.',
+            'Unique selection':   'Unique selection appreciation means Luca is curating right. These guests have chosen this as their primary shop — very high lifetime value.',
+            'Tasting experience': 'Tasting mentions predict the highest spend per visit. Guests who got to taste spent 2.3× more on average — a structural advantage to maximise.',
+            'Value':              'Value satisfaction in wine means the curation justified the price. The hardest perception to earn — and the most powerful when it lands.',
+            'Atmosphere':         'Atmosphere love means the space created time — guests stayed longer, explored more, and spent more. A rare asset worth protecting deliberately.'
+          },
+          tags: ['Staff knowledge', 'Unique selection', 'Tasting experience', 'Value', 'Atmosphere']
+        }
+      ],
+      pct: '26%',
+      ptxt: 'Guests unsure what to buy without guidance',
+      pact: '→ Add "staff pick" shelf cards — guided shops spend 2× more',
+      stitle: 'Staff knowledge is your biggest edge',
+      sbody: '5 guests specifically mentioned it this week. This is why guests choose you over ordering online — the most valuable thing to protect and amplify.',
+      ftitle: 'Discovery gap costing sales',
+      fbody: '7 guests this week said they felt uncertain choosing without help. Venues with staff-pick labels see 2× higher basket size. 10 shelf cards takes 30 minutes to create.'
+    },
+    beauty: {
+      ownerName: 'Welcome back, Priya',
+      venueName: 'Glow Studio',
+      stats: { reviews: 78, surveys: 19 },
+      questions: [
+        {
+          type: 'single',
+          title: 'How did you first book with Glow Studio?',
+          hint: 'Question 1 of 5',
+          why: {
+            'Google search':    'Google search bookers are often comparing multiple salons at once. Less loyal upfront — but one great experience can lock in a long-term client.',
+            'Instagram':        'Instagram bookers came for a specific result they saw — a before/after, a colour, a nail look. If the outcome matches the image, they post and refer.',
+            "Friend's referral":'A referral client has a 70% rebooking rate vs 28% for a Google discovery. This is Priya\'s most valuable acquisition channel — worth rewarding.',
+            'Fresha / app':     'App bookers are convenience-driven and price-aware. The opportunity is to make the experience so exceptional that convenience becomes secondary.',
+            'Walk-in':          'Walk-in clients had an immediate need — high purchase intent, but lower loyalty. The first experience entirely determines whether they return.'
+          },
+          tags: ['Google search', 'Instagram', "Friend's referral", 'Fresha / app', 'Walk-in']
+        },
+        {
+          type: 'rating',
+          title: 'How was your treatment today?',
+          hint: 'Your score shapes questions 3 and 4',
+          faces: ['😣','😕','😐','🙂','😍'],
+          lo: 'Not great', hi: 'Loved it',
+          why_by_val: {
+            1: 'A bad beauty experience is deeply personal. Clients who feel unsatisfied rarely complain in person — they just never rebook and tell someone.',
+            2: 'In beauty, disappointment usually comes from a gap between expectation and outcome. The fix starts with the consultation — not the treatment itself.',
+            3: 'An average visit means the client won\'t proactively rebook. They\'ll wait to see if something better comes along. There\'s one upgrade moment here.',
+            4: 'Good treatment. One specific thing — outcome, communication, comfort — would\'ve made this a 5 and a guaranteed rebook. We\'ll find it.',
+            5: 'This client will rebook and refer. We\'ll find exactly what made it — so Priya can make sure every client leaves feeling this way.'
+          }
+        },
+        {
+          type: 'single',
+          title: 'What could have been better?',
+          hint: 'Question 3 of 5 — compared with 78 existing reviews',
+          why: {
+            'Booking experience': 'Booking friction is the #1 reason beauty clients don\'t return — before they even arrive. If finding a slot felt hard, they\'ll book elsewhere next time.',
+            'Wait time':          'Waiting past appointment time in beauty feels disrespectful. Even 10 minutes erodes trust — especially for clients who\'ve been coming for months.',
+            'Treatment quality':  'Treatment quality is the product. Anything below expectation needs an immediate conversation — this is the most serious signal Priya can receive.',
+            'Value':              'Value complaints in beauty usually mean the outcome didn\'t match the price. Better before/after communication often resolves this without changing pricing.',
+            'Communication':      'Communication gaps — not being told what to expect, how long, what aftercare to use — are the easiest friction to remove and the highest-impact improvement.'
+          },
+          tags: ['Booking experience', 'Wait time', 'Treatment quality', 'Value', 'Communication']
+        },
+        {
+          type: 'single',
+          title: 'What made you love it?',
+          hint: 'Question 3 of 5 — tracking what makes clients rebook',
+          why: {
+            'Results / outcome': 'Outcome satisfaction is the strongest rebooking predictor in beauty. Clients who love their results rebook 3× more often than those who merely liked it.',
+            'How I was treated':  'Interpersonal care mentions predict the most loyal, highest-LTV clients in beauty. These are Priya\'s most valuable relationships — worth naming and nurturing.',
+            'Atmosphere':         'Atmosphere love means the space made the treatment feel premium. Clients who cite atmosphere spend 25% more per visit and refer the most actively.',
+            'Therapist skill':    'Therapist skill creates person-specific loyalty — the strongest form. These clients will wait for their preferred person even if slots are limited.',
+            'Easy booking':       'Booking ease appreciation means the client values the whole experience. These clients rebook earliest and most consistently — low churn.'
+          },
+          tags: ['Results / outcome', 'How I was treated', 'Atmosphere', 'Therapist skill', 'Easy booking']
+        },
+        {
+          type: 'single',
+          title: 'What would make you rebook with us?',
+          hint: 'Question 4 of 5 — this goes directly to Priya',
+          why: {
+            'A different therapist':       'Therapist mismatch is the most common beauty issue. It\'s not personal — it\'s about finding the right fit. Offering a change proactively converts 70% of at-risk clients.',
+            'Better communication upfront':'A client who knows exactly what to expect arrives relaxed and leaves satisfied. Pre-treatment consultation is the highest ROI improvement a salon can make.',
+            'A result that matched my expectation': 'Outcome misalignment is the #1 cause of non-rebooking in beauty. The fix is the consultation — not the treatment technique.',
+            'An easier booking experience': 'Booking friction is silent — clients don\'t complain, they just book elsewhere. If finding a slot felt hard, the next booking will go to a competitor.',
+            'I\'m not sure I\'d come back': 'Honest and important. A client on the edge needs one proactive gesture — a follow-up message, a personalised offer — to bring them back.'
+          },
+          tags: ['A different therapist', 'Better communication upfront', 'A result that matched my expectation', 'An easier booking experience', "I'm not sure I'd come back"]
+        },
+        {
+          type: 'single',
+          title: 'What will make you rebook?',
+          hint: 'Question 4 of 5 — rebooking signals are the most valuable data',
+          why: {
+            'My regular therapist':        'Person-specific loyalty is the strongest retention force in beauty. These clients will wait for their person — very high lifetime value and referral potential.',
+            'The outcome — I love the result': 'Outcome satisfaction is the #1 rebooking driver. A client who loves their result returns 3× more than one who merely liked it. Priya should know exactly what created it.',
+            'The whole experience from start to finish': 'End-to-end satisfaction means the client trusts the entire process. These are the most consistent, highest-LTV clients in any studio.',
+            'A specific treatment I want to try': 'Curiosity-driven rebooking is a growth signal — this client is investing in themselves and sees Glow Studio as a long-term partner. High expansion revenue potential.',
+            'I\'ll refer a friend before I rebook myself': 'This client is a referral engine. Their rebooking may lag but their word-of-mouth is immediate — the highest form of endorsement. Worth nurturing actively.'
+          },
+          tags: ['My regular therapist', 'The outcome — I love the result', 'The whole experience from start to finish', 'A specific treatment I want to try', "I'll refer a friend before I rebook myself"]
+        }
+      ],
+      pct: '24%',
+      ptxt: 'Clients can\'t get the slot they want',
+      pact: '→ Open 3 evening slots on Tuesday — highest unmet demand day',
+      stitle: 'Rebooking rate is above industry average',
+      sbody: '7 of this week\'s clients rebooked before leaving. That\'s 3× the industry average — your service quality is creating the loyalty that matters most.',
+      ftitle: 'Tuesday evening slots missing',
+      fbody: '8 clients tried to book Tuesday evenings this month and couldn\'t. Adding 3 slots on your quietest evening fills a gap without disrupting your week.'
+    }
+  };
+
+  /* ══════════════════════════════
+     DEMO STATE
+  ══════════════════════════════ */
+  let venue        = 'coffee';
+  let qSequence    = [0, 1]; // grows to [0,1,2,4] or [0,1,3,5] based on rating
+  let qStep        = 0;
+  let answers      = [];
+  let surveyRating = 0;
+
+  /* ── Source & Rating card lookup tables ── */
+  const SOURCE_CARD = {
+    'Google Maps':          { title: 'First-timer flagged',   body: 'Google Maps visitors are new 68% of the time. Their first impression becomes a public rating — feedback treated as high-priority.' },
+    "Friend's tip":         { title: 'Referral detected',      body: 'Word-of-mouth confirmed. These guests spend 27% more and rebook 40% more often — their feedback carries premium weight.' },
+    'Instagram':            { title: 'Social visitor logged',  body: 'Instagram source confirmed. Expectations were set visually before arrival. Their satisfaction directly affects your organic reach.' },
+    'Walked past':          { title: 'Walk-in captured',       body: 'Walk-in confirmed. This guest decided in 3 seconds from your window. Their feedback reveals what\'s working about your frontage.' },
+    'TripAdvisor':          { title: 'Platform visitor',       body: 'TripAdvisor source means active comparison — 40% more likely to leave a public review. Their experience matters disproportionately.' },
+    'Walk-in':              { title: 'Walk-in captured',       body: 'Walk-in confirmed. They chose you over visible alternatives in under 60 seconds. Their feedback reveals that split-second driver.' },
+    'Regular here':         { title: 'Loyal guest flagged',    body: 'A regular just responded. Their feedback carries 3× more weight — they know your baseline and notice every change.' },
+    'Friend brought me':    { title: 'Referral group visit',   body: 'Social referral confirmed. 52% of socially-brought guests become regulars — their satisfaction affects your entire word-of-mouth pipeline.' },
+    'Event':                { title: 'Event visitor',          body: 'Event-driven visit logged. These are the hardest to convert to regulars — but most receptive to a well-timed follow-up.' },
+    'Buying a gift':        { title: 'Gift buyer logged',      body: 'Gift purchase intent noted. These guests spend 40% more per visit but rarely rebook — their satisfaction shapes their referral potential.' },
+    'Tasting / exploring':  { title: 'Explorer detected',      body: 'Exploration intent confirmed. Your highest-value long-term prospects — their experience this visit determines whether they become regulars.' },
+    'Regular purchase':     { title: 'Repeat customer',        body: 'Regular purchase confirmed. This guest knows your baseline — their feedback is the most sensitive signal for consistency drift.' },
+    'Recommendation':       { title: 'Referred guest',         body: 'Recommendation source confirmed. Trust was built before arrival — easiest to convert and most likely to refer again.' },
+    'Google search':        { title: 'Search-intent visitor',  body: 'Google search confirms active intent. Expectations were set by your listing photos and star average — feedback weighted accordingly.' },
+    "Friend's referral":    { title: 'Referral detected',      body: 'Word-of-mouth confirmed. A referral client has a 70% rebooking rate vs 28% for Google — their experience directly affects your pipeline.' },
+    'Fresha / app':         { title: 'App booker',             body: 'App-driven booking confirmed. Convenience-focused guest — the full experience must exceed a transactional expectation to earn rebooking.' },
+    'Local recommendation': { title: 'Neighbour referral',     body: 'Local recommendation logged. Community trust already built — these guests are the most likely to become long-term loyals.' },
+    'Regular':              { title: 'Morning regular',        body: 'Habitual visitor just responded. Their feedback is the most sensitive signal for consistency — they notice every small change.' },
+  };
+
+  const RATING_CARD = {
+    1: { title: 'Alert: 1-star',       body: 'Critical score registered. Zero Eight prioritises this immediately — now targeting the exact moment the experience failed.' },
+    2: { title: 'Below expectations',  body: 'Disappointed but recoverable. The follow-up question is now targeting the specific gap. One fix prevents the next one.' },
+    3: { title: 'Average registered',  body: 'A 3-star means forgettable — not angry, but unlikely to return. The next question finds the one thing that tips the balance.' },
+    4: { title: 'Good — near great',   body: 'Almost a 5. The next question finds the one specific thing missing — that gap is exactly where loyalty is won or lost.' },
+    5: { title: 'Top score ★',         body: 'A perfect score. Now we find exactly what created it — so it can be deliberately repeated for every single guest.' },
+  };
+
+  /* ── DOM refs ── */
+  const sSurvey       = document.getElementById('sSurvey');
+  const sProc         = document.getElementById('sProc');
+  const sOwner        = document.getElementById('sOwner');
+  const sProgress     = document.getElementById('sProgress');
+  const sQuestions    = document.getElementById('sQuestions');
+  const btnNext       = document.getElementById('btnNext');
+  const btnBackSurvey = document.getElementById('btnBackSurvey');
+  const btnMark       = document.getElementById('btnMark');
+  const btnRestart    = document.getElementById('btnRestart');
+  const restartRow    = document.getElementById('restartRow');
+  const sfill         = document.getElementById('sfill');
+  const lblGuest      = document.getElementById('lbl-guest');
+  const lblOwner      = document.getElementById('lbl-owner');
+  const rc1 = document.getElementById('rc1');
+  const rc2 = document.getElementById('rc2');
+  const rc3 = document.getElementById('rc3');
+  const rc4 = document.getElementById('rc4');
+  const rc5 = document.getElementById('rc5');
+  const lc1 = document.getElementById('lc1');
+  const lc2 = document.getElementById('lc2');
+
+  /* ── Venue switch ── */
+  document.getElementById('venueRow').addEventListener('click', e => {
+    const pill = e.target.closest('.venue-pill');
+    if (!pill) return;
+    document.querySelectorAll('.venue-pill').forEach(p => p.classList.remove('on'));
+    pill.classList.add('on');
+    venue = pill.dataset.v;
+    reset();
+  });
+
+  /* ── Render one question ── */
+  function renderQ(q, i) {
+    let body = '';
+    if (q.type === 'rating') {
+      body = `
+        <div class="faces">
+          ${q.faces.map((f, fi) => `<button class="face" data-qi="${i}" data-val="${fi+1}">${f}</button>`).join('')}
+        </div>
+        <div class="face-labels"><span>${q.lo}</span><span>${q.hi}</span></div>
+      `;
+    } else {
+      body = `<div class="tags">
+        ${q.tags.map(t => `<button class="tag tag-s" data-qi="${i}" data-val="${t}">${t}</button>`).join('')}
+      </div>`;
+    }
+    return `<div class="q-wrap" id="qw${i}">
+      <p class="q-title">${q.title}</p>
+      <p class="q-hint">${q.hint}</p>
+      ${body}
+      <div class="q-why" id="qwhy${i}"></div>
+    </div>`;
+  }
+
+  /* ── Build survey ── */
+  function buildSurvey() {
+    const qs = DATA[venue].questions;
+    surveyRating = 0;
+    qSequence    = [0, 1];
+    qStep        = 0;
+    answers      = [null, null, null, null, null, null];
+
+    // Always 5 progress dots
+    sProgress.innerHTML = [0,1,2,3,4].map(i =>
+      `<div class="s-dot${i === 0 ? ' done' : ''}" id="dot${i}"></div>`
+    ).join('');
+
+    // Render all 6 question slots (Q2/Q3 bad/good followups + Q4/Q5 extras both in DOM)
+    sQuestions.innerHTML = qs.map((q, i) => renderQ(q, i)).join('');
+
+    // Show only Q0
+    document.getElementById('qw0').classList.add('on');
+
+    // Reset owner panel cards
+    rc3.classList.remove('show');
+    rc4.classList.remove('show');
+    rc5.classList.remove('show');
+    btnBackSurvey.style.display = 'none';
+
+    attachListeners();
+    syncNextBtn();
+  }
+
+  /* ── Sync back button visibility ── */
+  function syncBackBtn() {
+    btnBackSurvey.style.display = qStep > 0 ? 'block' : 'none';
+  }
+
+  /* ── Back button ── */
+  btnBackSurvey.addEventListener('click', () => {
+    if (qStep === 0) return;
+    const currentQIdx = qSequence[qStep];
+    document.getElementById('qw' + currentQIdx).classList.remove('on');
+    qStep--;
+    const prevQIdx = qSequence[qStep];
+    document.getElementById('qw' + prevQIdx).classList.add('on');
+    // Un-fill the progress dot for the step we're leaving
+    document.getElementById('dot' + qStep)?.classList.remove('done');
+    syncNextBtn();
+    syncBackBtn();
+  });
+
+  /* ── Why annotation ── */
+  function showWhy(qi, text) {
+    if (!text) return;
+    const el = document.getElementById('qwhy' + qi);
+    if (!el) return;
+    el.innerHTML = `<em class="why-icon">↳</em><span>${text}</span>`;
+    requestAnimationFrame(() => el.classList.add('show'));
+  }
+
+  /* ── Attach listeners ── */
+  function attachListeners() {
+    // Emoji rating faces
+    sQuestions.querySelectorAll('.face').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = +btn.dataset.qi;
+        sQuestions.querySelectorAll(`.face[data-qi="${qi}"]`).forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const val = +btn.dataset.val;
+        answers[qi] = val;
+
+        if (qi === 1) { // Q1 is always the rating
+          surveyRating = val;
+          const q3idx = val <= 3 ? 2 : 3;
+          const q4idx = val <= 3 ? 4 : 5;
+          if (qSequence.length < 3) { qSequence.push(q3idx); qSequence.push(q4idx); }
+          else { qSequence[2] = q3idx; if (qSequence.length < 4) qSequence.push(q4idx); else qSequence[3] = q4idx; }
+          const q = DATA[venue].questions[qi];
+          // Per-face insight if available, otherwise fall back to lo/hi
+          const whyText = q.why_by_val
+            ? q.why_by_val[val]
+            : (val <= 3 ? q.why_lo : q.why_hi);
+          showWhy(qi, whyText);
+          // Reveal the "Q3 adapted" card on desktop side panel
+          setTimeout(() => document.getElementById('lc3')?.classList.add('show'), 500);
+          // Reveal rc4 with per-rating content
+          const rc4data = RATING_CARD[val];
+          if (rc4data) {
+            document.getElementById('rc4Title').textContent = rc4data.title;
+            document.getElementById('rc4Body').textContent  = rc4data.body;
+            setTimeout(() => rc4.classList.add('show'), 350);
+          }
+        } else {
+          const q = DATA[venue].questions[qi];
+          showWhy(qi, typeof q.why === 'object' ? q.why[btn.dataset.val] : q.why);
+        }
+        syncNextBtn();
+      });
+    });
+
+    // Single-select tags (Q0, Q2, Q3)
+    sQuestions.querySelectorAll('.tag-s').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = +btn.dataset.qi;
+        sQuestions.querySelectorAll(`.tag-s[data-qi="${qi}"]`).forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        answers[qi] = btn.dataset.val;
+        const q = DATA[venue].questions[qi];
+        // Per-answer insight if why is an object, otherwise use the static string
+        const whyText = typeof q.why === 'object' ? q.why[btn.dataset.val] : q.why;
+        showWhy(qi, whyText);
+        // Q0 answered → reveal rc3 with source-specific content
+        if (qi === 0) {
+          const sc = SOURCE_CARD[btn.dataset.val];
+          if (sc) {
+            document.getElementById('rc3Title').textContent = sc.title;
+            document.getElementById('rc3Body').textContent  = sc.body;
+            setTimeout(() => rc3.classList.add('show'), 350);
+          }
+        }
+        syncNextBtn();
+      });
+    });
+  }
+
+  /* ── Sync next button ── */
+  function syncNextBtn() {
+    const currentQIdx = qSequence[qStep];
+    const ans = answers[currentQIdx];
+    const ok  = ans !== null && ans !== undefined;
+    btnNext.disabled = !ok;
+    btnNext.textContent = qStep === 3 ? 'Submit →' : 'Next →';
+  }
+
+  /* ── Next / Submit ── */
+  btnNext.addEventListener('click', () => {
+    const currentQIdx = qSequence[qStep];
+    document.getElementById('dot' + qStep)?.classList.add('done');
+    document.getElementById('qw' + currentQIdx).classList.remove('on');
+    qStep++;
+
+    if (qStep >= 4) {
+      goProcessing();
+      return;
+    }
+
+    // Safety: finalise Q3 and Q4 index if not set yet
+    if (qStep === 2 && qSequence.length < 3) {
+      qSequence.push(surveyRating <= 3 ? 2 : 3);
+    }
+    if (qStep === 3 && qSequence.length < 4) {
+      qSequence.push(surveyRating <= 3 ? 4 : 5);
+    }
+
+    const nextQIdx = qSequence[qStep];
+    document.getElementById('qw' + nextQIdx).classList.add('on');
+    syncNextBtn();
+    syncBackBtn();
+  });
+
+  /* ── Processing (venue-specific numbers) ── */
+  function goProcessing() {
+    const d = DATA[venue];
+    const total = d.stats.reviews + d.stats.surveys;
+    const pt2 = document.getElementById('pt2');
+    const pt3 = document.getElementById('pt3');
+    const procSub = document.getElementById('procSub');
+    if (pt2)     pt2.textContent     = `Loading ${d.stats.reviews} existing reviews`;
+    if (pt3)     pt3.textContent     = `Analysing ${total} data points`;
+    if (procSub) procSub.textContent = `Cross-referencing with ${total} data points from ${d.venueName}`;
+
+    // Reveal rc5 with venue-specific numbers
+    document.getElementById('rc5Body').textContent =
+      `This response is being matched against ${total} data points from ${d.venueName}. Patterns that appear 3+ times become this week's priority action.`;
+    setTimeout(() => rc5.classList.add('show'), 600);
+
+    show(sProc);
+    sfill.style.width = '50%';
+
+    const ids = ['ps1','ps2','ps3','ps4'];
+    ids.forEach(id => document.getElementById(id).classList.remove('vis','done'));
+    ids.forEach((id, i) => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        el.classList.add('vis');
+        setTimeout(() => el.classList.add('done'), 550);
+      }, i * 650);
+    });
+    setTimeout(goOwner, ids.length * 650 + 700);
+  }
+
+  /* ── Owner screen ── */
+  function goOwner() {
+    const d = DATA[venue];
+    document.getElementById('oGreet').textContent  = d.ownerName;
+    document.getElementById('oVenue').textContent  = d.venueName;
+    document.getElementById('oPct').textContent    = d.pct;
+    document.getElementById('oTxt').textContent    = d.ptxt;
+    document.getElementById('oAct').textContent    = d.pact;
+    document.getElementById('sTitle').textContent  = d.stitle;
+    document.getElementById('sBody').textContent   = d.sbody;
+    document.getElementById('fTitle').textContent  = d.ftitle;
+    document.getElementById('fBody').textContent   = d.fbody;
+    btnMark.classList.remove('done');
+    btnMark.textContent = 'Mark as done';
+
+    show(sOwner);
+    sfill.style.width = '100%';
+    lblOwner.classList.add('on');
+    restartRow.style.display = 'block';
+
+    setTimeout(() => rc1.classList.add('show'), 200);
+    setTimeout(() => rc2.classList.add('show'), 400);
+  }
+
+  /* ── Mark as done ── */
+  btnMark.addEventListener('click', () => {
+    if (btnMark.classList.contains('done')) return;
+    btnMark.classList.add('done');
+    btnMark.textContent = '✓ Done';
+  });
+
+  /* ── Restart ── */
+  btnRestart.addEventListener('click', reset);
+
+  function reset() {
+    sfill.style.width = '0';
+    lblOwner.classList.remove('on');
+    lblGuest.classList.add('on');
+    restartRow.style.display = 'none';
+    rc1.classList.remove('show');
+    rc2.classList.remove('show');
+    rc3.classList.remove('show');
+    rc4.classList.remove('show');
+    rc5.classList.remove('show');
+    document.getElementById('lc3')?.classList.remove('show');
+    ['ps1','ps2','ps3','ps4'].forEach(id =>
+      document.getElementById(id).classList.remove('vis','done')
+    );
+    show(sSurvey);
+    buildSurvey();
+    lc1.classList.add('show');
+    lc2.classList.add('show');
+  }
+
+  /* ── Screen switch ── */
+  function show(target) {
+    [sSurvey, sProc, sOwner].forEach(s => s.classList.remove('on'));
+    target.classList.add('on');
+  }
+
+  /* ── Boot ── */
+  reset();
+
+  </script>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL JS
+  ═══════════════════════════════════════════ -->
+  <script>
+  (function() {
+    /* ── Config ── */
+    const SUBMIT_URL = 'https://zeroeight.app/api/leads'; // swap for real endpoint
+
+    /* ── Elements ── */
+    const overlay  = document.getElementById('signupModal');
+    const card     = document.getElementById('modalCard');
+    const mName    = document.getElementById('mName');
+    const mEmail   = document.getElementById('mEmail');
+    const mVenue   = document.getElementById('mVenue');
+    const mSubmit  = document.getElementById('mSubmit');
+
+    /* ── Open ── */
+    function openModal() {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => mName.focus(), 220);
+    }
+
+    /* ── Close ── */
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ── Triggers ── */
+    document.querySelectorAll('.js-open-modal').forEach(el =>
+      el.addEventListener('click', openModal)
+    );
+    document.querySelectorAll('.js-close-modal').forEach(el =>
+      el.addEventListener('click', closeModal)
+    );
+
+    /* ── Close on overlay click ── */
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeModal();
+    });
+
+    /* ── Close on ESC ── */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* ── Submit ── */
+    mSubmit.addEventListener('click', async function() {
+      const name  = mName.value.trim();
+      const email = mEmail.value.trim();
+      const venue = mVenue.value;
+
+      if (!name || !email || !venue) {
+        [mName, mEmail, mVenue].forEach(el => {
+          if (!el.value.trim()) {
+            el.style.borderColor = 'var(--accent)';
+            el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+          }
+        });
+        return;
+      }
+
+      mSubmit.disabled = true;
+      mSubmit.textContent = 'Sending…';
+
+      try {
+        await fetch(SUBMIT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, venue, source: 'landing' })
+        });
+      } catch (_) {
+        // silently succeed — don't block the UX if endpoint is unreachable
+      }
+
+      card.classList.add('is-success');
+    });
+  })();
+  </script>
+</body>
+</html>

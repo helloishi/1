@@ -1,0 +1,11 @@
+{
+ "venue": "V11",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into the Painted Hall at the Old Royal Naval College in Greenwich, London?",
+ "askedAt": "2026-12-01T23:51:58+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. The Painted Hall is generally described as having step-free access, with a ramped or level entrance and lift access to the main hall level. I can't check live information from here, so treat the details as unconfirmed.\n\n- **Entrance and routes:** The exact step-free entrance and route can differ from the main steps at the front. Staff on site can direct you.\n- **Upper Hall:** Access to the Upper Hall can differ from the Lower Hall, so it's worth checking that specifically.\n- **Temporary changes:** Conservation work, events, or maintenance can alter routes or close lifts.\n\nBefore you go, check the Accessibility page on the Old Royal Naval College website (ornc.org) or contact their visitor team. They can confirm the current step-free route, lift availability, and options like wheelchair loans, seating, and accessible toilets.",
+ "stderr": ""
+}

@@ -1,0 +1,78 @@
+# DRAFT for owner review (L-2c spec §2.4, Q-7 night default (a), 30 Nov 2026). Places to know: one row per pictogram. Columns: id; kind (museum, theatre, bridge, park, market); display_name (the name on the map); register_name (the name in the cited register, checked by the build); source (nhle:<list entry>[+<entry>], nhle-park:<entry>, oml-ib:<OS DISTNAME>, hand); reason (external and checkable); tier (A: icon from z12, label from z14; B: from z15); lon, lat (hand rows only); checked_on; note. Lines starting with # are comments.
+id,kind,display_name,register_name,source,reason,tier,lon,lat,checked_on,note
+museum-british-museum,museum,British Museum,British Museum,oml-ib:British Museum,DCMS-sponsored,A,,,2026-11-30,
+museum-national-gallery,museum,National Gallery,The National Gallery,oml-ib:The National Gallery,DCMS-sponsored,A,,,2026-11-30,
+museum-national-portrait-gallery,museum,National Portrait Gallery,NATIONAL PORTRAIT GALLERY,nhle:1066285,DCMS-sponsored,A,,,2026-11-30,"OS names this building ""39 & 45/National Portrait Gallery"", so the register point is used"
+museum-tate-britain,museum,Tate Britain,Tate Britain,oml-ib:Tate Britain,DCMS-sponsored,A,,,2026-11-30,
+museum-tate-modern,museum,Tate Modern,Tate Gallery of Modern Art,oml-ib:Tate Gallery of Modern Art,DCMS-sponsored,A,,,2026-11-30,
+museum-va-south-kensington,museum,V&A South Kensington,Victoria and Albert Museum,oml-ib:Victoria and Albert Museum,DCMS-sponsored,A,,,2026-11-30,
+museum-natural-history-museum,museum,Natural History Museum,"Natural History Museum, Front Lodge and Gates, Gatepiers and Railings",nhle:1080675,DCMS-sponsored,A,,,2026-11-30,"The largest OS outline named Natural History Museum is a 119 m2 lodge, so the register point of the main building is used"
+museum-science-museum,museum,Science Museum,,hand,DCMS-sponsored,A,-0.17472,51.49756,2026-11-30,"Not in OS ImportantBuilding and not listed: inner point of the OS OpenMap Local 2026-10 Building polygon at the Exhibition Road entrance (55,292 m2: one OS outline for the museum block)"
+museum-young-va,museum,Young V&A,Victoria and Albert Museum of Childhood,oml-ib:Victoria and Albert Museum of Childhood,DCMS-sponsored,A,,,2026-11-30,OS still uses the old name
+museum-of-the-home,museum,Museum of the Home,Geffrye Museum,oml-ib:Geffrye Museum,DCMS-sponsored,A,,,2026-11-30,OS still uses the old name
+museum-iwm-london,museum,IWM London,Imperial War Museum,oml-ib:Imperial War Museum,DCMS-sponsored,A,,,2026-11-30,
+museum-churchill-war-rooms,museum,Churchill War Rooms,Churchill War Rooms,oml-ib:Churchill War Rooms,DCMS-sponsored,A,,,2026-11-30,
+museum-wallace-collection,museum,Wallace Collection,The Wallace Collection/Wallace Gallery,oml-ib:The Wallace Collection/Wallace Gallery,DCMS-sponsored,A,,,2026-11-30,
+museum-sir-john-soanes-museum,museum,Sir John Soane's Museum,Soane Museum,oml-ib:Soane Museum,DCMS-sponsored,A,,,2026-11-30,
+museum-national-maritime-museum,museum,National Maritime Museum,NATIONAL MARITIME MUSEUM,nhle:1211481,DCMS-sponsored,A,,,2026-11-30,"OS splits it into 15 outlines under two names, so the register point is used"
+museum-royal-observatory,museum,Royal Observatory Greenwich,ROYAL OBSERVATORY FLAMSTEED HOUSE,nhle:1358976,DCMS-sponsored,A,,,2026-11-30,Royal Museums Greenwich (DCMS group row); register entry is Flamsteed House
+museum-cutty-sark,museum,Cutty Sark,CUTTY SARK,nhle:1079013,DCMS-sponsored,A,,,2026-11-30,Royal Museums Greenwich (DCMS group row)
+museum-horniman-museum,museum,Horniman Museum,Horniman Museum,oml-ib:Horniman Museum,DCMS-sponsored,A,,,2026-11-30,
+museum-tower-of-london,museum,Tower of London,THE WHITE TOWER,nhle:1260258,DCMS-sponsored,A,,,2026-11-30,"DCMS row ""Royal Armouries White Tower""; register entry is the White Tower"
+museum-va-east,museum,V&A East,Victoria and Albert East,oml-ib:Victoria and Albert East,DCMS-sponsored,A,,,2026-11-30,"DCMS row ""V&A East Museum"" (Stratford); the OS outline is at Stratford Waterfront, not the Storehouse at Here East"
+museum-london-transport-museum,museum,London Transport Museum,London Transport Museum,nhle:1357360,Listed Grade II,A,,,2026-11-30,Covent Garden (the owner's example); the former Flower Market building
+museum-design-museum,museum,Design Museum,Commonwealth Institute,nhle:1227441,Listed Grade II*,B,,,2026-11-30,Register entry is the former Commonwealth Institute
+museum-somerset-house,museum,Somerset House,SOMERSET HOUSE AND KING'S COLLEGE OLD BUILDING,nhle:1237041,Listed Grade I,B,,,2026-11-30,"OWNER REVIEW: an arts centre, not a museum. The register entry (the reason) is the building; the museum kind rests on OS OpenMap Local ImportantBuilding, which classes Somerset House as Art Gallery (Cultural Facility); the Courtauld Gallery is inside. Keep, rename to the Courtauld Gallery, or drop"
+theatre-royal-opera-house,theatre,Royal Opera House,Royal Opera House,nhle:1066392,Listed Grade I,A,,,2026-11-30,Covent Garden (the owner's example)
+theatre-royal-drury-lane,theatre,Theatre Royal Drury Lane,THEATRE ROYAL DRURY LANE AND ATTACHED SIR AUGUSTUS HARRIS MEMORIAL DRINKING FOUNTAIN,nhle:1357276,Listed Grade I,A,,,2026-11-30,Covent Garden (the owner's example)
+theatre-royal-haymarket,theatre,Theatre Royal Haymarket,THE HAYMARKET THEATRE (THEATRE ROYAL),nhle:1066641,Listed Grade I,A,,,2026-11-30,
+theatre-royal-albert-hall,theatre,Royal Albert Hall,Royal Albert Hall,nhle:1217742,Listed Grade I,A,,,2026-11-30,Concert hall
+theatre-royal-festival-hall,theatre,Royal Festival Hall,Royal Festival Hall,nhle:1249756,Listed Grade I,A,,,2026-11-30,Concert hall (Southbank Centre)
+theatre-national-theatre,theatre,National Theatre,Royal National Theatre,nhle:1272324,Listed Grade II*,A,,,2026-11-30,
+theatre-shakespeares-globe,theatre,Shakespeare's Globe,,hand,Operating theatre (not listed),A,-0.09707,51.50806,2026-11-30,"Reconstruction of 1997, not listed: inner point of the OS OpenMap Local 2026-10 Building polygon on New Globe Walk (2,885 m2)"
+theatre-london-palladium,theatre,London Palladium,THE LONDON PALLADIUM THEATRE,nhle:1210130,Listed Grade II*,A,,,2026-11-30,
+theatre-lyceum-theatre,theatre,Lyceum Theatre,Lyceum Theatre,nhle:1066119,Listed Grade II*,A,,,2026-11-30,
+theatre-london-coliseum,theatre,London Coliseum,THE COLISEUM THEATRE (ENGLISH NATIONAL OPERA),nhle:1236022,Listed Grade II*,A,,,2026-11-30,
+theatre-old-vic,theatre,The Old Vic,OLD VIC THEATRE,nhle:1068710,Listed Grade II*,A,,,2026-11-30,
+theatre-palace-theatre,theatre,Palace Theatre,PALACE THEATRE,nhle:1066339,Listed Grade II*,A,,,2026-11-30,
+theatre-his-majestys-theatre,theatre,His Majesty's Theatre,Her Majesty's Theatre,nhle:1357090,Listed Grade II*,A,,,2026-11-30,The register still says Her Majesty's Theatre
+theatre-criterion-theatre,theatre,Criterion Theatre,CRITERION THEATRE AND RESTAURANT,nhle:1265753,Listed Grade II*,A,,,2026-11-30,
+theatre-savoy-theatre,theatre,Savoy Theatre,THE SAVOY THEATRE,nhle:1236724,Listed Grade II*,A,,,2026-11-30,
+theatre-garrick-theatre,theatre,Garrick Theatre,THE GARRICK THEATRE,nhle:1217927,Listed Grade II*,A,,,2026-11-30,
+theatre-wyndhams-theatre,theatre,Wyndham's Theatre,WYNDHAMS THEATRE,nhle:1292230,Listed Grade II*,A,,,2026-11-30,
+theatre-victoria-palace-theatre,theatre,Victoria Palace Theatre,VICTORIA PALACE THEATRE,nhle:1238140,Listed Grade II*,A,,,2026-11-30,
+theatre-apollo-victoria-theatre,theatre,Apollo Victoria Theatre,NEW VICTORIA THEATRE,nhle:1066085,Listed Grade II*,A,,,2026-11-30,The register still says New Victoria Theatre
+theatre-barbican-centre,theatre,Barbican Centre,Barbican,nhle:1352667,Listed Grade II,B,,,2026-11-30,"Concert hall and theatre; the register entry is the whole Barbican (estate and arts centre), so its point may sit up to about 100 m from the centre's entrance: owner check"
+theatre-wigmore-hall,theatre,Wigmore Hall,WIGMORE HALL,nhle:1357377,Listed Grade II,B,,,2026-11-30,Concert hall
+theatre-bridge-theatre,theatre,Bridge Theatre,,hand,Operating theatre (not listed),B,-0.07868,51.50481,2026-11-30,"Opened 2017 in One Tower Bridge, not listed: inner point of the OS OpenMap Local 2026-10 Building polygon (2,055 m2)"
+theatre-sohoplace,theatre,@sohoplace,,hand,Operating theatre (not listed),B,-0.13092,51.51604,2026-11-30,"Opened 2022, not listed: inner point of the OS OpenMap Local 2026-10 Building polygon at Soho Place (7,928 m2: OS has one outline for the whole block, so the mark may sit up to about 50 m off: owner check)"
+bridge-albert-bridge,bridge,Albert Bridge,"Albert Bridge including tollbooths, lamp standards and stairs and section of bridge over the Embankment at the north end",nhle:1358138,Thames crossing,A,,,2026-11-30,Listed Grade II*
+bridge-battersea-bridge,bridge,Battersea Bridge,BATTERSEA BRIDGE,nhle:1080752,Thames crossing,A,,,2026-11-30,Listed Grade II
+bridge-chelsea-bridge,bridge,Chelsea Bridge,CHELSEA BRIDGE,nhle:1393009,Thames crossing,A,,,2026-11-30,Listed Grade II
+bridge-vauxhall-bridge,bridge,Vauxhall Bridge,VAUXHALL BRIDGE + VAUXHALL BRIDGE,nhle:1393011+1393012,Thames crossing,A,,,2026-11-30,Listed Grade II* in two entries (one per bank): the mark is midway between their points
+bridge-lambeth-bridge,bridge,Lambeth Bridge,"Lambeth Bridge and attached parapets, light standards, associated walls to approaches and obelisks",nhle:1393007,Thames crossing,A,,,2026-11-30,Listed Grade II
+bridge-westminster-bridge,bridge,Westminster Bridge,WESTMINSTER BRIDGE + WESTMINSTER BRIDGE,nhle:1066172+1081058,Thames crossing,A,,,2026-11-30,Listed Grade II* in two entries (one per borough): the mark is midway between their points
+bridge-golden-jubilee-bridges,bridge,Golden Jubilee Bridges,,hand,Thames crossing,A,-0.12015,51.50613,2026-11-30,"Footbridges of 2002 either side of the Hungerford rail bridge, not listed and with no OS link: placed at the middle of the OS rail deck they flank (OS OpenMap Local 2026-10 railway track over the tidal Thames)"
+bridge-waterloo-bridge,bridge,Waterloo Bridge,Waterloo Bridge,nhle:1275000,Thames crossing,A,,,2026-11-30,Listed Grade II*
+bridge-blackfriars-bridge,bridge,Blackfriars Bridge,BLACKFRIARS BRIDGE,nhle:1064717,Thames crossing,A,,,2026-11-30,Listed Grade II
+bridge-southwark-bridge,bridge,Southwark Bridge,SOUTHWARK BRIDGE (THAT PART IN LONDON BOROUGH OF SOUTHWARK) + Southwark Bridge,nhle:1385913+1252452,Thames crossing,A,,,2026-11-30,Listed Grade II in two entries (one per borough): the mark is midway between their points
+bridge-london-bridge,bridge,London Bridge,,hand,Thames crossing,A,-0.08775,51.50794,2026-11-30,The 1973 bridge is not listed: placed at the middle of the OS road deck (OS Open Roads 2026-10 names it King William Street)
+bridge-tower-bridge,bridge,Tower Bridge,TOWER BRIDGE (THAT PART IN LONDON BOROUGH OF TOWER HAMLETS) + TOWER BRIDGE (THAT PART THAT LIES WITHIN THE BOROUGH OF SOUTHWARK),nhle:1357515+1385980,Thames crossing,A,,,2026-11-30,Listed Grade I in two entries (one per borough): the mark is midway between their points
+bridge-hammersmith-bridge,bridge,Hammersmith Bridge,HAMMERSMITH BRIDGE + HAMMERSMITH BRIDGE,nhle:1079819+1080793,Thames crossing,B,,,2026-11-30,Listed Grade II* in two entries (one per borough): the mark is midway between their points
+bridge-richmond-bridge,bridge,Richmond Bridge,RICHMOND BRIDGE,nhle:1180951,Thames crossing,B,,,2026-11-30,Listed Grade I
+park-hyde-park,park,Hyde Park,HYDE PARK,nhle-park:1000814,Royal Park,A,,,2026-11-30,"Schedule 1, para 10"
+park-kensington-gardens,park,Kensington Gardens,KENSINGTON GARDENS,nhle-park:1000340,Royal Park,A,,,2026-11-30,"Schedule 1, para 11"
+park-green-park,park,Green Park,GREEN PARK,nhle-park:1000806,Royal Park,A,,,2026-11-30,"Schedule 1, para 17 (""St. James's and The Green Parks"")"
+park-st-jamess-park,park,St James's Park,ST JAMES'S PARK,nhle-park:1000483,Royal Park,A,,,2026-11-30,"Schedule 1, para 17"
+park-regents-park,park,Regent's Park,REGENT'S PARK,nhle-park:1000246,Royal Park,A,,,2026-11-30,"Schedule 1, para 15 (""The Regent's Park"")"
+park-primrose-hill,park,Primrose Hill,PRIMROSE HILL,nhle-park:1001526,Royal Park,A,,,2026-11-30,"Schedule 1, para 14"
+park-greenwich-park,park,Greenwich Park,GREENWICH PARK,nhle-park:1000174,Royal Park,A,,,2026-11-30,"Schedule 1, para 5"
+park-richmond-park,park,Richmond Park,RICHMOND PARK,nhle-park:1000828,Royal Park,A,,,2026-11-30,"Schedule 1, para 16"
+park-bushy-park,park,Bushy Park,BUSHY PARK,nhle-park:1000281,Royal Park,A,,,2026-11-30,"Schedule 1, para 3"
+park-kew-gardens,park,Kew Gardens,"ROYAL BOTANIC GARDENS, KEW",nhle-park:1000830,Registered park Grade I,A,,,2026-11-30,
+park-battersea-park,park,Battersea Park,BATTERSEA PARK,nhle-park:1000283,Registered park Grade II*,B,,,2026-11-30,
+market-covent-garden-market,market,Covent Garden Market,COVENT GARDEN MARKET BUILDING,nhle:1066949,Listed Grade II*,A,,,2026-11-30,Covent Garden (the owner's example); its name puts the words Covent Garden on the map
+market-leadenhall-market,market,Leadenhall Market,LEADENHALL MARKET WITH SUBSIDIARY NUMBERING,nhle:1286182,Listed Grade II*,A,,,2026-11-30,
+market-borough-market,market,Borough Market,RESITED FLORAL HALL PORTICO AT BOROUGH MARKET,nhle:1392690,Listed Grade II,A,,,2026-11-30,The market halls are not listed; the register entry is the re-sited Floral Hall portico at the market
+market-old-spitalfields-market,market,Old Spitalfields Market,SPITALFIELDS MARKET,nhle:1065750,Listed Grade II,A,,,2026-11-30,
+market-camden-market,market,Camden Market,HORSE HOSPITAL WITH RAMPS AND BOUNDARY WALL AT NORTH OF SITE,nhle:1258100,Listed Grade II*,B,,,2026-11-30,"The register entry is the Horse Hospital in the Stables Market, part of Camden Market"

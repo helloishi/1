@@ -1,0 +1,7 @@
+2. **Кафе: Hackney против Battersea, сад «найден» и упомянут 0 раз**
+- **Где**: ## Кафе и рестораны — карточка 01, FtA, Hidden strengths.
+- **Сейчас**: «Café near Broadway Market… → **Your café**: opens 7:30, quiet upstairs»; FtA «(Northcote Road, Clapham Junction)», FINDS «Garden at the back» при Hidden strengths «Garden at the back 11 / 0».
+- **Стало**: `Brunch near Clapham Junction with outdoor seating?` → 1. Café A: big tables, good for groups · 2. **Your café**: garden at the back · 3. Café C: step-free, room for pushchairs. Hidden strengths — `Customers praise your coffee, roast, room for pushchairs and staff. AI barely mentions them.`, строка `Room for pushchairs 11 / 0` вместо сада.
+- **Почему**: нельзя называть вас за сад и ни разу его не упоминать.
+- **Вес**: блокер.
+

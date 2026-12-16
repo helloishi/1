@@ -1,0 +1,43 @@
+{
+ "format": "offer",
+ "slug": "taq-w11",
+ "name": "TAQ",
+ "word": "TAQ",
+ "for": "For the team at TAQ &middot; Westbourne Grove W11",
+ "lede": "The page you asked for: what I found, how to fix it, and the first month.",
+ "finding": {
+  "text": "ChatGPT shows your old Tripadvisor rating, 3.8, when guests ask about tacos in Notting Hill. Your guests on Google give you 4.6.",
+  "guest_sees": "A guest choosing where to eat sees 3.8 next to your name, not the 4.6 your guests give you today.",
+  "proof": "ChatGPT with web search &middot; November &middot; question: “best tacos in Notting Hill”"
+ },
+ "fix": [
+  "Check that Tripadvisor shows you as the owner of TAQ. If not, I send you the steps, and the login stays yours.",
+  "Bring it up to date as TAQ: the name, “formerly Taqueria”, photos, menu and hours. I write it, you approve.",
+  "Ask ChatGPT the same question again and show you the answer side by side."
+ ],
+ "weeks": [
+  [
+   "Week 1",
+   "The full check.",
+   "ChatGPT, Gemini, Claude and Google, in English and Spanish."
+  ],
+  [
+   "Week 2",
+   "Every fix from it.",
+   "One name, address and booking link everywhere AI reads."
+  ],
+  [
+   "Week 3",
+   "Guest survey.",
+   "A card with the bill, if you want one: every guest is invited to review."
+  ],
+  [
+   "Week 4",
+   "Check again.",
+   "The same questions, side by side with week 1."
+  ]
+ ],
+ "next": "Shall I start the full check this week?",
+ "stop": true,
+ "price_ask": false
+}

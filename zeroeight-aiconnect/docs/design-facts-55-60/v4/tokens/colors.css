@@ -1,0 +1,61 @@
+:root{
+/* base — Coffee Guide kit "Colors" */
+--grey:#2B2B2B;
+--brown-600:#ADA084;
+--brown-900:#FCF6E6;
+--brown-100:#0D0D0D;
+--brown-100-50:rgba(13,13,13,.5);
+--brown-100-20:rgba(13,13,13,.2);
+--brown-100-5:rgba(13,13,13,.05);
+--white:#FFFFFF;
+--white-50:rgba(255,255,255,.5);
+--white-20:rgba(255,255,255,.2);
+--white-10:rgba(255,255,255,.1);
+/* secondary */
+--error:#FF1010;
+--success:#22AA00;
+--blue:#2E42F4;
+/* semantic — light (default) */
+--bg-page:var(--white);
+--bg-cream:var(--brown-900);
+--bg-landing:var(--brown-900); /* marketing pages are cream edge to edge */
+--bg-dark:var(--grey);
+--bg-muted:var(--brown-100-5);
+--surface-card:var(--brown-900);
+--surface-card-white:var(--white);
+--surface-card-dark:var(--grey);
+--surface-card-grey:var(--brown-100-20);
+--text-primary:var(--grey);
+--text-secondary:var(--brown-100-50);
+--text-tertiary:var(--brown-100-20);
+--text-inverse:var(--white);
+--text-inverse-secondary:var(--white-50);
+--border-strong:var(--grey);
+--border-subtle:var(--brown-100-20);
+--border-faint:var(--brown-100-5);
+--fill-primary:var(--grey);
+--fill-on-primary:var(--white);
+--fill-inverse:var(--white);
+--fill-on-inverse:var(--grey);
+--overlay-scrim:rgba(13,13,13,.55);
+--focus-ring:var(--brown-100-20);
+}
+/* dark mode: grey page, inverted components */
+[data-theme="dark"]{
+--bg-page:var(--grey);
+--bg-muted:var(--white-10);
+--surface-card:var(--white);
+--surface-card-grey:var(--white-20);
+--text-primary:var(--white);
+--text-secondary:var(--white-50);
+--text-tertiary:var(--white-20);
+--text-inverse:var(--grey);
+--border-strong:var(--white);
+--border-subtle:var(--white-20);
+--border-faint:var(--white-10);
+--fill-primary:var(--white);
+--fill-on-primary:var(--grey);
+--fill-inverse:var(--grey);
+--fill-on-inverse:var(--white);
+--focus-ring:var(--white-20);
+}

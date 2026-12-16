@@ -1,0 +1,14 @@
+/* 32×32 icon buttons, radius 4 (t:1523, t:1524). */
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--control-h);
+  block-size: var(--control-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill); /* L-2l design v4 */
+  background: none;
+  color: var(--ink);
+}

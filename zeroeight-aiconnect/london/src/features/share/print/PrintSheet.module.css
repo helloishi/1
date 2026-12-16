@@ -1,0 +1,201 @@
+/* The printed sheet (L-2e §4.12): never shown on screen (only a small status while it is prepared); in print, A4
+   landscape with 12 mm margins, the app hidden, white paper and black text in the UI font, the TZ's sizes (title
+   14 pt, filters 9 pt, table 8 pt, attribution 6.5 pt, t:877), rows never broken across pages. */
+
+.root {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-start: 50%;
+  z-index: var(--z-panel-overlay);
+  translate: -50% 0;
+}
+
+.status {
+  composes: service from '../../../styles/type.module.css';
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+}
+
+.nothing {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.nothing p {
+  margin: 0;
+}
+
+.sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* Only the sheet: everything else on the page is left out of the print. */
+  :global(body) > :not([data-print-sheet]) {
+    display: none !important;
+  }
+
+  :global(body) {
+    background: var(--print-bg);
+  }
+
+  .root {
+    position: static;
+    translate: none;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    color: var(--print-ink);
+    background: var(--print-bg);
+    font-family: var(--font-ui);
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .sheet p {
+    margin: 0;
+  }
+
+  .brand,
+  .service,
+  .credits {
+    color: var(--print-ink-3);
+  }
+
+  .brand {
+    font-size: 8pt;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 14pt;
+    font-weight: 600;
+  }
+
+  .noAds,
+  .filters {
+    font-size: 9pt;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 150mm 1fr;
+    gap: 6mm;
+    align-items: start;
+  }
+
+  /* The map, then the warning, `What this map can't tell you` and the sources line under it; the table beside. */
+  .mapBox {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    inline-size: 150mm;
+  }
+
+  /* 150 × 90 mm (the TZ's "about 150 × 100"), so the sheet fits one A4 landscape page with 20 rows and every credit. */
+  .map {
+    display: block;
+    inline-size: 150mm;
+    block-size: 90mm;
+    object-fit: cover;
+    border: 0.5pt solid var(--print-ink);
+  }
+
+  .tableBox {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    min-inline-size: 0;
+  }
+
+  .table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  .table th,
+  .table td {
+    padding-block: 0.8mm;
+    padding-inline: 0 2mm;
+    border-block-end: 0.5pt solid var(--print-ink-3);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .table th {
+    font-weight: 600;
+  }
+
+  .table tr {
+    break-inside: avoid;
+  }
+
+  .number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .table .number {
+    text-align: end;
+  }
+
+  /* Fewer than 12 answers: the counts in the small-sample colour, as in the drawer. */
+  .small .number {
+    color: var(--print-ink-3);
+  }
+
+  .line {
+    font-size: 9pt;
+  }
+
+  .cantTell {
+    break-inside: avoid;
+  }
+
+  .subheading {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 600;
+  }
+
+  .list {
+    margin: 0;
+    padding-inline-start: 4mm;
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+
+  /* One footer row across the page: the credits on the left, `Printed {date} · {address}` on the right. */
+  .credits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5mm 6mm;
+    font-size: 6.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  .creditLines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5mm;
+  }
+}

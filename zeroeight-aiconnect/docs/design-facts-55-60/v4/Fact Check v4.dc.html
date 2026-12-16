@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/tokens/colors.css">
+<link rel="stylesheet" href="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/tokens/typography.css">
+<link rel="stylesheet" href="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/styles.css">
+<script src="_ds/worlds-radio-design-system-574ca7d3-79e6-4579-baf6-b6d08b477e3f/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<style>body{margin:0;background:#E9E4D8;font-family:'Instrument Sans',sans-serif;color:#2B2B2B}a{color:#2B2B2B}a:hover{color:rgba(13,13,13,.5)}textarea{font-family:inherit}</style>
+</helmet>
+
+<section style="padding:64px;display:grid;gap:40px">
+<div style="display:grid;gap:8px;max-width:900px">
+  <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Check of 10 cards, one Send</span>
+  <div style="font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-0.02em">Desktop, phone and the other states.</div>
+  <div style="font-size:16px;line-height:1.45;color:rgba(13,13,13,.6)">The card with the dark outline is the next one to answer. <a href="#2b">2b</a> and <a href="#2c">2c</a> share one state. <a href="#2d">2d</a> holds the other states.</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+
+<div id="2b" style="display:grid;gap:16px">
+<div style="display:flex;gap:12px;align-items:center"><span style="background:#2B2B2B;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600">2b</span><span style="font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase">Desktop · recommended: menu + grouped cards + Send always visible</span></div>
+<div data-screen-label="2b Desktop rail" style="position:relative;width:1440px;background:#FFFFFF;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(13,13,13,.12)">
+  <sc-if value="{{ addB }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;z-index:10;background:rgba(13,13,13,.55);display:flex;justify-content:center;align-items:flex-start;padding-top:140px">
+    <div style="width:520px;box-sizing:border-box;background:#FFFFFF;border:1px solid #2B2B2B;border-radius:16px;padding:28px;display:grid;gap:20px;box-shadow:0 8px 24px rgba(13,13,13,.2)">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:16px">
+        <div style="display:grid;gap:6px"><div style="font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{ popTitle }}</div><div style="font-size:14px;line-height:1.4;color:rgba(13,13,13,.6)">{{ popSub }}</div></div>
+        <span onClick="{{ closeAdd }}" style="width:36px;height:36px;flex:none;border:1px solid #2B2B2B;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer">×</span>
+      </div>
+      <label style="display:grid;gap:8px">
+        <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Your fact</span>
+        <textarea rows="3" value="{{ newFact }}" onChange="{{ setNewFact }}" placeholder="{{ factPh }}" style="resize:vertical;border:1px solid #2B2B2B;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.4;background:#fff;color:#2B2B2B;outline:none"></textarea>
+        <span style="font-size:13px;color:rgba(13,13,13,.5)">One fact per line works best. You can change it any time.</span>
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <div onClick="{{ closeAdd }}" style="height:48px;padding:0 24px;border-radius:999px;border:1px solid #2B2B2B;display:grid;place-items:center;font-size:15px;font-weight:500;letter-spacing:0;cursor:pointer">Cancel</div>
+        <div onClick="{{ saveFact }}" style="height:48px;padding:0 28px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;letter-spacing:0;opacity:{{ saveOpacity }};cursor:{{ saveCursor }}">Save fact</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <div style="height:72px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid #2B2B2B">
+    <div style="display:flex;align-items:center;gap:24px"><span style="font-size:12px;font-weight:500;letter-spacing:0;width:256px">Insights</span><span style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Facts about your business</span><span style="font-size:14px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">The Ned</span></div>
+    <div style="display:flex;gap:24px;align-items:center"><a href="#" style="font-size:14px;font-weight:500;letter-spacing:0;text-decoration:none">Close ×</a></div>
+  </div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 400px">
+    <div style="border-right:1px solid rgba(13,13,13,.2);padding:32px 16px;display:grid;gap:8px;align-content:start">
+      <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5);padding:0 16px 8px">Your business</span>
+      <div style="background:#2B2B2B;color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:16px;font-weight:600">Facts about your business</span><span style="font-size:13px;font-weight:600;background:#fff;color:#2B2B2B;border-radius:999px;padding:2px 8px;white-space:nowrap">{{ leftLabel }}</span></div>
+      <div onClick="{{ openB }}" style="display:flex;gap:10px;align-items:center;margin:4px 0 12px 16px;padding:10px 16px;border:1px solid #2B2B2B;border-radius:999px;cursor:pointer;font-size:15px;font-weight:500" style-hover="background:#fff"><span style="width:20px;height:20px;border-radius:50%;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:14px;line-height:1">+</span>Add a fact</div>
+      <div style="border-radius:16px;padding:14px 16px;display:grid;gap:4px;cursor:pointer" style-hover="background:rgba(13,13,13,.05)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:600">From your website</span><span style="font-size:13px;font-weight:600;border:1px solid rgba(13,13,13,.2);border-radius:999px;padding:2px 8px">7 lines</span></div><span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Everything we read on thened.co.uk. 3 of them are in this check.</span></div>
+      <a href="#" style="font-size:14px;font-weight:500;padding:16px;border-top:1px solid rgba(13,13,13,.2);margin-top:16px">All checks</a>
+    </div>
+    <div style="overflow:auto;padding:40px 56px 64px;display:grid;gap:40px;align-content:start">
+      <div style="display:grid;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">{{ checkDates }}</span>
+          <span style="font-size:13px;color:rgba(13,13,13,.5)">{{ prevLabel }}</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center"><div style="font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-0.02em">{{ checkLabel }}: 10 small checks</div></div>
+        <div style="font-size:16px;line-height:1.45;color:rgba(13,13,13,.6);max-width:640px">We regularly ask AI assistants what they tell guests about you and compare it with your facts and website.</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500">{{ status }}</div>
+        
+        <div style="display:grid;gap:14px;background:#F6F6F6;border:1px solid #E3E3E3;border-radius:16px;padding:20px 24px">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">01</span><span style="font-size:15px;line-height:1.45;font-weight:600">Tap <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg>Right</span> or <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0 1.79-1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path></svg>Wrong</span> on each card</span></div>
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">02</span><span style="font-size:15px;line-height:1.45;font-weight:600">If it’s wrong, <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85Z"></path></svg>write</span> what’s right</span></div>
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">03</span><span style="font-size:15px;line-height:1.45;font-weight:600"><span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"></path><path d="m21.85 2.15-10.94 10.93"></path></svg>Send</span> when you’re done</span></div>
+          </div>
+          <div style="font-size:14px;line-height:1.45;color:rgba(13,13,13,.6);border-top:1px solid #DDDDDD;padding-top:14px">Not sure? Skip it: it will come back later. You can change any answer before you send.</div>
+        </div>
+        <div style="font-size:13px;color:rgba(13,13,13,.5)">AI answers first: opening hours, address, phone and booking, then the rest. Then what your website says.</div>
+      </div>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="display:grid;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2B2B2B;padding-bottom:10px"><span style="font-size:18px;font-weight:500">{{ g.title }}</span><span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">{{ g.count }}</span></div>
+          <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+            <div style="background:{{ c.bg }};border-radius:16px;padding:20px 24px;display:grid;gap:10px;border:1px solid {{ c.border }};box-shadow:{{ c.shadow }};transition:border-color .15s,box-shadow .15s" style-hover="border-color:#2B2B2B">
+              <sc-if value="{{ c.isAI }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:14px;font-weight:600">{{ c.ai }} tells guests:</span>
+                <sc-if value="{{ c.showExcerpt }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">“{{ c.excerpt }}”</div><a href="#" style="font-size:13px;font-weight:500;justify-self:start">Read all</a></sc-if>
+                <div style="font-size:17px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your fact:</span> <b style="font-weight:600">{{ c.factNow }}</b><sc-if value="{{ c.hasWas }}" hint-placeholder-val="{{ false }}"> <span style="color:rgba(13,13,13,.6)">(was: {{ c.title }})</span></sc-if></div>
+              </sc-if>
+              <sc-if value="{{ c.isSite }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:17px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your website says:</span> <b style="font-weight:600">{{ c.title }}</b></div>
+                <div style="font-size:13px;color:rgba(13,13,13,.6)">from <a href="#" style="font-weight:500">{{ c.src }}</a> · read {{ c.readShort }}</div>
+              </sc-if>
+              <sc-if value="{{ c.isSys }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:17px;line-height:1.35;font-weight:600">{{ c.sysLine }}</div>
+                <div style="font-size:13px;color:rgba(13,13,13,.6)">Why we ask: {{ c.why }}</div>
+              </sc-if>
+              <sc-if value="{{ c.open }}" hint-placeholder-val="{{ true }}">
+                <div style="font-size:15px;font-weight:600;margin-top:6px">{{ c.question }}</div>
+                <div style="display:flex;gap:8px;align-items:center"><div onClick="{{ c.onRight }}" style="height:40px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#2B2B2B;color:#fff"><sc-if value="{{ c.thumbs }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></sc-if>{{ c.rightLabel }}</div><div onClick="{{ c.onWrong }}" style="height:40px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#2B2B2B;color:#fff"><sc-if value="{{ c.thumbs }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0 1.79-1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path></svg></sc-if>{{ c.wrongLabel }}</div><a href="#" onClick="{{ c.onSkip }}" style="font-size:14px;font-weight:500;padding:10px 8px">Skip</a></div>
+                
+                <sc-if value="{{ c.showEdit }}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ c.editB }}" style="font-size:13px;font-weight:500;justify-self:start;color:rgba(13,13,13,.72);padding:4px 0">My fact has changed</a></sc-if>
+              </sc-if>
+              <sc-if value="{{ c.marked }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">{{ c.markedText }}</span><a href="#" onClick="{{ c.onChange }}" style="font-size:14px;font-weight:500">{{ c.changeLabel }}</a></div></sc-if>
+              <sc-if value="{{ c.showField }}" hint-placeholder-val="{{ false }}">
+                <label style="display:grid;gap:6px"><span style="font-size:14px;font-weight:500">{{ c.fieldLabel }}</span><textarea rows="2" value="{{ c.note }}" onChange="{{ c.onNote }}" placeholder="{{ c.notePh }}" style="resize:vertical;border:1px solid #2B2B2B;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;background:#fff;color:#2B2B2B;outline:none"></textarea><span style="font-size:13px;color:rgba(13,13,13,.6)">{{ c.fieldHint }}</span><sc-if value="{{ c.isSite }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:rgba(13,13,13,.6)">Also fix it on your website: <a href="#" style="font-weight:500">{{ c.src }}</a></span></sc-if></label>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+        <div style="display:grid;gap:10px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2B2B2B;padding-bottom:10px"><span style="font-size:18px;font-weight:500">Your confirmed facts</span><span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">{{ confirmedCount }}</span></div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">What you confirm comes first: before your website, Google, Tripadvisor and AI.</div>
+          <sc-for list="{{ confirmed }}" as="f" hint-placeholder-count="4">
+            <div style="display:grid;gap:4px;padding:12px 0;border-bottom:1px solid rgba(13,13,13,.1)">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-size:16px;font-weight:600;line-height:1.3">{{ f.text }}</span>
+                <sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:#2B2B2B;color:#fff;border-radius:999px;padding:3px 8px">New</span></sc-if>
+                <sc-if value="{{ f.fromSite }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(13,13,13,.2);border-radius:999px;padding:3px 8px">From your website</span></sc-if>
+              </div>
+              <span style="font-size:13px;color:rgba(13,13,13,.6)">{{ f.line }}</span>
+            </div>
+          </sc-for>
+        </div>
+    </div>
+    <div style="background:#F6F6F6;border-left:1px solid #E3E3E3;padding:32px 28px;display:flex;flex-direction:column;gap:20px;min-height:0">
+      <div style="display:grid;gap:10px">
+        <div style="font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ doneCount }} of {{ total }} done</div>
+        <div style="height:2px;background:#D6D6D6"><div style="height:2px;background:#2B2B2B;width:{{ pct }}"></div></div>
+        <div style="font-size:14px;color:rgba(13,13,13,.6);font-variant-numeric:tabular-nums">{{ countsLine }}</div>
+      </div>
+      <div style="display:grid;gap:12px;border-top:1px solid #DDDDDD;padding-top:20px">
+        <div onClick="{{ toggleAgree }}" style="display:flex;gap:10px;align-items:center;cursor:pointer;flex-wrap:wrap">
+          <span style="width:20px;height:20px;box-sizing:border-box;border:1px solid #5E5E5E;border-radius:3px;display:grid;place-items:center;font-size:13px;line-height:1;background:{{ boxBg }};color:#fff;flex:none">{{ boxMark }}</span>
+          <span style="font-size:14px">I'm the owner or a manager here</span>
+          <span style="font-size:13px;color:rgba(13,13,13,.6)">· 6 Dec 2026</span>
+        </div>
+        <div onClick="{{ send }}" style="height:48px;border-radius:4px;display:grid;place-items:center;font-size:15px;font-weight:600;background:{{ sendBg }};color:{{ sendInk }};cursor:{{ sendCursor }}">{{ sendLabel }}</div>
+        <sc-if value="{{ needTick }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;text-align:center;color:rgba(13,13,13,.6)">Tick the box first.</div></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="2c" style="display:grid;gap:16px">
+<div style="display:flex;gap:12px;align-items:center"><span style="background:#2B2B2B;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600">2c</span><span style="font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase">Mobile 390</span></div>
+<div data-screen-label="2c Mobile" style="position:relative;width:390px;height:844px;background:#FFFFFF;border-radius:44px;border:8px solid #2B2B2B;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(13,13,13,.12)">
+  <sc-if value="{{ addC }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;z-index:10;background:rgba(13,13,13,.55);display:flex;justify-content:center;align-items:flex-end;padding-top:0">
+    <div style="width:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #2B2B2B;border-radius:24px 24px 0 0;padding:24px 20px 32px;display:grid;gap:20px;box-shadow:0 8px 24px rgba(13,13,13,.2)">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:16px">
+        <div style="display:grid;gap:6px"><div style="font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{ popTitle }}</div><div style="font-size:14px;line-height:1.4;color:rgba(13,13,13,.6)">{{ popSub }}</div></div>
+        <span onClick="{{ closeAdd }}" style="width:44px;height:44px;flex:none;border:1px solid #2B2B2B;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer">×</span>
+      </div>
+      <label style="display:grid;gap:8px">
+        <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Your fact</span>
+        <textarea rows="3" value="{{ newFact }}" onChange="{{ setNewFact }}" placeholder="{{ factPh }}" style="resize:vertical;border:1px solid #2B2B2B;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.4;background:#fff;color:#2B2B2B;outline:none"></textarea>
+        <span style="font-size:13px;color:rgba(13,13,13,.5)">One fact per line works best. You can change it any time.</span>
+      </label>
+      <div style="display:grid;gap:8px;justify-content:flex-end">
+        
+        <div onClick="{{ saveFact }}" style="height:52px;padding:0 28px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;letter-spacing:0;opacity:{{ saveOpacity }};cursor:{{ saveCursor }}">Save fact</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <div style="flex:none;padding:52px 20px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(13,13,13,.2)">
+    <div style="display:grid;gap:2px"><span style="font-size:16px;font-weight:600">Facts about your business</span><span style="font-size:11px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">The Ned</span></div>
+    <div style="display:flex;gap:8px;align-items:center"><span onClick="{{ openC }}" style="cursor:pointer;height:44px;padding:0 16px;border-radius:999px;background:#2B2B2B;color:#fff;display:flex;gap:6px;align-items:center;font-size:15px;font-weight:500;letter-spacing:0"><span style="font-size:18px;line-height:1">+</span>Fact</span><span style="width:44px;height:44px;border:1px solid #2B2B2B;border-radius:50%;display:grid;place-items:center;font-size:18px">×</span></div>
+  </div>
+  <div style="flex:1;min-height:0;overflow:auto;padding:24px 16px 32px;display:grid;gap:16px;align-content:start">
+    <div style="display:grid;gap:10px;padding:0 4px">
+      <div style="display:grid;gap:6px">
+          <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">{{ checkDates }}</span>
+          <span style="display:flex;gap:12px;align-items:baseline;font-size:13px;color:rgba(13,13,13,.5)"><span>{{ prevLabel }}</span><a href="#" style="font-weight:500;color:#2B2B2B">All checks</a></span>
+        </div>
+        <div style="font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{ checkLabel }}: 10 small checks</div>
+      <div style="font-size:14px;line-height:1.45;color:rgba(13,13,13,.6);max-width:640px">We regularly ask AI assistants what they tell guests about you and compare it with your facts and website.</div>
+      <div style="font-size:14px;color:rgba(13,13,13,.5)">{{ status }}</div>
+      <div style="font-size:13px;font-weight:600">{{ doneCount }} of {{ total }} done</div>
+      <div style="height:4px;border-radius:999px;background:rgba(13,13,13,.1);overflow:hidden"><div style="height:100%;background:#2B2B2B;width:{{ pct }}"></div></div>
+      <div style="display:grid;gap:10px;background:#F6F6F6;border:1px solid #E3E3E3;border-radius:16px;padding:16px">
+          <div style="display:grid;grid-template-columns:1fr;gap:10px">
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">01</span><span style="font-size:14px;line-height:1.45;font-weight:600">Tap <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg>Right</span> or <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0 1.79-1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path></svg>Wrong</span> on each card</span></div>
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">02</span><span style="font-size:14px;line-height:1.45;font-weight:600">If it’s wrong, <span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85Z"></path></svg>write</span> what’s right</span></div>
+            <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#2343B8">03</span><span style="font-size:14px;line-height:1.45;font-weight:600"><span style="display:inline-flex;gap:5px;align-items:center;vertical-align:-3px;border-bottom:1px solid #2B2B2B;padding-bottom:1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"></path><path d="m21.85 2.15-10.94 10.93"></path></svg>Send</span> when you’re done</span></div>
+          </div>
+          <div style="font-size:13px;line-height:1.45;color:rgba(13,13,13,.6);border-top:1px solid #DDDDDD;padding-top:10px">Not sure? Skip it: it will come back later. You can change any answer before you send.</div>
+        </div>
+        <div style="font-size:12px;line-height:1.45;color:rgba(13,13,13,.5)">AI answers first: opening hours, address, phone and booking, then the rest. Then what your website says.</div>
+    </div>
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+            <div style="background:{{ c.bg }};border-radius:16px;padding:18px 16px;display:grid;gap:10px;border:1px solid {{ c.border }};box-shadow:{{ c.shadow }};transition:border-color .15s,box-shadow .15s" style-hover="border-color:#2B2B2B">
+              <sc-if value="{{ c.isAI }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:14px;font-weight:600">{{ c.ai }} tells guests:</span>
+                <sc-if value="{{ c.showExcerpt }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Source Serif 4',Georgia,serif;font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">“{{ c.excerpt }}”</div><a href="#" style="font-size:13px;font-weight:500;justify-self:start">Read all</a></sc-if>
+                <div style="font-size:16px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your fact:</span> <b style="font-weight:600">{{ c.factNow }}</b><sc-if value="{{ c.hasWas }}" hint-placeholder-val="{{ false }}"> <span style="color:rgba(13,13,13,.6)">(was: {{ c.title }})</span></sc-if></div>
+              </sc-if>
+              <sc-if value="{{ c.isSite }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:16px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your website says:</span> <b style="font-weight:600">{{ c.title }}</b></div>
+                <div style="font-size:13px;color:rgba(13,13,13,.6)">from <a href="#" style="font-weight:500">{{ c.src }}</a> · read {{ c.readShort }}</div>
+              </sc-if>
+              <sc-if value="{{ c.isSys }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:16px;line-height:1.35;font-weight:600">{{ c.sysLine }}</div>
+                <div style="font-size:13px;color:rgba(13,13,13,.6)">Why we ask: {{ c.why }}</div>
+              </sc-if>
+              <sc-if value="{{ c.open }}" hint-placeholder-val="{{ true }}">
+                <div style="font-size:15px;font-weight:600;margin-top:6px">{{ c.question }}</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center"><div onClick="{{ c.onRight }}" style="height:48px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#2B2B2B;color:#fff"><sc-if value="{{ c.thumbs }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></sc-if>{{ c.rightLabel }}</div><div onClick="{{ c.onWrong }}" style="height:48px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;font-weight:500;cursor:pointer" style-hover="background:#2B2B2B;color:#fff"><sc-if value="{{ c.thumbs }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0 1.79-1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path></svg></sc-if>{{ c.wrongLabel }}</div></div>
+                <a href="#" onClick="{{ c.onSkip }}" style="font-size:14px;font-weight:500;text-align:center;padding:10px 0">Skip</a>
+                <sc-if value="{{ c.showEdit }}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ c.editC }}" style="font-size:13px;font-weight:500;justify-self:start;color:rgba(13,13,13,.72);padding:4px 0">My fact has changed</a></sc-if>
+              </sc-if>
+              <sc-if value="{{ c.marked }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">{{ c.markedText }}</span><a href="#" onClick="{{ c.onChange }}" style="font-size:14px;font-weight:500">{{ c.changeLabel }}</a></div></sc-if>
+              <sc-if value="{{ c.showField }}" hint-placeholder-val="{{ false }}">
+                <label style="display:grid;gap:6px"><span style="font-size:14px;font-weight:500">{{ c.fieldLabel }}</span><textarea rows="2" value="{{ c.note }}" onChange="{{ c.onNote }}" placeholder="{{ c.notePh }}" style="resize:vertical;border:1px solid #2B2B2B;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;background:#fff;color:#2B2B2B;outline:none"></textarea><span style="font-size:13px;color:rgba(13,13,13,.6)">{{ c.fieldHint }}</span><sc-if value="{{ c.isSite }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:rgba(13,13,13,.6)">Also fix it on your website: <a href="#" style="font-weight:500">{{ c.src }}</a></span></sc-if></label>
+              </sc-if>
+            </div>
+          </sc-for>
+        <div style="display:grid;gap:10px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2B2B2B;padding-bottom:10px"><span style="font-size:16px;font-weight:500">Your confirmed facts</span><span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">{{ confirmedCount }}</span></div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">What you confirm comes first: before your website, Google, Tripadvisor and AI.</div>
+          <sc-for list="{{ confirmed }}" as="f" hint-placeholder-count="4">
+            <div style="display:grid;gap:4px;padding:12px 0;border-bottom:1px solid rgba(13,13,13,.1)">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-size:16px;font-weight:600;line-height:1.3">{{ f.text }}</span>
+                <sc-if value="{{ f.isNew }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:#2B2B2B;color:#fff;border-radius:999px;padding:3px 8px">New</span></sc-if>
+                <sc-if value="{{ f.fromSite }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(13,13,13,.2);border-radius:999px;padding:3px 8px">From your website</span></sc-if>
+              </div>
+              <span style="font-size:13px;color:rgba(13,13,13,.6)">{{ f.line }}</span>
+            </div>
+          </sc-for>
+        </div>
+    </div>
+  <div style="flex:none;background:#F6F6F6;border-top:1px solid #E3E3E3;padding:14px 16px 28px;display:grid;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px"><span style="font-weight:600">{{ doneCount }} of {{ total }} done</span><span style="color:rgba(13,13,13,.6)">{{ barNote }}</span></div>
+    <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px"><sc-for list="{{ cards }}" as="c" hint-placeholder-count="10"><div style="height:6px;border-radius:999px;background:{{ c.seg }}"></div></sc-for></div>
+    <div onClick="{{ openConfirm }}" style="height:48px;border-radius:4px;background:{{ barBg }};color:{{ barInk }};display:grid;place-items:center;font-size:15px;font-weight:600;cursor:pointer">{{ sendLabel }}</div>
+  </div>
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;z-index:10;background:rgba(13,13,13,.55);display:flex;align-items:flex-end">
+    <div style="width:100%;box-sizing:border-box;background:#FFFFFF;border-top:1px solid #2B2B2B;border-radius:24px 24px 0 0;padding:24px 20px 32px;display:grid;gap:16px">
+      <div style="font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{ sendLabel }}?</div>
+      <div onClick="{{ toggleAgree }}" style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px;flex-wrap:wrap">
+        <span style="width:24px;height:24px;box-sizing:border-box;border:1px solid #5E5E5E;border-radius:3px;display:grid;place-items:center;font-size:15px;line-height:1;background:{{ boxBg }};color:#fff;flex:none">{{ boxMark }}</span>
+        <span style="font-size:14px">I'm the owner or a manager here</span><span style="font-size:13px;color:rgba(13,13,13,.6)">· 6 Dec 2026</span>
+      </div>
+      <div onClick="{{ send }}" style="height:52px;border-radius:4px;display:grid;place-items:center;font-size:15px;font-weight:600;background:{{ sendBg }};color:{{ sendInk }};cursor:{{ sendCursor }}">{{ sendLabel }}</div>
+      <sc-if value="{{ needTick }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;text-align:center;color:rgba(13,13,13,.6)">Tick the box first.</div></sc-if>
+      <a href="#" onClick="{{ closeConfirm }}" style="text-align:center;font-size:14px;font-weight:500;padding:8px">Back to the cards</a>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</div>
+</div>
+
+<div id="2d" style="display:grid;gap:16px">
+<div style="display:flex;gap:12px;align-items:center"><span style="background:#2B2B2B;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600">2d</span><span style="font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase">States</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,360px);gap:32px 24px;align-items:start">
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">System question, after “No”</span>
+    <div style="background:#fff;border:1px solid #CFCFCF;border-radius:16px;padding:20px 24px;display:grid;gap:10px"><div style="font-size:17px;line-height:1.35;font-weight:600">We think you have outdoor seating.</div><div style="font-size:13px;color:rgba(13,13,13,.6)">Why we ask: 3 AI assistants mention a terrace.</div><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">✗ No. Not sent yet.</span><a href="#" style="font-size:14px;font-weight:500">Change</a></div><label style="display:grid;gap:6px"><span style="font-size:14px;font-weight:500">Anything to add? (optional)</span><div style="border:1px solid #2B2B2B;border-radius:12px;padding:10px 12px;font-size:15px;min-height:44px;box-sizing:border-box;color:rgba(13,13,13,.45)">&nbsp;</div><span style="font-size:13px;color:rgba(13,13,13,.6)">We’ll save: no outdoor seating.</span></label></div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Before answering: “Is this true?” with Yes / No and Skip. “No” is saved even with an empty field.</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">After Send · next check opens</span>
+    <div style="background:#FFFFFF;border:1px solid rgba(13,13,13,.2);border-radius:16px;padding:20px;display:grid;gap:10px">
+      <div style="font-size:14px;font-weight:600">Sent: 9 answers. 1 fact changed.</div>
+      <div style="font-size:26px;line-height:1.1;font-weight:500;letter-spacing:-0.02em">Check #15: 10 small checks</div>
+      <div style="font-size:13px;color:rgba(13,13,13,.6)">Arrived today</div>
+      <div style="height:64px;border-radius:12px;background:#fff"></div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Just a status line above the new check. Skipped cards are not counted.</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">After Send · no more checks</span>
+    <div style="background:rgba(13,13,13,.05);border-radius:24px;padding:24px;display:grid;gap:14px">
+      <div style="font-size:14px;font-weight:600">Sent: 9 answers. 1 fact changed.</div>
+      <div style="font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-0.02em">All done for now. Next check on 13 Dec.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><div style="height:44px;padding:0 20px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500">Add a fact</div><div style="height:44px;padding:0 20px;border-radius:999px;border:1px solid #2B2B2B;display:grid;place-items:center;font-size:15px;font-weight:500">See your confirmed facts</div></div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Without a date from the backend (182, 190): “All done for now. We’ll show the next check here when it’s ready.”</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Empty · nothing to check</span>
+    <div style="background:rgba(13,13,13,.05);border-radius:24px;padding:24px;display:grid;gap:14px">
+      <div style="font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-0.02em">All done for now. Next check on 13 Dec.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><div style="height:44px;padding:0 20px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500">Add a fact</div><div style="height:44px;padding:0 20px;border-radius:999px;border:1px solid #2B2B2B;display:grid;place-items:center;font-size:15px;font-weight:500">See your confirmed facts</div></div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">One state for “no checks” and “limit reached”. With a date from us: as shown. Without one: “All done for now. We’ll show the next check here when it’s ready.”</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Send failed on one card · current front</span>
+    <div style="background:#fff;border:1px solid #D0021B;border-radius:16px;padding:20px 24px;display:grid;gap:10px"><span style="font-size:14px;font-weight:600">DeepSeek tells guests:</span><div style="font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.5">“The phone number I have for The Ned is 020 7946 0321.”</div><div style="font-size:17px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your fact:</span> <b style="font-weight:600">Phone 020 7946 0123</b></div><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">✗ Wrong. Not sent yet.</span><a href="#" style="font-size:14px;font-weight:500">Change</a></div><div style="display:flex;gap:10px;align-items:center;background:rgba(255,16,16,.06);border-radius:12px;padding:10px 12px"><span style="width:20px;height:20px;border-radius:50%;background:#D0021B;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none">!</span><span style="font-size:14px;line-height:1.35;flex:1">Not sent. Connection dropped.</span><a href="#" style="font-size:14px;font-weight:600">Try again</a></div></div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Top status: “Sent: 3 answers. 1 didn’t go through.” Try again resends only this card; the owner tick stays.</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Send failed · single send (181)</span>
+    <div style="background:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;border:1px solid #FF1010">
+      <div style="display:flex;gap:10px;align-items:start"><span style="width:20px;height:20px;border-radius:50%;background:#FF1010;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none">!</span><div style="display:grid;gap:4px"><span style="font-size:15px;font-weight:600">Nothing was sent.</span><span style="font-size:14px;line-height:1.4;color:rgba(13,13,13,.6)">Your answers are still here. Keep this page open and try again.</span></div></div>
+      <div style="height:44px;padding:0 20px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500">Try again</div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Replaces the hint under Send. No partial errors once all answers go in one request.</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;letter-spacing:0;color:rgba(13,13,13,.5)">Close with unsent answers</span>
+    <div style="background:rgba(13,13,13,.55);border-radius:24px;padding:28px 16px">
+      <div style="background:#FFFFFF;border:1px solid #2B2B2B;border-radius:16px;padding:24px;display:grid;gap:16px;box-shadow:0 8px 24px rgba(13,13,13,.2)">
+        <div style="font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">3 answers and 1 fact change aren’t sent yet</div>
+        <div style="font-size:14px;line-height:1.4;color:rgba(13,13,13,.6)">If you close now, they’ll be lost.</div>
+        <div style="display:grid;gap:8px"><div style="height:44px;padding:0 20px;border-radius:999px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500">Stay and send</div><div style="height:44px;padding:0 20px;border-radius:999px;border:1px solid #2B2B2B;display:grid;place-items:center;font-size:15px;font-weight:500">Close anyway</div></div>
+      </div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Shown only if there are unsent answers. For tab close only the browser’s own prompt is possible.</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">After “Stay and send”, box not ticked</span>
+    <div style="background:#F6F6F6;border:1px solid #E3E3E3;border-radius:16px;padding:20px;display:grid;gap:12px">
+      <div style="padding:10px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #2B2B2B"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="width:20px;height:20px;box-sizing:border-box;border:1px solid #5E5E5E;border-radius:3px;background:#fff;color:#fff;display:grid;place-items:center;font-size:13px;flex:none"></span><span style="font-size:14px">I'm the owner or a manager here</span><span style="font-size:13px;color:rgba(13,13,13,.6)">· 6 Dec 2026</span></div></div>
+      <div style="height:48px;border-radius:4px;background:#E4E4E4;color:#4F4F4F;display:grid;place-items:center;font-size:15px;font-weight:600">Send 4 answers</div>
+      <div style="font-size:13px;text-align:center;color:rgba(13,13,13,.6)">Tick the box first.</div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">The window closes, the page scrolls to the tick and outlines it. If the box is already ticked, the button just sends.</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Card after “My fact has changed”</span>
+    <div style="background:#F7F7F7;border:1px solid #EBEBEB;border-radius:16px;padding:20px 24px;display:grid;gap:10px">
+      <span style="font-size:14px;font-weight:600">Claude tells guests:</span>
+      <div style="font-size:17px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your fact:</span> <b style="font-weight:600">Dogs welcome on the terrace only</b> <span style="color:rgba(13,13,13,.6)">(was: We are dog-friendly)</span></div>
+      <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span style="font-size:15px;font-weight:600">Fact changed. We’ll ask AI again later.</span><a href="#" style="font-size:14px;font-weight:500">Undo</a></div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">No buttons. Saved only when you press Send; counted as “1 fact changed”.</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Website line</span>
+    <div style="background:#fff;border:1px solid #CFCFCF;border-radius:16px;padding:20px 24px;display:grid;gap:10px"><div style="font-size:17px;line-height:1.35"><span style="color:rgba(13,13,13,.72)">Your website says:</span> <b style="font-weight:600">Oat and almond milk at no extra cost</b></div><div style="font-size:13px;color:rgba(13,13,13,.6)">from <a href="#" style="font-weight:500">thened.co.uk/menu</a> · read 5 Dec</div><div style="font-size:15px;font-weight:600;margin-top:6px">Is this right?</div><div style="display:flex;gap:8px;align-items:center"><span style="height:40px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg>Right</span><span style="height:40px;padding:0 18px;border-radius:999px;border:1px solid #2B2B2B;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0 1.79-1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path></svg>Wrong</span><a href="#" style="font-size:14px;font-weight:500;padding:8px">Skip</a></div></div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Page link and read date come from the backend (186).</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Your confirmed facts</span>
+    <div style="background:#fff;border:1px solid #CFCFCF;border-radius:16px;padding:20px;display:grid;gap:0">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2B2B2B;padding-bottom:10px"><span style="font-size:16px;font-weight:600">Your confirmed facts</span><span style="font-size:13px;color:rgba(13,13,13,.6)">4 facts</span></div>
+      <div style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6);padding:10px 0;border-bottom:1px solid #EBEBEB">What you confirm comes first: before your website, Google, Tripadvisor and AI.</div>
+      <div style="display:grid;gap:2px;padding:10px 0;border-bottom:1px solid #EBEBEB"><span style="font-size:15px;font-weight:600">Open 8am–10pm on weekdays</span><span style="font-size:13px;color:rgba(13,13,13,.6)">Confirmed by you on 28 Nov 2026 · from a check</span></div>
+      <div style="display:grid;gap:2px;padding:10px 0;border-bottom:1px solid #EBEBEB"><span style="font-size:15px;font-weight:600">Kids’ corner with books</span><span style="font-size:13px;color:rgba(13,13,13,.6)">Confirmed by you on 21 Nov 2026 · from your website</span></div>
+      <div style="display:grid;gap:2px;padding:10px 0;border-bottom:1px solid #EBEBEB"><span style="font-size:15px;font-weight:600">Card payments only</span><span style="font-size:13px;color:rgba(13,13,13,.6)">Confirmed by you on 21 Nov 2026 · from our question</span></div>
+      <div style="display:grid;gap:2px;padding:10px 0"><span style="font-size:15px;font-weight:600">Dogs welcome on the terrace only</span><span style="font-size:13px;color:rgba(13,13,13,.6)">Updated by you on 6 Dec 2026 · was “We are dog-friendly”</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Phone: sheet after tapping Send</span>
+    <div style="width:360px;background:rgba(13,13,13,.55);border-radius:24px;padding-top:160px;overflow:hidden">
+      <div style="background:#fff;border-radius:24px 24px 0 0;padding:24px 20px 28px;display:grid;gap:16px">
+        <div style="font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">Send 2 answers?</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="width:24px;height:24px;box-sizing:border-box;border:1px solid #5E5E5E;border-radius:3px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:13px;flex:none">✓</span><span style="font-size:14px">I'm the owner or a manager here</span><span style="font-size:13px;color:rgba(13,13,13,.6)">· 6 Dec 2026</span></div>
+        <div style="height:52px;border-radius:4px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600">Send 2 answers</div>
+        <a href="#" style="text-align:center;font-size:14px;font-weight:500;padding:6px">Back to the cards</a>
+      </div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Chosen over a tick in the bar: the bottom bar stays short. Same sheet in 2c.</span>
+  </div>
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Only skips</span>
+    <div style="background:#F6F6F6;border:1px solid #E3E3E3;border-radius:16px;padding:20px;display:grid;gap:12px">
+      <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">10 of 10 done</div>
+      <div style="font-size:14px;color:rgba(13,13,13,.6)">0 right · 0 wrong · 10 skipped</div>
+      <div style="height:48px;border-radius:4px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600">Close this check</div>
+      <div style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6);text-align:center">You skipped everything. Skipped lines come back in a later check.</div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">No tick needed: nothing is confirmed. After it: “Check closed.” and the next check or the empty state.</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <span style="font-size:12px;font-weight:500;color:rgba(13,13,13,.6)">Already sent by someone else</span>
+    <div style="background:#fff;border:1px solid #CFCFCF;border-radius:16px;padding:20px;display:grid;gap:12px">
+      <div style="font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">Check #14 was already sent by someone else on your account.</div>
+      <div style="font-size:14px;line-height:1.4;color:rgba(13,13,13,.6)">Sent today at 10.42am. Your answers were not sent. Their answers are now your confirmed facts.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><div style="height:44px;padding:0 18px;border-radius:4px;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500">See your confirmed facts</div><div style="height:44px;padding:0 18px;border-radius:4px;border:1px solid #2B2B2B;display:grid;place-items:center;font-size:15px;font-weight:500">Open the next check</div></div>
+    </div>
+    <span style="font-size:13px;line-height:1.4;color:rgba(13,13,13,.6)">Shown on Send if the server says the check is closed. Names only if the backend gives them.</span>
+  </div>
+
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { addOpen: null, newFact: '', newCat: 'Other', added: [], pending: { 4: 'Dogs welcome on the terrace only' }, editing: null, marks: { 0: 'wrong', 1: 'right', 3: 'skip', 4: 'edited' }, notes: {}, agree: false, status: '1 AI answer is still coming. It will be in your next check.', batch: 1 };
+  data = [
+    { k: 'ai', title: 'Open until 10pm on weekdays', ph: 'e.g. Open until 10pm Mon–Fri', ai: 'ChatGPT', ab: 'O', ex: 'The Ned is open Monday to Friday from 8am until 8pm, and on weekends from 9am. Hours may change on bank holidays, so I’d suggest checking their website before you go.' },
+    { k: 'ai', title: '27 Poultry, City of London', ph: 'e.g. 27 Poultry, City of London EC2R 8AJ', ai: 'Claude', ab: 'A', ex: 'You’ll find The Ned at 27 Poultry in the City of London, right by Bank station. The main entrance is on Poultry, opposite the Royal Exchange.' },
+    { k: 'ai', title: 'Phone 020 7946 0123', ph: 'e.g. 020 7946 0123', ai: 'DeepSeek', ab: 'De', ex: 'The phone number I have for The Ned is 020 7946 0321. I couldn’t verify whether it is still in use; it appears in a 2023 city guide.' },
+    { k: 'ai', title: 'Tables are booked via Instagram', ph: 'e.g. Booking by phone only', ai: 'ChatGPT', ab: 'O', ex: 'To reserve a table, send a direct message to @thened on Instagram. Some guides also mention booking by phone, but the venue itself points to Instagram.' },
+    { k: 'ai', title: 'We are dog-friendly', ph: 'e.g. Dogs only on the terrace', ai: 'Claude', ab: 'A', ex: 'You are The Ned, and you’ve told me one thing about your business: you are dog-friendly. I’ll pass that on as is and won’t add rules about leads or indoor seating.' },
+    { k: 'ai', title: 'Specialty coffee from our own roastery', ph: 'e.g. We roast our own beans in Hackney', ai: 'DeepSeek', ab: 'De', ex: 'The Ned serves specialty coffee. I don’t have information about a roastery of their own; their beans may come from a local roaster in East London.' },
+    { k: 'site', title: 'Free Wi-Fi, no time limit', ph: 'e.g. Free Wi-Fi, 2 hours per visit', src: 'thened.co.uk/about', read: '5 Dec 2026' },
+    { k: 'site', title: 'Oat and almond milk at no extra cost', ph: 'e.g. Oat milk +50p', src: 'thened.co.uk/menu', read: '5 Dec 2026' },
+    { k: 'site', title: 'Breakfast served until 12pm', ph: 'e.g. Breakfast until 11am', src: 'thened.co.uk/menu', read: '5 Dec 2026' },
+    { k: 'sys', sysLine: 'We think you have outdoor seating.', noText: 'no outdoor seating', why: '3 AI assistants mention a terrace.', title: 'You have outdoor seating', ph: 'e.g. Only a rooftop for hotel guests' }
+  ];
+  kinds = { ai: 'AI says', site: 'Your website says', sys: 'System question' };
+  set(i, v) {
+    const marks = { ...this.state.marks };
+    if (v == null) delete marks[i]; else marks[i] = v;
+    this.setState({ marks });
+  }
+  editFact(i, frame) { this.setState({ addOpen: frame, editing: i, newFact: this.data[i].title }); }
+  addVals() {
+    const { addOpen, newFact, newCat, added, editing } = this.state;
+    const can = newFact.trim().length > 0;
+    const addedV = added.map(f => ({ ...f, line: f.old ? `Updated by you today, 6 Dec 2026. Was: “${f.old}”.` : 'Added by you today, 6 Dec 2026. We check AI against it from the next check.' }));
+    const base = [
+      { text: 'Specialty coffee, house blend', date: '28 Nov 2026', fromSite: false, from: 'from a check' },
+      { text: 'Open 8am–10pm on weekdays', date: '28 Nov 2026', fromSite: false, from: 'from a check' },
+      { text: 'Card payments only', date: '21 Nov 2026', fromSite: false, from: 'from our question' },
+      { text: 'Kids’ corner with books', date: '21 Nov 2026', fromSite: true, from: 'from your website' }
+    ].map(f => ({ ...f, isNew: false, line: 'Confirmed by you on ' + f.date + ' · ' + f.from }));
+    const confirmed = [...addedV.map(f => ({ ...f, isNew: true, fromSite: false })), ...base].map((f, i) => ({ ...f, n: String(i + 1).padStart(2, '0') }));
+    const phs = { Hours: 'e.g. Open until 10pm on weekdays', Address: 'e.g. Entrance from the courtyard', Phone: 'e.g. 020 7946 0123', Booking: 'e.g. Book a table via Instagram', Menu: 'e.g. Oat milk at no extra cost', Other: 'e.g. We have outdoor seating for 12' };
+    return {
+      addA: addOpen === 'A', addB: addOpen === 'B', addC: addOpen === 'C',
+      openA: () => this.setState({ addOpen: 'A' }), openB: () => this.setState({ addOpen: 'B' }), openC: () => this.setState({ addOpen: 'C' }),
+      closeAdd: () => this.setState({ addOpen: null, editing: null, newFact: '' }),
+      popTitle: editing != null ? 'Edit your fact' : 'Add a fact',
+      popSub: editing != null ? 'Your fact changed? Update it here. The change is saved when you press Send. The AI answer is not marked as wrong.' : 'Something true about The Ned that guests should know. It becomes one of your confirmed facts, and we check AI against it.',
+      cats: Object.keys(phs).map(c => ({ label: c, bg: c === newCat ? '#2B2B2B' : '#fff', ink: c === newCat ? '#fff' : '#2B2B2B', pick: () => this.setState({ newCat: c }) })),
+      factPh: 'e.g. We have outdoor seating for 12', newFact,
+      setNewFact: e => this.setState({ newFact: e.target.value }),
+      saveOpacity: can ? 1 : 0.45, saveCursor: can ? 'pointer' : 'not-allowed',
+      saveFact: () => { if (!can) return; if (editing != null) { this.setState({ pending: { ...(this.state.pending || {}), [editing]: newFact.trim() }, marks: { ...this.state.marks, [editing]: 'edited' }, newFact: '', addOpen: null, editing: null }); return; } this.setState({ added: [{ text: newFact.trim(), cat: 'Your fact', old: null }, ...added], newFact: '', addOpen: null }); },
+      added: addedV, confirmed, confirmedCount: confirmed.length + ' facts'
+    };
+  }
+  renderVals() {
+    const { marks, notes, agree, status, batch } = this.state;
+    const total = this.data.length;
+    const firstOpen = this.data.findIndex((_, i) => !marks[i]);
+    const cards = this.data.map((d, i) => {
+      const m = marks[i], isAI = d.k === 'ai';
+      const isSys = d.k === 'sys', isSite = d.k === 'site';
+      let markedText = '';
+      if (m === 'skip') markedText = 'Skipped. It will come back later.';
+      else if (m === 'edited') markedText = 'Fact changed. We’ll ask AI again later.';
+      else if (isSys) markedText = m === 'right' ? '✓ Yes. Not sent yet.' : '✗ No. Not sent yet.';
+      else markedText = m === 'right' ? '✓ Right. Not sent yet.' : '✗ Wrong. Not sent yet.';
+      return {
+        kindLabel: this.kinds[d.k], isAI, isSys, sysLine: d.sysLine, why: d.why, factNow: m === 'edited' ? ((this.state.pending || {})[i] || d.title) : d.title, hasWas: m === 'edited', readShort: (d.read || '').replace(' 2026', ''),
+        question: isAI ? `Is ${d.ai} right?` : isSys ? 'Is this true?' : 'Is this right?', thumbs: !isSys,
+        changeLabel: m === 'edited' ? 'Undo' : 'Change',
+        fieldLabel: isAI ? 'What’s right? (optional)' : isSite ? 'What’s right?' : 'Anything to add? (optional)',
+        fieldHint: isAI ? 'Leave empty if your fact is correct.' : isSite ? 'We save this line only if you write what’s right.' : `We’ll save: ${d.noText}.`, ai: d.ai, ab: d.ab, excerpt: d.ex,
+        prefix: isAI ? 'Your fact:' : d.k === 'site' ? 'Your website says:' : 'We think:',
+        title: d.title,
+        showExcerpt: isAI && (!m || m === 'wrong'), open: !m, marked: !!m, markedText,
+        showField: m === 'wrong',
+        note: notes[i] || '',
+        notePh: d.ph || 'e.g. how it really is',
+        showHint: d.k === 'site' && m === 'wrong' && !(notes[i] || '').trim(),
+        showAiHint: isAI && m === 'wrong' && !(notes[i] || '').trim(),
+        rightLabel: isSys ? 'Yes' : 'Right',
+        showEdit: isAI && !m,
+        editA: e => { e.preventDefault(); this.editFact(i, 'A'); }, editB: e => { e.preventDefault(); this.editFact(i, 'B'); }, editC: e => { e.preventDefault(); this.editFact(i, 'C'); },
+        isSite: d.k === 'site', src: d.src, read: d.read,
+        wrongLabel: isSys ? 'No' : 'Wrong',
+        bg: m ? '#F7F7F7' : '#fff',
+        border: m ? '#EBEBEB' : i === firstOpen ? '#2B2B2B' : '#CFCFCF',
+        shadow: m ? 'none' : i === firstOpen ? '0 6px 20px rgba(0,0,0,.08)' : '0 1px 2px rgba(0,0,0,.06)',
+        seg: m === 'right' ? '#2B2B2B' : m === 'wrong' ? '#8A4B3E' : m === 'edited' ? '#ADA084' : m === 'skip' ? 'rgba(13,13,13,.25)' : 'rgba(13,13,13,.08)',
+        kind: d.k,
+        onRight: () => this.set(i, 'right'),
+        onWrong: () => this.set(i, 'wrong'),
+        onSkip: e => { e.preventDefault(); this.set(i, 'skip'); },
+        onChange: e => { e.preventDefault(); this.set(i, null); },
+        onNote: e => this.setState({ notes: { ...notes, [i]: e.target.value } })
+      };
+    });
+    const vals = Object.values(marks);
+    const pending = this.state.pending || {};
+    const nRight = vals.filter(v => v === 'right').length;
+    const nWrong = vals.filter(v => v === 'wrong').length;
+    const nSkip = vals.filter(v => v === 'skip').length;
+    const nEdited = vals.filter(v => v === 'edited').length;
+    const nSiteEmpty = this.data.filter((d, i) => d.k === 'site' && marks[i] === 'wrong' && !(notes[i] || '').trim()).length;
+    const n = nRight + nWrong - nSiteEmpty, doneCount = vals.length, nFacts = nEdited;
+    const allSkipped = nSkip === total;
+    const hasWork = n + nFacts > 0;
+    const canSend = (agree && hasWork) || allSkipped;
+    const pl = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+    const sendLabel = allSkipped ? 'Close this check' : hasWork ? (n ? 'Send ' + pl(n, 'answer') : 'Send ' + pl(nFacts, 'fact change')) : 'Send';
+    let hint = 'Nothing marked yet';
+    if (allSkipped) hint = 'You skipped everything. Skipped lines come back in a later check.';
+    else if (hasWork && !agree) hint = 'Tick the box first.';
+    else if (hasWork) hint = '';
+    const grp = k => cards.filter(c => c.kind === k);
+    const groups = [
+      { title: 'AI says', count: '6 answers', cards: grp('ai') },
+      { title: 'Your website says', count: '3 lines', cards: grp('site') },
+      { title: 'System question', count: '1 question', cards: grp('sys') }
+    ];
+    const sBg = canSend ? '#2B2B2B' : '#E4E4E4', sInk = canSend ? '#FFFFFF' : '#4F4F4F';
+    return {
+      cards, groups, total, doneCount, nEdited, countsLine: `${nRight} right · ${nWrong} wrong · ${nSkip} skipped · ${pl(nFacts, 'fact')} changed`, batch, status, hint, nRight, nWrong, nSkip,
+      barBg: (hasWork || allSkipped) ? '#2B2B2B' : '#E4E4E4', barInk: (hasWork || allSkipped) ? '#FFFFFF' : '#4F4F4F',
+      pct: `${(doneCount / total) * 100}%`,
+      boxBg: agree ? '#2B2B2B' : '#fff', boxMark: agree ? '✓' : '',
+      sendOpacity: 1, sendBg: sBg, sendInk: sInk, sendCursor: canSend ? 'pointer' : 'not-allowed',
+      toggleAgree: () => this.setState({ agree: !agree }),
+      sendLabel, needTick: hasWork && !agree,
+      checkLabel: `Check #${13 + batch}`,
+      leftLabel: `${total - doneCount} to check`,
+      history: [{ label: 'Check #13', line: 'Sent 28 Nov 2026', marks: '8 answers' }, { label: 'Check #12', line: 'Sent 21 Nov 2026', marks: '10 answers' }, { label: 'Check #11', line: 'Sent 14 Nov 2026', marks: '6 answers' }],
+      checkDates: batch === 1 ? 'Arrived 2 Dec 2026' : 'Arrived today',
+      prevLabel: batch === 1 ? 'Previous: #13, sent 28 Nov 2026 · 8 answers' : `Previous: #${12 + batch}, sent today`,
+      nSend: n, confirmOpen: !!this.state.confirm,
+      openConfirm: () => { if (hasWork) this.setState({ confirm: true }); else if (allSkipped) this.setState({ confirm: true }); },
+      closeConfirm: ev => { ev && ev.preventDefault && ev.preventDefault(); this.setState({ confirm: false }); },
+      barNote: hasWork ? sendLabel.replace('Send ', '') + ' to send' : allSkipped ? 'All skipped' : 'Nothing marked yet',
+      send: () => {
+        if (!canSend) return;
+        const moved = Object.entries(pending).filter(([i]) => marks[i] === 'edited').map(([i, t]) => ({ text: t, cat: 'Your fact', old: this.data[i].title }));
+        const st = allSkipped ? 'Check closed. Skipped cards will come back later.' : `Sent. Thank you! ${[pl(n, 'answer'), nFacts ? pl(nFacts, 'fact') + ' changed' : ''].filter(Boolean).join(', ')}.${nSkip ? ' ' + nSkip + ' skipped will come back later.' : ''}${nWrong ? ' We’ll check the wrong ones again in a later check.' : ''}`;
+        this.setState({ confirm: false, lastSent: n, status: st, marks: {}, notes: {}, pending: {}, agree: false, batch: batch + 1, added: [...moved, ...this.state.added] });
+      },
+      ...this.addVals()
+    };
+  }
+}
+</script>
+</body>
+</html>

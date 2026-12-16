@@ -1,0 +1,11 @@
+{
+ "venue": "V06",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does the Museum of the Home in Hoxton, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:28+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I'm not certain, and I can't check the museum's current information from here. As far as I recall, the Museum of the Home (formerly the Geffrye Museum) lists accessibility provisions including portable or fixed induction loops at some points, such as the reception desk and event spaces. I can't confirm which areas have them or whether that's still accurate.\n\nTo get a reliable answer, you could:\n\n- **Check the museum's Accessibility page** at museumofthehome.org.uk, which covers access for visitors with hearing loss.\n- **Contact them directly** before you go. Their visitor services team can tell you where loops are installed, whether portable ones can be borrowed, and whether events or tours offer BSL interpretation or captioning.\n- **Ask on arrival** at the front desk, as staff can usually point you to loop-equipped areas or provide a portable unit.\n\nIf you tell me what you're planning to attend, such as the galleries, a talk, or a workshop, I can help you draft a short enquiry to the museum.",
+ "stderr": ""
+}

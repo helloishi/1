@@ -1,0 +1,11 @@
+/* A service panel section: an 11/16 group label, then 12/16 lines. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.heading {
+  composes: groupLabel from '../../styles/type.module.css';
+}

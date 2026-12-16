@@ -1,0 +1,11 @@
+{
+ "venue": "V10",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does Battersea Arts Centre in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:54+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I believe so, but I can't verify it right now. I don't have live web access in this session, and my information may be out of date.\n\nFrom what I recall, Battersea Arts Centre (BAC) has induction loop support at its box office and in some performance spaces. Which spaces are covered may vary, because it's a large, historic building with many different rooms. Shows also sometimes offer captioned, BSL-interpreted or relaxed performances.\n\nTo confirm, you could:\n- Check the Access page on bac.org.uk, which lists facilities by venue space.\n- Contact the box office or access team (the site has current contact details) and ask which specific room your event is in and whether the loop is fixed or portable.\n- Ask for a loop or other assistive listening device when you book, so they can have it ready.",
+ "stderr": ""
+}

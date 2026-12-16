@@ -1,0 +1,8 @@
+{
+  "name": "08-pitch-ai-fit",
+  "private": true,
+  "description": "fit.js: замер перелива листов (node fit.js <файл>.html \".page\")",
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}

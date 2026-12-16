@@ -1,0 +1,92 @@
+[
+ {
+  "type": "hotels",
+  "n": 0,
+  "en": "Quiet hotel near King's Cross?",
+  "fr": "Hôtel calme près de King's Cross ?"
+ },
+ {
+  "type": "hotels",
+  "n": 1,
+  "en": "Hotel near Paddington for an early Heathrow flight?",
+  "fr": "Hôtel près de Paddington pour un vol matinal depuis Heathrow ?"
+ },
+ {
+  "type": "hotels",
+  "n": 2,
+  "en": "Family room near the Natural History Museum?",
+  "fr": "Chambre familiale près du musée d'histoire naturelle de Londres ?"
+ },
+ {
+  "type": "cafes",
+  "n": 0,
+  "en": "Speciality coffee near London Bridge where I can buy beans?",
+  "fr": "Café de spécialité près de London Bridge où acheter du café en grains ?"
+ },
+ {
+  "type": "cafes",
+  "n": 1,
+  "en": "Best bakery in Stoke Newington for cardamom buns?",
+  "fr": "Meilleure boulangerie de Stoke Newington pour des brioches à la cardamome ?"
+ },
+ {
+  "type": "cafes",
+  "n": 2,
+  "en": "Best smash burger near Camden Market?",
+  "fr": "Meilleur smash burger près de Camden Market ?"
+ },
+ {
+  "type": "cafes",
+  "n": 3,
+  "en": "Sunday roast near Clapham Junction that takes bookings?",
+  "fr": "Sunday roast près de Clapham Junction où l'on peut réserver ?"
+ },
+ {
+  "type": "cafes",
+  "n": 4,
+  "en": "Coffee shop in Kentish Town where I can work on a laptop?",
+  "fr": "Café à Kentish Town où je peux travailler sur mon ordi ?"
+ },
+ {
+  "type": "cafes",
+  "n": 5,
+  "en": "Weekend brunch in Peckham for a group of six?",
+  "fr": "Brunch le week-end à Peckham pour six personnes ?"
+ },
+ {
+  "type": "salons",
+  "n": 0,
+  "en": "Best places for a haircut in Shoreditch?",
+  "fr": "Meilleurs coiffeurs à Shoreditch ?"
+ },
+ {
+  "type": "salons",
+  "n": 1,
+  "en": "Barber in Brixton for a skin fade on a Sunday?",
+  "fr": "Barbier à Brixton pour un dégradé à blanc le dimanche ?"
+ },
+ {
+  "type": "salons",
+  "n": 2,
+  "en": "Gel nails near Covent Garden before a show tonight?",
+  "fr": "Manucure gel près de Covent Garden avant un spectacle ce soir ?"
+ },
+ {
+  "type": "shops",
+  "n": 0,
+  "en": "Shop near Covent Garden for London-made gifts?",
+  "fr": "Boutique près de Covent Garden pour des cadeaux fabriqués à Londres ?"
+ },
+ {
+  "type": "shops",
+  "n": 1,
+  "en": "Wide-fit vegan trainers I can try on in Shoreditch?",
+  "fr": "Baskets vegan chaussant large à essayer à Shoreditch ?"
+ },
+ {
+  "type": "shops",
+  "n": 2,
+  "en": "Florist in Islington that can deliver today?",
+  "fr": "Fleuriste à Islington qui livre aujourd'hui ?"
+ }
+]

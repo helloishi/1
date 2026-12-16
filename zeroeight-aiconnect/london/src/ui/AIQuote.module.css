@@ -1,0 +1,24 @@
+/* AIQuote (t:1531; spec §7.4): service line above, then the text 14/21 with a 2 px --quote-rule line and 12 px start
+   padding. Logical properties only: the text may run right to left (t:581). Long words and URLs wrap, never cut. */
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.serviceLine {
+  composes: service from '../styles/type.module.css';
+}
+
+.text {
+  composes: text from '../styles/type.module.css';
+  min-inline-size: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--quote-rule);
+  overflow-wrap: anywhere;
+  font-family: var(--font-ai); /* L-2l design v4 */
+  font-size: 15px;
+  line-height: 22px;
+}

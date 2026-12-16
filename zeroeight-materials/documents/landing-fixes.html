@@ -1,0 +1,218 @@
+<title>zeroeight Landing Fixes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: three A4 sheets. Sheet 1: the problem and the first screen. Sheet 2: block order, remove, merge, add. Sheet 3: renames, pricing, details, checklist. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #D0D0D0;
+  --fill: #F0F0F0;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14.5px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 840px; margin-inline: auto; padding: 40px 46px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 18px; }
+.sheet + .sheet { margin-top: 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 32px; line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+p { margin: 0; }
+.lede { font-size: 16px; color: var(--ink-2); max-width: 70ch; }
+.hero { border: 2px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.hero .tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hero .h { font-size: 22px; font-weight: 900; line-height: 1.15; letter-spacing: -.01em; }
+.hero .s { font-size: 14.5px; color: var(--ink-2); }
+.hero .cta { display: inline-block; align-self: flex-start; background: var(--ink); color: var(--paper); font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: 13.5px; margin-top: 4px; }
+.hero .small { font-size: 12.5px; color: var(--ink-3); }
+.hero.alt { border-style: dashed; }
+ol.order { margin: 0; padding: 0; list-style: none; counter-reset: o; display: flex; flex-direction: column; gap: 6px; }
+ol.order li { counter-increment: o; display: grid; grid-template-columns: 26px 1fr; gap: 4px; }
+ol.order li::before { content: counter(o); font-weight: 900; }
+ol.order b { font-weight: 700; }
+ol.order span { color: var(--ink-2); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cols > div { min-width: 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); padding: 0 10px 5px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { color: var(--ink-3); }
+td:last-child { font-weight: 500; }
+.box { border: 1.5px solid var(--ink); padding: 12px 14px; }
+ol.check { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 5px; }
+ol.check li { min-width: 0; }
+.foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  h1 { font-size: 26px; }
+  .cols, ol.check { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  body { padding: 0; font-size: 9.8pt; line-height: 1.42; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 11px; break-after: page; }
+  .sheet + .sheet { margin-top: 0; }
+  h1 { font-size: 20pt; } .lede { font-size: 10.5pt; } .hero .h { font-size: 14pt; }
+  table { font-size: 9.2pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Лендинг</span><span>Ноябрь 2026 · 1 из 3</span></div>
+  <h1>Что исправить на лендинге, чтобы сразу было понятно, что мы делаем</h1>
+
+  <div>
+    <h2>Главная проблема</h2>
+    <p class="lede">За пять секунд владелец не понимает трёх вещей: что он получит, что нужно от него и сколько это стоит. Страница рассказывает о нашем процессе (Check, Ask, Analyse, Fix, Repeat) и функциях (AI check, passport, surveys), а не о его бизнесе. История повторяется дважды: пять карточек «How it works» и четыре карточки примеров описывают один и тот же цикл. Фраза «ChatGPT, Claude and other AI assistants» обещает больше, чем мы проверяем. В итоге страница выглядит как сложный софт, а должна читаться как простая услуга с бесплатным первым шагом.</p>
+  </div>
+
+  <div>
+    <h2>Первый экран</h2>
+    <div class="cols">
+      <div class="hero">
+        <span class="tag">Вариант A · рекомендую</span>
+        <p class="h">See what ChatGPT tells people about your business</p>
+        <p class="s">We ask ChatGPT and Claude the questions locals and tourists really ask, in their languages. You see who they suggest instead of you, what they get wrong and what to fix first.</p>
+        <span class="cta">Get my free AI check</span>
+        <p class="small">Free · ready in a week · nothing to cancel</p>
+        <p class="small">Kirill Dedeshin, founder · London · 07586 533390</p>
+      </div>
+      <div class="hero alt">
+        <span class="tag">Вариант B</span>
+        <p class="h">When visitors ask AI where to go, are you on the list?</p>
+        <p class="s">A monthly check of what ChatGPT and Claude say about you, with the fixes written for you and guest feedback to back them up.</p>
+        <span class="cta">Check my business for free</span>
+        <p class="small">Free · ready in a week</p>
+      </div>
+    </div>
+    <p style="margin-top:8px">Вариант A лучше: он говорит о бизнесе, начинается с действия и ничего не обещает.</p>
+  </div>
+
+  <div class="box">
+    <h2 style="border:none;padding:0;margin-bottom:6px">Тест на 5 секунд</h2>
+    <p>Покажи первый экран трём владельцам и спроси: «What do we do?» Если все трое своими словами говорят «they check what ChatGPT says about my business and help me fix it», экран работает.</p>
+  </div>
+  <div class="foot"><span>Основа: документ для дизайна v3, скриншоты лендинга и решения из чата</span><span>zeroeight</span></div>
+</section>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Лендинг</span><span>2 из 3</span></div>
+  <div>
+    <h2>Порядок блоков сверху вниз</h2>
+    <ol class="order">
+      <li><div><b>Hero с формой.</b> <span>Сразу понятно, что это и что делать дальше.</span></div></li>
+      <li><div><b>Переключатель по типу бизнеса и 4 карточки.</b> <span>«Это про мой бизнес».</span></div></li>
+      <li><div><b>Находка и действие на примере.</b> <span>«Вот что найдут про меня».</span></div></li>
+      <li><div><b>How it works for you: 5 шагов со строками «You / Us».</b> <span>«Сколько моего времени».</span></div></li>
+      <li><div><b>Языки и туристы.</b> <span>Вопросы на разных языках и что из них видно. Это наше главное отличие.</span></div></li>
+      <li><div><b>Цена и основатель.</b> <span>«Сколько стоит и с кем я имею дело».</span></div></li>
+      <li><div><b>FAQ и повтор формы.</b> <span>Снимает последние сомнения.</span></div></li>
+      <li><div><b>Подвал.</b> <span>Компания, как мы считаем ответы ИИ, данные.</span></div></li>
+    </ol>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Убрать</h2>
+      <ul>
+        <li>«Other AI assistants», «and more» и Gemini, пока мы его не проверяем.</li>
+        <li>Таб и примеры для клиник. Вместо них «Salons and barbers».</li>
+        <li>Любые обещания: «get recommended», «more guests», рост, позиции, кривые «до и после».</li>
+        <li>Плашки, похожие на кнопки, которые ничего не делают: MEASURING, Every month.</li>
+        <li>Внутренние пометки: Draft, коды, «3 taken» без даты.</li>
+        <li>Жаргон: GEO, LLM, citation sources.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Объединить</h2>
+      <ul>
+        <li>«How it works» и примеры в один рассказ: шаги в блоке 4, примеры показывают результат каждого шага.</li>
+        <li>«Reviews by theme» и «Customer surveys» в одну карточку «What guests tell you».</li>
+        <li>Несколько форм в одну. Все кнопки ведут к ней.</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h2>Добавить</h2>
+    <ul>
+      <li><b>Образец проверки:</b> «See a sample check (PDF)» на выдуманном бизнесе с меткой ILLUSTRATIVE EXAMPLE.</li>
+      <li><b>Языки:</b> «Questions in English, Spanish, German, French, Italian, Arabic and Japanese».</li>
+      <li><b>Кому подходит:</b> «For independent hotels, cafés, restaurants, salons and shops in London».</li>
+      <li><b>Гости из ИИ:</b> «See how many guests found you through AI, at least the ones we can count».</li>
+      <li><b>Основатель:</b> фото, три предложения, телефон и честное «We’ve just started».</li>
+      <li><b>Местное доказательство:</b> «Checked in Covent Garden, Shoreditch, Spitalfields», только когда это правда. Позже ссылка на публичный London AI Index.</li>
+      <li><b>Что дальше после проверки:</b> «Like what you see? Monthly from £250 per location».</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Одна главная мысль на блок</span><span>zeroeight</span></div>
+</section>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Лендинг</span><span>3 из 3</span></div>
+  <div>
+    <h2>Названия: было и стало</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th style="width:42%">Было</th><th style="width:58%">Стало</th></tr>
+      <tr><td>How it works</td><td>How it works for you</td></tr>
+      <tr><td>Check</td><td>See how AI sees you</td></tr>
+      <tr><td>Ask (OPTIONAL)</td><td>Hear from your guests</td></tr>
+      <tr><td>Analyse</td><td>Know what matters most</td></tr>
+      <tr><td>Fix</td><td>Fix it together</td></tr>
+      <tr><td>Repeat</td><td>See what changed</td></tr>
+      <tr><td>MEASURING</td><td>YOUR PROGRESS</td></tr>
+      <tr><td>AI check</td><td>Who AI suggests near you</td></tr>
+      <tr><td>Customer surveys</td><td>What guests tell you</td></tr>
+      <tr><td>Reviews by theme</td><td>What people love about you</td></tr>
+      <tr><td>Your business passport</td><td>Your fact page</td></tr>
+      <tr><td>Salons and clinics</td><td>Salons and barbers</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Цены и кнопки</h2>
+      <ul>
+        <li>Одна главная кнопка на всю страницу: «Get my free AI check». Вторая кнопка только у цены.</li>
+        <li>Цена одной строкой: «From £250 a month per location. Central London from £350».</li>
+        <li>Тариф £500 с рекламой и особые условия, как у Gourmet Burger Club, на сайт не выносить. Это для личного разговора.</li>
+        <li>Условия выбрать одни и писать везде одинаково: «stop anytime» или «3 months’ notice».</li>
+        <li>Если ты плательщик НДС, добавить «+ VAT».</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Мелочи</h2>
+      <ul>
+        <li>Везде «ChatGPT and Claude». Gemini, только когда добавим.</li>
+        <li>«Confirmed by you», а не «verified».</li>
+        <li>Британский английский, без оксфордской запятой.</li>
+        <li>Один вид тире на всей странице.</li>
+        <li>Одни и те же цифры во всех блоках: 12 вопросов, 2 прогона, 2 модели, 48 ответов.</li>
+        <li>Метка ILLUSTRATIVE EXAMPLE в каждом примере.</li>
+        <li>Шапка Instagram совпадает с hero и ведёт на zeroeight.app/start.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <h2 style="border:none;padding:0;margin-bottom:6px">Чек-лист перед публикацией</h2>
+    <ol class="check">
+      <li>Hero понятен за 5 секунд человеку, который не знает слова «ИИ-видимость».</li>
+      <li>На телефоне без прокрутки видны кнопка, слово «free» и лицо основателя.</li>
+      <li>Нигде нет Gemini, «other assistants» и «and more».</li>
+      <li>Нет ни одного обещания результата.</li>
+      <li>Цифры совпадают между блоками: 48 ответов, 2 модели, одна цена.</li>
+      <li>В каждом примере стоит ILLUSTRATIVE EXAMPLE.</li>
+      <li>Одна форма, после отправки экран «Sent».</li>
+      <li>Образец PDF совпадает с тем, что человек получит.</li>
+      <li>В подвале компания, телефон, метод подсчёта, данные и согласие на рассылку.</li>
+      <li>Три владельца своими словами правильно ответили на «What do we do?».</li>
+    </ol>
+  </div>
+  <div class="foot"><span>zeroeight · zeroeight.app/start · 07586 533390</span><span>Kirill Dedeshin</span></div>
+</section>

@@ -1,0 +1,30 @@
+/* The `Model` label and its chips (L-2 spec §2.4): the label 13/16 --ink-2, as the header's switch labels (t:238,
+   t:1772), then the chips, which wrap after it in the Answers tab; the header keeps one line (ModelSwitch.module.css).
+   The last ticked chip keeps the full pressed look, with no pointer, since its click does nothing. */
+
+.modelChips {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* As tall as a chip, so the label sits on the first row of chips. */
+.label {
+  composes: control from '../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  min-block-size: var(--chip-h);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.last {
+  cursor: default;
+}

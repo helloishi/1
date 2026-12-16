@@ -1,0 +1,50 @@
+/* The filter combobox's field (L-2 spec §2.5.1): a select-looking text field, 14/20, edged in --ink-3 (a control's edge
+   at 3:1 or more, WCAG 1.4.11), the chevron at its end (t:1516). A value too wide for it is cut with an ellipsis and
+   also shown whole, wrapped, under the field; the list and the no-match words sit under it too, inline. */
+
+.combobox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  composes: input from '../styles/type.module.css';
+  inline-size: 100%;
+  min-block-size: var(--input-h);
+  padding-inline: var(--space-3) calc(var(--space-3) + var(--icon-size) + var(--space-2));
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius-field); /* L-2l design v4 */
+  background: var(--surface);
+  text-overflow: ellipsis;
+}
+
+.input:hover {
+  border-color: var(--ink);
+}
+
+/* Decorative: a click on it reaches the field under it. */
+.chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-3);
+  translate: 0 -50%;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.fullValue {
+  composes: service from '../styles/type.module.css';
+  padding-inline: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.noMatches {
+  composes: service from '../styles/type.module.css';
+  padding-inline: var(--space-2);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,11 @@
+{
+ "venue": "V05",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does Sadler's Wells Theatre in Islington, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:21+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Sadler's Wells (Rosebery Avenue, Islington) is a step-free venue with lifts to all levels, and it provides accessible toilets for wheelchair users. I'm working from memory, though, so I can't confirm which floors have them or the exact specifications.\n\nI'm also not sure whether there's a Changing Places toilet, which has a hoist and an adult-sized changing bench. If you need one, check before you go.\n\nTo confirm the details for your visit:\n- **Access page:** the Access section of sadlerswells.com covers facilities, wheelchair spaces and step-free routes.\n- **Access team:** the box office or access team can answer specific questions and help with booking wheelchair spaces and companion tickets. Their contact details are on the website.\n- **Other venues:** Sadler's Wells also runs the Lilian Baylis Studio and, in East London, Sadler's Wells East. Facilities can differ between them, so say which venue you're attending.\n\nWould you like help drafting a message to their access team?",
+ "stderr": ""
+}

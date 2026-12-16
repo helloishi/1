@@ -1,0 +1,11 @@
+{
+ "venue": "V07",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into the Roundhouse in Camden, London?",
+ "askedAt": "2026-12-01T23:51:33+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, the Roundhouse is generally step-free. I'm going from memory, so check the details with them before you go.\n\n- **Entrance:** The main entrance on Chalk Farm Road has level or ramped access.\n- **Inside:** Lifts serve the upper levels, including the Circle and Gallery. The main space has designated wheelchair platforms and accessible viewing areas.\n- **Toilets:** There are accessible toilets on site.\n- **Booking:** Wheelchair spaces and accessible seating are usually booked through the Roundhouse's access booking team, not the standard online flow. Many events offer a free ticket for a personal assistant or carer if you register for their access scheme.\n\n**Getting there:** Chalk Farm (Northern line) and Camden Town stations both have stairs or escalators and aren't fully step-free. If you need step-free travel, check TfL's step-free Tube guide. Several local bus routes serve the area and are wheelchair accessible.\n\nFor the latest details, including event-specific arrangements, see the Access page on roundhouse.org.uk or contact their box office or access team.",
+ "stderr": ""
+}

@@ -1,0 +1,82 @@
+{
+ "format": "next",
+ "slug": "taq-w11",
+ "name": "TAQ",
+ "word": "TAQ",
+ "for": "For the team at TAQ &middot; Westbourne Grove W11",
+ "good": "AI already knows TAQ well: the new name, the menu and the Michelin listing. When I asked in November, AI named TAQ for tacos in Notting Hill. Here is the one thing that makes those answers even stronger.",
+ "shown": [
+  "3.8",
+  "Tripadvisor, an older profile",
+  "shown inside ChatGPT's answer today"
+ ],
+ "real": [
+  "4.6",
+  "Google, your guests today",
+  "what we want the answer to show"
+ ],
+ "steps": [
+  [
+   "Check that Tripadvisor shows you as the owner of TAQ. If not, I send you the steps; the login stays yours.",
+   "You check, I send the steps"
+  ],
+  [
+   "Bring it up to date as TAQ: the name, “formerly Taqueria”, photos, menu, opening hours, the Michelin listing.",
+   "We write it, you approve"
+  ],
+  [
+   "Invite every guest to review on Tripadvisor too, with a small card that comes with the bill.",
+   "We design the card"
+  ],
+  [
+   "Reply to recent reviews, warmly and briefly.",
+   "We draft, you send"
+  ],
+  [
+   "Ask ChatGPT the same questions again and compare.",
+   "We do it and show you"
+  ]
+ ],
+ "oldname": "AI still finds old Taqueria listings and older ratings. We list every place the old name lives (maps, booking and delivery sites, guides) and help you update each one or link it to TAQ.",
+ "site": [
+  [
+   "Your name and story in one line on the home page",
+   "For example: “TAQ, formerly Taqueria, on Westbourne Grove. Listed in the Michelin Guide.”"
+  ],
+  [
+   "The menu as text on the page",
+   "Not only a PDF or a photo, so AI can read the tacos, the handmade tortillas, the coconut margarita."
+  ],
+  [
+   "A page for celebrations",
+   "Birthdays and engagement dinners, the set menu for groups, how to book."
+  ],
+  [
+   "The same address, hours and booking link as Google",
+   "When every source agrees, AI repeats it with confidence."
+  ],
+  [
+   "A few lines in Spanish",
+   "For Spanish-speaking guests who ask AI in their own language."
+  ],
+  [
+   "A few lines of code for AI",
+   "Guests do not see them: they tell AI which part is the menu, the address, the rating. I write them, you approve."
+  ]
+ ],
+ "next": [
+  [
+   "This week",
+   "the Tripadvisor fix, together"
+  ],
+  [
+   "Month 1",
+   "the full plan, website included"
+  ],
+  [
+   "Every month",
+   "the same questions, numbers side by side"
+  ]
+ ],
+ "first_fix": "the Tripadvisor fix"
+}

@@ -1,0 +1,31 @@
+import { chromium } from 'playwright';
+const out = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome' });
+const errs = [];
+for (const w of [390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 1000 } });
+  p.on('pageerror', e => errs.push(w + ' ' + e.message));
+  await p.goto('http://127.0.0.1:8840/start/', { waitUntil: 'load' });
+  await p.locator('.hub').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+  await p.locator('.hub').screenshot({ path: `${out}/r18-hub-${w}.png` });
+  await p.goto('http://127.0.0.1:8840/start/?view=full', { waitUntil: 'load' });
+  await p.locator('.plans').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+  await p.locator('.plans').screenshot({ path: `${out}/r18-plans-${w}.png` });
+  await p.goto('http://127.0.0.1:8840/start/surveys', { waitUntil: 'load' });
+  const sv = p.locator('[data-svdemo]'); await sv.scrollIntoViewIfNeeded();
+  await sv.screenshot({ path: `${out}/r18-sv0-${w}.png` });
+  await p.click('[data-act="start"]'); await p.waitForTimeout(400);
+  await p.click('[data-face="5"]'); await p.waitForTimeout(700);
+  await p.click('[data-pick="Coffee"]'); await p.click('[data-pick="Staff"]');
+  await p.click('[data-sv-theme="cafe"]');
+  await sv.screenshot({ path: `${out}/r18-sv1-${w}.png` });
+  await p.click('[data-act="next"]'); await p.waitForTimeout(500);
+  await p.click('[data-choose="Yes – loved it"]'); await p.waitForTimeout(600);
+  await p.click('[data-choose="ChatGPT or another AI"]'); await p.waitForTimeout(600);
+  await p.click('[data-pick="Best coffee near me"]'); await p.click('[data-act="next"]'); await p.waitForTimeout(700);
+  await sv.screenshot({ path: `${out}/r18-sv2-${w}.png` });
+  console.log(w, 'overflow', await p.evaluate(() => document.documentElement.scrollWidth > innerWidth));
+  await p.close();
+}
+console.log('errors', errs);
+process.exit(0);

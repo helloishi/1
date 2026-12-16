@@ -1,0 +1,6 @@
+/* Focus targets that are not controls: a heading, region or line that code focuses (tabIndex -1) so screen readers
+   follow a change (spec §6.8). Nothing there can be operated, so it draws no ring (WCAG 2.4.7 asks it of controls). */
+
+.target:focus-visible {
+  outline: none;
+}

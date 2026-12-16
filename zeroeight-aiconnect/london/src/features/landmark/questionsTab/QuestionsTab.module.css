@@ -1,0 +1,51 @@
+/* Question rows: full-width toggle buttons between --rule lines, the text 14/21 (long texts wrap, never cut), the count
+   on the right in 12/16 --ink-3 with tabular figures. A pressed row gets a 2 px --ink edge at its start. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--rule);
+}
+
+.row {
+  composes: text from '../../../styles/type.module.css';
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--control-h);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3) 0;
+  border: 0;
+  border-block-end: 1px solid var(--rule);
+  border-inline-start: 2px solid transparent;
+  background: none;
+  text-align: start;
+}
+
+.pressed {
+  border-inline-start-color: var(--ink);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* L-2h: the question's language, time of day and days, 12/16 --ink-3. */
+.meta {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.count {
+  composes: service from '../../../styles/type.module.css';
+  flex: none;
+}

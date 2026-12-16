@@ -1,0 +1,167 @@
+/* Design tokens, direction A «Тихая бумажная схема» (t:827, t:1491-1533; spec §7). The only file with raw colour
+   values: components use var(--…), and the map reads its paint colours from here at start-up (map/style/tokens.ts). */
+
+:root {
+  /* ---- colour (screen values; print values come in L-3) */
+  --bg: #f4f4f2; /* L-2l design v4: a neutral light grey, was the warm paper #f6f1e7 */ /* page and map background (t:1493; value pending O-13) */
+  --surface: #ffffff; /* L-2l design v4 (was #fffdf8) */ /* drawer, panels, tables, label halos (t:1494) */
+  --ink: #2b2b2b; /* L-2l design v4 (was #1a1a1a) */ /* text, primary buttons, selected segments, plaques (t:1495) */
+  --ink-2: #5c5c5c; /* L-2l design v4 (was #4a463f) */ /* secondary text (t:1496) */
+  --ink-3: #6b6b6b; /* L-2l design v4 (was #6b655b) */ /* service text; the lightest colour allowed for text (t:1497) */
+  --rule: #e3e3e3; /* L-2l design v4 hairline (was #d9cfbc) */ /* table rules, panel borders (t:1498) */
+  --base-line: #d4d4d0; /* L-2l: neutral (was #cfc6b4) */ /* borough borders, roads, rail (t:1499) */
+  --water: #b4c7cd; /* the Thames and its shoreline (t:1500) */
+  --park: #e2e4cc; /* large parks (t:1501); L-2c §2.5: was #e6e4d2, ΔE00 to --bg 5.1 → 7.8. PROPOSED (needs owner) */
+  --notice-bg: #fcf6e6; /* L-2l design v4 (was #f2e6c8) */ /* notices such as the failed-answers line; text --ink (t:1507) */
+  --quote-rule: #cfcfcf; /* L-2l design v4 (was #b9ae98) */ /* 2 px line left of AI text (t:1508) */
+  --focus: #2b2b2b; /* L-2l (was #1a1a1a) */ /* 2 px focus outline, 2 px offset (t:1509) */
+  /* boxes over the map (the scale, the credit): --surface, slightly see-through */
+  --surface-over-map: color-mix(in srgb, var(--surface) 85%, transparent);
+
+  /* ---- fixed map colours (values from the TZ, names ours) */
+  --map-street-label: #736b5f; /* street names (t:1485); L-2c O-33: was #8f877a (3.15:1), now 4.67:1 on --bg (AA) */
+  /* ---- map colours the TZ does not give (L-2 spec §6): PROPOSED (needs owner), O-49, decided with O-33 */
+  --building: #e9e9e5; /* L-2l: neutral (was #ece5d8) */ /* building blocks from z15, just off --bg: "очень светлые блоки" (t:338) */
+  --map-water-label: #5a6a6f; /* river and canal names, 5.0:1 on --bg, darker than streets; never blue (t:1515) */
+
+  /* ---- L-2c map colours (L-2c spec §2.5, §6.3): PROPOSED (needs owner), judged on the screenshots */
+  --borough-line: #b3b3ad; /* L-2l: neutral (was #b8ad98) */ /* borough borders z9–13, 2.0:1 on --bg; the halo does most of the work. Stronger: #a39782 */
+  --map-park-label: #5a6650; /* park names, 4.7:1 on --park: they stop looking like station or area names */
+  --walk: #8a7a5c; /* Walks: the Thames Path dashes and the shared-use street casing, a warm ink (3.7:1) */
+  /* L-2d (spec §3.6): town centre boundaries, a warm khaki fill and dotted outline. PROPOSED L-2d */
+  --town-centre: #8f7a55;
+  /* Walking-distance rings, one colour per radius (L-2c §4.1, variant 1 "Garden", shipped; owner question Q-14). To
+     switch, replace these four lines with a variant below: nothing else changes.
+       variant 2 "Wine and moss":     #6f1f3f  #3d5212  #6f4b85  #a34d5f
+       variant 3 "Aubergine ladder":  #4b2147  #5e3359  #72456d  #875981   (200 m, 500 m, 1 km, 2 km) */
+  --ring-200: #2d5343; /* pine */
+  --ring-500: #60285b; /* plum */
+  --ring-1000: #5b5d19; /* olive */
+  --ring-2000: #7f5995; /* heather */
+
+  /* ---- L-2 colours, kept here so this file stays the one source of colour */
+  --independent: #1f5e8c; /* independent places (t:1502) */
+  --chain: #a86400; /* chains (t:1503) */
+  --unknown: #7a7468; /* "Not sure" places, "Not asked yet" landmarks (t:1504) */
+  --heat-1: #e6e1d6; /* cells, lightest to darkest (t:1505) */
+  --heat-2: #cdc5b6;
+  --heat-3: #a9a08f;
+  --heat-4: #7f776a;
+  --heat-5: #544e45;
+  --hatch: #8f877a; /* 1 px, 45°, 8 px step (t:1506) */
+  --map-place-label: #3d3a34; /* place names (t:1483) */
+  --hood-halo: #8c7f73; /* neighbourhood outline, soft inner halo (t:390) */
+  --hood-dash: #9c8f83; /* neighbourhood outline, 1 px dash (t:390) */
+  --hood-label: #7a6e64; /* neighbourhood label (t:391) */
+  --hood-label-halo: #f4f4f2; /* L-2l = --bg (was #f3efea) */ /* neighbourhood label halo (t:391) */
+  --hood-selected: #4a413a; /* selected neighbourhood line (t:392) */
+  --hood-hover: #6b5f55; /* hovered neighbourhood fill (t:393) */
+
+  /* ---- L-2h the Europe view: France and the countries with our points, tint and outline (PROPOSED L-2h) */
+  --europe-accent: #1f5e8c;
+
+  /* ---- L-2e §4.12 the printed sheet: white paper, black text (PROPOSED L-2e) */
+  --print-bg: #ffffff;
+  --print-ink: #000000;
+  --print-ink-3: #555049; /* small samples and service lines on paper, 7.6:1 on white */
+
+  /* ---- L-2e §4.8 Night view: the base map only (panels, drawer, cards, Display, scale and credit stay paper). One
+     --night-* token per map token above, named after it without `map-` (map/style/tokens.ts reads them when `night=1`).
+     Warm, no indigo, no glow. PROPOSED L-2e (Q-8), judged on the screens; contrast checked by the builder: every label
+     at least 4.5:1 on its own background, meaningful lines and rings at least 3:1. */
+  --night-bg: #1d1c1a;
+  --night-surface: #262421;
+  --night-ink: #f6f1e7; /* plaques become paper squares with ink pictograms */
+  --night-ink-2: #cfc6b4;
+  --night-ink-3: #a39a8a;
+  --night-base-line: #4a463f;
+  --night-borough-line: #706a60; /* 3.2:1 on --night-bg (the spec's #6b655b was 2.95:1) */
+  --night-water: #2b3a3f;
+  --night-park: #262b22;
+  --night-building: #2a2825;
+  --night-street-label: #b8ae9e;
+  --night-water-label: #8fa6ad;
+  --night-park-label: #a3ad93;
+  --night-hood-label: #a89c90;
+  --night-hood-label-halo: #1d1c1a; /* = --night-bg */
+  --night-hood-selected: #e8dccb;
+  --night-hood-hover: #e8dccb;
+  --night-unknown: #9c9588;
+  --night-walk: #b39d74;
+  --night-town-centre: #c2a878;
+  --night-focus: #f6f1e7;
+  --night-ring-200: #8cc2a4;
+  --night-ring-500: #e0a3b8;
+  --night-ring-1000: #c9c46a;
+  --night-ring-2000: #c1a8d6;
+
+  /* ---- type: Instrument Sans (the zeroeight font), Inter behind it for Cyrillic and Greek (spec §7.2, t:1993).
+     The family names are the ones @fontsource-variable registers (styles/fonts.css). */
+  --font-ui: 'Instrument Sans Variable', 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* L-2l design v4: AI text in the serif, as in AI check (self-hosted, styles/fonts.css) */
+  --font-ai: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* ---- shape (t:849, t:1513, t:1524) */
+  --radius-panel: 16px; /* L-2l design v4 cards (was 8px) */ /* drawer, popovers, cards */
+  --radius-control: 4px;
+  --radius-pill: 999px; /* L-2l design v4: buttons, chips, segments */
+  --radius-field: 12px; /* L-2l design v4: text fields */
+  --shadow-max: 0 1px 2px rgb(0 0 0 / 0.08); /* the strongest shadow allowed */
+
+  /* ---- spacing: a 4 px base (ours; the TZ gives no scale); gutters are 16 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --gutter: var(--space-4);
+  --separator-room: 0.25em; /* each side of a middle dot, on top of its spaces: Instrument Sans' space is narrow */
+
+  /* ---- layout (t:208, t:232; spec §2.1, §2.3) */
+  --header-h: 56px;
+  --panel-w: 320px;
+  --strip-w: 56px;
+  --phrase-h: 40px;
+  --drawer-w: 400px;
+
+  /* ---- controls (t:1519-1524; sizes the TZ leaves open are ours) */
+  --control-h: 32px; /* buttons, icon buttons, table rows */
+  --chip-h: 28px;
+  --input-h: 36px;
+  --tab-h: 40px;
+  --icon-size: 16px; /* the one icon size (t:1516) */
+  --card-w: 360px; /* the signed-out card */
+  --tooltip-max-w: 240px;
+  --service-w: 360px; /* the service panel (L-2c §4.2): PROPOSED (needs owner) */
+  --tour-w: 320px; /* the tour card (L-2c §4.3): PROPOSED (needs owner) */
+  --popover-w: 296px; /* the Display popover (L-2 spec §2.8; L-2c O-54: 280 → 296 so four ring chips with swatches fit): PROPOSED (needs owner) */
+
+  /* ---- stacking, bottom to top: overlays on the map; the map's controls, above those overlays, so the centred
+     messages never cover an open Display popover (L-2 spec §2.8); the drawer; the tour card docked over it on a
+     narrow map (L-2c §4.3); the narrow-width panel overlay. Sticky table headers stack only inside their own scroll
+     area. */
+  --z-map-overlay: 1;
+  --z-map-controls: 2;
+  --z-drawer: 3;
+  --z-tour-docked: 4;
+  --z-panel-overlay: 5;
+  --z-sticky: 1;
+
+  /* ---- motion */
+  --drawer-slide-ms: 200ms;
+}
+
+/* The drawer is 480 px from a 1440 px viewport (t:208). */
+@media (width >= 1440px) {
+  :root {
+    --drawer-w: 480px;
+  }
+}
+
+/* Below 1024 px the drawer leaves the 56 px strip visible (spec §2.3). */
+@media (width < 1024px) {
+  :root {
+    --drawer-w: min(400px, 100vw - var(--strip-w));
+  }
+}

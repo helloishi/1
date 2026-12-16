@@ -1,0 +1,18 @@
+/* The error banner (t:286; spec §3): a --surface panel with the text and the `Retry` button side by side; the
+   layout places it at the top of the map region. */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+}
+
+.text {
+  composes: text from '../../styles/type.module.css';
+}

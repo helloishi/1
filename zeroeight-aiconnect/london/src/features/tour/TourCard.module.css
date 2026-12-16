@@ -1,0 +1,49 @@
+/* The tour card (L-2c §4.3): --tour-w wide (never wider than the map's corner), --surface with the panel radius and
+   the one shadow, at the start of the map's control row and above it, where the Display popover also opens (the
+   popover, later in the row, draws over the card while it is open). Docked (a narrow visible map, TourCard): fixed at
+   the bottom of the window inside the gutters, above the drawer, which keeps that room free (Layout.module.css). */
+
+/* The card is a focus target when the tour opens (TourCard): no ring, its buttons have theirs. */
+.card {
+  composes: target from '../../styles/focus.module.css';
+  position: absolute;
+  inset-block-end: calc(var(--control-h) + var(--space-2));
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: min(var(--tour-w), 100%);
+  padding: var(--space-3);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  pointer-events: auto;
+}
+
+.step {
+  composes: service from '../../styles/type.module.css';
+}
+
+.text {
+  composes: text from '../../styles/type.module.css';
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.exit {
+  margin-inline-start: auto;
+  padding-inline: var(--space-2);
+}
+
+/* Never wider than the window inside its gutters; above the drawer and under the narrow-width panel overlay. */
+.docked {
+  position: fixed;
+  z-index: var(--z-tour-docked);
+  inset-block-end: var(--gutter);
+  inset-inline-start: var(--gutter);
+  inline-size: min(var(--tour-w), 100vw - 2 * var(--gutter));
+}

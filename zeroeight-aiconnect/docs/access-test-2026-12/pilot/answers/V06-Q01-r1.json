@@ -1,0 +1,11 @@
+{
+ "venue": "V06",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into the Museum of the Home in Hoxton, London?",
+ "askedAt": "2026-12-01T23:51:26+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. The Museum of the Home at 136 Kingsland Road has step-free access, and the 2021 redevelopment improved accessibility across the site.\n\n- **Entrance:** The main entrance is step-free, and the galleries and public spaces are reached by level routes or lifts.\n- **Lifts:** There are lifts between floors, including to the \"Rooms through time\" galleries and the Home Galleries.\n- **Toilets:** Accessible toilets are available.\n- **Gardens:** The gardens are largely step-free, though some historic surfaces like gravel or cobbles may be uneven.\n- **Almshouse:** The historic almshouse rooms are in a listed building. Access there can be more limited, so it's worth checking for those spaces specifically.\n\nThis comes from my general knowledge, and I haven't checked it against current information. For the latest details, including any temporary lift outages, I'd check the Access page on the museum's website (museumofthehome.org.uk) or contact the visitor team directly before you go. They can also tell you about wheelchair loans, seating, and quiet times.",
+ "stderr": ""
+}

@@ -1,0 +1,11 @@
+{
+ "venue": "V07",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does the Roundhouse in Camden, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:34+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm this from memory, and I haven't checked their site just now. The Roundhouse has an access team and says it offers assistive listening support, and venues like it usually have loops at the box office and in the main auditorium. But I don't know exactly which spaces are covered (the Main Space, the Sackler Space, the Studio Theatre) or whether the system is a loop or infrared.\n\nCoverage can also vary by event, especially for shows with a custom staging layout. To get a definite answer:\n\n- **Check the Roundhouse accessibility page** at roundhouse.org.uk, which lists the access provisions for each space.\n- **Contact the access team or box office** before booking. They can tell you whether a loop covers your seat and whether you need to ask for a receiver or headset.\n- **Ask about your specific event**, since the setup can differ between gigs, theatre, and circus shows.\n\nIf it helps, I can draft a short email to their access team asking about it.",
+ "stderr": ""
+}

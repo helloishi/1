@@ -1,0 +1,11 @@
+{
+ "venue": "V08",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Hackney Empire in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:42+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I'm not certain, and I can't check the venue's current information from here. As I recall, Hackney Empire's accessibility information mentions an assisted hearing system in the auditorium, but I don't remember whether it's an induction loop or an infrared system. That distinction matters because infrared systems usually need a headset or receiver borrowed from the venue, while loops work with hearing aids set to the T (telecoil) setting.\n\nTo confirm before you go:\n- **Check the Access page** on hackneyempire.co.uk.\n- **Contact the box office** (020 8985 2424) and ask which system they have, whether it covers the whole auditorium or only certain seats, and whether you need to collect a receiver or book in advance.\n- **Ask about captioned or BSL-interpreted performances**, which they sometimes schedule for specific shows.",
+ "stderr": ""
+}

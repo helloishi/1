@@ -1,0 +1,63 @@
+/* Answer Replay (L-2e §4.1): the same AIQuote block as the answer, an ink caret while typing, lit marks with the
+   AI's number in the --ink plaque style. No bubble, no avatar, no colour beyond the marks the answer already uses. */
+
+.replay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.counter {
+  composes: service from '../../../../styles/type.module.css';
+  color: var(--ink-2);
+}
+
+.typed mark[data-ordinal] {
+  background: none;
+}
+
+.typed mark[data-lit] {
+  background: var(--notice-bg);
+}
+
+.typed mark[data-badge]::before {
+  content: attr(data-badge);
+  display: inline-block;
+  min-inline-size: 1.4em;
+  margin-inline-end: var(--space-1);
+  padding-inline: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 0.1em;
+}
+
+.typed mark[data-caret] {
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1.1em;
+  margin-inline-start: 1px;
+  background: var(--ink);
+  vertical-align: text-bottom;
+}
+
+.full {
+  composes: visuallyHidden from '../../../../ui/VisuallyHidden.module.css';
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.end {
+  composes: service from '../../../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}

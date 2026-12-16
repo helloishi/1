@@ -1,0 +1,22 @@
+[
+ {
+  "file": "01-week-w1440.png",
+  "width": 1440,
+  "caption": "This week: 5 to check — hours, phone, booking first; progress, the order rule."
+ },
+ {
+  "file": "02-held-undo-w1440.png",
+  "width": 1440,
+  "caption": "A mark held 5 seconds with Undo, before it is sent (PATCH /fact_checkings/:id)."
+ },
+ {
+  "file": "03-confirmed-w1440.png",
+  "width": 1440,
+  "caption": "Your confirmed facts: read-only draft, \"Not published yet. Only you can see this.\""
+ },
+ {
+  "file": "04-website-w1440.png",
+  "width": 1440,
+  "caption": "Your website and your facts: \"Check this: your website says …\" (plain differences only)."
+ }
+]

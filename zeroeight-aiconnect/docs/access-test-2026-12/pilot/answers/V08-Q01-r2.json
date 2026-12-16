@@ -1,0 +1,11 @@
+{
+ "venue": "V08",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into Hackney Empire in London?",
+ "askedAt": "2026-12-01T23:51:39+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Hackney Empire (291 Mare Street, E8 1EJ) has step-free access to the building and to the main auditorium, with lifts to the upper levels, wheelchair spaces, and accessible toilets. I'm going from memory and haven't checked their current website, so details may have changed.\n\nBefore you book, it's worth confirming a few things with the box office:\n\n- **Which entrance to use:** In a historic Matcham-designed theatre like this, the step-free route can differ from the main front entrance.\n- **Wheelchair spaces:** These are limited and often need to be booked directly rather than through the general online seat map.\n- **Seating level:** Ask which areas, such as the stalls, circle, or boxes, are reachable without stairs.\n- **Companion tickets:** Carers or personal assistants can usually get a free or discounted ticket if you ask.\n- **Other support:** Ask about assistance dogs, hearing loops, and audio-described or captioned performances.\n\nYou can find the accessibility page on hackneyempire.co.uk or contact the box office directly. They can also tell you about step-free routes from nearby transport, such as Hackney Central station and the local bus stops on Mare Street.",
+ "stderr": ""
+}

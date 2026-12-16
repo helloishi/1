@@ -1,0 +1,46 @@
+[
+  {
+    "file": "08-second-nature-chiswick-w4-v5.pdf",
+    "pages": 2,
+    "characters_by_page": [
+      2987,
+      3166
+    ],
+    "sha256": "4457e408c1debb958cb2df5ef07b0118ed122059bbb8d76b91f81b5e8700480e",
+    "extractor": "pdfplumber x_tolerance=3; layout-specific column regions",
+    "checked": "Every source character assigned once; non-whitespace character multiset preserved on each page."
+  },
+  {
+    "file": "08-seraphine-hammersmith-w6-v5.pdf",
+    "pages": 2,
+    "characters_by_page": [
+      2982,
+      3147
+    ],
+    "sha256": "a1b1159c72c13447d4a5160e338becb7d461958013043b325b756b3db34be802",
+    "extractor": "pdfplumber x_tolerance=3; layout-specific column regions",
+    "checked": "Every source character assigned once; non-whitespace character multiset preserved on each page."
+  },
+  {
+    "file": "08-st-pauls-hotel-hammersmith-w14-v5.pdf",
+    "pages": 2,
+    "characters_by_page": [
+      2941,
+      3174
+    ],
+    "sha256": "55a0b5c5829091cd56cd766920ad21ed8c7e2b4ee3c1f9fa18fd708d71d448ac",
+    "extractor": "pdfplumber x_tolerance=3; layout-specific column regions",
+    "checked": "Every source character assigned once; non-whitespace character multiset preserved on each page."
+  },
+  {
+    "file": "08-temple-lodge-club-w6-v5.pdf",
+    "pages": 2,
+    "characters_by_page": [
+      3061,
+      3215
+    ],
+    "sha256": "ba237c494205e9d961d96617beb387adaf9cedc5a60728d9e43d5539a24bd77c",
+    "extractor": "pdfplumber x_tolerance=3; layout-specific column regions",
+    "checked": "Every source character assigned once; non-whitespace character multiset preserved on each page."
+  }
+]

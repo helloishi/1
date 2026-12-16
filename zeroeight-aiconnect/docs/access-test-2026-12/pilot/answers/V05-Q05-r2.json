@@ -1,0 +1,11 @@
+{
+ "venue": "V05",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Sadler's Wells Theatre in Islington, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:21+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I believe so, but I can't check their current access information from here, so please confirm before you go.\n\nAs I remember it, Sadler's Wells offers assistive listening in its main auditorium, and the box office and front-of-house staff can provide equipment. Its smaller spaces, the Lilian Baylis Studio and the Peacock Theatre (which is in Holborn, not Islington), may be set up differently. I'm also not sure whether the main house uses a loop, an infrared system with headsets, or both. A loop works through the \"T\" setting on your hearing aid or cochlear implant, while an infrared system needs a borrowed receiver.\n\nTo be sure:\n- **Website:** check the Access page at sadlerswells.com.\n- **Box office or access team:** they can tell you which system is in each venue and which seats get the best signal.\n- **Booking:** ask for an access booking, since some seats have better coverage than others.\n\nI can also draft a short email to their access team if that would help.",
+ "stderr": ""
+}

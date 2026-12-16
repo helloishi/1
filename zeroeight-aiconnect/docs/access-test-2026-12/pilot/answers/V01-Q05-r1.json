@@ -1,0 +1,11 @@
+{
+ "venue": "V01",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does Wigmore Hall in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:50:55+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes. As far as I know, Wigmore Hall has an induction (hearing) loop covering the auditorium. To use it, switch your hearing aid or cochlear implant to the \"T\" (telecoil) setting. Staff at the box office or front of house can also tell you about the system and any other assistance on offer.\n\nI'm going from memory and can't check the current details from here. Before you go, confirm on the Wigmore Hall website's access page or with the box office, especially for coverage in specific seats or for other spaces such as the bar or the Bechstein Room.",
+ "stderr": ""
+}

@@ -1,0 +1,43 @@
+/* The landmark header (t:455): title 20/26 500 beside the 32 px `×`, then the meta lines 12/16 --ink-3. At most
+   140 px above the tabs, so it has no rule or extra rows of its own. `Show {date} only` (L-2 spec §2.3) is a text
+   button in the meta line's size, --ink and underlined like every text button (t:1521). */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--gutter);
+}
+
+.backToMap {
+  align-self: flex-start;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  composes: drawerTitle from '../../../styles/type.module.css';
+  composes: target from '../../../styles/focus.module.css';
+  min-inline-size: 0;
+  padding-block-start: 3px; /* centres the first line on the 32 px close button */
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  composes: service from '../../../styles/type.module.css';
+  padding-inline-end: var(--space-2);
+}
+
+.oneDay {
+  composes: service from '../../../styles/type.module.css';
+}
+
+/* Inside the meta line, so it outranks the composed role's --ink-3 whichever stylesheet loads last. */
+.meta .oneDay {
+  color: var(--ink);
+}

@@ -1,0 +1,78 @@
+﻿№,Тир,Издание,Гео,Тип,Ссылка,Про кого,Написали,Ответ,Дата,Заметка
+1,1,Silicon Republic,IE,СМИ,https://www.siliconrepublic.com/start-ups/nory-ai-restaurant-management-platform-hospitality-37m-raise-funding-conor-sheridan,Nory,,,,3 статьи про Nory
+2,1,Restaurant Technology News,US,СМИ,https://restauranttechnologynews.com/2026/06/nory-brings-agentic-ai-to-restaurant-forecasting-labor-optimization-inventory-management-and-profitability/,Nory,,,,3 статьи про Nory
+3,1,Business Post,IE,СМИ,https://www.businesspost.ie/making-it-work/inside-nory-the-irish-ai-firm-shaking-up-how-restaurants-are-run/,Nory,,,,большой профиль
+4,1,Hospitality Ireland,IE,СМИ,https://www.hospitalityireland.com/features/conor-sheridan-of-nory-on-his-62-6m-bet-on-smarter-restaurant-operations-215524,Nory,,,,интервью фаундера
+5,1,Tech.eu,EU,СМИ,https://tech.eu/2025/09/16/nory-closes-37m-series-b-to-automate-restaurant-operations-with-ai/,Nory,,,,
+6,1,EU-Startups,EU,СМИ,https://www.eu-startups.com/2025/09/london-based-hospitalitytech-startup-nory-secures-e31-million-to-transform-restaurant-operations-with-ai/,Nory,,,,низкий порог входа
+7,1,The Caterer,UK,СМИ,https://www.thecaterer.com/news/mission-mars-delivers-strong-h1-as-it-continues-rudys-expansion,125,,,,упомянут Feed It Back NPS
+8,1,Silicon Canals,NL,СМИ,https://siliconcanals.com/nory-secures-14-7m/,Nory,,,,
+9,1,Hospitality Net,Global,СМИ,https://hospitalitynet.org/opinion/4130102.html,категория,,,,берут колонки
+10,1,TechFundingNews,UK,СМИ,https://techfundingnews.com/nory-raises-37m-ai-restaurant-automation/,Nory,,,,
+11,1,BM Magazine,UK,СМИ,https://bmmagazine.co.uk/get-funded/nory-raises-37m-ai-restaurant-operations/,Nory,,,,
+12,1,Bdaily,UK,СМИ,https://bdaily.co.uk/articles/2026/03/03/nory-serves-up-us-expansion,Nory,,,,
+13,1,ITBrief UK,UK,СМИ,https://itbrief.co.uk/story/nory-opens-new-york-base-to-power-ai-for-us-eateries,Nory,,,,
+14,1,Insider Media,UK,СМИ,https://www.insidermedia.com/news/south-east/Feefo-acquired-in-Vespa-Capital-backed-MBO,Feefo,,,,M&A фокус
+15,1,DRAM Scotland,UK,СМИ,https://dramscotland.co.uk/2019/04/02/star-pubs-bars-signs-with-hgem-to-refine-guest-experience/,HGEM,,,,пишут про контракты
+16,1,Yespress,Global,СМИ,https://yespress.io/nory,Nory,,,,2 материала
+17,1,Procurement Awards IE,IE,СМИ,https://www.procurementawards.ie/news/uk-restaurant-management-platform-nory-secures-37m-and-launches-us-expansion,Nory,,,,
+18,1,DT Awards IE,IE,СМИ,https://dtawards.ie/news/nory-establishes-new-york-base-to-expand-restaurant-ai-platform-across-us,Nory,,,,
+19,1,ARY News,Global,СМИ,https://ary.news/ai-startup-nory-secures-e31m-plans-us-expansion/,Nory,,,,агрегатор
+20,2,TechRound,UK,tech/startup,https://techround.co.uk/,,,,,ОТКРЫТЫ К РЕЛИЗАМ
+21,2,Startups Magazine,UK,tech/startup,https://startupsmagazine.co.uk/,,,,,дают фичеры стартапам
+22,2,Startups.co.uk,UK,tech/startup,https://startups.co.uk/,,,,,рейтинг Startups 100
+23,2,Business Leader,UK,tech/startup,https://www.businessleader.co.uk/,,,,,интервью фаундеров
+24,2,London Loves Business,UK,tech/startup,https://londonlovesbusiness.com/,,,,,лондонский фокус
+25,2,BusinessCloud,UK,tech/startup,https://businesscloud.co.uk/,,,,,рейтинги техкомпаний
+26,2,Startups of London,UK,tech/startup,https://startupsoflondon.com/,,,,,профили фаундеров
+27,2,Tech Company News,Global,tech/startup,https://www.techcompanynews.com/,,,,,формат Q&A
+28,2,BusinessLive,UK,региональное,https://www.business-live.co.uk/,,,,,сеть Reach plc
+29,2,TheBusinessDesk.com,UK,региональное,https://www.thebusinessdesk.com/,,,,,5 регионов утренняя рассылка
+30,2,Prolific North,UK,региональное,https://www.prolificnorth.co.uk/,,,,,север Англии
+31,2,The Business Magazine,UK,региональное,https://thebusinessmagazine.co.uk/,,,,,юг Англии
+32,2,Daily Business,UK,региональное,https://dailybusinessgroup.co.uk/,,,,,Шотландия
+33,2,Business Money,UK,региональное,https://business-money.com/,,,,,финансы МСБ
+34,2,Irish Tech News,IE,Ирландия,https://irishtechnews.ie/,,,,,очень открыты
+35,2,ThinkBusiness,IE,Ирландия,https://www.thinkbusiness.ie/,,,,,Bank of Ireland кейсы МСБ
+36,2,Business Plus,IE,Ирландия,https://businessplus.ie/,,,,,
+37,2,Checkout,IE,Ирландия,https://www.checkout.ie/,,,,,издатель Hospitality Ireland
+38,2,British Baker,UK,еда,https://bakeryinfo.co.uk/,,,,,пекарни
+39,2,Speciality Food Magazine,UK,еда,https://www.specialityfoodmagazine.com/,,,,,крупнейший fine food трейд
+40,2,Caffeine Magazine,UK,кофе,https://caffeinemag.com/,,,,,UK спешелти кофе
+41,2,Daily Coffee News,US,кофе,https://dailycoffeenews.com/,,,,,ежедневник кофейной индустрии
+42,2,Barista Magazine,US,кофе,https://www.baristamagazine.com/,,,,,
+43,2,Roast Magazine,US,кофе,https://www.roastmagazine.com/,,,,,обжарщики
+44,2,FoodNavigator,EU,еда,https://www.foodnavigator.com/,,,,,
+45,2,Lumina Intelligence,UK,исследования,https://www.lumina-intelligence.com/press/,,,,,идеальны для совместных данных
+46,2,Café Business Show,UK,кофе,https://www.cafebusinessshow.co.uk/,,,,,выставка и новости
+47,2,Cost Sector Catering,UK,кейтеринг,https://www.costsectorcatering.co.uk/,,,,,контрактный кейтеринг
+48,2,Public Sector Catering,UK,кейтеринг,https://www.publicsectorcatering.co.uk/,,,,,школы больницы
+49,2,Restaurant Technology Guys,US,подкаст,https://restauranttechnologyguys.com/,,,,,№1 для мультисайтовых
+50,2,The Tech Chef,US,подкаст,https://podcasts.apple.com/us/podcast/the-tech-chef-restaurant-hospitality-and-hotel/id1517448332,,,,,делает vendor chats
+51,2,Hospitality Mavericks,UK,подкаст,https://hospitalitymavericks.com/,,,,,UK 200+ выпусков
+52,2,Restaurant Technology Podcast,US,подкаст,https://podcasts.apple.com/us/podcast/restaurant-technology-podcast/id1798778165,,,,,Cali BBQ Media
+53,2,Hospitality Meets,UK,подкаст,https://www.hospitalitymeets.com/,,,,,UK интервью
+54,2,The AI Journal,UK,AI,https://aijourn.com/,,,,,авторские колонки
+55,2,AI Magazine,UK,AI,https://aimagazine.com/,,,,,BizClik
+56,2,Technology Magazine,UK,AI,https://technologymagazine.com/,,,,,BizClik
+57,2,Retail Technology Innovation Hub,UK,ритейл-тех,https://retailtechinnovationhub.com/,,,,,ритейл и хоспиталити
+58,2,Charged Retail,UK,ритейл-тех,https://www.chargedretail.co.uk/,,,,,
+59,2,TechFinitive,UK,B2B-тех,https://www.techfinitive.com/,,,,,открыты к экспертам
+60,3,Propel Info,UK,трейд,https://www.propelinfo.com/,,,,,ТОП ПРИОРИТЕТ читают все операторы UK
+61,3,Sifted,EU,венчур,https://sifted.eu/,,,,,нужен инфоповод
+62,3,MCA Insight,UK,трейд,https://www.mca-insight.com/,,,,,William Reed
+63,3,Restaurant Magazine,UK,трейд,https://www.restaurantonline.co.uk/,,,,,William Reed
+64,3,The Morning Advertiser,UK,трейд,https://www.morningadvertiser.co.uk/,,,,,William Reed пабы
+65,3,UKTN,UK,венчур,https://www.uktech.news/,,,,,
+66,3,Hospitality Technology,US,трейд,https://hospitalitytech.com/,,,,,есть подкаст
+67,3,Nation's Restaurant News,US,трейд,https://www.nrn.com/restaurant-technology,,,,,
+68,3,Restaurant Dive,US,трейд,https://www.restaurantdive.com/topic/technology/,,,,,
+69,3,Restaurant Business,US,трейд,https://www.restaurantbusinessonline.com/,,,,,есть Senior Tech Editor
+70,3,Hospitality & Catering News,UK,трейд,https://www.hospitalityandcateringnews.com/,,,,,берут релизы легко
+71,3,Modern Restaurant Management,US,трейд,https://www.modernrestaurantmanagement.com/,,,,,берут колонки
+72,3,TechCrunch,Global,венчур,https://techcrunch.com/,,,,,только крупный раунд
+73,3,Maddyness UK,UK,венчур,https://www.maddyness.com/uk/,,,,,
+74,3,Hotel Owner,UK,трейд,https://www.hotelowner.co.uk/,,,,,отели
+75,3,Boutique Hotelier,UK,трейд,https://www.boutiquehotelier.com/,,,,,бутик-отели
+76,3,Catering Insight,UK,трейд,https://www.cateringinsight.com/,,,,,оборудование
+77,3,QSR Magazine,US,трейд,https://www.qsrmagazine.com/,,,,,фастфуд

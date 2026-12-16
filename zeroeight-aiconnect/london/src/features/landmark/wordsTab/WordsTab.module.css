@@ -1,0 +1,118 @@
+/* The Words tab (L-2e §4.2): sections set off by a rule like `Where models disagree`, lines 13/18 --ink-2, notes 12/16
+   --ink-3, quotes as AIQuote blocks. No colour, no bars: counts are words and fractions. */
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.read {
+  composes: service from '../../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--rule);
+  min-inline-size: 0;
+  scroll-margin-block-start: var(--space-4);
+}
+
+.heading {
+  composes: blockHeading from '../../../styles/type.module.css';
+}
+
+.line {
+  composes: phrase from '../../../styles/type.module.css';
+  overflow-wrap: break-word;
+}
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle {
+  composes: phrase from '../../../styles/type.module.css';
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-block-size: var(--control-h);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.chevron {
+  flex: none;
+  margin-block-start: 1px;
+  rotate: -90deg;
+}
+
+.chevronOpen {
+  rotate: 0deg;
+}
+
+.region {
+  padding-inline-start: var(--space-5);
+  padding-block-end: var(--space-2);
+}
+
+.quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.emphasis {
+  font-weight: 600;
+}
+
+mark.emphasis {
+  border-radius: 2px;
+  background: var(--notice-bg);
+  color: inherit;
+  font-weight: inherit;
+}
+
+.showAnswer,
+.showOnMap {
+  align-self: flex-start;
+}
+
+.gem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

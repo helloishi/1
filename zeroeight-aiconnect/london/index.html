@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The page head (spec §2.1). The title and description repeat copy.app.title and copy.app.metaDescription
+     (src/copy/en.ts, §2.4), because this file cannot import them: change them in both places. -->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="only light" />
+    <link rel="icon" href="data:," />
+    <title>London Through AI Eyes</title>
+    <meta
+      name="description"
+      content="What does AI recommend near London stations and landmarks? See who it names, how often and in which language."
+    />
+    <meta
+      property="og:description"
+      content="What does AI recommend near London stations and landmarks? See who it names, how often and in which language."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

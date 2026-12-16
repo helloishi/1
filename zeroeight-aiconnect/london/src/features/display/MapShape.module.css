@@ -1,0 +1,27 @@
+/* The map's marks in the Display popover (L-2c §2.2, §2.4): the same roles as on the map, in the same tokens. On the
+   popover's --surface the halo is the panel itself. */
+
+.shape {
+  flex: none;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.station .fill-mark {
+  fill: var(--ink-2);
+}
+
+.station .fill-inside,
+.station .fill-halo {
+  fill: var(--surface);
+}
+
+.sight .stroke-mark {
+  stroke: var(--ink-3);
+}
+
+.sight .stroke-halo {
+  stroke: var(--surface);
+}

@@ -1,0 +1,11 @@
+{
+ "venue": "V09",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does Brixton House theatre in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:47+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm that from memory. Brixton House (the Coldharbour Lane venue that replaced Ovalhouse) is a modern, purpose-built space and says it prioritises access, so a hearing loop or similar assistive listening system is plausible. I don't want to state it as fact, and I can't check their current information from here.\n\nTo get a reliable answer:\n- **Check the Access page** on the Brixton House website (brixtonhouse.co.uk).\n- **Contact the box office** or access team and ask whether the loop covers the specific space you're booking (the main theatre, studio, or other rooms), since coverage can differ between spaces.\n- **Ask about alternatives** if you need them, such as portable loop units, infrared headsets, captioned or BSL-interpreted performances, or the best seats for hearing.\n\nIf you tell me which show or space you're going to, I can help you draft a short message to the venue.",
+ "stderr": ""
+}

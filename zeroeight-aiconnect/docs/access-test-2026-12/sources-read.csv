@@ -1,0 +1,14 @@
+venue_id,url,read_utc,bytes,sha256_of_html_as_received,kept
+V01,https://www.wigmore-hall.org.uk/access,2026-12-01 23:48,75283,4f24699604fe0c98121df2a12dcf6b401bc524d8b453090780ba85bd3d07dd30,hash only; page copy not kept in docs
+V01,https://www.wigmore-hall.org.uk/access/disabled-access-and-facilities,2026-12-01 23:48,79609,145191617e0988d184dcd7ea034d800f1a9957b46e587dbe61f43fee2a7b84e0,hash only; page copy not kept in docs
+V02,https://sohotheatre.com/accessible-performances/,2026-12-01 23:49,156243,fc8aadcc87c8a40bd0e267b9c256dcb5d582663cdf9dd234a64b84eacea6f93d,hash only; page copy not kept in docs
+V03,https://www.rbo.org.uk/visit/access-at-the-royal-opera-house,2026-12-01 23:49,165244,907356432e819a41aff95867c6e8ffb85270f515d9e091096a0957352a77969d,hash only; page copy not kept in docs
+V04,https://cathedral.southwark.anglican.org/visiting/accessibility/,2026-12-01 23:50,45475,f89b612f75bab4986c2fc1947160fb0222a970118af3943bcb20fc896c425b5d,hash only; page copy not kept in docs
+V05,https://www.sadlerswells.com/your-visit/accessibility/sadlers-wells-theatre/,2026-12-01 23:48,72965,4c442d328ad2d60720c7887356b30ea52ac2098347bb9b9dd6c2040b03ffcde9,hash only; page copy not kept in docs
+V06,https://museumofthehome.org.uk/plan-your-visit/accessibility/,2026-12-01 23:48,100257,523c3bddae093b0ba2c8f01908c228662b1ade6d21c306b71396cbd1a3c321c6,hash only; page copy not kept in docs
+V07,https://www.roundhouse.org.uk/visit/accessibility/venue-access-information/,2026-12-01 23:48,141175,1bc2df2358bd51d3494441b9983852a072291200d7973aef58acf3a74305512f,hash only; page copy not kept in docs
+V08,https://www.hackneyempire.co.uk/visit/access,2026-12-01 23:50,132691,520c1e45b24c4424a3ad85a177d1a278574e7556df03197e340c885d989d3e36,hash only; page copy not kept in docs
+V09,https://brixtonhouse.co.uk/access/,2026-12-01 23:48,165685,d33d5a9aac8a4c233b3e81e84e9aeb6864251b311e85f14a6cacfdb1b6c2808b,hash only; page copy not kept in docs
+V10,https://bac.org.uk/access/,2026-12-01 23:48,71507,eccdf4bd7fd48cc45a12bf09fb14b10fc50475942c27b7813ad9004050765a79,hash only; page copy not kept in docs
+V11,https://ornc.org/plan-a-visit/accessibility/,2026-12-01 23:48,89422,89b55ee682e50161d5c6a06e81d4fc6d4a00f00d8bcae83ab65c7447261b4e09,hash only; page copy not kept in docs
+V12,https://www.museumofrichmond.com/visit/,2026-12-01 23:49,74346,3fe4e85a3ce384c740bbe57a315213555a941a72b2bc83cdba9607f9aef591d1,hash only; page copy not kept in docs

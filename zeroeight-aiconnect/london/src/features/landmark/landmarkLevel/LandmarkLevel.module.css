@@ -1,0 +1,87 @@
+/* The landmark level fills the drawer: header, tab row and notice lines stay put; below them one area scrolls. */
+
+.level {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.notices:empty {
+  display: none;
+}
+
+/* position: relative makes this the Answers feed's offset parent: useListOffset measures from here. Nothing between
+   it and the feed may be positioned. */
+.scroll {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-block-size: 0;
+  padding: var(--space-4) var(--gutter) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notAsked {
+  composes: text from '../../../styles/type.module.css';
+  padding: var(--space-2) var(--gutter) var(--space-4);
+}
+
+/* Code focuses the panel when a control inside it removed itself (focus/useRefocusAfterChange). */
+.panel {
+  composes: target from '../../../styles/focus.module.css';
+}
+
+/* The drawer's footer (L-2c §4.7): `What this map can't tell you`, then the `How we count` link under it. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.footer > :first-child {
+  align-self: stretch;
+}
+
+.howWeCount {
+  white-space: nowrap;
+}
+
+/* L-2h: the note of a point outside London (Paris), 12/16 --ink-2. */
+.far {
+  composes: service from '../../../styles/type.module.css';
+  padding: var(--space-2) var(--gutter) 0;
+  color: var(--ink-2);
+}
+
+/* L-2i §A: while a question is picked, the bar that says so and leads back to all questions (the drawer and the map
+   follow `q`). 12/16 on a faint accent band. */
+.questionBar {
+  composes: service from '../../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--gutter);
+  background: color-mix(in srgb, var(--europe-accent) 10%, var(--surface));
+  color: var(--ink);
+}
+
+.showAll {
+  composes: service from '../../../styles/type.module.css';
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}

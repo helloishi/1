@@ -1,0 +1,303 @@
+Версия контракта: zeroeight-api-air-v1-contract-1.1.0-202610192000
+
+Критические ограничения:
+1) весь фронт air-admin лежит в папке /ai-connect/...
+2) категорически запрещено перехватывать/модифицировать/смотреть любые запросы, кроме тех что начинаются с /ai-connect/...
+3) разрешено делать запросы начинающиеся на /api/air/v1/... и /ai-connect/...
+4) никакую информацию кроме jwt-токена в cookies фронт не сохраняет (ни в cookies, ни в localstorage итд)
+
+
+0) процесс регистрации, логина и получения jwt, выхода из сессии
+юзер приходит на фронт по адресу /ai-connect/authorized?token=eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI4ZjE2NzJjNi01MmU5LTRmMDUtYWEzNS00NDM0M2VjMzgwZmQiLCJzdWIiOiI0Iiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzgwNDEzNDI1LCJleHAiOjE3ODEwMTgyMjV9.QBh2fJjFzAIPDnQDPh9LicqVKeBg987LqvL1F0Rd4Xw
+Сохрани выданный jwt токен в cookies и используй для всех запросов.
+
+Как использовать токен:
+Каждый запрос к /api/ai-connect/v1/... шлётся с заголовком:
+Authorization: Bearer <JWT>
+
+Если токена у тебе нет или он невалидный то можно показать ссылку:
+/users/sign_in
+
+Для выхода используем кнопку:
+    <form method="post" action="/users/sign_out">
+      <input type="hidden" name="_method" value="delete" autocomplete="off">
+      <button type="submit">Sign out</button>
+    </form>
+
+Схема и формат базы данных:
+    table "air_llms"
+      t.string "provider"
+      t.string "model"
+      t.boolean "active", default: false, null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_matches"
+      t.bigint "air_place_id", null: false
+      t.bigint "air_recognized_id", null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_mentions"
+      t.bigint "air_recognized_id", null: false
+      t.integer "position"
+      t.text "context"
+      t.bigint "air_response_id", null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_offerings"
+      t.string "title", null: false
+      t.bigint "air_place_id", null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_places"
+      t.string "title", null: false
+      t.string "category", null: false
+      t.text "notes"
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+      t.bigint "company_id", null: false
+
+    table "air_prompts"
+      t.text "text"
+      t.text "context"
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_questions"
+      t.text "text", null: false
+      t.boolean "active", default: false, null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+      t.bigint "air_offering_id"
+
+    table "air_recognizeds"
+      t.string "title", null: false
+      t.string "category", null: false
+      t.text "notes"
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+
+    table "air_responses"
+      t.string "category"
+      t.bigint "air_prompt_id"
+      t.bigint "air_question_id"
+      t.bigint "air_llm_id", null: false
+      t.text "request_text"
+      t.text "response_text"
+      t.jsonb "request_json"
+      t.jsonb "response_json"
+      t.text "error_text"
+      t.boolean "extracted", default: false, null: false
+      t.datetime "created_at", null: false
+      t.datetime "updated_at", null: false
+      t.bigint "base_air_response_id"
+
+
+Реализован набор REST/CRUD операций над ресурсами:
+GET        /api/air/v1/analytics_data(.:format)         analytics#index {:format=>:json}
+GET        /api/air/v1/analytics_data/:id(.:format)     analytics#show {:format=>:json}
+
+GET        /api/air/v1/llms(.:format)                   llms#index {:format=>:json}
+
+GET        /api/air/v1/offerings(.:format)              offerings#index {:format=>:json}
+POST       /api/air/v1/offerings(.:format)              offerings#create {:format=>:json}
+GET        /api/air/v1/offerings/new(.:format)          offerings#new {:format=>:json}
+GET        /api/air/v1/offerings/:id/edit(.:format)     offerings#edit {:format=>:json}
+GET        /api/air/v1/offerings/:id(.:format)          offerings#show {:format=>:json}
+PATCH      /api/air/v1/offerings/:id(.:format)          offerings#update {:format=>:json}
+PUT        /api/air/v1/offerings/:id(.:format)          offerings#update {:format=>:json}
+DELETE     /api/air/v1/offerings/:id(.:format)          offerings#destroy {:format=>:json}
+
+GET        /api/air/v1/places(.:format)                 places#index {:format=>:json}
+POST       /api/air/v1/places(.:format)                 places#create {:format=>:json}
+GET        /api/air/v1/places/new(.:format)             places#new {:format=>:json}
+GET        /api/air/v1/places/:id/edit(.:format)        places#edit {:format=>:json}
+GET        /api/air/v1/places/:id(.:format)             places#show {:format=>:json}
+PATCH      /api/air/v1/places/:id(.:format)             places#update {:format=>:json}
+PUT        /api/air/v1/places/:id(.:format)             places#update {:format=>:json}
+DELETE     /api/air/v1/places/:id(.:format)             places#destroy {:format=>:json}
+
+GET        /api/air/v1/questions(.:format)              questions#index {:format=>:json}
+GET        /api/air/v1/questions/:id(.:format)          questions#show {:format=>:json}
+
+Статус кодов ответов - стандартный:
+2xx: Success (успех)
+3xx: Redirection (перенаправление)
+4xx: Client Error (ошибка клиента)
+5xx: Server Error (ошибка сервера)
+
+
+Параметры для ресурсов/эндпоинтов:
+analytics_data:
+    :air_place_id, *обязательно
+    :air_question_id, *обязательно
+    :air_llm_id *обязательно
+
+offering:
+    :title, *обязательно
+    :air_place_id, *обязательно
+
+place:
+    :title, *обязательно
+    :category, (здесь всегда передаем значение "hotel")
+    :notes,
+
+
+Образцы ответов:
+/api/air/v1/llms
+[
+  {
+    "id": 1,
+    "active": true,
+    "model": "gpt-4o",
+    "provider": "openai"
+  },
+  {
+    "id": 2,
+    "active": true,
+    "model": "claude-opus-5-5",
+    "provider": "anthropic"
+  }
+]
+
+/api/air/v1/offerings
+[
+  {
+    "id": 1,
+    "air_place_id": 1,
+    "created_at": "2026-10-19T14:38:57.238Z",
+    "title": "Sea view",
+    "updated_at": "2026-10-19T14:38:57.238Z"
+  }
+]
+
+/api/air/v1/places
+[
+  {
+    "id": 1,
+    "category": "hotel",
+    "company_id": 24,
+    "created_at": "2026-10-19T14:37:38.497Z",
+    "notes": "",
+    "title": "Hyatt Regency Sochi",
+    "updated_at": "2026-10-19T14:37:38.497Z"
+  }
+]
+
+/api/air/v1/questions
+[
+  {
+    "id": 1,
+    "active": true,
+    "air_offering_id": 1,
+    "created_at": "2026-10-19T14:40:09.976Z",
+    "text": "What is hotels with best sea views in the center of Sochi?",
+    "updated_at": "2026-10-19T14:40:09.976Z"
+  },
+  {
+    "id": 2,
+    "active": true,
+    "air_offering_id": 1,
+    "created_at": "2026-10-19T14:50:26.469Z",
+    "text": "What is hotels with best sea views in the center of Sochi for rich?",
+    "updated_at": "2026-10-19T14:50:26.469Z"
+  }
+]
+
+Пояснение по аналитической странице:
+При переходе на /ai-connect/analytics мы отображаем переключатели (offerings, questions, llms) и динамические графики.
+Для каждой air_llm к каждому air_offering доступен свой набор вопросов air_questions.
+
+По выбранным кнопкам отправялем запрос:
+GET /api/air/v1/analytics_data.json?air_place_id=42&air_question_id=42&air_llm_id=42
+
+в ответе приходит набор точек для графика
+[
+  {
+    "id": 1,
+    "created_at": "2026-10-19T14:43:36.550Z",
+    "mentions_count": 1,
+    "min_position": 2
+  },
+  {
+    "id": 6,
+    "created_at": "2026-10-19T14:50:40.478Z",
+    "mentions_count": 1,
+    "min_position": 1
+  },
+  {
+      "id": 7,
+      "created_at": "2026-10-19T14:50:40.478Z",
+      "mentions_count": 1,
+      "min_position": null
+  }
+]
+
+при клике на точку реализован endpoint с расширенными данными
+GET /api/air/v1/analytics_data/<response_id>.json
+в ответ приходит расширенный набор данных для данного response, который отображаем во всплывающем окне
+{
+  "id": 1,
+  "created_at": "2026-10-19T14:43:36.550Z",
+  "mentions": [
+    {
+      "id": 1,
+      "context": "This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors.",
+      "position": 1,
+      "recognized": {
+        "id": 1,
+        "category": "hotel",
+        "title": "Pullman Sochi Centre"
+      }
+    },
+    {
+      "id": 2,
+      "context": "Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace.",
+      "position": 2,
+      "recognized": {
+        "id": 2,
+        "category": "hotel",
+        "title": "Hyatt Regency Sochi"
+      }
+    },
+    {
+      "id": 3,
+      "context": "Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.",
+      "position": 3,
+      "recognized": {
+        "id": 3,
+        "category": "hotel",
+        "title": "Swissôtel Resort Sochi Kamelia"
+      }
+    },
+    {
+      "id": 4,
+      "context": "This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea.",
+      "position": 4,
+      "recognized": {
+        "id": 4,
+        "category": "hotel",
+        "title": "Mercure Sochi Centre"
+      }
+    },
+    {
+      "id": 5,
+      "context": "While a bit further from the very center, it’s highly regarded for its views and facilities.",
+      "position": 5,
+      "recognized": {
+        "id": 5,
+        "category": "hotel",
+        "title": "Radisson Blu Resort & Congress Centre Sochi"
+      }
+    }
+  ],
+  "question": {
+    "id": 1,
+    "air_offering_id": 1,
+    "text": "What is hotels with best sea views in the center of Sochi?"
+  },
+  "response_text": "As of my last update, Sochi offers several hotels with excellent sea views, especially given its location along the Black Sea coast. Here are a few options known for their prime locations and views:\n\n1. **Pullman Sochi Centre**: This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors. It's known for its modern amenities and proximity to local attractions.\n\n2. **Hyatt Regency Sochi**: Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace. It combines luxury with convenience, being close to Sochi’s cultural and entertainment areas.\n\n3. **Swissôtel Resort Sochi Kamelia**: Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.\n\n4. **Mercure Sochi Centre**: This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea. It’s part of a dual complex with the Pullman, providing shared amenities.\n\n5. **Radisson Blu Resort & Congress Centre Sochi**: While a bit further from the very center, it’s highly regarded for its views and facilities. The hotel offers balconies with sea views and has a luxurious spa and pool area.\n\nWhen choosing a hotel, it's always a good idea to check recent reviews and perhaps contact the hotel directly to confirm that you’ll get a room with a sea view, as that can sometimes be subject to availability."
+}

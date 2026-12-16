@@ -1,0 +1,190 @@
+{
+ "_note": "Образец полей страницы места (итерация 04, PAGE.md). Место, соседи и ответы выдуманные: данные не брать. Новое место начинать с этого файла и заменить всё; данные — с бэкенда 08.",
+ "sample": true,
+ "venue": {
+  "name": "Demo Kitchen",
+  "slug": "demo-kitchen-e8",
+  "word": "DEMOKITCHEN",
+  "area": "London Fields",
+  "postcode": "E8",
+  "type": "Café",
+  "google_rating": "4.7",
+  "google_reviews": "612"
+ },
+ "url": "https://zeroeight.app/places/london-fields/demo-kitchen",
+ "whatsapp": "",
+ "live": {
+  "engines": [
+   "ChatGPT",
+   "Gemini"
+  ],
+  "days": [
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19"
+  ]
+ },
+ "headline": {
+  "kind": "instead",
+  "ai": "ChatGPT",
+  "question": "best brunch near London Fields",
+  "names": [
+   "Example Brunch Room",
+   "Sample Café One",
+   "Placeholder Bakery",
+   "Test Kitchen Two"
+  ],
+  "date": "2026-12-19"
+ },
+ "questions": [
+  {
+   "q": "best brunch near London Fields",
+   "ai": "ChatGPT",
+   "daily": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "last_named": [
+    "Example Brunch Room",
+    "Sample Café One",
+    "Placeholder Bakery",
+    "Test Kitchen Two"
+   ]
+  },
+  {
+   "q": "brunch near London Fields",
+   "ai": "Gemini",
+   "daily": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "yes",
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "last_named": [
+    "Demo Kitchen",
+    "Example Brunch Room",
+    "Sample Café One"
+   ]
+  },
+  {
+   "q": "late breakfast on a Sunday in Hackney",
+   "ai": "ChatGPT",
+   "daily": [
+    "wrong",
+    "wrong",
+    "wrong",
+    "wrong",
+    "wrong",
+    "wrong",
+    "wrong",
+    "na",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "last_named": [
+    "Demo Kitchen",
+    "Test Kitchen Two"
+   ]
+  },
+  {
+   "q": "good coffee and eggs near Mare Street",
+   "ai": "ChatGPT",
+   "daily": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "last_named": [
+    "Demo Kitchen",
+    "Sample Café One"
+   ]
+  },
+  {
+   "q": "brunch for six near London Fields",
+   "ai": "Gemini",
+   "daily": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "last_named": [
+    "Example Brunch Room",
+    "Placeholder Bakery"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "what": "Sunday hours",
+   "ai": "ChatGPT",
+   "ai_says": "closes at 3pm on Sundays.",
+   "truth": "open until 5pm, breakfast all day.",
+   "date": "2026-12-12"
+  }
+ ],
+ "praise": [
+  "Eggs and sourdough, mentioned again and again",
+  "Friendly staff who remember regulars",
+  "Room for prams and dogs"
+ ],
+ "mode": "public"
+}

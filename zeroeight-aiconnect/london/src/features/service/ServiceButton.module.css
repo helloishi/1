@@ -1,0 +1,12 @@
+/* The `Service` button in the header's account slot (L-2c §4.2): a text button like `Sign out`; its panel opens under
+   it, aligned to its end (ServicePanel.module.css). */
+
+.service {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.button {
+  white-space: nowrap;
+}

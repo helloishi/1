@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# HTML, который make_doc.py и генераторы пишут рядом с собой при каждой сборке
+skill/08-pitch-ai/*.html
+skill/08-pitch-ai/*-email.txt
+
+# BMad: личные настройки (у _bmad/custom свой .gitignore)
+*.user.toml
+*.zip
+
+# пробные прогоны stress_test.py
+skill/08-pitch-ai/stress/

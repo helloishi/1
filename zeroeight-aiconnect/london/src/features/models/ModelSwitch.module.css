@@ -1,0 +1,6 @@
+/* The switch in the header (L-2 spec §2.4): as wide as its chips in one line, so they never wrap in the 56 px header;
+   when the slot is narrower, the slot scrolls sideways (app/Header/Header.module.css) and the page never does. */
+
+.switch {
+  inline-size: max-content;
+}

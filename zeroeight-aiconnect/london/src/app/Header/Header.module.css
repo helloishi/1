@@ -1,0 +1,103 @@
+/* The header (t:236, t:1772; spec §2.1, §2.2): 56 px, --surface, radius 0. The grid has the slots for the L-2/L-3
+   controls (`Map | List`, `AI was asked in`, `Model`, `Compare ▾` after the title; `How we count`, `Share ▾` and
+   the rest before the account), so they land with no layout change. L-2a renders the `Model` switch (L-2 §2.4). */
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto auto;
+  grid-template-areas: 'brand title switches actions account';
+  align-items: center;
+  column-gap: var(--space-4);
+  block-size: 100%;
+  padding-inline: var(--gutter);
+  background: var(--surface);
+  border-block-end: 1px solid var(--rule);
+}
+
+.brand {
+  composes: control from '../../styles/type.module.css';
+  grid-area: brand;
+  white-space: nowrap;
+}
+
+/* The title reads as a title, not as a control; a thin rule parts it from the brand. */
+.title {
+  composes: blockHeading from '../../styles/type.module.css';
+  grid-area: title;
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: var(--space-4) 0;
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 1px solid var(--rule);
+  background: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The switches after the title (L-2 spec §2.4). When they are wider than the slot, the slot scrolls sideways and the
+   page never does. Its padding keeps a focused chip's outline (2 px with a 2 px offset) clear of the clipping that
+   overflow brings in both directions, and scroll-padding keeps that room when focus scrolls a chip into view. */
+.switches {
+  grid-area: switches;
+  min-inline-size: 0;
+  overflow-x: auto;
+  padding: var(--space-1);
+  scroll-padding-inline: var(--space-1);
+  container: header-switches / inline-size;
+}
+
+/* Squeezed below this width (a phone with a drawer open), the slot would show a stray letter of `Model`: it shows
+   nothing instead. The same switch is in the drawer's Answers tab (features/models/ModelChips). */
+@container header-switches (width < 96px) {
+  .switches > * {
+    display: none;
+  }
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.howWeCount {
+  white-space: nowrap;
+}
+
+.account {
+  grid-area: account;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.signIn {
+  composes: control from '../../styles/type.module.css';
+  white-space: nowrap;
+}
+
+/* L-2l: `← AI check`, the way back (AI check opens the map in its own tab). */
+.back {
+  composes: control from '../../styles/type.module.css';
+  white-space: nowrap;
+}
+
+/* A narrow window (below 600 px, a phone): `How we count` leaves the header for the left panel's footer (and the
+   drawer's footer and the Neighbourhood lines, which have it anyway), and the gaps close up, so the brand, `Service`
+   (with its count) and `Sign out` stay whole on one line down to 320 px; the title gives way with an ellipsis. The
+   same 600 px as features/intro/Footer.module.css. */
+@media (width < 600px) {
+  .header {
+    column-gap: var(--space-2);
+  }
+
+  .header .actions {
+    display: none;
+  }
+
+  .account {
+    gap: var(--space-2);
+  }
+}

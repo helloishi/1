@@ -1,0 +1,13 @@
+/* The credit: 12/16 --ink-3 (t:340) on a box that keeps it readable over roads; the box is ours (spec §6.6). Each
+   sentence starts its own line and wraps within it where the map is narrow. */
+
+.attribution {
+  composes: service from '../styles/type.module.css';
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--surface-over-map);
+}
+
+.sentence {
+  display: block;
+}

@@ -1,0 +1,11 @@
+{
+ "venue": "V12",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does the Museum of Richmond in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:52:06+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I don't know for certain, and I don't want to guess about something that affects access. I don't have verified information on whether the Museum of Richmond (in the Old Town Hall on Whittaker Avenue, Richmond, TW9 1TP) has a hearing loop. I also can't check its current website from here.\n\nTo find out:\n- **Check the museum's website**, which usually has an Accessibility or Plan Your Visit page.\n- **Contact them directly** by phone or email and ask whether there's a hearing loop or portable loop at the front desk, and whether it covers the galleries or only the reception area. Staff can also tell you about any events or talks where a loop would be available.\n- **Look at AccessAble** (accessable.co.uk), which publishes detailed access guides for many UK venues and often lists hearing loop provision.\n\nPortable loops are often kept at reception even where there's no fixed installation, so it's worth asking before you go.",
+ "stderr": ""
+}

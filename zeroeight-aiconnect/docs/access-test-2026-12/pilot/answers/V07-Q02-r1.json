@@ -1,0 +1,11 @@
+{
+ "venue": "V07",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does the Roundhouse in Camden, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:33+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, the Roundhouse has accessible toilets for wheelchair users. As far as I know, they are available in the main building, and the venue has step-free access and lifts to its different levels. I can't confirm the exact number or locations, and I haven't checked their current information.\n\nDetails like these can change, and they may vary by event and by space (the Main Space, Sackler Space, Studio Theatre, and so on). Before you go, I'd suggest:\n\n- Checking the Access page on roundhouse.org.uk, which lists facilities and access information.\n- Contacting the Roundhouse box office or access team. They can tell you where the accessible toilets are for your event and whether there is a Changing Places facility if you need one. They can also help with wheelchair spaces and companion tickets.\n\nIf you tell me which event or space you're going to, I can help you work out what to ask them.",
+ "stderr": ""
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первые ответы: MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: рабочая схема MVP для владельца и команды, спокойно и честно
+   IDEA: дорожки «кто что делает», как лист процесса
+   PICTURE: блок-схема в три дорожки с общей полосой ночного прогона
+   COLOUR and TYPE: белые панели на сером, синий для наших шагов, Instrument Sans
+   LAYOUT: заголовок, схема, что вошло, что отложено, что сделать */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#16181b);--panel:light-dark(#ffffff,#22252a);--lane:light-dark(#f6f7f9,#1c1f23);--ink:light-dark(#1b1d21,#eceef1);--muted:light-dark(#5d636c,#a3a9b2);--line:light-dark(#c9cdd3,#3a3f46);--us:light-dark(#2b4cc4,#8ea6ff);--usbg:light-dark(#eef1fd,#262d47);--wrong:light-dark(#c2352a,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 24px}
+figure{margin:0;background:var(--panel);border-radius:18px;padding:clamp(10px,2.5vw,28px)}
+figure svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+.lane{fill:var(--lane)}
+.hd{fill:var(--ink);font-size:15px;font-weight:700}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.us{fill:var(--usbg);stroke:var(--us);stroke-width:1.5}
+.night{fill:var(--ink)}
+.nt{fill:var(--bg);font-size:15px;font-weight:600}
+.t{fill:var(--ink);font-size:14.5px;font-weight:600}
+.s{fill:var(--muted);font-size:12.5px}
+.lab{fill:var(--us);font-size:13px;font-weight:600}
+.no{fill:var(--wrong);font-size:13px;font-weight:600}
+.ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card h2{font-size:17px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.warn{border-left:4px solid var(--us)}
+.mark{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Первые ответы ИИ: MVP без нового бэкенда</h1>
+  <p class="lead">Владелец заполняет короткую форму. Мы руками проверяем вопросы и включаем их, ночью модели отвечают, утром мы смотрим ответы и пишем владельцу итог. Всё работает на контракте 1.8.1, меняется только фронт AI check.</p>
+
+  <figure>
+    <svg viewBox="0 0 800 850" role="img" aria-label="Схема MVP в три дорожки: владелец регистрируется и заполняет форму; AI check создаёт заведение и 4 выключенных вопроса и показывает «На проверке»; мы проверяем и включаем вопросы; ночью модели отвечают; утром мы проверяем ответы, при проблеме чиним и ждём ещё ночь, иначе пишем владельцу итог; владелец видит ответы и получает предложение отчёта за £29">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g style="color:var(--muted)">
+        <!-- Дорожки -->
+        <rect class="lane" x="20" y="10" width="240" height="830" rx="14"/>
+        <rect class="lane" x="280" y="10" width="240" height="830" rx="14"/>
+        <rect class="lane" x="540" y="10" width="240" height="830" rx="14"/>
+        <text class="hd" x="140" y="40" text-anchor="middle">Владелец</text>
+        <text class="hd" x="400" y="40" text-anchor="middle">AI check (фронт)</text>
+        <text class="hd" x="660" y="40" text-anchor="middle" style="fill:var(--us)">Мы, в админке</text>
+
+        <!-- 1 Регистрация -->
+        <rect class="box" x="40" y="66" width="200" height="60" rx="12"/>
+        <text class="t" x="140" y="91" text-anchor="middle">1. Регистрация</text>
+        <text class="s" x="140" y="111" text-anchor="middle">почта и пароль, как сейчас</text>
+        <line class="ln" x1="140" y1="126" x2="140" y2="154" marker-end="url(#a)"/>
+
+        <!-- 2 Форма -->
+        <rect class="box" x="40" y="156" width="200" height="80" rx="12"/>
+        <text class="t" x="140" y="181" text-anchor="middle">2. Форма из 5 полей</text>
+        <text class="s" x="140" y="201" text-anchor="middle">название, категория,</text>
+        <text class="s" x="140" y="218" text-anchor="middle">район или улица, сайт, телефон</text>
+        <line class="ln" x1="240" y1="196" x2="298" y2="196" marker-end="url(#a)"/>
+
+        <!-- 3 Создаёт -->
+        <rect class="box" x="300" y="156" width="200" height="80" rx="12"/>
+        <text class="t" x="400" y="181" text-anchor="middle">3. Создаёт заведение</text>
+        <text class="s" x="400" y="201" text-anchor="middle">3 вопроса по шаблону</text>
+        <text class="s" x="400" y="218" text-anchor="middle">+ телефон · все выключены</text>
+        <line class="ln" x1="500" y1="196" x2="558" y2="196" marker-end="url(#a)"/>
+        <line class="ln" x1="400" y1="236" x2="400" y2="264" marker-end="url(#a)"/>
+
+        <!-- 4 На проверке -->
+        <rect class="box" x="300" y="266" width="200" height="60" rx="12"/>
+        <text class="t" x="400" y="291" text-anchor="middle">4. «На проверке»</text>
+        <text class="s" x="400" y="311" text-anchor="middle">первые ответы завтра утром</text>
+
+        <!-- 5 Проверяем вопросы -->
+        <rect class="us" x="560" y="156" width="200" height="80" rx="12"/>
+        <text class="t" x="660" y="181" text-anchor="middle">5. Проверяем вопросы</text>
+        <text class="s" x="660" y="201" text-anchor="middle">правим текст,</text>
+        <text class="s" x="660" y="218" text-anchor="middle">ставим точку на карте</text>
+        <line class="ln" x1="660" y1="236" x2="660" y2="264" marker-end="url(#a)"/>
+
+        <!-- 6 Включаем -->
+        <rect class="us" x="560" y="266" width="200" height="60" rx="12"/>
+        <text class="t" x="660" y="291" text-anchor="middle">6. Включаем вопросы</text>
+        <text class="s" x="660" y="311" text-anchor="middle">галочка Active</text>
+        <line class="ln" x1="660" y1="326" x2="660" y2="374" marker-end="url(#a)"/>
+
+        <!-- 7 Ночь -->
+        <rect class="night" x="40" y="376" width="720" height="54" rx="12"/>
+        <text class="nt" x="400" y="409" text-anchor="middle">7. Ночной прогон: ChatGPT и Claude отвечают</text>
+        <line class="ln" x1="660" y1="430" x2="660" y2="468" marker-end="url(#a)"/>
+
+        <!-- 8 Решение -->
+        <polygon class="us" points="660,470 750,515 660,560 570,515"/>
+        <text class="t" x="660" y="512" text-anchor="middle">8. Ответы</text>
+        <text class="t" x="660" y="530" text-anchor="middle">в порядке?</text>
+        <polyline class="ln" points="750,515 772,515 772,403 762,403" marker-end="url(#a)"/>
+        <text class="no" x="764" y="448" text-anchor="end">нет:</text>
+        <text class="s" x="764" y="464" text-anchor="end">чиним и</text>
+        <text class="s" x="764" y="480" text-anchor="end">ещё ночь</text>
+        <line class="ln" x1="660" y1="560" x2="660" y2="598" marker-end="url(#a)"/>
+        <text class="lab" x="672" y="584">да</text>
+
+        <!-- 9 Пишем владельцу -->
+        <rect class="us" x="560" y="600" width="200" height="80" rx="12"/>
+        <text class="t" x="660" y="625" text-anchor="middle">9. Пишем владельцу</text>
+        <text class="s" x="660" y="645" text-anchor="middle">«назвали в 1 из 3,</text>
+        <text class="s" x="660" y="662" text-anchor="middle">телефон неверный» + ссылка</text>
+        <polyline class="ln" points="560,640 140,640 140,698" marker-end="url(#a)"/>
+
+        <!-- 10 Видит ответы -->
+        <rect class="box" x="40" y="700" width="200" height="60" rx="12"/>
+        <text class="t" x="140" y="725" text-anchor="middle">10. Видит ответы</text>
+        <text class="s" x="140" y="745" text-anchor="middle">в AI check</text>
+        <line class="ln" x1="140" y1="760" x2="140" y2="778" marker-end="url(#a)"/>
+
+        <!-- 11 £29 -->
+        <rect class="box" x="40" y="780" width="200" height="50" rx="12"/>
+        <text class="t" x="140" y="802" text-anchor="middle">11. Отчёт £29</text>
+        <text class="s" x="140" y="820" text-anchor="middle">пока вручную, Payment Link</text>
+      </g>
+    </svg>
+    <figcaption>Синие шаги делаем мы руками. Ручная проверка заменяет и очередь в админке, и потолок расходов: без нас ни один вопрос не уйдёт.</figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Что входит в MVP</h2>
+      <ul>
+        <li>Форма-мастер в AI check вместо пустого экрана</li>
+        <li>3 вопроса по шаблону из названия, категории и района + вопрос про телефон</li>
+        <li>Вопросы создаются выключенными (<code>active: false</code>)</li>
+        <li>Телефон и район сохраняются в заметке заведения (<code>notes</code>)</li>
+        <li>Экран «На проверке · первые ответы завтра утром»</li>
+        <li>Письмо владельцу пишем сами</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Что отложили</h2>
+      <ul>
+        <li>Вход через Google и поиск места в Google</li>
+        <li>Запуск сразу, а не ночью</li>
+        <li>Очередь «на проверку» и автописьма</li>
+        <li>Автоматический потолок расходов</li>
+        <li>Автоматический отчёт £29</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h2>Честно о сроках</h2>
+      <ul>
+        <li>Ответы будут не через 10–20 минут, а утром следующего дня: модели спрашивают ночью.</li>
+        <li>Нового от бэкенда не нужно: заведение, сервис, вопросы и <code>active</code> уже есть в 1.8.1.</li>
+        <li>Включать вопросы руками нужно каждый день. При 3–5 новых заведениях в день это нормально, при 30 уже нужна автоматизация.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mark">Пример итога «1 из 3, телефон неверный» выдуман для схемы.</p>
+</main>
+</body>
+</html>

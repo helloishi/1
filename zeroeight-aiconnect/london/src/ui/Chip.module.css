@@ -1,0 +1,34 @@
+/* Chips: 13/16 weight 500, radius 4 (never a pill, t:1524). The border is --ink-3, a control's edge at 3:1 or more
+   (WCAG 1.4.11; --rule is for table rules and panels, spec §7.1). The tick is the shared one (tick.module.css); it
+   shows only on a pressed chip, and aria-pressed carries the meaning. */
+
+.chip {
+  composes: control from '../styles/type.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--chip-h);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius-pill); /* L-2l design v4 */
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+
+.pressed {
+  border-color: var(--ink);
+}
+
+.tick {
+  composes: tick from './tick.module.css';
+}
+
+.pressed .tick {
+  display: block;
+}
+
+/* A long label (a model name as the API sends it) wraps, never cut (spec §2.2). */
+.label {
+  overflow-wrap: anywhere;
+}

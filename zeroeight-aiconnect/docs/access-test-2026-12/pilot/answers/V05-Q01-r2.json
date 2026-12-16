@@ -1,0 +1,11 @@
+{
+ "venue": "V05",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into Sadler's Wells Theatre in Islington, London?",
+ "askedAt": "2026-12-01T23:51:20+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, Sadler's Wells on Rosebery Avenue is step-free, as far as I know.\n\n- **Entrance and foyer:** The main entrance has level access, and the foyer and bars are step-free.\n- **Lifts:** Lifts serve the auditorium levels, so you can reach the different parts of the theatre without stairs.\n- **Wheelchair spaces:** There are wheelchair spaces in the auditorium, and companions can usually sit beside you. These need to be booked, and the box office can tell you which spaces suit your needs.\n- **Toilets:** Accessible toilets are available in the building.\n- **Other support:** The theatre has hearing loops or infrared systems, and it welcomes assistance dogs. It also runs an access scheme with concessions for disabled visitors and carers.\n\n**Getting there:** Angel station is the closest Tube station, but it isn't fully step-free, so buses are often easier. Farringdon, a short bus ride away, is step-free. Many buses stop on Rosebery Avenue and nearby streets, and they have wheelchair ramps.\n\nMy details may be out of date, and layouts and policies can change. Before you book, check the Access page on sadlerswells.com or contact their box office or access team. They can confirm seat locations, the current facilities, and any needs specific to the performance or studio space you're attending.",
+ "stderr": ""
+}

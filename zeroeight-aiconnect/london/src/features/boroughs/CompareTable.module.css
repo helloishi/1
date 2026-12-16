@@ -1,0 +1,66 @@
+/* Compare two boroughs' table (L-2e §4.7): the drawer's table look, 13/18 cells, rules between rows, numbers right-
+   aligned in tabular figures. No colour, no bars. */
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.caption {
+  composes: service from '../../styles/type.module.css';
+  padding-block-end: var(--space-2);
+  text-align: start;
+}
+
+.head,
+.headNumber {
+  composes: columnHead from '../../styles/type.module.css';
+  padding-block: var(--space-1);
+  padding-inline: 0 var(--space-2);
+  border-block-end: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: bottom;
+}
+
+.headNumber {
+  text-align: end;
+}
+
+.row {
+  border-block-end: 1px solid var(--rule);
+  break-inside: avoid;
+}
+
+.label,
+.value {
+  composes: cell from '../../styles/type.module.css';
+  padding-block: var(--space-2);
+  padding-inline: 0 var(--space-2);
+  vertical-align: top;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 400;
+  text-align: start;
+}
+
+.labelText {
+  color: var(--ink);
+}
+
+.source {
+  composes: service from '../../styles/type.module.css';
+}
+
+.value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  display: block;
+  overflow-wrap: break-word;
+}

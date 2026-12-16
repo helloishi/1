@@ -1,0 +1,16 @@
+/* `Outside the map` rows look like search rows (spec §2.2 item 6). */
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  composes: row from './ResultRow.module.css';
+  border: 0;
+  background: none;
+}
+
+.row:hover {
+  background: var(--bg);
+}

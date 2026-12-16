@@ -1,0 +1,7 @@
+4. **Бренды: карточка 01 говорит обратное таблице**
+- **Где**: ## Магазины и бренды — карточки 01, 03; FtA; FAQ.
+- **Сейчас**: «1. Brand A, recycled sole · 2. **Your brand**, shop on Redchurch Street» при ««Online only.»» и FINDS «Recycled sole, under £100»; «Add it to your site FAQ and the passport» для возвратов, уже CONFIRMED в паспорте; «Two days, free returns» при «Next-day delivery 24 / 4»; «Every theme goes into the passport.»
+- **Стало**: 1. Brand A: shop near Old Street · 2. **Your brand**: recycled sole, online only · 3. Brand C: wide fit. FtA — `Correct it on Google; text ready.` и `Copy it from the passport to your site FAQ.` Отзыв — `Next day, free returns.` FAQ — `You choose which themes go into the passport.`
+- **Почему**: ИИ не может знать ваш магазин и считать вас online only; в паспорте — только подтверждённое владельцем.
+- **Вес**: блокер.
+

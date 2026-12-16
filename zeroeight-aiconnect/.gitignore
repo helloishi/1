@@ -1,0 +1,12 @@
+# Тяжёлое и пересобираемое
+node_modules/
+london/dist/
+london/scripts/geo/.cache/
+# Архивы сборок и резервные копии (основа — в ~/dev, архивы не в гит)
+*.zip
+backups/
+london-releases/
+# Служебное
+.DS_Store
+.env*
+*.log

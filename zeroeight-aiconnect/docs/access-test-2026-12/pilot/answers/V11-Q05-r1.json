@@ -1,0 +1,11 @@
+{
+ "venue": "V11",
+ "question": "Q05",
+ "repeat": 1,
+ "asked": "Does the Painted Hall at the Old Royal Naval College in Greenwich, London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:59+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm this with certainty, and I haven't checked the current website. As far as I recall, the Old Royal Naval College's accessibility information says hearing loop support is available at its visitor sites, including the Painted Hall, often as portable loops or loop systems at the welcome or ticket desks. I'm not sure whether the hall itself has a fixed loop or whether you ask staff for a portable one.\n\nSince this can change, it's worth checking before you go:\n\n- **Website:** the Accessibility page at ornc.org\n- **Phone or email:** the ORNC visitor team, which can tell you what's available on your date and whether you need to book or request equipment in advance\n- **On arrival:** ask at the Painted Hall reception or the Visitor Centre\n\nAlso ask about guided tours, since loop provision for those may differ from the fixed provision at desks. Any written guides or transcripts they offer can help too.",
+ "stderr": ""
+}

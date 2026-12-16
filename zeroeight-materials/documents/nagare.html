@@ -1,0 +1,154 @@
+<title>Nagare Spitalfields and AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+JP:wght@400&family=Noto+Sans+KR:wght@400&family=Noto+Sans+SC:wght@400&display=swap">
+<style>
+/* Layout: two A4 sheets, visitors then locals. Each: a headline, the questions people ask (in their languages), why the retail shelf matters, and what we check. Black on white, quiet, like a coffee menu card. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #D2D2D2;
+  --fill: #F1F1F1;
+  --font: "Roboto", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 820px; margin-inline: auto; padding: 44px 48px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 22px; }
+.sheet + .sheet { margin-top: 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-size: 36px; line-height: 1.06; font-weight: 900; letter-spacing: -.02em; margin: 6px 0 0; text-wrap: balance; }
+h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 10px; }
+p { margin: 0; }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+.qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.q { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 2.6em 1fr; gap: 8px; min-width: 0; }
+.qs .q:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+.q .lang { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); padding-top: 3px; }
+.q .t { font-size: 15px; line-height: 1.35; }
+.q .t small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.shelf { background: var(--fill); padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: start; }
+.shelf .big { font-size: 22px; font-weight: 900; line-height: 1.15; letter-spacing: -.01em; }
+.shelf p { font-size: 14.5px; color: var(--ink-2); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.cols > div { min-width: 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14.5px; }
+.box { border: 1.5px solid var(--ink); padding: 14px 16px; }
+.foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+.foot b { color: var(--ink); }
+@media (max-width: 640px) {
+  .sheet { padding: 26px 18px; }
+  h1 { font-size: 28px; }
+  .qs, .cols, .shelf { grid-template-columns: 1fr; }
+  .qs .q:nth-child(even) { padding-left: 0; border-left: none; }
+}
+@media print {
+  @page { size: A4; margin: 13mm 15mm; }
+  body { padding: 0; font-size: 10pt; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 14px; break-after: page; min-height: 268mm; }
+  .sheet + .sheet { margin-top: 0; }
+  h1 { font-size: 23pt; } .lede { font-size: 11.5pt; }
+  .q .t { font-size: 10pt; } ul, .shelf p { font-size: 9.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<!-- PAGE 1: VISITORS -->
+<section class="sheet" id="visitors">
+  <div class="top"><span><b>zeroeight</b> · For Nagare Coffee, 40 Brushfield Street</span><span>1 of 2 · Visitors</span></div>
+  <div>
+    <span class="kicker">Visitors to Spitalfields</span>
+    <h1>Visitors plan their coffee before they land, in their own language</h1>
+  </div>
+  <p class="lede">Spitalfields Market and Brick Lane bring people from all over the world. Many now ask AI where to go. There are lots of coffee shops a few minutes from you, so the question is who AI names, and what it says about each one.</p>
+
+  <div>
+    <h3>What visitors might ask</h3>
+    <div class="qs">
+      <div class="q"><span class="lang">EN</span><span class="t">Best pour-over coffee near Spitalfields Market</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Coffee beans to bring home as a gift from London</span></div>
+      <div class="q"><span class="lang">JA</span><span class="t">ロンドン ハンドドリップ コーヒー おすすめ<small>London hand-drip coffee, recommendations</small></span></div>
+      <div class="q"><span class="lang">KO</span><span class="t">런던 스페셜티 커피 원두 기념품<small>London specialty coffee beans as a souvenir</small></span></div>
+      <div class="q"><span class="lang">ZH</span><span class="t">伦敦 手冲咖啡 推荐<small>London pour-over coffee, recommendations</small></span></div>
+      <div class="q"><span class="lang">FR</span><span class="t">Café de spécialité près de Spitalfields</span></div>
+      <div class="q"><span class="lang">ES</span><span class="t">Dónde comprar café en grano en Londres para regalar</span></div>
+      <div class="q"><span class="lang">IT</span><span class="t">Miglior caffè filtro a Londra</span></div>
+    </div>
+  </div>
+
+  <div class="shelf">
+    <p class="big">The shelf is a reason to visit.</p>
+    <p>Beans, filters and ceramics are what visitors take home. “Coffee souvenir from London” is a buying question. If AI mentions that you sell beans and handmade ceramics, a coffee can become a coffee and a bag of beans.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>What we would check</h3>
+      <ul>
+        <li>A set of real questions in several languages, asked in ChatGPT and Claude.</li>
+        <li>Which coffee shops nearby AI names, and how often.</li>
+        <li>What it says about you: the style, the filter coffee, the shelf.</li>
+        <li>Where its links send people.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What you get</h3>
+      <ul>
+        <li>One page: who finds you, in which language, and how.</li>
+        <li>The few fixes that matter most, with the text ready.</li>
+        <li>The same check every month, so you see what changed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Kirill Dedeshin</b> · zeroeight · 07586 533390 · zeroeight.app/start</span><span>Example questions. The real set comes from the check.</span></div>
+</section>
+
+<!-- PAGE 2: LOCALS -->
+<section class="sheet" id="locals">
+  <div class="top"><span><b>zeroeight</b> · For Nagare Coffee, 40 Brushfield Street</span><span>2 of 2 · Locals</span></div>
+  <div>
+    <span class="kicker">People who live and work nearby</span>
+    <h1>Locals come back every week, and ask different questions</h1>
+  </div>
+  <p class="lede">Offices around Liverpool Street and the City, and the people who live in Spitalfields. They look for a reliable cup, a place to meet, and good beans and kit to brew at home.</p>
+
+  <div>
+    <h3>What locals might ask</h3>
+    <div class="qs">
+      <div class="q"><span class="lang">EN</span><span class="t">Best filter coffee in East London</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Quiet coffee shop near Liverpool Street to meet a client</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Where to buy V60 filters and fresh beans near me</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Handmade ceramic coffee cup in London</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Christmas gift for a coffee lover in London</span></div>
+      <div class="q"><span class="lang">EN</span><span class="t">Coffee tasting or guest roaster in London this month</span></div>
+    </div>
+  </div>
+
+  <div class="shelf">
+    <p class="big">November and December are gift season.</p>
+    <p>Beans, filters and ceramics are easy gifts. People ask AI for gift ideas weeks before Christmas. If AI knows what is on your shelf, you can be the answer.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>How we keep it simple</h3>
+      <ul>
+        <li>A short page of facts about you: beans to take away, brewing kit, ceramics, guest roasters. You confirm it.</li>
+        <li>One question on a small QR card: “How did you first hear about us?” It shows locals, visitors and AI apart.</li>
+        <li>A monthly page: what changed, and what to do next.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>First step</h3>
+      <ul>
+        <li>A free check, ready in about a week.</li>
+        <li>I bring the results to the café and we look at them over a filter coffee.</li>
+        <li>Nothing goes live without your OK.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Kirill Dedeshin</b> · zeroeight · 07586 533390 · zeroeight.app/start</span><span>Thank you for the chat and the coffee.</span></div>
+</section>

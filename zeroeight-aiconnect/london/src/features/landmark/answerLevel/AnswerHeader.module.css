@@ -1,0 +1,29 @@
+/* `Back to map` above the row of the crumb and `×`, all above a --rule line. `×` stays at the end even while the
+   crumb waits for its title. */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--gutter);
+  border-block-end: 1px solid var(--rule);
+}
+
+.backToMap {
+  align-self: flex-start;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.crumb {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  margin-inline-start: auto;
+}

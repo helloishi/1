@@ -1,0 +1,11 @@
+{
+ "venue": "V10",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Battersea Arts Centre in London?",
+ "askedAt": "2026-12-01T23:51:51+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Battersea Arts Centre (BAC) on Lavender Hill is in the Grade II* listed old Battersea Town Hall, but it has step-free access:\n\n- **Entrance:** The main entrance has step-free access.\n- **Inside:** Lifts serve the floors, so most public spaces, including the Grand Hall, theatre spaces, and caf\u00e9/bar, can be reached without stairs.\n- **Facilities:** There are accessible toilets, and BAC has historically offered things like relaxed performances, captioned and BSL-interpreted shows, and free tickets for personal assistants.\n\nThis is from memory, and I haven't checked their current information. In a historic building, access can vary by room or event, and lifts or routes are sometimes out of service. Before you go, check the Access page at bac.org.uk or contact their box office or access team. They can confirm the route for the specific space and event you're attending and can advise on accessible seating and nearby accessible parking or drop-off points.",
+ "stderr": ""
+}

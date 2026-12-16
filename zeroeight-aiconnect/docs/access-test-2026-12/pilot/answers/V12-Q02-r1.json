@@ -1,0 +1,11 @@
+{
+ "venue": "V12",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does the Museum of Richmond in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:52:05+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm this with certainty, and I can't check the museum's website from here.\n\nThe Museum of Richmond is in the Old Town Hall on Whittaker Avenue, Richmond, TW9 1TP. As I recall, the building has step-free access with a lift to the gallery, but I'm not sure of the details of the accessible toilet (its location, size, or whether it's a Changing Places facility). Facilities and opening arrangements can also change, so my information may be out of date.\n\nTo get a reliable answer, you could:\n- **Check the museum's website** (museumofrichmond.com), which usually has a visiting or accessibility page.\n- **Contact them directly.** They can tell you about the toilet's layout, lift size, and any current restrictions.\n- **Look at AccessAble (accessable.co.uk)**, which publishes detailed access guides for many UK venues, including toilet dimensions and transfer sides.\n\nIf you need a particular type of facility, such as a Changing Places toilet with a hoist and changing bench, ask about that specifically, since a standard accessible toilet won't necessarily meet that need.",
+ "stderr": ""
+}

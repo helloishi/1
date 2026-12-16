@@ -1,0 +1,94 @@
+/* `What changed in 7 days` (L-2e §4.5): a disclosure set off by a rule under `Where models disagree`; two lists in the
+   style of its groups. No colour, no arrows. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+}
+
+.toggle {
+  composes: blockHeading from '../../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.chevron {
+  rotate: -90deg;
+}
+
+.chevronOpen {
+  rotate: 0deg;
+}
+
+.region {
+  padding-block-start: var(--space-2);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.line {
+  composes: phrase from '../../../styles/type.module.css';
+}
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.listHeading {
+  composes: columnHead from '../../../styles/type.module.css';
+}
+
+.places {
+  composes: phrase from '../../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  overflow-wrap: break-word;
+}
+
+.shares {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

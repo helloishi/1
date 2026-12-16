@@ -1,0 +1,15 @@
+/* Above the table: the mixed-question note (L-2 spec §2.1) and the definition caption (t:1384; spec §2.2), both 12/16
+   --ink-3. */
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.caption {
+  composes: service from '../../../styles/type.module.css';
+}
+
+/* The concentration line (L-2c §4.6): 13/18 --ink-2, the one sentence above the caption. */
+.concentration {
+  composes: phrase from '../../../styles/type.module.css';
+}

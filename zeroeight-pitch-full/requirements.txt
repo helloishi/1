@@ -1,0 +1,7 @@
+# Python-пакеты для генераторов (skill/08-pitch-ai) и инструментов (08-icebreaker/tools)
+# Установка: pip3 install -r requirements.txt
+segno          # QR-коды в документах
+pypdf          # склейка и спуск полос PDF
+pillow         # картинки (shot_doc.py)
+beautifulsoup4 # разбор сайтов (fetch_site.py, uk_checks.py, nearby.py)
+requests       # загрузка страниц

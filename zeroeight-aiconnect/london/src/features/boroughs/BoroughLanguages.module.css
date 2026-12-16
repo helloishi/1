@@ -1,0 +1,32 @@
+/* The languages lines (L-2e §4.6): the Neighbourhood lines' 12/16 --ink-3 service text, a small heading, one language
+   a line. */
+
+.languages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block-start: var(--space-1);
+}
+
+.heading {
+  composes: service from '../../styles/type.module.css';
+  margin: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.lines {
+  composes: service from '../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  composes: service from '../../styles/type.module.css';
+  margin: 0;
+}

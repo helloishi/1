@@ -1,0 +1,11 @@
+{
+ "venue": "V12",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into the Museum of Richmond in London?",
+ "askedAt": "2026-12-01T23:52:03+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't check live information from here, so treat this as a best recollection and confirm before you go.\n\nThe Museum of Richmond is in the Old Town Hall on Whittaker Avenue, Richmond (TW9 1TP). As far as I remember, the museum is upstairs, and the building has a lift, so there should be step-free access to the galleries. I'm not certain about the details, such as the entrance route, the lift size, or whether anything has changed recently. It's a historic building, so there may be quirks like doors or narrow areas.\n\nTo be sure, you can:\n- Check the accessibility page on the museum's website (museumofrichmond.com).\n- Contact the museum directly and ask about the step-free entrance, lift dimensions (useful if you use a larger wheelchair or mobility scooter), accessible toilets, and seating in the galleries.\n- Check opening days and times at the same time, as they can be limited.",
+ "stderr": ""
+}

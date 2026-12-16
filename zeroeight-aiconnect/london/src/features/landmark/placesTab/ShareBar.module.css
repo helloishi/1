@@ -1,0 +1,15 @@
+/* 40×4 px, --rule track, --ink fill whose width is the share set from code as --share (t:1533). */
+
+.bar {
+  display: inline-block;
+  inline-size: 40px;
+  block-size: 4px;
+  background: var(--rule);
+}
+
+.fill {
+  display: block;
+  inline-size: calc(var(--share, 0) * 100%);
+  block-size: 100%;
+  background: var(--ink);
+}

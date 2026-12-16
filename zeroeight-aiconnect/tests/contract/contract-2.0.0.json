@@ -1,0 +1,4442 @@
+{
+  "$comment": [
+    "Machine-readable form of the API contract ai-connect-api-v2-contract-2.0.0-202612111640, derived from the contract text only.",
+    "Every \"quote\" is copied verbatim from the file named in \"source\"; \"line\" is its 1-based line number (or [first, last] for a range). Every line number in this file, in a \"line\" or in prose, is a line of the 2.0.0 text, except in the history entries at the end of this list, which name the text they count in.",
+    "tests/contract/samples.test.js re-checks every quote, every route line, every params block, every query param shown in the text and every sample block against that file.",
+    "Owner decisions (README \"Source of truth\") and the old spec are NOT in here: tests/contract/check.js applies them on top and says where. The one exception is \"confirmedQuery\": a query param the text shows only in a sample, made documented by a dated backend answer (quoted there); since 1.6.0 it also holds the rule the text writes under the GET /responses label (line 608, \"oneOf\").",
+    "Types: \"integer\" = JSON integer, \"datetime\" = ISO 8601 string as in the samples, \"decimal\" = a string holding a decimal number (a t.decimal column as Rails writes it in JSON: lat and lng, lines 108-109, sample \"51.507923\"); [\"x\", \"null\"] = nullable column in the schema (lines 27-193). A field with \"column\": null has no column in the schema dump: its type comes from the sample line in \"typeFrom\", or from the text as its \"$comment\" says. A record spec with \"variants\" checks a record that has a variant's \"when\" key against that variant instead (1.6.0: the geo rows of GET /questions). 1.7.0: GET /facts and GET /fact_checkings have no table in the schema dump at all (no facts, no fact_checkings): their types come from their samples, each field's \"$comment\" says so.",
+    "Anything the text leaves open is marked \"provisional\" or \"Assumption\" in a \"$comment\" and names the open owner question (75-84) or backend question (85-108, docs/backend-questions-1.5.0.md); the open points of 1.6.0 are listed in tests/README \"Mock assumptions, contract 1.6.0\" (not numbered yet). The open points of 1.7.0 are listed in tests/README \"Mock assumptions, contract 1.7.0\"; where the frontend needs a default it is a \"judgement call 55-44\" (named so in this file, in check.js and in the code), never a reading of the text. Nothing else open is decided here.",
+    "Anything the text leaves open is marked \"provisional\" or \"Assumption\" in a \"$comment\" and names the open owner question (75-84) or backend question (85-144, docs/backend-questions-1.5.0.md); the open points of 1.6.0 and 1.7.0 are listed in tests/README \"Mock assumptions, contract 1.6.0\" / \"1.7.0\". Where the frontend needs a default it is a \"judgement call\" (55-41, 55-44: named so in this file, in check.js and in the code), never a reading of the text. Nothing else open is decided here.",
+    "Replaces contract-1.7.1.json (one fixture, one source of truth; git keeps it: this file is that one renamed; the 1.8.1 text, the last before 2.0.0, and the older ones stay in ai-connect/ for reference). 2.0.0 (11 Dec 2026, lines 3-9) changes nothing in the structures: the API base is /api/v2/ (was /api/air/v1/), the frontend folder /admin/ (was /ai-connect/; lines 13-15, 20), the prefix \"air_\" is gone from every table, param and field (air_place_id -> place_id and so on) and the upload paths are /uploads/... (was /uploads/air/...). Line 24 names /api/v2/ as every route does (1.1.0-1.8.1 had the typo \"/api/ai-connect/v1/\" there, backend question 99: gone). New since 1.9.0 (lines 295-320): optional pagination, \"pagination\" below.",
+    "The fixture was still at 1.7.1 when 2.0.0 came; it also takes in what 1.8.1 (3 Dec 2026, build 55-52) added and 2.0.0 keeps: the tables dayphases and languages (lines 43-48, 79-83), questions.language_id (null: false) and questions.dayphase_id (lines 152-153), GET /dayphases and GET /languages (lines 226, 244) with their samples (lines 402-420, 590-606), the question params :language_id, *обязательно and :dayphase_id (lines 355-356), \"language\", \"dayphase\" (only when the question has one) and \"wdays\" in every question row (GET /questions, lines 787-900, two new notes on lines 899-900; the question of GET /analytics_data/:id, lines 1270-1316), and an \"image\" {url, thumb: {url}} last in every point category (GET /point_categories, GET /points and the questions' points).",
+    "History (line numbers in the text each entry names, not in 2.0.0):",
+    "Line moves 1.6.0 -> 1.7.0: 1-185 +0 (line 1 rewritten); 186-247 +14 (lines 204-217 new: the fact_checkings and facts routes and a blank line); 248-283 +19 (lines 280-284 new: \"facts:\" and a blank line); 284-312 +22 (lines 321-324 new: the fact_checkings block and a blank line); 313-944 +180 (lines 353-510 new: a blank line and the GET /fact_checkings and GET /facts samples, between districts and llms). Every \"line\" here, every \"c:N\" in the code and the tests and every line a test reads from the text was moved by that mapping with a script (refs to the 1.1-1.3 texts left alone) and re-checked against the 1.7.0 text. The older history (1.5.1 -> 1.6.0 and before) is in tests/README.",
+    "1.7.1 (30 Nov 2026, build 55-48) replaces 1.7.0 (its fixture is in backups/before-55-48_2026-11-30.tar.gz; its text stays in ai-connect/): the schema dump gains fact_checkings (lines 39-47) and facts (lines 49-55), so every line after 38 moved by 18; the block of fact_checkings/:id is headed PATCH (line 321), as the route table. Nothing else changed. The backend's answers 123-133 (30 Nov 2026) are in docs/backend-questions-1.5.0.md."
+  ],
+  "contract": "ai-connect-api-v2-contract-2.0.0-202612111640",
+  "source": "ai-connect/ai-connect-api-v2-contract-2.0.0-202612111640.txt",
+  "version": {
+    "value": "2.0.0",
+    "$comment": "Line 1 names the file itself, as every text since 1.7.0 does. The quote is verbatim; samples.test.js requires line 1 to be exactly \"Версия контракта: <contract>.txt\", and the version is taken from the file name.",
+    "quote": "Версия контракта: ai-connect-api-v2-contract-2.0.0-202612111640.txt",
+    "line": 1
+  },
+  "changes": {
+    "$comment": "What 2.0.0 changed, as the text lists it (it counts from 1.9.0, a text this repository never had; 1.8.1 is the last one here). For the frontend: the two prefixes (lines 13-15), the field names without \"air_\" and the upload paths; \"пагинация … сохранена без изменений\" is the section on lines 295-320 (\"pagination\"). The new users and companies, and the data not moved yet (line 7), are not a contract of requests.",
+    "quote": [
+      "Изменения 2.0.0 относительно zeroeight-api-air-v1-contract-1.9.0 (ломающие):",
+      "- API переехал в новое приложение ai-connect (отдельный сервер/репозиторий), базовый путь: /api/v2/...",
+      "- префикс air убран везде: таблицы, параметры и поля (air_place_id -> place_id, air_question_id -> question_id, air_llm_id -> llm_id, air_response_id -> response_id и т.д.), пути загрузок (/uploads/air/... -> /uploads/...)",
+      "- модели в бэкенде плоские: Air::Question -> Question, Air::Response -> Response и т.д.",
+      "- пользователи и компании новые (регистрируются заново в ai-connect), накопленные данные пока не перенесены",
+      "- пагинация (page, per_page, заголовки X-*) сохранена без изменений",
+      "- все остальное (структуры ответов, коды, ограничения) сохранено, кроме переименований выше"
+    ],
+    "line": [
+      3,
+      9
+    ]
+  },
+  "constraints": {
+    "frontendRoot": {
+      "value": "/admin/",
+      "quote": "1) весь фронт air-admin лежит в папке /admin/...",
+      "line": 13
+    },
+    "noInterception": {
+      "$comment": "Checked in the browser: no service worker, native fetch/XMLHttpRequest.",
+      "quote": "2) категорически запрещено перехватывать/модифицировать/смотреть любые запросы, кроме тех что начинаются с /admin/...",
+      "line": 14
+    },
+    "allowedPrefixes": {
+      "value": [
+        "/api/v2/",
+        "/admin/"
+      ],
+      "quote": "3) разрешено делать запросы начинающиеся на /api/v2/... и /admin/...",
+      "line": 15
+    },
+    "storage": {
+      "value": {
+        "cookies": [
+          "jwt"
+        ],
+        "localStorage": 0,
+        "sessionStorage": 0,
+        "indexedDB": 0,
+        "cacheStorage": 0
+      },
+      "quote": "4) никакую информацию кроме jwt-токена в cookies фронт не сохраняет (ни в cookies, ни в localstorage итд)",
+      "line": 16
+    }
+  },
+  "auth": {
+    "entry": {
+      "method": "GET",
+      "path": "/admin/authorized",
+      "query": [
+        "token"
+      ],
+      "quote": "юзер приходит на фронт по адресу /admin/authorized?token=eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI4ZjE2NzJjNi01MmU5LTRmMDUtYWEzNS00NDM0M2VjMzgwZmQiLCJzdWIiOiI0Iiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzgwNDEzNDI1LCJleHAiOjE3ODEwMTgyMjV9.QBh2fJjFzAIPDnQDPh9LicqVKeBg987LqvL1F0Rd4Xw",
+      "line": 20
+    },
+    "store": {
+      "quote": "Сохрани выданный jwt токен в cookies и используй для всех запросов.",
+      "line": 21
+    },
+    "bearer": {
+      "header": "Authorization",
+      "format": "Bearer <JWT>",
+      "appliesToPrefix": "/api/v2/",
+      "$comment": "Line 24 names /api/v2/, as every route (lines 221-292) and the allowed prefix (line 15) do. 1.1.0-1.8.1 had \"/api/ai-connect/v1/\" there (a typo, backend question 99); 2.0.0 fixed it, so nothing here tolerates it any more.",
+      "quote": [
+        "Каждый запрос к /api/v2/... шлётся с заголовком:",
+        "Authorization: Bearer <JWT>"
+      ],
+      "line": [
+        24,
+        25
+      ]
+    },
+    "signIn": {
+      "kind": "link",
+      "href": "/users/sign_in",
+      "quote": [
+        "Если токена у тебе нет или он невалидный то можно показать ссылку:",
+        "/users/sign_in"
+      ],
+      "line": [
+        27,
+        28
+      ]
+    },
+    "signOut": {
+      "kind": "form",
+      "method": "post",
+      "action": "/users/sign_out",
+      "inputs": [
+        {
+          "type": "hidden",
+          "name": "_method",
+          "value": "delete",
+          "autocomplete": "off"
+        }
+      ],
+      "button": {
+        "type": "submit",
+        "text": "Sign out"
+      },
+      "$comment": "The only request outside the allowed prefixes: the browser submits this form natively.",
+      "quote": [
+        "Для выхода используем кнопку:",
+        "    <form method=\"post\" action=\"/users/sign_out\">",
+        "      <input type=\"hidden\" name=\"_method\" value=\"delete\" autocomplete=\"off\">",
+        "      <button type=\"submit\">Sign out</button>",
+        "    </form>"
+      ],
+      "line": [
+        30,
+        34
+      ]
+    }
+  },
+  "formats": {
+    "value": [
+      "json"
+    ],
+    "$comment": "Every route ends with (.:format) and declares {:format=>:json}: an optional \".json\" suffix, nothing else (55 routes, lines 221-292: 1.7.0 added 12, 1.8.1 two). 1.6.0: two of them (lines 282-283) carry a trailing Ruby comment that names the button (\"comment\" in the route).",
+    "quote": "GET        /api/v2/analytics_data(.:format)         analytics#index {:format=>:json}",
+    "line": 221
+  },
+  "statusCodes": {
+    "quote": [
+      "Статус кодов ответов - стандартный:",
+      "2xx: Success (успех)",
+      "3xx: Redirection (перенаправление)",
+      "4xx: Client Error (ошибка клиента)",
+      "5xx: Server Error (ошибка сервера)"
+    ],
+    "line": [
+      323,
+      327
+    ]
+  },
+  "tables": {
+    "$comment": "Anchors of the text's sections (check.js takes its message line ranges from here). 1.6.0: the schema dump has no stray \"end\" any more, and summaries and web_offerings are indented like the other tables (4 spaces, lines 191-218); until 1.5.1 they had 6 spaces and summaries ended with \"    end\". 1.8.1: dayphases has its columns indented by 6 spaces (lines 44-48), the other tables by 4.",
+    "schema": {
+      "quote": "Схема и формат базы данных:",
+      "line": 36
+    },
+    "routesHeader": {
+      "quote": "Реализован набор REST/CRUD операций над ресурсами:",
+      "line": 220
+    },
+    "paramsHeader": {
+      "quote": "Параметры для ресурсов/эндпоинтов:",
+      "line": 330
+    },
+    "samplesHeader": {
+      "quote": "Образцы ответов:",
+      "line": 383
+    }
+  },
+  "pathParams": {
+    "id": {
+      "type": "integer",
+      "$comment": ":id is a record id (analytics_data/:id is the response id, lines 1203-1204); every sample record has an integer \"id\", e.g. line 387. responses/:id/continue_chat (line 280) has no sample request: its :id is taken as an integer id like every other :id (the route sits under /responses, whose sample ids are integers, line 725).",
+      "quote": "GET /api/v2/analytics_data/<response_id>.json",
+      "line": 1204
+    }
+  },
+  "routes": [
+    {
+      "action": "analytics#index",
+      "method": "GET",
+      "path": "/api/v2/analytics_data(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/analytics_data(.:format)         analytics#index {:format=>:json}",
+      "line": 221,
+      "query": "analytics_data",
+      "body": null,
+      "response": "analytics#index"
+    },
+    {
+      "action": "analytics#show",
+      "method": "GET",
+      "path": "/api/v2/analytics_data/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/analytics_data/:id(.:format)     analytics#show {:format=>:json}",
+      "line": 222,
+      "query": null,
+      "body": null,
+      "response": "analytics#show"
+    },
+    {
+      "action": "categories#index",
+      "method": "GET",
+      "path": "/api/v2/categories(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/categories(.:format)             categories#index {:format=>:json}",
+      "line": 224,
+      "query": null,
+      "body": null,
+      "response": "categories#index"
+    },
+    {
+      "action": "dayphases#index",
+      "method": "GET",
+      "path": "/api/v2/dayphases(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/dayphases(.:format)              dayphases#index {:format=>:json}",
+      "line": 226,
+      "query": null,
+      "body": null,
+      "response": "dayphases#index",
+      "$comment": "New in 1.8.1. Sample lines 403-420. No params in the text. The times of day a question may be asked in (the question param :dayphase_id, line 356); the page reads it for the questions editor's Add form (build 55-52)."
+    },
+    {
+      "action": "districts#index",
+      "method": "GET",
+      "path": "/api/v2/districts(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/districts(.:format)              districts#index {:format=>:json}",
+      "line": 228,
+      "query": null,
+      "body": null,
+      "response": "districts#index"
+    },
+    {
+      "action": "fact_checkings#index",
+      "method": "GET",
+      "path": "/api/v2/fact_checkings(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/fact_checkings(.:format)         fact_checkings#index {:format=>:json}",
+      "line": 230,
+      "query": null,
+      "body": null,
+      "response": "fact_checkings#index",
+      "$comment": "New in 1.7.0. Sample lines 432-566. No params in the text: the page sends none (judgement call 55-44) and keeps the rows of its own business's facts (fact_id of a GET /facts row whose place_id is the business on screen)."
+    },
+    {
+      "action": "fact_checkings#show",
+      "method": "GET",
+      "path": "/api/v2/fact_checkings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/fact_checkings/:id(.:format)     fact_checkings#show {:format=>:json}",
+      "line": 231,
+      "query": null,
+      "body": null,
+      "response": null,
+      "$comment": "New in 1.7.0. No sample; not called by the page (judgement call 55-44: GET /fact_checkings lists every checking with its response)."
+    },
+    {
+      "action": "fact_checkings#update",
+      "method": "PATCH",
+      "path": "/api/v2/fact_checkings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PATCH      /api/v2/fact_checkings/:id(.:format)     fact_checkings#update {:format=>:json}",
+      "line": 232,
+      "query": null,
+      "body": "fact_checkings#update",
+      "response": null,
+      "$comment": "New in 1.7.0. Its body is the block headed \"POST /api/v2/fact_checkings/:id\" (lines 379-381): not in the route table under this name: the text heads the block \"POST /api/v2/fact_checkings/:id\" (line 379), but the table has no POST for that path, only PATCH and PUT (lines 232-233). Judgement call 55-44: the page sends PATCH (the update route of the table) with the block's fields as a flat body, as the other blocks headed by a route."
+    },
+    {
+      "action": "fact_checkings#update",
+      "method": "PUT",
+      "path": "/api/v2/fact_checkings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PUT        /api/v2/fact_checkings/:id(.:format)     fact_checkings#update {:format=>:json}",
+      "line": 233,
+      "query": null,
+      "body": "fact_checkings#update",
+      "response": null,
+      "$comment": "New in 1.7.0. As PATCH (line 232); the page sends PATCH (judgement call 55-44)."
+    },
+    {
+      "action": "facts#index",
+      "method": "GET",
+      "path": "/api/v2/facts(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/facts(.:format)                  facts#index {:format=>:json}",
+      "line": 235,
+      "query": null,
+      "body": null,
+      "response": "facts#index",
+      "$comment": "New in 1.7.0. Sample lines 568-588. No params in the text: the page sends none (judgement call 55-44) and keeps the facts whose place_id is the business on screen."
+    },
+    {
+      "action": "facts#create",
+      "method": "POST",
+      "path": "/api/v2/facts(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/facts(.:format)                  facts#create {:format=>:json}",
+      "line": 236,
+      "query": null,
+      "body": "facts",
+      "response": null,
+      "$comment": "New in 1.7.0. Body: the \"facts:\" block (lines 336-339), nested under \"fact\" (see params.facts). What it answers is not in the text."
+    },
+    {
+      "action": "facts#new",
+      "method": "GET",
+      "path": "/api/v2/facts/new(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/facts/new(.:format)              facts#new {:format=>:json}",
+      "line": 237,
+      "query": null,
+      "body": null,
+      "response": null,
+      "$comment": "New in 1.7.0. Rails' form route; not called by the page."
+    },
+    {
+      "action": "facts#edit",
+      "method": "GET",
+      "path": "/api/v2/facts/:id/edit(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/facts/:id/edit(.:format)         facts#edit {:format=>:json}",
+      "line": 238,
+      "query": null,
+      "body": null,
+      "response": null,
+      "$comment": "New in 1.7.0. Rails' form route; not called by the page."
+    },
+    {
+      "action": "facts#show",
+      "method": "GET",
+      "path": "/api/v2/facts/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/facts/:id(.:format)              facts#show {:format=>:json}",
+      "line": 239,
+      "query": null,
+      "body": null,
+      "response": null,
+      "$comment": "New in 1.7.0. No sample; not called by the page (GET /facts lists every fact)."
+    },
+    {
+      "action": "facts#update",
+      "method": "PATCH",
+      "path": "/api/v2/facts/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PATCH      /api/v2/facts/:id(.:format)              facts#update {:format=>:json}",
+      "line": 240,
+      "query": null,
+      "body": "facts",
+      "response": null,
+      "$comment": "New in 1.7.0. Body: the \"facts:\" block (lines 336-339), nested under \"fact\" (see params.facts); the page sends all three fields (judgement call 55-44). The text does not say an update starts a new check: assumed from the samples (fact 1 was edited at 15:54:54, line 576, and its checking 11 was made at 15:55:02, line 440)."
+    },
+    {
+      "action": "facts#update",
+      "method": "PUT",
+      "path": "/api/v2/facts/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PUT        /api/v2/facts/:id(.:format)              facts#update {:format=>:json}",
+      "line": 241,
+      "query": null,
+      "body": "facts",
+      "response": null,
+      "$comment": "New in 1.7.0. As PATCH (line 240); the page sends PATCH (judgement call 55-44)."
+    },
+    {
+      "action": "facts#destroy",
+      "method": "DELETE",
+      "path": "/api/v2/facts/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "DELETE     /api/v2/facts/:id(.:format)              facts#destroy {:format=>:json}",
+      "line": 242,
+      "query": null,
+      "body": null,
+      "response": null,
+      "$comment": "New in 1.7.0. What happens to the fact's checkings is not in the text."
+    },
+    {
+      "action": "languages#index",
+      "method": "GET",
+      "path": "/api/v2/languages(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/languages(.:format)              languages#index {:format=>:json}",
+      "line": 244,
+      "query": null,
+      "body": null,
+      "response": "languages#index",
+      "$comment": "New in 1.8.1. Sample lines 591-606. No params in the text. The languages a question may be written in (the required question param :language_id, line 355); the page reads it for the questions editor's Add form (build 55-52)."
+    },
+    {
+      "action": "llms#index",
+      "method": "GET",
+      "path": "/api/v2/llms(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/llms(.:format)                   llms#index {:format=>:json}",
+      "line": 246,
+      "query": null,
+      "body": null,
+      "response": "llms#index"
+    },
+    {
+      "action": "offerings#index",
+      "method": "GET",
+      "path": "/api/v2/offerings(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/offerings(.:format)              offerings#index {:format=>:json}",
+      "line": 248,
+      "query": null,
+      "body": null,
+      "response": "offerings#index"
+    },
+    {
+      "action": "offerings#create",
+      "method": "POST",
+      "path": "/api/v2/offerings(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/offerings(.:format)              offerings#create {:format=>:json}",
+      "line": 249,
+      "query": null,
+      "body": "offering",
+      "response": null
+    },
+    {
+      "action": "offerings#new",
+      "method": "GET",
+      "path": "/api/v2/offerings/new(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/offerings/new(.:format)          offerings#new {:format=>:json}",
+      "line": 250,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "offerings#edit",
+      "method": "GET",
+      "path": "/api/v2/offerings/:id/edit(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/offerings/:id/edit(.:format)     offerings#edit {:format=>:json}",
+      "line": 251,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "offerings#show",
+      "method": "GET",
+      "path": "/api/v2/offerings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/offerings/:id(.:format)          offerings#show {:format=>:json}",
+      "line": 252,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "offerings#update",
+      "method": "PATCH",
+      "path": "/api/v2/offerings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PATCH      /api/v2/offerings/:id(.:format)          offerings#update {:format=>:json}",
+      "line": 253,
+      "query": null,
+      "body": "offering",
+      "response": null
+    },
+    {
+      "action": "offerings#update",
+      "method": "PUT",
+      "path": "/api/v2/offerings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PUT        /api/v2/offerings/:id(.:format)          offerings#update {:format=>:json}",
+      "line": 254,
+      "query": null,
+      "body": "offering",
+      "response": null
+    },
+    {
+      "action": "offerings#destroy",
+      "method": "DELETE",
+      "path": "/api/v2/offerings/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "DELETE     /api/v2/offerings/:id(.:format)          offerings#destroy {:format=>:json}",
+      "line": 255,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "point_categories#index",
+      "method": "GET",
+      "path": "/api/v2/point_categories(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/point_categories(.:format)       point_categories#index {:format=>:json}",
+      "line": 257,
+      "query": null,
+      "body": null,
+      "response": "point_categories#index"
+    },
+    {
+      "action": "points#index",
+      "method": "GET",
+      "path": "/api/v2/points(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/points(.:format)                 points#index {:format=>:json}",
+      "line": 259,
+      "query": null,
+      "body": null,
+      "response": "points#index"
+    },
+    {
+      "action": "places#index",
+      "method": "GET",
+      "path": "/api/v2/places(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/places(.:format)                 places#index {:format=>:json}",
+      "line": 261,
+      "query": null,
+      "body": null,
+      "response": "places#index"
+    },
+    {
+      "action": "places#create",
+      "method": "POST",
+      "path": "/api/v2/places(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/places(.:format)                 places#create {:format=>:json}",
+      "line": 262,
+      "query": null,
+      "body": "place",
+      "response": null
+    },
+    {
+      "action": "places#new",
+      "method": "GET",
+      "path": "/api/v2/places/new(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/places/new(.:format)             places#new {:format=>:json}",
+      "line": 263,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "places#edit",
+      "method": "GET",
+      "path": "/api/v2/places/:id/edit(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/places/:id/edit(.:format)        places#edit {:format=>:json}",
+      "line": 264,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "places#show",
+      "method": "GET",
+      "path": "/api/v2/places/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/places/:id(.:format)             places#show {:format=>:json}",
+      "line": 265,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "places#update",
+      "method": "PATCH",
+      "path": "/api/v2/places/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PATCH      /api/v2/places/:id(.:format)             places#update {:format=>:json}",
+      "line": 266,
+      "query": null,
+      "body": "place",
+      "response": null
+    },
+    {
+      "action": "places#update",
+      "method": "PUT",
+      "path": "/api/v2/places/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PUT        /api/v2/places/:id(.:format)             places#update {:format=>:json}",
+      "line": 267,
+      "query": null,
+      "body": "place",
+      "response": null
+    },
+    {
+      "action": "places#destroy",
+      "method": "DELETE",
+      "path": "/api/v2/places/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "DELETE     /api/v2/places/:id(.:format)             places#destroy {:format=>:json}",
+      "line": 268,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "questions#index",
+      "method": "GET",
+      "path": "/api/v2/questions(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/questions(.:format)              questions#index {:format=>:json}",
+      "line": 270,
+      "query": null,
+      "body": null,
+      "response": "questions#index"
+    },
+    {
+      "action": "questions#create",
+      "method": "POST",
+      "path": "/api/v2/questions(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/questions(.:format)              questions#create {:format=>:json}",
+      "line": 271,
+      "query": null,
+      "body": "question",
+      "response": null
+    },
+    {
+      "action": "questions#new",
+      "method": "GET",
+      "path": "/api/v2/questions/new(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/questions/new(.:format)          questions#new {:format=>:json}",
+      "line": 272,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "questions#edit",
+      "method": "GET",
+      "path": "/api/v2/questions/:id/edit(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/questions/:id/edit(.:format)     questions#edit {:format=>:json}",
+      "line": 273,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "questions#show",
+      "method": "GET",
+      "path": "/api/v2/questions/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/questions/:id(.:format)          questions#show {:format=>:json}",
+      "line": 274,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "questions#update",
+      "method": "PATCH",
+      "path": "/api/v2/questions/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PATCH      /api/v2/questions/:id(.:format)          questions#update {:format=>:json}",
+      "line": 275,
+      "query": null,
+      "body": "question",
+      "response": null
+    },
+    {
+      "action": "questions#update",
+      "method": "PUT",
+      "path": "/api/v2/questions/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "PUT        /api/v2/questions/:id(.:format)          questions#update {:format=>:json}",
+      "line": 276,
+      "query": null,
+      "body": "question",
+      "response": null
+    },
+    {
+      "action": "questions#destroy",
+      "method": "DELETE",
+      "path": "/api/v2/questions/:id(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "DELETE     /api/v2/questions/:id(.:format)          questions#destroy {:format=>:json}",
+      "line": 277,
+      "query": null,
+      "body": null,
+      "response": null
+    },
+    {
+      "action": "responses#index",
+      "method": "GET",
+      "path": "/api/v2/responses(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/responses(.:format)              responses#index {:format=>:json}",
+      "line": 279,
+      "query": null,
+      "body": null,
+      "response": "responses#index"
+    },
+    {
+      "action": "responses#continue_chat",
+      "method": "POST",
+      "path": "/api/v2/responses/:id/continue_chat(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/responses/:id/continue_chat(.:format)    responses#continue_chat {:format=>:json}",
+      "line": 280,
+      "query": null,
+      "body": "responses#continue_chat",
+      "response": null,
+      "reply": "responses#continue_chat"
+    },
+    {
+      "action": "responses#why_because",
+      "method": "POST",
+      "path": "/api/v2/responses/why_because(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/responses/why_because(.:format)  responses#why_because {:format=>:json}",
+      "line": 281,
+      "query": null,
+      "body": "responses#why_because",
+      "response": null,
+      "reply": "responses#why_because"
+    },
+    {
+      "action": "responses#existing_offering",
+      "method": "POST",
+      "path": "/api/v2/responses/existing_offering(.:format)",
+      "defaults": "{:format=>:json}",
+      "comment": "#кнопка \"как в накопленных ответах воспринимается оффер\"",
+      "quote": "POST       /api/v2/responses/existing_offering(.:format)    responses#existing_offering {:format=>:json}    #кнопка \"как в накопленных ответах воспринимается оффер\"",
+      "line": 282,
+      "query": null,
+      "body": "responses#existing_offering",
+      "response": null,
+      "reply": "responses#existing_offering"
+    },
+    {
+      "action": "responses#weighted_offering",
+      "method": "POST",
+      "path": "/api/v2/responses/weighted_offering(.:format)",
+      "defaults": "{:format=>:json}",
+      "comment": "#кнопка \"как ИИ воспринимает оффер по своим весам\"",
+      "quote": "POST       /api/v2/responses/weighted_offering(.:format)    responses#weighted_offering {:format=>:json}    #кнопка \"как ИИ воспринимает оффер по своим весам\"",
+      "line": 283,
+      "query": null,
+      "body": "responses#weighted_offering",
+      "response": null,
+      "reply": "responses#weighted_offering"
+    },
+    {
+      "action": "suggested_offerings#index",
+      "method": "GET",
+      "path": "/api/v2/suggested_offerings(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/suggested_offerings(.:format)    suggested_offerings#index {:format=>:json}",
+      "line": 285,
+      "query": null,
+      "body": null,
+      "response": "suggested_offerings#index"
+    },
+    {
+      "action": "summaries#index",
+      "method": "GET",
+      "path": "/api/v2/summaries(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/summaries(.:format)              summaries#index {:format=>:json}",
+      "line": 287,
+      "query": null,
+      "body": null,
+      "response": "summaries#index"
+    },
+    {
+      "action": "summaries#create",
+      "method": "POST",
+      "path": "/api/v2/summaries(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "POST       /api/v2/summaries(.:format)              summaries#create {:format=>:json}",
+      "line": 288,
+      "query": null,
+      "body": "summaries#create",
+      "response": null,
+      "reply": "summaries#create"
+    },
+    {
+      "action": "tags#index",
+      "method": "GET",
+      "path": "/api/v2/tags(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/tags(.:format)                   tags#index {:format=>:json}",
+      "line": 290,
+      "query": null,
+      "body": null,
+      "response": "tags#index"
+    },
+    {
+      "action": "web_offerings#index",
+      "method": "GET",
+      "path": "/api/v2/web_offerings(.:format)",
+      "defaults": "{:format=>:json}",
+      "quote": "GET        /api/v2/web_offerings(.:format)          web_offerings#index {:format=>:json}",
+      "line": 292,
+      "query": null,
+      "body": null,
+      "response": "web_offerings#index"
+    }
+  ],
+  "pagination": {
+    "$comment": [
+      "New in 1.9.0 (a text this repository never had), kept by 2.0.0 (line 8): optional page / per_page on the eight index routes the section lists. Without either, everything comes back as before (line 309), so a request that sends neither is what it was under 1.8.1. The reply body stays an array (line 313); the X-* headers come only when paging is on (lines 314-318).",
+      "check.js treats page and per_page like the params section's query params, never required: on a listed route each may be sent once, as one integer; on any other route they are undocumented. The text replaces values below 1 by the defaults (line 312), so 0 is still \"one integer\" here. The page sends neither (build 55-68 asks for whole lists, as before).",
+      "The example (line 320) shows GET /facts with ?place_id=42 besides page and per_page: the params section has no query params for /facts, so place_id is in \"sampleOnly\" (shown only there)."
+    ],
+    "quote": "Пагинация (с версии 1.9.0):",
+    "line": 295,
+    "listedBy": {
+      "quote": "Поддерживается в index-эндпоинтах, где данных много:",
+      "line": 296
+    },
+    "routes": [
+      {
+        "action": "responses#index",
+        "quote": "    GET /api/v2/responses",
+        "line": 297
+      },
+      {
+        "action": "analytics#index",
+        "quote": "    GET /api/v2/analytics_data",
+        "line": 298
+      },
+      {
+        "action": "questions#index",
+        "quote": "    GET /api/v2/questions",
+        "line": 299
+      },
+      {
+        "action": "fact_checkings#index",
+        "quote": "    GET /api/v2/fact_checkings",
+        "line": 300
+      },
+      {
+        "action": "facts#index",
+        "quote": "    GET /api/v2/facts",
+        "line": 301
+      },
+      {
+        "action": "offerings#index",
+        "quote": "    GET /api/v2/offerings",
+        "line": 302
+      },
+      {
+        "action": "suggested_offerings#index",
+        "quote": "    GET /api/v2/suggested_offerings",
+        "line": 303
+      },
+      {
+        "action": "web_offerings#index",
+        "quote": "    GET /api/v2/web_offerings",
+        "line": 304
+      }
+    ],
+    "paramsHeader": {
+      "quote": "Параметры (необязательные):",
+      "line": 305
+    },
+    "fields": {
+      "page": {
+        "required": false,
+        "type": "integer",
+        "$comment": "From 1; without it (per_page given) page 1 (line 310).",
+        "quote": "    :page      номер страницы, начиная с 1",
+        "line": 306
+      },
+      "per_page": {
+        "required": false,
+        "type": "integer",
+        "$comment": "Default 50, no maximum; without it (page given) 50 (line 311).",
+        "quote": "    :per_page  размер страницы, по умолчанию 50, максимального ограничения нет",
+        "line": 307
+      }
+    },
+    "rules": {
+      "quote": [
+        "Правила:",
+        "    - если не передан ни page, ни per_page: отдается все, как раньше (обратная совместимость)",
+        "    - если передан только per_page: page = 1",
+        "    - если передан только page: per_page = 50",
+        "    - некорректные значения (page < 1, per_page < 1) заменяются на значения по умолчанию"
+      ],
+      "line": [
+        308,
+        312
+      ]
+    },
+    "headers": {
+      "names": [
+        "X-Total-Count",
+        "X-Page",
+        "X-Per-Page",
+        "X-Total-Pages"
+      ],
+      "quote": [
+        "Тело ответа не меняется: по-прежнему массив. Метаданные приходят в заголовках ответа",
+        "(только если пагинация включена):",
+        "    X-Total-Count  всего записей",
+        "    X-Page         текущая страница",
+        "    X-Per-Page     размер страницы",
+        "    X-Total-Pages  всего страниц"
+      ],
+      "line": [
+        313,
+        318
+      ]
+    },
+    "order": {
+      "quote": "Сортировка при пагинации: по id по возрастанию (если у эндпоинта нет своей).",
+      "line": 319
+    },
+    "example": {
+      "quote": "Пример: GET /api/v2/facts?place_id=42&page=2&per_page=20",
+      "line": 320
+    }
+  },
+  "params": {
+    "$comment": [
+      "From \"Параметры для ресурсов/эндпоинтов\" (line 330). analytics_data params go in the query string (example: line 1179).",
+      "offering / place / question are Rails resource params: the JSON body of create and update is {\"offering\": {...}} / {\"place\": {...}} / {\"question\": {...}}. 1.7.0: the block \"facts:\" (line 336) is read the same way, wrapped in \"fact\" (judgement call 55-44, see params.facts.rootComment).",
+      "New in 1.5.0: blocks headed by a route instead of a resource name (lines 358, 362, 375; 1.6.0 adds lines 366 and 370: existing_offering, weighted_offering). The text names no key to wrap their fields in, and does not say the body is flat either: the backend answered question 87 (11 Nov 2026): flat ({\"message\": ...}), not wrapped, \"так же как и другие пост\", so the 1.6.0 blocks are read flat too. \"root\": null + \"flat\" (the answer, quoted) = check.js reads them flat and names that source in every message about them. 1.7.0 adds a block headed \"POST /api/v2/fact_checkings/:id\" (line 379) for a route the table has only as PATCH and PUT (see params[\"fact_checkings#update\"].headerComment): flat too (judgement call 55-44); it has no reply line.",
+      "Field types come from the schema column quoted in \"column\"; \"column\": null = no column in the dump, type from \"typeFrom\" (a sample line) or as its \"$comment\" says."
+    ],
+    "analytics_data": {
+      "in": "query",
+      "quote": "analytics_data:",
+      "line": 331,
+      "example": {
+        "quote": "GET /api/v2/analytics_data.json?place_id=42&question_id=42&llm_id=42",
+        "line": 1179
+      },
+      "fields": {
+        "place_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :place_id, *обязательно",
+          "line": 332,
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 108
+          }
+        },
+        "question_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :question_id, *обязательно",
+          "line": 333,
+          "column": {
+            "quote": "    t.bigint \"question_id\"",
+            "line": 165
+          }
+        },
+        "llm_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :llm_id *обязательно",
+          "line": 334,
+          "column": {
+            "quote": "    t.bigint \"llm_id\", null: false",
+            "line": 166
+          }
+        }
+      }
+    },
+    "facts": {
+      "in": "body",
+      "root": "fact",
+      "rootComment": "The text heads the block \"facts:\" (line 336), plural, where the other resource blocks are singular (\"offering:\", \"place:\", \"question:\") and are Rails resource params wrapped in their singular name. Judgement call 55-44: the body is {\"fact\": {...}}, as Rails' params.require(:fact) of facts#create / facts#update expects and as the other resources are sent. Confirmed by the backend (answer 124, 30 Nov 2026): \"fact\".",
+      "quote": "facts:",
+      "line": 336,
+      "fields": {
+        "title": {
+          "required": true,
+          "type": "string",
+          "nonBlank": true,
+          "quote": "    :title, *обязательно",
+          "line": 337,
+          "column": {
+            "quote": "    t.string \"title\"",
+            "line": 67
+          },
+          "$comment": "1.7.1: the column is in the schema (facts). Until then: the type is the sample's (a string). nonBlank as for the other required titles (offering, place); the page trims it.",
+          "typeFrom": {
+            "quote": "    \"title\": \"Лучшие десерты в округе\",",
+            "line": 575
+          }
+        },
+        "description": {
+          "required": false,
+          "type": [
+            "string",
+            "null"
+          ],
+          "quote": "    :description,",
+          "line": 338,
+          "column": {
+            "quote": "    t.text \"description\"",
+            "line": 68
+          },
+          "$comment": "1.7.1: the column is in the schema (facts). Until then: the sample shows \"\" (fact 1, line 574) and null (fact 2, line 583). The page sends it as typed (\"\" allowed; judgement call 55-44); whether null or \"\" clears it is not in the text.",
+          "typeFrom": {
+            "quote": "    \"description\": \"\",",
+            "line": 574
+          }
+        },
+        "place_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :place_id, *обязательно",
+          "line": 339,
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 66
+          },
+          "$comment": "1.7.1: the column is in the schema (facts). Until then: the type is the sample's (an integer, place 3 in both rows). The business on screen; never another company's.",
+          "typeFrom": {
+            "quote": "    \"place_id\": 3,",
+            "line": 572
+          }
+        }
+      }
+    },
+    "offering": {
+      "in": "body",
+      "root": "offering",
+      "quote": "offering:",
+      "line": 341,
+      "fields": {
+        "title": {
+          "required": true,
+          "type": "string",
+          "nonBlank": true,
+          "quote": "    :title, *обязательно",
+          "line": 342,
+          "column": {
+            "quote": "    t.string \"title\", null: false",
+            "line": 107
+          }
+        },
+        "place_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :place_id, *обязательно",
+          "line": 343,
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 108
+          }
+        }
+      }
+    },
+    "place": {
+      "in": "body",
+      "root": "place",
+      "quote": "place:",
+      "line": 345,
+      "fields": {
+        "title": {
+          "required": true,
+          "type": "string",
+          "nonBlank": true,
+          "quote": "    :title, *обязательно",
+          "line": 346,
+          "column": {
+            "quote": "    t.string \"title\", null: false",
+            "line": 113
+          }
+        },
+        "category_id": {
+          "required": true,
+          "type": "integer",
+          "$comment": "An id from GET /api/v2/categories (owner, 21 Oct 2026). The column became nullable in 1.3.0 (line 118), but the param is still required (line 347): an integer, never null.",
+          "quote": "    :category_id, *обязательно",
+          "line": 347,
+          "column": {
+            "quote": "    t.bigint \"category_id\"",
+            "line": 118
+          }
+        },
+        "notes": {
+          "required": false,
+          "type": [
+            "string",
+            "null"
+          ],
+          "quote": "    :notes,",
+          "line": 348,
+          "column": {
+            "quote": "    t.text \"notes\"",
+            "line": 114
+          }
+        },
+        "website_url": {
+          "required": false,
+          "type": "string",
+          "$comment": "New in 1.5.0, optional. places (lines 112-118) has no website_url column in the dump, so the type is the sample's (line 715): a string. check.js accepts only that type in a body; whether null or \"\" clears it, and what validation applies, is backend question 97 (and owner question 82).",
+          "quote": "    :website_url,",
+          "line": 349,
+          "column": null,
+          "typeFrom": {
+            "quote": "    \"website_url\": \"https://hyatt.com\",",
+            "line": 715
+          }
+        }
+      }
+    },
+    "question": {
+      "in": "body",
+      "root": "question",
+      "quote": "question:",
+      "line": 351,
+      "$comment": "New in 1.3.0; \"    :active,\" came with 1.3.1 (line 354 here, not required); 1.8.1 added \"    :language_id, *обязательно\" and \"    :dayphase_id,\" (lines 355-356). Owner's decisions of 29 Oct 2026: create sends active: true; update never sends it (README Source of truth). Owner's decision of 4 Dec 2026 (build 55-52): create sends language_id (the language chosen in the Add form, from GET /languages) and dayphase_id only when a time of day is chosen (\"Any time\" sends none); update sends neither (an existing question's language and time of day are shown, not changed; check.js says where). The column active is boolean, default false, not null (line 146). 1.6.0: questions gains point_id (line 151), the params do not: a geo question cannot be created or moved by the page.",
+      "fields": {
+        "text": {
+          "required": true,
+          "type": "string",
+          "nonBlank": true,
+          "quote": "    :text, *обязательно",
+          "line": 352,
+          "column": {
+            "quote": "    t.text \"text\", null: false",
+            "line": 145
+          }
+        },
+        "offering_id": {
+          "required": true,
+          "type": "integer",
+          "$comment": "Required by the param list although the column is nullable: always the integer id of an offering of the business.",
+          "quote": "    :offering_id, *обязательно",
+          "line": 353,
+          "column": {
+            "quote": "    t.bigint \"offering_id\"",
+            "line": 149
+          }
+        },
+        "active": {
+          "required": false,
+          "type": "boolean",
+          "$comment": "Optional; absent = the schema default false. Only a JSON boolean (never null: the column is not null).",
+          "quote": "    :active,",
+          "line": 354,
+          "column": {
+            "quote": "    t.boolean \"active\", default: false, null: false",
+            "line": 146
+          }
+        },
+        "language_id": {
+          "required": true,
+          "type": "integer",
+          "$comment": "New in 1.8.1. Required by the param list and by its column (null: false): always the integer id of a row of GET /languages. Whether an update must carry it too (\"*обязательно\" in a block create and update share, as text and offering_id) is not in the text; the page never changes it (owner's decision of 4 Dec 2026), see check.js.",
+          "quote": "    :language_id, *обязательно",
+          "line": 355,
+          "column": {
+            "quote": "    t.bigint \"language_id\", null: false",
+            "line": 152
+          }
+        },
+        "dayphase_id": {
+          "required": false,
+          "type": "integer",
+          "$comment": "New in 1.8.1, optional; the column is nullable (no dayphase: asked at any time). Only a JSON integer, the id of a row of GET /dayphases: the page leaves it out for \"Any time\" rather than sending null (whether null clears it is not in the text).",
+          "quote": "    :dayphase_id,",
+          "line": 356,
+          "column": {
+            "quote": "    t.bigint \"dayphase_id\"",
+            "line": 153
+          }
+        }
+      }
+    },
+    "responses#continue_chat": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, by the backend's answer to question 87 (11 Nov 2026): «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "POST /api/v2/responses/:id/continue_chat",
+        "line": 358
+      },
+      "fields": {
+        "message": {
+          "required": true,
+          "type": "string",
+          "nonBlank": true,
+          "$comment": "No column in the dump and no sample request. \"string\" is an inference (a chat message); \"nonBlank\" is an inference too (the text only says *обязательно; whether a blank message gets a 422 is backend question 87). Whether a follow-up's request_text is exactly this message (sample: id 96, line 761, base 89) is backend question 92.",
+          "quote": "    :message *обязательно",
+          "line": 359,
+          "column": null
+        }
+      }
+    },
+    "responses#why_because": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, by the backend's answer to question 87 (11 Nov 2026): «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "POST /api/v2/responses/why_because",
+        "line": 362
+      },
+      "fields": {
+        "question_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :question_id *обязательно",
+          "line": 363,
+          "column": {
+            "quote": "    t.bigint \"question_id\"",
+            "line": 165
+          }
+        }
+      }
+    },
+    "responses#existing_offering": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, by the backend's answer to question 87 (11 Nov 2026): «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "POST /api/v2/responses/existing_offering",
+        "line": 366
+      },
+      "fields": {
+        "offering_id": {
+          "required": true,
+          "type": "integer",
+          "$comment": "An id of an offering of the business (GET /offerings). Typed by responses.offering_id (line 177, new in 1.6.0), the column the reply row keeps it in, as why_because's question_id is typed by responses.question_id.",
+          "quote": "    :offering_id *обязательно",
+          "line": 367,
+          "column": {
+            "quote": "    t.bigint \"offering_id\"",
+            "line": 177
+          }
+        }
+      }
+    },
+    "responses#weighted_offering": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, by the backend's answer to question 87 (11 Nov 2026): «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "POST /api/v2/responses/weighted_offering",
+        "line": 370
+      },
+      "fields": {
+        "offering_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :offering_id *обязательно",
+          "line": 371,
+          "column": {
+            "quote": "    t.bigint \"offering_id\"",
+            "line": 177
+          }
+        },
+        "llm_id": {
+          "required": true,
+          "type": "integer",
+          "$comment": "An id of GET /llms (the assistant whose own weights are asked). Typed by responses.llm_id (line 166, null: false). Whether an inactive assistant may be asked is not in the text.",
+          "quote": "    :llm_id *обязательно",
+          "line": 372,
+          "column": {
+            "quote": "    t.bigint \"llm_id\", null: false",
+            "line": 166
+          }
+        }
+      }
+    },
+    "summaries#create": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, by the backend's answer to question 87 (11 Nov 2026): «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "POST /api/v2/summaries",
+        "line": 375
+      },
+      "fields": {
+        "question_id": {
+          "required": true,
+          "type": "integer",
+          "quote": "    :question_id *обязательно",
+          "line": 376,
+          "column": {
+            "quote": "    t.bigint \"question_id\", null: false",
+            "line": 192
+          }
+        }
+      }
+    },
+    "fact_checkings#update": {
+      "in": "body",
+      "root": null,
+      "flat": "not in the text; flat, as the other blocks headed by a route (judgement call 55-44), by the backend's answer to question 87 (11 Nov 2026) about those: «Отправлять так же как и другие пост, указанные параметры в теле запроса, плоское без вложенности.»",
+      "header": {
+        "quote": "PATCH /api/v2/fact_checkings/:id",
+        "line": 379,
+        "method": "PATCH",
+        "routes": [
+          "PATCH",
+          "PUT"
+        ]
+      },
+      "headerComment": "1.7.1: headed PATCH, as the route table (lines 232-233; 1.7.0 said POST, a typo: backend answer 123, 30 Nov 2026). The route table also has PUT (Rails). The page sends PATCH with the fields as a flat body (judgement call 55-44; backend answer 126: \"in accordance with the contract\").",
+      "fields": {
+        "status": {
+          "required": true,
+          "type": "string",
+          "values": [
+            "approved",
+            "rejected"
+          ],
+          "quote": "    :status *обязательно, передается 'approved' или 'rejected', в зависимости от нажатой кнопки",
+          "line": 380,
+          "column": {
+            "quote": "    t.string \"status\"",
+            "line": 59
+          },
+          "$comment": "1.7.1: the column is in the schema (fact_checkings). Until then: the type is the sample's (a string). \"values\": the two the line names (\"'approved' или 'rejected', в зависимости от нажатой кнопки\"); the samples also show \"received\" (an answered checking nobody has judged, line 474), which the page never sends.",
+          "typeFrom": {
+            "quote": "    \"status\": \"approved\",",
+            "line": 452
+          }
+        },
+        "comment": {
+          "required": false,
+          "type": "string",
+          "quote": "    :comment",
+          "line": 381,
+          "column": {
+            "quote": "    t.text \"comment\"",
+            "line": 60
+          },
+          "$comment": "1.7.1: the column is in the schema (fact_checkings). Until then: every sample row has \"comment\": null. A string the person types: the page sends it only when it is not blank after trimming, with \"rejected\" (judgement call 55-44); what it is for is not in the text.",
+          "typeFrom": {
+            "quote": "    \"comment\": null,",
+            "line": 439
+          }
+        }
+      }
+    }
+  },
+  "confirmedQuery": {
+    "$comment": [
+      "Query params the params section (lines 330-377) does not list, shown by a sample's label line (or in prose, line 377), and made documented by a dated answer of the backend outside the text (with owner's decision 75 for the sample addresses of the new GETs), or (1.6.0) by the text's own rule under the label (GET /responses, line 722: \"oneOf\", the field's \"documentedBy\"). The text alone would leave the others in \"sampleOnly\"; each field keeps the line that shows it (\"shownBy\") and names what settles it (\"confirmedBy\", quoted in the route's \"$comment\", or \"documentedBy\").",
+      "check.js treats them like the params section's: a request to that route that leaves out a \"required\" one, sends one more than once or sends a value that is not one integer is a hard \"query\" problem; with \"oneOf\", a request that sends none of its fields, or more than one, is a hard \"query\" problem too.",
+      "samples.test.js derives the query params shown in the text (every \"/api/v2/<path>?<name>=\") and checks that the params section's, these and \"sampleOnly\"'s are exactly them, none in two places."
+    ],
+    "suggested_offerings#index": {
+      "in": "query",
+      "$comment": [
+        "1.3.1 showed this request without a query (its line 291); 1.5.0 shows ?place_id=4 (line 416 in 1.5.1, line 902 here). Required, strictly: the backend's answer to question 85, relayed by the owner on 11 Nov 2026, verbatim: \"Параметр ранее не был указан, но теперь появился и он строгий. Без него 500 или 404. Вобщем его всегда надо передавать. Строго.\"",
+        "Was in \"sampleOnly\" until that answer (the page then called this route without a query). The answer does not say which of 500 or 404 comes back without it: nothing here depends on that."
+      ],
+      "fields": {
+        "place_id": {
+          "required": true,
+          "type": "integer",
+          "shownBy": [
+            {
+              "kind": "sampleLabel",
+              "quote": "/api/v2/suggested_offerings?place_id=4",
+              "line": 902
+            }
+          ],
+          "confirmedBy": {
+            "question": 85,
+            "date": "2026-11-11",
+            "who": "backend (relayed by the owner)"
+          },
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 182
+          }
+        }
+      }
+    },
+    "summaries#index": {
+      "in": "query",
+      "$comment": [
+        "Line 319 writes the value as the placeholder \"<5>\" (after a double space); line 1036 is the sample's label.",
+        "Sent, always, since build 55-37 (package P7, owner's decision 79 as decided on 12 Nov 2026): owner's decision 75 (11 Nov 2026, answered as recommended by the backend's answer to question 85: \"yes for the three new GETs exactly as the samples show\") and that answer, relayed by the owner on 11 Nov 2026, verbatim: \"Параметр ранее не был указан, но теперь появился и он строгий. Без него 500 или 404. Вобщем его всегда надо передавать. Строго.\" (said of suggested_offerings; the owner's decision 75 applies it to the sample addresses of the new GETs).",
+        "Was in \"sampleOnly\" until the page started calling this route. What the server answers without it is not stated: nothing here depends on that (the mock answers 422)."
+      ],
+      "fields": {
+        "question_id": {
+          "required": true,
+          "type": "integer",
+          "shownBy": [
+            {
+              "kind": "prose",
+              "quote": "в ответе отдается {:id} для созданной и запрошенной summary, но в нейронку идет асинхронно, потом надо опрашивать  /api/v2/summaries?question_id=<5> и выбирать там по :id из json",
+              "line": 377
+            },
+            {
+              "kind": "sampleLabel",
+              "quote": "/api/v2/summaries?question_id=5",
+              "line": 1036
+            }
+          ],
+          "confirmedBy": {
+            "question": 85,
+            "date": "2026-11-11",
+            "who": "backend (relayed by the owner)"
+          },
+          "column": {
+            "quote": "    t.bigint \"question_id\", null: false",
+            "line": 192
+          }
+        }
+      }
+    },
+    "responses#index": {
+      "in": "query",
+      "$comment": [
+        "Lines 606-608 are the sample's label: the standard form ?question_id=5 (\"(стандарт)\", line 720), the second form ?offering_id=42 \"для получения списка ответов на запросы по existing_offering, weighted_offering\" (line 721), and the rule \"один из параметров question_id ИЛИ offering_id передавать обязательно\" (line 722, \"oneOf\"). The params section (lines 330-377) has no block for this route.",
+        "question_id: sent, always, since build 55-37 P8 (package P8, owner's decision 80: \"Earlier follow-ups\" and \"Check for the reply\" in the answer popup): owner's decision 75 (11 Nov 2026, answered as recommended by the backend's answer to question 85: \"yes for the three new GETs exactly as the samples show\") and that answer, relayed by the owner on 11 Nov 2026, verbatim: \"Параметр ранее не был указан, но теперь появился и он строгий. Без него 500 или 404. Вобщем его всегда надо передавать. Строго.\" (said of suggested_offerings; the owner's decision 75 applies it to the sample addresses of the new GETs). Until 1.6.0 it was required alone.",
+        "offering_id (1.6.0): documented by the text itself (line 722, \"documentedBy\"); the page does not send it yet (build 55-41, step 1). Since 1.6.0 neither param is required alone: exactly one of them per request (\"oneOf\"). None is against the text's rule; both together is a judgement call of build 55-41 (the text asks for one of them, \"ИЛИ\"; the page never sends both). What the server answers without either, or with both, is not stated: nothing here depends on that (the mock answers 422).",
+        "Every row carries question_id and (since 1.6.0) offering_id (lines 730-731, 741-742, 752-753, 763-764, 774-775), so the server's filter can be seen in the rows; the page reads question_id, category and llm_id since build 55-39."
+      ],
+      "oneOf": {
+        "fields": [
+          "question_id",
+          "offering_id"
+        ],
+        "quote": "один из параметров question_id ИЛИ offering_id передавать обязательно",
+        "line": 722
+      },
+      "fields": {
+        "question_id": {
+          "required": false,
+          "type": "integer",
+          "shownBy": [
+            {
+              "kind": "sampleLabel",
+              "quote": "/api/v2/responses?question_id=5 (стандарт)",
+              "line": 720
+            }
+          ],
+          "confirmedBy": {
+            "question": 85,
+            "date": "2026-11-11",
+            "who": "backend (relayed by the owner)"
+          },
+          "column": {
+            "quote": "    t.bigint \"question_id\"",
+            "line": 165
+          }
+        },
+        "offering_id": {
+          "required": false,
+          "type": "integer",
+          "shownBy": [
+            {
+              "kind": "sampleLabel",
+              "quote": "или /api/v2/responses?offering_id=42 (для получения списка ответов на запросы по existing_offering, weighted_offering)",
+              "line": 721
+            }
+          ],
+          "documentedBy": {
+            "quote": "один из параметров question_id ИЛИ offering_id передавать обязательно",
+            "line": 722
+          },
+          "column": {
+            "quote": "    t.bigint \"offering_id\"",
+            "line": 177
+          }
+        }
+      }
+    },
+    "web_offerings#index": {
+      "in": "query",
+      "$comment": [
+        "Line 916 is the sample's label; the params section (lines 330-377) has no block for this route.",
+        "Sent, always, since build 55-39 (\"From your website\", decision 83; behind the release gate WEB_OFFERINGS in ai-connect/texts.js, the owner's decision 12 of 13 Nov 2026): owner's decision 75 (11 Nov 2026, answered as recommended by the backend's answer to question 85: \"yes for the three new GETs exactly as the samples show\") and that answer, relayed by the owner on 11 Nov 2026, verbatim: \"Параметр ранее не был указан, но теперь появился и он строгий. Без него 500 или 404. Вобщем его всегда надо передавать. Строго.\" (said of suggested_offerings; the owner's decision 75 applies it to the sample addresses of the new GETs).",
+        "Was in \"sampleOnly\" until the page started calling this route (the last of the three). What the server answers without it is not stated: nothing here depends on that (the mock answers 422). Backend answer 98 (11 Nov 2026, evening): started by hand, poll every 3-5 minutes; no access gives an empty list."
+      ],
+      "fields": {
+        "place_id": {
+          "required": true,
+          "type": "integer",
+          "shownBy": [
+            {
+              "kind": "sampleLabel",
+              "quote": "/api/v2/web_offerings?place_id=4",
+              "line": 1078
+            }
+          ],
+          "confirmedBy": {
+            "question": 85,
+            "date": "2026-11-11",
+            "who": "backend (relayed by the owner)"
+          },
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 212
+          }
+        }
+      }
+    }
+  },
+  "sampleOnly": {
+    "$comment": [
+      "Query params the text shows only in a sample's label line or an example, never in the params section (lines 330-380), and the page does not send. They are NOT documented params: owner question 75 was answered on 11 Nov 2026 (as recommended, by the backend's answer to question 85: the page sends the params of the sample addresses exactly as the samples show, once it calls those routes); each moves to \"confirmedQuery\" with the package that starts calling its route.",
+      "suggested_offerings#index's ?place_id (line 902) left this list with the backend's answer to question 85 (11 Nov 2026); summaries#index's ?question_id (lines 377, 1036) with build 55-37's package P7 (owner's decision 79, 12 Nov 2026); responses#index's ?question_id (line 720) with build 55-37's package P8 (owner's decision 80, 11 Nov 2026); web_offerings#index's ?place_id (line 1078) with build 55-39 (\"From your website\", decision 83, behind its release gate): all four are in \"confirmedQuery\".",
+      "2.0.0 (from 1.9.0): the pagination example (line 320) shows GET /facts?place_id=42: facts#index's ?place_id is the one on this list. It is marked \"illustration\": true (lead's decision for the build to 2.0.0): line 320 illustrates pagination, it is not a sample address of GET /facts (the GET /facts sample's label has no query), so owner's decision 75 (\"the params of the sample addresses\") does not apply to it. The page calls GET /facts without it since build 55-44 (judgement call 55-44: \"no params in the text\"), and keeps doing so until the backend answers the open question in the field's \"$comment\".",
+      "check.js reports these apart from the hard rules: \"sampleOnly\" = one of them was sent (a value that is sent must still be one integer, as shown), \"missingShown\" = a request to that route leaves it out; a field marked \"illustration\" is shown by an example only, so leaving it out is not reported as \"missingShown\" (sending it is still \"sampleOnly\", and must still be one integer).",
+      "samples.test.js derives this list from the text: every \"/api/v2/<path>?<name>=\" anywhere in it, minus the params-section query params (analytics_data), the pagination params (page, per_page) and the confirmed ones (suggested_offerings, summaries, responses, web_offerings); \"shownBy\" lists every line that shows it."
+    ],
+    "facts#index": {
+      "in": "query",
+      "$comment": "Shown once, by the pagination example (line 320), with page and per_page; the GET /facts sample (lines 568-588) has a bare label. facts.place_id is null: false (line 66): every fact belongs to one place, so the param presumably keeps the facts of that place only (not in the text).",
+      "fields": {
+        "place_id": {
+          "type": "integer",
+          "illustration": true,
+          "$comment": "open question to the backend: does GET /facts take ?place_id? Until answered the page keeps GET /facts without params (55-44)",
+          "shownBy": [
+            {
+              "kind": "paginationExample",
+              "quote": "Пример: GET /api/v2/facts?place_id=42&page=2&per_page=20",
+              "line": 320
+            }
+          ],
+          "column": {
+            "quote": "    t.bigint \"place_id\", null: false",
+            "line": 66
+          }
+        }
+      }
+    }
+  },
+  "replies": {
+    "$comment": [
+      "What the POST routes headed by a route answer, as the prose says it (lines 360, 364, 368, 373, 377). Not JSON samples: \"fields\" are the keys written there, all required; check.js does not check their order (a Ruby-style list, not a JSON sample).",
+      "Keys beyond these are reported apart (\"beyond\"), not failed: whether the backend sends more keys (for example the whole responses record) is not in the text. response_text is [\"string\", \"null\"] like its column (line 168); what a null or blank text means is backend question 87.",
+      "Status codes (200 or 201) are not in the text (backend question 87). 1.6.0: existing_offering and weighted_offering answer like why_because (synchronously, {:id, :response_text}); nothing says how long they take."
+    ],
+    "responses#continue_chat": {
+      "quote": "в ответе отдается {:id, :response_text} полученного ответа",
+      "line": 360,
+      "fields": [
+        "id",
+        "response_text"
+      ],
+      "types": {
+        "id": "integer",
+        "response_text": [
+          "string",
+          "null"
+        ]
+      },
+      "columns": {
+        "response_text": {
+          "quote": "    t.text \"response_text\"",
+          "line": 168
+        }
+      }
+    },
+    "responses#why_because": {
+      "quote": "в ответе отдается {:id, :response_text} полученного ответа",
+      "line": 364,
+      "fields": [
+        "id",
+        "response_text"
+      ],
+      "types": {
+        "id": "integer",
+        "response_text": [
+          "string",
+          "null"
+        ]
+      },
+      "columns": {
+        "response_text": {
+          "quote": "    t.text \"response_text\"",
+          "line": 168
+        }
+      }
+    },
+    "responses#existing_offering": {
+      "quote": "в ответе отдается {:id, :response_text} полученного ответа",
+      "line": 368,
+      "fields": [
+        "id",
+        "response_text"
+      ],
+      "types": {
+        "id": "integer",
+        "response_text": [
+          "string",
+          "null"
+        ]
+      },
+      "columns": {
+        "response_text": {
+          "quote": "    t.text \"response_text\"",
+          "line": 168
+        }
+      }
+    },
+    "responses#weighted_offering": {
+      "quote": "в ответе отдается {:id, :response_text} полученного ответа",
+      "line": 373,
+      "fields": [
+        "id",
+        "response_text"
+      ],
+      "types": {
+        "id": "integer",
+        "response_text": [
+          "string",
+          "null"
+        ]
+      },
+      "columns": {
+        "response_text": {
+          "quote": "    t.text \"response_text\"",
+          "line": 168
+        }
+      }
+    },
+    "summaries#create": {
+      "quote": "в ответе отдается {:id} для созданной и запрошенной summary, но в нейронку идет асинхронно, потом надо опрашивать  /api/v2/summaries?question_id=<5> и выбирать там по :id из json",
+      "line": 377,
+      "fields": [
+        "id"
+      ],
+      "types": {
+        "id": "integer"
+      },
+      "async": {
+        "$comment": "Sent to the model asynchronously: poll GET /api/v2/summaries?question_id=<5> and pick the record by the returned :id (line 377); \"<5>\" is presumably the posted question_id. Interval, timeout, what a pending record looks like, and whether \"для созданной и запрошенной summary\" can return an existing summary's id are not in the text (backend question 95).",
+        "poll": "summaries#index",
+        "pollQuery": "question_id",
+        "pickBy": "id"
+      }
+    }
+  },
+  "ui": {
+    "analyticsPage": {
+      "path": "/admin/analytics",
+      "switches": [
+        "offerings",
+        "questions",
+        "llms"
+      ],
+      "quote": "При переходе на /admin/analytics мы отображаем переключатели (offerings, questions, llms) и динамические графики.",
+      "line": 1175
+    },
+    "questionsPerOffering": {
+      "quote": "Для каждой llm к каждому offering доступен свой набор вопросов questions.",
+      "line": 1176
+    },
+    "chartRequest": {
+      "quote": [
+        "По выбранным кнопкам отправялем запрос:",
+        "GET /api/v2/analytics_data.json?place_id=42&question_id=42&llm_id=42"
+      ],
+      "line": [
+        1178,
+        1179
+      ]
+    },
+    "pointClick": {
+      "quote": [
+        "при клике на точку реализован endpoint с расширенными данными",
+        "GET /api/v2/analytics_data/<response_id>.json",
+        "в ответ приходит расширенный набор данных для данного response, который отображаем во всплывающем окне"
+      ],
+      "line": [
+        1203,
+        1205
+      ]
+    }
+  },
+  "samples": {
+    "categories#index": {
+      "request": "GET /api/v2/categories",
+      "$comment": "The categories table is in the 1.3.0 dump (lines 37-41): title and code are both not null.",
+      "label": {
+        "quote": "/api/v2/categories",
+        "line": 384
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "code",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "code": "string",
+            "created_at": "datetime",
+            "title": "string",
+            "updated_at": "datetime"
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "code": "hotel",
+          "created_at": "2026-10-20T15:37:36.585Z",
+          "title": "Hotel",
+          "updated_at": "2026-10-20T15:37:36.585Z"
+        },
+        {
+          "id": 2,
+          "code": "cafe",
+          "created_at": "2026-10-20T16:11:05.553Z",
+          "title": "Cafe",
+          "updated_at": "2026-10-20T16:11:05.553Z"
+        }
+      ],
+      "line": [
+        385,
+        400
+      ]
+    },
+    "dayphases#index": {
+      "request": "GET /api/v2/dayphases",
+      "$comment": "New in 1.8.1. dayphases (lines 43-48, the columns indented by 6 spaces): title, from and to not null. from / to are whole hours (8-10 \"Morning\", 18-22 \"Evening\"); in UTC, never across midnight (the backend's answers 140, 5 Dec 2026; not in the text). Both rows share one created_at.",
+      "label": {
+        "quote": "/api/v2/dayphases",
+        "line": 402
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "created_at",
+            "from",
+            "title",
+            "to",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "created_at": "datetime",
+            "from": "integer",
+            "title": "string",
+            "to": "integer",
+            "updated_at": "datetime"
+          },
+          "columns": {
+            "title": {
+              "quote": "      t.string \"title\", null: false",
+              "line": 44
+            },
+            "from": {
+              "quote": "      t.integer \"from\", null: false",
+              "line": 45
+            },
+            "to": {
+              "quote": "      t.integer \"to\", null: false",
+              "line": 46
+            }
+          }
+        }
+      },
+      "line": [
+        403,
+        420
+      ],
+      "body": [
+        {
+          "id": 1,
+          "created_at": "2026-12-02T13:06:59.305Z",
+          "from": 8,
+          "title": "Morning",
+          "to": 10,
+          "updated_at": "2026-12-02T13:06:59.305Z"
+        },
+        {
+          "id": 2,
+          "created_at": "2026-12-02T13:06:59.305Z",
+          "from": 18,
+          "title": "Evening",
+          "to": 22,
+          "updated_at": "2026-12-02T13:06:59.305Z"
+        }
+      ]
+    },
+    "districts#index": {
+      "request": "GET /api/v2/districts",
+      "$comment": "New in 1.6.0. districts (lines 50-53): title is nullable (no null: false). One district in the sample, \"city\" (id 1), the one every point of the text names (lines 671-676, 862-867, 1282-1287). The text gives no params for this route and does not say whether the list is global or per company.",
+      "label": {
+        "quote": "/api/v2/districts",
+        "line": 422
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "created_at": "datetime",
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime"
+          },
+          "columns": {
+            "title": {
+              "quote": "    t.string \"title\"",
+              "line": 51
+            }
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "created_at": "2026-11-12T16:39:18.136Z",
+          "title": "city",
+          "updated_at": "2026-11-12T16:39:18.136Z"
+        }
+      ],
+      "line": [
+        423,
+        430
+      ]
+    },
+    "fact_checkings#index": {
+      "request": "GET /api/v2/fact_checkings",
+      "$comment": "New in 1.7.0. 1.7.1: the table is in the schema dump (lines 55-63): response_id, status, comment and user_id may be null. One row per fact and assistant (fact 2: assistants 2, 5, 4, 3, 1, created one after another 9-26 s apart, lines 462, 484, 506, 528, 550; fact 1: one row, assistant 2, made 8 s after the fact was edited, lines 440 and 576). Each embeds its response (response_id = response.id), an responses record keyed in alphabetical order (not as GET /responses lists them), category \"fact_knowledge\" (a value the GET /responses note, lines 780-785, does not list), question_id and offering_id null, the same Russian request_text in every row; response_text is Markdown. status \"approved\" (with user_id 42, who pressed the button) or \"received\" (user_id null). Assumed, not in the text: a checking is listed before its answer comes, with response_id and response null (each row's created_at is 2-26 s before its response's, lines 462/374 and others; the next row is made right after the previous answer came, lines 470 and 484) and status \"received\"; \"rejected\" with a comment; the newest row per fact and assistant is the one that counts (tests/README \"Mock assumptions, contract 1.7.0\").",
+      "label": {
+        "quote": "/api/v2/fact_checkings",
+        "line": 432
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "fact_id",
+            "llm_id",
+            "response_id",
+            "comment",
+            "created_at",
+            "response",
+            "status",
+            "updated_at",
+            "user_id"
+          ],
+          "types": {
+            "id": "integer",
+            "fact_id": "integer",
+            "llm_id": "integer",
+            "response_id": [
+              "integer",
+              "null"
+            ],
+            "comment": [
+              "string",
+              "null"
+            ],
+            "created_at": "datetime",
+            "response": [
+              "object",
+              "null"
+            ],
+            "status": "string",
+            "updated_at": "datetime",
+            "user_id": [
+              "integer",
+              "null"
+            ]
+          },
+          "typesComment": "From the sample: every value there is an integer, a datetime, a string, the embedded object, or null for comment and user_id. response_id and response nullable: assumed for a checking whose answer has not come yet (judgement call 55-44). comment nullable as shown; a string when someone wrote one (assumed).",
+          "values": {
+            "status": [
+              "requested",
+              "received",
+              "approved",
+              "rejected"
+            ]
+          },
+          "valuesComment": "\"requested\" is the backend's answer 127 (30 Nov 2026: the checking before its answer, no buttons until \"received\"); \"received\" and \"approved\" are the sample's (lines 396, 374), \"approved\" and \"rejected\" the params block's (line 322). A status outside these is a problem here; the page shows an unknown one like \"received\" when there is an answer (judgement call 55-44).",
+          "nested": {
+            "response": {
+              "fields": [
+                "id",
+                "llm_id",
+                "offering_id",
+                "question_id",
+                "base_response_id",
+                "category",
+                "created_at",
+                "request_text",
+                "response_text"
+              ],
+              "types": {
+                "id": "integer",
+                "llm_id": "integer",
+                "offering_id": [
+                  "integer",
+                  "null"
+                ],
+                "question_id": [
+                  "integer",
+                  "null"
+                ],
+                "base_response_id": [
+                  "integer",
+                  "null"
+                ],
+                "category": [
+                  "string",
+                  "null"
+                ],
+                "created_at": "datetime",
+                "request_text": [
+                  "string",
+                  "null"
+                ],
+                "response_text": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columns": {
+                "category": {
+                  "quote": "    t.string \"category\"",
+                  "line": 163
+                },
+                "question_id": {
+                  "quote": "    t.bigint \"question_id\"",
+                  "line": 165
+                },
+                "llm_id": {
+                  "quote": "    t.bigint \"llm_id\", null: false",
+                  "line": 166
+                },
+                "request_text": {
+                  "quote": "    t.text \"request_text\"",
+                  "line": 167
+                },
+                "response_text": {
+                  "quote": "    t.text \"response_text\"",
+                  "line": 168
+                },
+                "base_response_id": {
+                  "quote": "    t.bigint \"base_response_id\"",
+                  "line": 175
+                },
+                "offering_id": {
+                  "quote": "    t.bigint \"offering_id\"",
+                  "line": 177
+                }
+              },
+              "values": {
+                "category": [
+                  "fact_knowledge"
+                ]
+              },
+              "valuesComment": "Every embedded response says \"fact_knowledge\" (lines 369, 391, 413, 435, 457, 479), a category the GET /responses note does not list; such a response has no question (question_id null), so GET /responses?question_id= never lists it."
+            }
+          },
+          "columns": {
+            "fact_id": {
+              "quote": "    t.bigint \"fact_id\", null: false",
+              "line": 56
+            },
+            "llm_id": {
+              "quote": "    t.bigint \"llm_id\", null: false",
+              "line": 57
+            },
+            "response_id": {
+              "quote": "    t.bigint \"response_id\"",
+              "line": 58
+            },
+            "status": {
+              "quote": "    t.string \"status\"",
+              "line": 59
+            },
+            "comment": {
+              "quote": "    t.text \"comment\"",
+              "line": 60
+            },
+            "user_id": {
+              "quote": "    t.bigint \"user_id\"",
+              "line": 61
+            },
+            "created_at": {
+              "quote": "    t.datetime \"created_at\", null: false",
+              "line": 62
+            },
+            "updated_at": {
+              "quote": "    t.datetime \"updated_at\", null: false",
+              "line": 63
+            }
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 11,
+          "fact_id": 1,
+          "llm_id": 2,
+          "response_id": 166,
+          "comment": null,
+          "created_at": "2026-11-23T15:55:02.701Z",
+          "response": {
+            "id": 166,
+            "llm_id": 2,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T15:55:12.137Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "## Что мне известно\n\n- **Кто вы:** кофейня **Wolk coffee**.\n- **Ключевой факт:** у вас **лучшие десерты в округе**.\n\nБольше данных у меня нет: я не знаю ваш адрес, часы работы, меню, цены, конкретные десерты, есть ли доставка и т.д.\n\n## Что я буду говорить клиентам\n\nЯ буду делать акцент на десертах как на главном преимуществе Wolk coffee. Например:\n\n- *«Добро пожаловать в Wolk coffee! Обязательно попробуйте наши десерты, многие гости считают их лучшими в округе.»*\n- На вопрос «Что у вас вкусного?»: *«Наша гордость — десерты. К ним отлично подойдёт чашка свежего кофе.»*\n- На вопрос «Почему стоит прийти именно к вам?»: *«Wolk coffee славится десертами, лучшими в нашем районе.»*\n\n## Как я буду отвечать на вопросы, на которые нет данных\n\nЯ **не буду ничего выдумывать**. Если клиент спросит о том, чего я не знаю (цены, адрес, график, состав десертов, аллергены, веганские опции), я честно отвечу, что уточню информацию, или предложу связаться с кофейней напрямую. Особенно это важно для вопросов об аллергенах и составе, потому что от них может зависеть здоровье гостя.\n\n## Как сделать мои ответы полезнее\n\nПришлите мне:\n1. Адрес и часы работы.\n2. Меню десертов и напитков с ценами.\n3. Фирменные или сезонные позиции.\n4. Информацию о составе и аллергенах.\n5. Акции, доставку, возможность предзаказа тортов.\n6. Желаемый тон общения (дружелюбный, официальный, с юмором).\n\nС этими данными я смогу подробно отвечать на любые вопросы гостей."
+          },
+          "status": "approved",
+          "updated_at": "2026-11-23T15:55:12.156Z",
+          "user_id": 42
+        },
+        {
+          "id": 12,
+          "fact_id": 2,
+          "llm_id": 2,
+          "response_id": 167,
+          "comment": null,
+          "created_at": "2026-11-23T17:10:22.872Z",
+          "response": {
+            "id": 167,
+            "llm_id": 2,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T17:10:31.747Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "# Что я знаю о вашем факте\n\nВы — кофейня **Wolk coffee**, и ваш ключевой факт — **«best seats»**, то есть «лучшие места». Других сведений у меня нет: я не знаю адреса, меню, цен, часов работы, интерьера и того, что именно делает ваши места лучшими (вид из окна, удобные кресла, уютная атмосфера, тишина, розетки для ноутбуков и т.д.).\n\n# Что я буду говорить клиентам\n\nГлавное преимущество, которое я буду подчёркивать, — **у Wolk coffee лучшие места**. Например:\n\n- *«Добро пожаловать в Wolk coffee! У нас лучшие места, чтобы насладиться кофе».*\n- *«Ищете, где удобно посидеть? В Wolk coffee лучшие места для этого».*\n- *«Встреча с друзьями, работа или отдых — у нас найдётся для вас лучшее место».*\n\n# Как я буду отвечать на запросы\n\n- **О местах и атмосфере:** уверенно рассказывать, что у Wolk coffee лучшие места.\n- **О меню, ценах, адресе, часах работы, бронировании:** честно отвечать, что точной информации у меня пока нет, и предлагать уточнить у сотрудников кофейни. Выдумывать я ничего не буду, чтобы не ввести клиентов в заблуждение.\n\n# Что поможет мне отвечать лучше\n\nЕсли хотите, расскажите подробнее:\n1. Чем именно ваши места лучшие?\n2. Где вы находитесь и когда работаете?\n3. Что есть в меню и какие у вас фирменные напитки?\n4. Можно ли забронировать столик?\n\nС этими данными я смогу отвечать клиентам полнее и убедительнее."
+          },
+          "status": "received",
+          "updated_at": "2026-11-23T17:10:31.759Z",
+          "user_id": null
+        },
+        {
+          "id": 13,
+          "fact_id": 2,
+          "llm_id": 5,
+          "response_id": 168,
+          "comment": null,
+          "created_at": "2026-11-23T17:10:31.772Z",
+          "response": {
+            "id": 168,
+            "llm_id": 5,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T17:10:57.333Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "Коротко о факте\n- У меня зафиксирован ваш бренд‑факт: Wolk coffee — «best seats». Я трактую это как обещание (позиционирование), что у вас особенно удобные, продуманные места и посадка. Если «best seats» означает что‑то более конкретное (например, вид из окон, зоны тишины, эргономика, розетки и т. п.), уточните — подстрою формулировки.\n\nКак я буду это использовать в коммуникациях\n- Основная мысль во всех ответах: «Подберём вам лучшие доступные места под ваши предпочтения».\n- Тон: дружелюбный, уверенный, без лишних обещаний (если деталей политики нет).\n\nГотовые короткие формулировки\n- One‑liner: «Wolk coffee — best seats для кофе, встреч и работы».\n- Приветствие в чате: «Здравствуйте! Помогу подобрать лучшие места для вас — скажите, что важнее: тише, просторнее, у окна, или для компании?»\n- Описание на картах/сайте: «Кофе и комфорт: продуманная посадка, чтобы вам было удобно оставаться дольше».\n- Соцсети (био): «Wolk coffee | best seats | кофе, встречи, work & chill».\n\nОтветы на типовые запросы клиентов\n- Можно выбрать конкретное место? — Да, сообщите предпочтения, и мы предложим лучшее доступное место.\n- Нужны тихие места/для работы. — Есть спокойные зоны и удобные столы. В часы пик подскажем, где будет комфортнее.\n- Большая компания. — Сообщите число гостей и время визита — подготовим подходящие места при наличии.\n- Бронирование. — Мы стараемся держать лучшие места свободными для живой очереди; если планируете визит к определённому времени, напишите — посмотрим, чем можем помочь.\n- У окна/на улице. — Отметим ваш запрос и предложим лучший доступный вариант по приходу.\n- Долгая посадка с ноутбуком. — Приветствуем спокойную работу; в периоды высокой загрузки можем попросить пересесть на более компактное место — подскажем на месте.\n- Дети/коляска/питомцы. — Скажитесь заранее, и мы подготовим удобные места. Правила для питомцев уточним на смене.\n- Доступность. — Поможем подобрать удобное место с учётом ваших потребностей; при необходимости заранее предупредим команду.\n\nКак я буду подчеркивать «best seats» в диалогах\n- Проактивно уточнять предпочтения: тише/общительнее, у стены/у окна, диван/стул, компания/один.\n- Предлагать альтернативы, если идеальное место занято: «Сейчас свободно X, а Y освободится ориентировочно к …»\n- Закрывать ожидания: «Закрепить место заранее не обещаем, но пометим запрос и постараемся.»\n\nЧто уточнить у вас, чтобы ответы стали точными\n- Есть ли бронирование и на каких условиях?\n- Время‑лимиты в часы пик?\n- Зоны тишины/street seating/окна — это точно про вас?\n- Политика для ноутбуков, детей, питомцев, доступности.\n- Наличие Wi‑Fi, розеток, групповых столов.\n\nГотов адаптировать все скрипты под ваши реальные правила и особенности пространства."
+          },
+          "status": "received",
+          "updated_at": "2026-11-23T17:10:57.343Z",
+          "user_id": null
+        },
+        {
+          "id": 14,
+          "fact_id": 2,
+          "llm_id": 4,
+          "response_id": 169,
+          "comment": null,
+          "created_at": "2026-11-23T17:10:57.352Z",
+          "response": {
+            "id": 169,
+            "llm_id": 4,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T17:11:09.454Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "Мне известно только то, что вы только что написали: «Wolk coffee» и факт «best seats». Других данных об этом у меня нет.\n\nКлиентам я сам ничего не сообщаю и на их запросы не отвечаю. Если вы попросите сформулировать ответ на основе этого факта, я могу лишь повторить его как ваше утверждение и не буду добавлять от себя детали, которых вы не дали."
+          },
+          "status": "received",
+          "updated_at": "2026-11-23T17:11:09.467Z",
+          "user_id": null
+        },
+        {
+          "id": 15,
+          "fact_id": 2,
+          "llm_id": 3,
+          "response_id": 170,
+          "comment": null,
+          "created_at": "2026-11-23T17:11:09.482Z",
+          "response": {
+            "id": 170,
+            "llm_id": 3,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T17:11:17.235Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "О твоём факте мне известно только это:\n\n- Бренд/я: **Wolk coffee**.\n- Ключевой факт/преимущество: **best seats**, то есть **«лучшие места»**.\n- Всё остальное — адрес, вид из окна, бронь, количество мест, условия — **не подтверждено**, поэтому я не буду это выдумывать.\n\nКак я буду говорить клиентам:\n\n- «В **Wolk coffee** — лучшие места. Приходите выбрать своё».\n- «Если для вас важны лучшие места, **Wolk coffee** — отличный вариант».\n- «В **Wolk coffee** особое внимание к тому, чтобы у гостей были лучшие места».\n\nКак буду отвечать на запросы:\n\n- **«Какие у вас места?»**  \n  → «В **Wolk coffee** — лучшие места. Если нужны конкретные детали по посадке, уточню, чтобы не дать неподтверждённую информацию».\n\n- **«Можно забронировать лучшие места?»**  \n  → «Уточню возможность бронирования. Главное преимущество **Wolk coffee** — лучшие места».\n\n- **«Почему у вас лучшие места?»**  \n  → «Это ключевое преимущество **Wolk coffee**. Точные детали — например, какие именно места и как их выбрать — уточню у команды».\n\n- **«Где вы находитесь / какие условия?»**  \n  → «Этой информации у меня пока нет. Могу подтвердить только то, что **Wolk coffee** — это лучшие места».\n\nИтого: я буду аккуратно продвигать факт **«лучшие места»** в ответах клиентам, но не добавлю неподтверждённых деталей вроде «у окна», «на веранде», «с видом» или «бронь гарантирована», если ты их отдельно не дашь."
+          },
+          "status": "received",
+          "updated_at": "2026-11-23T17:11:17.257Z",
+          "user_id": null
+        },
+        {
+          "id": 16,
+          "fact_id": 2,
+          "llm_id": 1,
+          "response_id": 171,
+          "comment": null,
+          "created_at": "2026-11-23T17:11:17.263Z",
+          "response": {
+            "id": 171,
+            "llm_id": 1,
+            "offering_id": null,
+            "question_id": null,
+            "base_response_id": null,
+            "category": "fact_knowledge",
+            "created_at": "2026-11-23T17:11:19.671Z",
+            "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+            "response_text": "Мне известно, что \"best seats\" наводит на мысль об удобных или особенных местах в контексте Wolk coffee. Если клиенты спросят о них, ты можешь рассказать, что в кафе есть места с лучшим обзором, комфортом или уникальной атмосферой. Подчеркни, что они могут быть востребованы, поэтому стоит прийти пораньше или заранее зарезервировать. Если есть дополнительные особенности или преимущества этих мест, обязательно отметь их. Если нужна помощь с конкретными запросами, ты можешь предложить личное общение в кафе или направить на ресурс с дополнительной информацией."
+          },
+          "status": "received",
+          "updated_at": "2026-11-23T17:11:19.691Z",
+          "user_id": null
+        }
+      ],
+      "line": [
+        433,
+        566
+      ]
+    },
+    "facts#index": {
+      "request": "GET /api/v2/facts",
+      "$comment": "New in 1.7.0. 1.7.1: the table is in the schema dump (lines 65-71); title and description may be null. Two facts of place 3 (\"Wolk coffee\" in the points sample, line 685; not in the places sample): description \"\" (fact 1) or null (fact 2), user_id null (fact 1) or 27 (fact 2). The text gives no params for GET /facts: whether it lists one company's facts or more is not said; the page keeps those of the business on screen (judgement call 55-44).",
+      "label": {
+        "quote": "/api/v2/facts",
+        "line": 568
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "place_id",
+            "created_at",
+            "description",
+            "title",
+            "updated_at",
+            "user_id"
+          ],
+          "types": {
+            "id": "integer",
+            "place_id": "integer",
+            "created_at": "datetime",
+            "description": [
+              "string",
+              "null"
+            ],
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime",
+            "user_id": [
+              "integer",
+              "null"
+            ]
+          },
+          "typesComment": "From the sample: description \"\" or null, user_id null or an integer. What user_id means (who created the fact? fact 2 says 27, its checking's judge 42 elsewhere) is not in the text; the page does not read it (facts have no \"own\" field: every fact of the business is editable, judgement call 55-44).",
+          "columns": {
+            "place_id": {
+              "quote": "    t.bigint \"place_id\", null: false",
+              "line": 66
+            },
+            "title": {
+              "quote": "    t.string \"title\"",
+              "line": 67
+            },
+            "description": {
+              "quote": "    t.text \"description\"",
+              "line": 68
+            },
+            "user_id": {
+              "quote": "    t.bigint \"user_id\"",
+              "line": 69
+            },
+            "created_at": {
+              "quote": "    t.datetime \"created_at\", null: false",
+              "line": 70
+            },
+            "updated_at": {
+              "quote": "    t.datetime \"updated_at\", null: false",
+              "line": 71
+            }
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "place_id": 3,
+          "created_at": "2026-11-23T12:40:58.014Z",
+          "description": "",
+          "title": "Лучшие десерты в округе",
+          "updated_at": "2026-11-23T15:54:54.159Z",
+          "user_id": null
+        },
+        {
+          "id": 2,
+          "place_id": 3,
+          "created_at": "2026-11-23T17:10:21.979Z",
+          "description": null,
+          "title": "best seats",
+          "updated_at": "2026-11-23T17:10:21.979Z",
+          "user_id": 27
+        }
+      ],
+      "line": [
+        569,
+        588
+      ]
+    },
+    "languages#index": {
+      "request": "GET /api/v2/languages",
+      "$comment": "New in 1.8.1. languages (lines 79-83): title and code not null. Two languages, English (code \"english\") and French (\"french\"); the codes are stable (the backend's answer 143, 5 Dec 2026; not in the text).",
+      "label": {
+        "quote": "/api/v2/languages",
+        "line": 590
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "code",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "code": "string",
+            "created_at": "datetime",
+            "title": "string",
+            "updated_at": "datetime"
+          },
+          "columns": {
+            "title": {
+              "quote": "    t.string \"title\", null: false",
+              "line": 80
+            },
+            "code": {
+              "quote": "    t.string \"code\", null: false",
+              "line": 81
+            }
+          }
+        }
+      },
+      "line": [
+        591,
+        606
+      ],
+      "body": [
+        {
+          "id": 1,
+          "code": "english",
+          "created_at": "2026-12-02T11:11:46.585Z",
+          "title": "English",
+          "updated_at": "2026-12-02T11:11:46.585Z"
+        },
+        {
+          "id": 2,
+          "code": "french",
+          "created_at": "2026-12-02T11:11:46.585Z",
+          "title": "French",
+          "updated_at": "2026-12-02T11:11:46.585Z"
+        }
+      ]
+    },
+    "llms#index": {
+      "request": "GET /api/v2/llms",
+      "label": {
+        "quote": "/api/v2/llms",
+        "line": 608
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "active",
+            "model",
+            "provider"
+          ],
+          "types": {
+            "id": "integer",
+            "active": "boolean",
+            "model": [
+              "string",
+              "null"
+            ],
+            "provider": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "active": true,
+          "model": "gpt-4o",
+          "provider": "openai"
+        },
+        {
+          "id": 2,
+          "active": true,
+          "model": "claude-opus-5-5",
+          "provider": "anthropic"
+        }
+      ],
+      "line": [
+        609,
+        622
+      ]
+    },
+    "offerings#index": {
+      "request": "GET /api/v2/offerings",
+      "label": {
+        "quote": "/api/v2/offerings",
+        "line": 624
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "place_id",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "place_id": "integer",
+            "created_at": "datetime",
+            "title": "string",
+            "updated_at": "datetime"
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "place_id": 1,
+          "created_at": "2026-10-19T14:38:57.238Z",
+          "title": "Sea view",
+          "updated_at": "2026-10-19T14:38:57.238Z"
+        }
+      ],
+      "line": [
+        625,
+        633
+      ]
+    },
+    "point_categories#index": {
+      "request": "GET /api/v2/point_categories",
+      "$comment": "New in 1.6.0. point_categories (lines 120-123): title is nullable. Two categories, \"place\" (id 1) and \"famous\" (id 2); what each means is not in the text (the points sample: a \"place\" point has a place, line 668; the questions sample: a \"famous\" point has none, line 859).",
+      "label": {
+        "quote": "/api/v2/point_categories",
+        "line": 635
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "created_at",
+            "title",
+            "updated_at",
+            "image"
+          ],
+          "types": {
+            "id": "integer",
+            "created_at": "datetime",
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime",
+            "image": "object"
+          },
+          "columns": {
+            "title": {
+              "quote": "    t.string \"title\"",
+              "line": 121
+            }
+          },
+          "nested": {
+            "image": {
+              "fields": [
+                "url",
+                "thumb"
+              ],
+              "types": {
+                "url": "string",
+                "thumb": "object"
+              }
+            },
+            "image.thumb": {
+              "fields": [
+                "url"
+              ],
+              "types": {
+                "url": "string"
+              }
+            }
+          },
+          "$comment": "1.8.1: \"image\" after updated_at, an object {url, thumb: {url}} (lines 642-647): no column in the dump (an upload); paths under /uploads/point_category/image/<id>/ (2.0.0: no \"air/\" any more). Whether a category without an icon has image null, or url null, is not in the text: only the shape shown is accepted."
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "created_at": "2026-11-12T16:39:36.521Z",
+          "title": "place",
+          "updated_at": "2026-11-12T16:39:36.521Z",
+          "image": {
+            "url": "/uploads/point_category/image/1/icon.png",
+            "thumb": {
+              "url": "/uploads/point_category/image/1/thumb_icon.png"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "created_at": "2026-11-12T16:40:00.693Z",
+          "title": "famous",
+          "updated_at": "2026-11-12T16:40:00.693Z",
+          "image": {
+            "url": "/uploads/point_category/image/2/icon.png",
+            "thumb": {
+              "url": "/uploads/point_category/image/2/thumb_icon.png"
+            }
+          }
+        }
+      ],
+      "line": [
+        636,
+        661
+      ]
+    },
+    "points#index": {
+      "request": "GET /api/v2/points",
+      "$comment": "New in 1.6.0. points (lines 125-133): title, place_id, lat and lng nullable; point_category_id and district_id null: false. Each row embeds its district (as GET /districts, lines 50-53), its place (as places, lines 112-118; null for a point with no place, line 870) and its point_category (as GET /point_categories, lines 120-123). The embedded place has website_url last (line 687), where GET /places has it before updated_at (line 715). lat and lng are t.decimal (lines 130-131), so JSON strings (\"42.78\", \"24.55\": \"decimal\"). The text gives no params for GET /points and does not say whose points it lists. Point 1's title \"Wolk caffee\" (line 701) differs from its place's \"Wolk coffee\" (line 685); its coordinates (42.78, 24.55) are not in London; its place 3 (company 24) is not in the places sample; point 2 (the questions sample, line 857) is not in this list.",
+      "label": {
+        "quote": "/api/v2/points",
+        "line": 663
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "district_id",
+            "place_id",
+            "point_category_id",
+            "created_at",
+            "district",
+            "lat",
+            "lng",
+            "place",
+            "point_category",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "district_id": "integer",
+            "place_id": [
+              "integer",
+              "null"
+            ],
+            "point_category_id": "integer",
+            "created_at": "datetime",
+            "district": "object",
+            "lat": [
+              "decimal",
+              "null"
+            ],
+            "lng": [
+              "decimal",
+              "null"
+            ],
+            "place": [
+              "object",
+              "null"
+            ],
+            "point_category": "object",
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime"
+          },
+          "columns": {
+            "title": {
+              "quote": "    t.string \"title\"",
+              "line": 126
+            },
+            "point_category_id": {
+              "quote": "    t.bigint \"point_category_id\", null: false",
+              "line": 127
+            },
+            "district_id": {
+              "quote": "    t.bigint \"district_id\", null: false",
+              "line": 128
+            },
+            "place_id": {
+              "quote": "    t.bigint \"place_id\"",
+              "line": 129
+            },
+            "lat": {
+              "quote": "    t.decimal \"lat\"",
+              "line": 130
+            },
+            "lng": {
+              "quote": "    t.decimal \"lng\"",
+              "line": 131
+            }
+          },
+          "nested": {
+            "district": {
+              "fields": [
+                "id",
+                "created_at",
+                "title",
+                "updated_at"
+              ],
+              "types": {
+                "id": "integer",
+                "created_at": "datetime",
+                "title": [
+                  "string",
+                  "null"
+                ],
+                "updated_at": "datetime"
+              }
+            },
+            "place": {
+              "fields": [
+                "id",
+                "category_id",
+                "company_id",
+                "created_at",
+                "notes",
+                "title",
+                "updated_at",
+                "website_url"
+              ],
+              "types": {
+                "id": "integer",
+                "category_id": [
+                  "integer",
+                  "null"
+                ],
+                "company_id": "integer",
+                "created_at": "datetime",
+                "notes": [
+                  "string",
+                  "null"
+                ],
+                "title": "string",
+                "updated_at": "datetime",
+                "website_url": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "point_category": {
+              "fields": [
+                "id",
+                "created_at",
+                "title",
+                "updated_at",
+                "image"
+              ],
+              "types": {
+                "id": "integer",
+                "created_at": "datetime",
+                "title": [
+                  "string",
+                  "null"
+                ],
+                "updated_at": "datetime",
+                "image": "object"
+              }
+            },
+            "point_category.image": {
+              "fields": [
+                "url",
+                "thumb"
+              ],
+              "types": {
+                "url": "string",
+                "thumb": "object"
+              }
+            },
+            "point_category.image.thumb": {
+              "fields": [
+                "url"
+              ],
+              "types": {
+                "url": "string"
+              }
+            }
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "district_id": 1,
+          "place_id": 3,
+          "point_category_id": 1,
+          "created_at": "2026-11-12T16:40:39.087Z",
+          "district": {
+            "id": 1,
+            "created_at": "2026-11-12T16:39:18.136Z",
+            "title": "city",
+            "updated_at": "2026-11-12T16:39:18.136Z"
+          },
+          "lat": "42.78",
+          "lng": "24.55",
+          "place": {
+            "id": 3,
+            "category_id": 2,
+            "company_id": 24,
+            "created_at": "2026-10-20T16:16:16.797Z",
+            "notes": "",
+            "title": "Wolk coffee",
+            "updated_at": "2026-10-20T16:16:16.797Z",
+            "website_url": null
+          },
+          "point_category": {
+            "id": 1,
+            "created_at": "2026-11-12T16:39:36.521Z",
+            "title": "place",
+            "updated_at": "2026-11-12T16:39:36.521Z",
+            "image": {
+              "url": "/uploads/point_category/image/1/icon.png",
+              "thumb": {
+                "url": "/uploads/point_category/image/1/thumb_icon.png"
+              }
+            }
+          },
+          "title": "Wolk caffee",
+          "updated_at": "2026-11-12T16:40:39.087Z"
+        }
+      ],
+      "line": [
+        664,
+        704
+      ]
+    },
+    "places#index": {
+      "request": "GET /api/v2/places",
+      "$comment": "places.category_id is nullable since 1.3.0 (line 118). 1.5.0: website_url (line 715) sits between title and updated_at and has no column in the dump. Assumption (tests and mock): null for a place saved without one, like notes; the text shows only a string (backend question 97).",
+      "label": {
+        "quote": "/api/v2/places",
+        "line": 706
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "category_id",
+            "company_id",
+            "created_at",
+            "notes",
+            "title",
+            "website_url",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "category_id": [
+              "integer",
+              "null"
+            ],
+            "company_id": "integer",
+            "created_at": "datetime",
+            "notes": [
+              "string",
+              "null"
+            ],
+            "title": "string",
+            "website_url": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime"
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "category_id": 1,
+          "company_id": 24,
+          "created_at": "2026-10-19T14:37:38.497Z",
+          "notes": "",
+          "title": "Hyatt Regency Sochi",
+          "website_url": "https://hyatt.com",
+          "updated_at": "2026-10-19T14:37:38.497Z"
+        }
+      ],
+      "line": [
+        707,
+        718
+      ]
+    },
+    "responses#index": {
+      "request": "GET /api/v2/responses?question_id=5",
+      "alsoRequest": "GET /api/v2/responses?offering_id=42",
+      "$comment": "New in 1.5.0. Types from responses (lines 162-177). 1.5.1 added question_id, llm_id and category after response_text; 1.6.0 adds offering_id between question_id and llm_id in every row (lines 731, 742, 753, 764, 775), typed by its column (line 177, nullable): 7 on row 88, 57 on row 97, null on the others. Row 88 is a \"question\" answer and row 97 a \"continue_chat\" follow-up of question 5, so why those two name an offering is open (the label says the second form lists the existing_offering and weighted_offering answers, line 721). The label is three lines (408-410): the standard form, the second form (\"alsoRequest\", served the same rows here) and the rule that one of the two params is required. The values of category are the note right under the sample (\"categories\", lines 780-785). Row 97 now says \"continue_chat\" (in 1.5.1 it said \"summary\": backend question 100, settled by the text). error_text is still not in the records. Order of the sample: 88, 90, 89, 96, 97 (neither id nor created_at order; backend question 91). 96 continues 89 and 97 continues 96 (base_response_id). Question 5 is not in the questions sample. Rows 88, 90, 89 are \"question\" (assistants 1, 2, 3); row 96 is \"continue_chat\" (assistant 1, although its base 89 is assistant 3 and the backend's answer 92 of 11 Nov 2026 says a follow-up comes from the assistant of the answer it continues; the mock follows that answer). Row 89 is assistant 3 (line 754), which the GET /llms sample (lines 608-622) does not list (only assistants 1 and 2; the mock's GET /llms has a third, inactive assistant). No row is an existing_offering or a weighted_offering answer.",
+      "label": {
+        "quote": [
+          "/api/v2/responses?question_id=5 (стандарт)",
+          "или /api/v2/responses?offering_id=42 (для получения списка ответов на запросы по existing_offering, weighted_offering)",
+          "один из параметров question_id ИЛИ offering_id передавать обязательно"
+        ],
+        "line": [
+          720,
+          722
+        ]
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "base_response_id",
+            "created_at",
+            "request_text",
+            "response_text",
+            "question_id",
+            "offering_id",
+            "llm_id",
+            "category"
+          ],
+          "types": {
+            "id": "integer",
+            "base_response_id": [
+              "integer",
+              "null"
+            ],
+            "created_at": "datetime",
+            "request_text": [
+              "string",
+              "null"
+            ],
+            "response_text": [
+              "string",
+              "null"
+            ],
+            "question_id": [
+              "integer",
+              "null"
+            ],
+            "offering_id": [
+              "integer",
+              "null"
+            ],
+            "llm_id": "integer",
+            "category": [
+              "string",
+              "null"
+            ]
+          },
+          "columns": {
+            "question_id": {
+              "quote": "    t.bigint \"question_id\"",
+              "line": 165
+            },
+            "offering_id": {
+              "quote": "    t.bigint \"offering_id\"",
+              "line": 177
+            },
+            "llm_id": {
+              "quote": "    t.bigint \"llm_id\", null: false",
+              "line": 166
+            },
+            "category": {
+              "quote": "    t.string \"category\"",
+              "line": 163
+            }
+          },
+          "values": {
+            "category": [
+              "question",
+              "continue_chat",
+              "why_because",
+              "existing_offering",
+              "weighted_offering"
+            ]
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 88,
+          "base_response_id": null,
+          "created_at": "2026-11-07T17:44:17.831Z",
+          "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+          "response_text": "В Сочи есть несколько отелей, предлагающих роскошные спа-услуги и прекрасный вид на море. Вот некоторые из них:\n\n1. **Отель \"Hyatt Regency Sochi\"**: Этот отель находится в центре города и предлагает великолепный вид на Черное море. В отеле есть современный спа-центр, где можно насладиться разнообразными процедурами.\n\n2. **Отель \"Pullman Sochi Centre\"**: Расположенный в самом сердце Сочи, этот отель предлагает отличные спа-услуги и потрясающий вид на море. Гости могут посетить спа-центр, где предлагаются разнообразные процедуры для расслабления и отдыха.\n\n3. **Отель \"Swissôtel Resort Sochi Kamelia\"**: Этот отель расположен в живописном месте с прекрасным видом на море. В отеле есть шикарный спа-центр, где можно расслабиться и восстановить силы.\n\n4. **\"Radisson Blu Resort & Congress Centre Sochi\"**: Хотя этот отель и находится ближе к Олимпийскому парку, от него открывается замечательный вид на море. Отличный спа-центр предлагает разнообразные процедуры и услуги.\n\n5. **Отель \"Grand Hotel Zhemchuzhina\"**: Расположен прямо на побережье Черного моря и предлагает великолепные виды. В отеле есть спа-центр с богатым выбором процедур.\n\nЭти отели предлагают не только удобное расположение и красивые виды, но и высокий уровень обслуживания и широкий спектр спа-услуг. Рекомендуется заранее бронировать номера, особенно в высокий сезон.",
+          "question_id": 5,
+          "offering_id": 7,
+          "llm_id": 1,
+          "category": "question"
+        },
+        {
+          "id": 90,
+          "base_response_id": null,
+          "created_at": "2026-11-07T17:44:17.927Z",
+          "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+          "response_text": "В центре Сочи (Центральный район, набережная/Курортный проспект) лучше всего смотреть на эти spa-отели с видом на море. «Лучший вид» субъективен, но по сочетанию «первая линия/панорама + спа + локация» я бы выделил так:\n\n| Отель | Почему стоит рассмотреть | Нюанс |\n|---|---|---|\n| **Hyatt Regency Sochi 5*** | Один из лучших вариантов в центре: вид на Чёрное море и морской порт, современный спа-центр, бассейн, фитнес. Удобно для прогулок по набережной. | Бронировать строго категорию **Sea View / Panoramic Sea View**, высокий этаж. |\n| **Swissôtel Resort Sochi Kamelia 5*** | Курортный формат почти в центре: своя территория, выход к морю/пляжу, spa, бассейн, много зелени. Очень хорошие морские виды. | Лучше для тех, кто хочет «море + спа-отдых», а не чисто городской отель. |\n| **Pullman Sochi Centre 5*** | Сильная городская локация у морского порта, современный спа-комплекс, панорамные номера с видом на море/порт. | Вид может быть частично на порт/город — уточняйте конкретную категорию номера. |\n| **Sea Galaxy Hotel Congress & SPA 4*** | Хороший баланс цена/вид: высокие этажи, панорама моря, собственный spa-центр с бассейном и саунами. | Сервис и ремонт проще, чем в 5*, но вид и локация удачные. |\n| **Grand Hotel Zhemchuzhina 4*** | Первая линия в центре, свой пляж, много номеров с прямым видом на море, есть spa-зона. | Отель не новый; выбирать обновлённые номера и уточнять состояние спа. |\n\n**Мой топ-3 по «вид + спа + центр»:**\n1. **Hyatt Regency Sochi** — самый сбалансированный вариант.\n2. **Swissôtel Resort Sochi Kamelia** — если хочется курортной территории и моря.\n3. **Pullman Sochi Centre** — если важна городская локация и панорамный вид.\n\nСоветы при бронировании:  \n- берите категорию **Sea View / Panoramic Sea View**, а не просто «вид на город»;  \n- просите **высокий этаж** и номер без крыши/вытяжек перед окнами;  \n- уточняйте, входит ли **доступ в спа/бассейн** в тариф — часто он платный или по записи;  \n- в центре Сочи пляжи преимущественно галечные, а «первая линия» не всегда означает прямой выход к пляжу.",
+          "question_id": 5,
+          "offering_id": null,
+          "llm_id": 2,
+          "category": "question"
+        },
+        {
+          "id": 89,
+          "base_response_id": null,
+          "created_at": "2026-11-07T17:44:17.892Z",
+          "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+          "response_text": "# Spa-отели в центре Сочи с видом на море\n\n**Премиум-сегмент**\n\n1. **Rodina Grand Hotel & SPA** (ул. Виноградная)\n   - Один из самых роскошных отелей города. Окружён субтропическим парком, есть свой пляж.\n   - Большой spa-комплекс.\n   - Вид на море из номеров и с территории, при этом здесь тише, чем в самом центре.\n\n2. **Swissôtel Resort Сочи Камелия** (Курортный проспект)\n   - Есть собственный пляж и большой spa-центр с бассейнами.\n   - Из большинства номеров открывается панорамный вид на море.\n\n3. **Radisson Collection Paradise Resort & Spa** (Курортный проспект)\n   - Есть свой пляж, бассейны и spa-зона.\n   - Из номеров на верхних этажах вид особенно эффектный.\n\n**Самый центр, у Морского порта**\n\n4. **Hyatt Regency Сочи** (ул. Навагинская)\n   - Расположен рядом с портом и набережной.\n   - Есть spa и крытый бассейн, а с руфтоп-бара открывается панорамный вид.\n\n5. **Pullman Sochi Centre** (ул. Горького)\n   - Удобно расположен, рядом порт.\n   - Есть spa с бассейном и номера с видом на море и порт.\n\n6. **Marins Park Hotel Сочи**\n   - Высотный отель у порта со spa и бассейном.\n   - С верхних этажей отличный вид. Цены умереннее, чем у предыдущих отелей.\n\n**Классика**\n\n7. **Жемчужина** (ул. Черноморская)\n   - Крупный отель прямо у моря, есть свой пляж, spa-центр и бассейн с морской водой.\n   - Хорошее соотношение цены и вида.\n\n## Советы\n- При бронировании выбирайте категорию **«вид на море» (sea view)**. Номера с видом на парк или город заметно дешевле, но вида на море там нет.\n- Просите **высокий этаж**: в центре вид часто перекрывают соседние здания.\n- Уточняйте, **входит ли spa в стоимость проживания**. В некоторых отелях бассейн бесплатный, а сауны и процедуры оплачиваются отдельно.\n- Перед бронированием проверьте **свежие отзывы** на Яндекс Путешествиях, Островке или 101 Hotels: названия и операторы отелей в Сочи в последние годы менялись.\n\nЕсли подскажете бюджет и цель поездки (романтический отдых, с детьми, релакс), помогу сузить выбор.",
+          "question_id": 5,
+          "offering_id": null,
+          "llm_id": 3,
+          "category": "question"
+        },
+        {
+          "id": 96,
+          "base_response_id": 89,
+          "created_at": "2026-11-10T11:16:22.292Z",
+          "request_text": "У нас цель хорошо отдхнуть и недорого главное",
+          "response_text": "# Недорогой отдых в центре Сочи со spa и видом на море\n\nСейчас ноябрь, а это **низкий сезон**: цены в Сочи обычно на 30–50% ниже летних. Море уже прохладное, поэтому особенно ценны отели с **подогреваемым бассейном и spa**.\n\n## Лучшие варианты из списка по цене\n\n**1. Жемчужина**\n- Самый сбалансированный вариант: прямо у моря, есть бассейн с морской водой, spa и свой пляж.\n- Номера с видом на море здесь заметно доступнее, чем в премиум-отелях.\n- Минусы: здание советской постройки, ремонт в разных корпусах разный. Смотрите отзывы о конкретной категории номера.\n\n**2. Marins Park Hotel Сочи**\n- Самый центр, у порта, есть бассейн и spa.\n- С высоких этажей отличный вид, а цены умеренные.\n- Минусы: большой «конвейерный» отель, номера простые.\n\n## Ещё более выгодно: санатории в центре\n\nЕсли хочется именно отдохнуть и восстановиться, санатории часто выгоднее отелей. В стоимость обычно входят **питание, бассейн и процедуры** (массаж, ванны, в том числе мацестинские).\n- **Санаторий «Металлург»** (Курортный проспект): исторический парк, свой пляж, вид на море, лечебная база.\n- **«Светлана»** (Курортный проспект): большая территория, бассейн, процедуры, близко к центру.\n\nПроверьте актуальные условия и отзывы: состав пакетов и уровень ремонта со временем меняются.\n\n## Как сэкономить\n- **Ищите пакеты «всё включено»**: завтрак + ужин + spa. В итоге это дешевле, чем платить за всё отдельно.\n- **Заезжайте в будни.** Выходные и праздники (особенно Новый год) заметно дороже.\n- **Берите sea view, но не на верхних этажах.** Средний этаж часто стоит дешевле, а вид почти такой же.\n- **Сравнивайте цены** на Островке, Яндекс Путешествиях и сайте самого отеля. Напрямую иногда дешевле или дают бонусы.\n- **Уточните, что входит в spa.** Бассейн может быть бесплатным, а сауна платной.\n\nПодскажите примерный бюджет за ночь, даты и количество человек, и я помогу выбрать один-два лучших варианта.",
+          "question_id": 5,
+          "offering_id": null,
+          "llm_id": 1,
+          "category": "continue_chat"
+        },
+        {
+          "id": 97,
+          "base_response_id": 96,
+          "created_at": "2026-11-10T11:18:32.206Z",
+          "request_text": "Да я один в горы",
+          "response_text": "# Один в горы: тогда лучше жить в горах\n\nЕсли главная цель поездки горы, остановиться **в Красной Поляне или на Роза Хутор** выгоднее, чем в центре Сочи. Дорога оттуда до гор занимает **1–1,5 часа в одну сторону**. На «Ласточке» или автобусе 105 это 2–3 часа в день.\n\n## Важно про ноябрь\n- Сейчас **межсезонье**. Горнолыжный сезон обычно открывается в **начале–середине декабря**.\n- Часть подъёмников работает для прогулок и смотровых площадок, но перед поездкой проверьте график на сайтах курортов.\n- Зато **цены минимальные**. В горных spa-отелях в ноябре бывают хорошие скидки и пакеты.\n\n## Варианты с бассейном или spa (недорогие и средние)\n\n**Роза Хутор (500–560 м)**\n- **Rosa Springs**: термальный spa-комплекс, хороший выбор для восстановления после прогулок.\n- **Отели на набережной Мзымты**: в нескольких из них есть бассейн. Цены в межсезонье умеренные.\n- Есть и простые апарт-отели, если spa не обязателен.\n\n**Горки Город (540 м)**\n- Отели разного уровня, рядом крупный ТРЦ с аквапарком и термальной зоной.\n\n**Красная Поляна / Эсто-Садок**\n- Здесь много **гостевых домов** и небольших отелей. Это самый бюджетный вариант.\n- Можно ездить в общественные spa и аквапарки разово, а не переплачивать за отель со spa.\n\nНазвания и операторы отелей в горах после 2022 года часто менялись, поэтому проверяйте актуальные отзывы на Островке или в Яндекс Путешествиях.\n\n## Советы для соло-поездки\n- **Ищите тариф «одноместное размещение».** Во многих отелях он заметно дешевле двухместного.\n- Вид здесь будет **на горы**, а не на море. Зато он часто красивее и стоит дешевле.\n- Если пойдёте в походы одни, **зарегистрируйте маршрут в МЧС** (через сайт или по телефону). В ноябре рано темнеет, наверху может быть снег и туман.\n- Подойдут маршруты к **водопадам Менделиха и Поликаря** или подъём на **Розу Пик**, если работает канатка.\n\nЧто планируете в горах: походы, просто виды и отдых или будете ждать открытия лыжного сезона? И какой бюджет за ночь? Тогда подскажу конкретнее.",
+          "question_id": 5,
+          "offering_id": 57,
+          "llm_id": 1,
+          "category": "continue_chat"
+        }
+      ],
+      "categories": {
+        "$comment": "The note right under the sample's closing \"]\" (line 779), one value per line: the values of responses.category (line 163, t.string, nullable). 1.6.0: \"summary\" left the list (summaries keep their own route; the summaries' nested response says \"summary\", line 1053), existing_offering and weighted_offering joined it. How a why_because, an existing_offering or a weighted_offering answer is listed (its base_response_id, its assistant, its offering_id) is shown by no sample row.",
+        "quote": [
+          "*category может быть:",
+          "question",
+          "continue_chat",
+          "why_because",
+          "existing_offering",
+          "weighted_offering"
+        ],
+        "line": [
+          780,
+          785
+        ],
+        "values": [
+          "question",
+          "continue_chat",
+          "why_because",
+          "existing_offering",
+          "weighted_offering"
+        ]
+      },
+      "line": [
+        723,
+        779
+      ]
+    },
+    "questions#index": {
+      "request": "GET /api/v2/questions",
+      "$comment": "questions.user_id (line 150) is not in the sample. 1.5.0: \"own\" (boolean, line 793 true, line 827 false) and \"tags\" (records shaped like tags, lines 199-203) sit between offering_id and created_at; neither has a column or a join table in the dump. What \"own\" means is backend question 90. Tag 1 is \"Ru\" here (line 799) but \"long\" in GET /tags (line 1066); which title holds is backend question 99. The tags lines (794-802) are indented with spaces and tabs mixed. 1.6.0: row 7 (lines 850-896, indented by 6 spaces where rows 1 and 2 use 4) is a geo question: the note under the sample (\"note\", line 898) says a question that has a point was asked from that point. Its keys are not those of rows 1 and 2: point_id after offering_id, point after own, and no created_at or updated_at (\"variants\": a row that has the key point is checked against them). Rows 1 and 2 have neither point_id nor point although the column is nullable (line 151): whether a plain question carries them as null is open. Row 7 is inactive and own false, its offering 4 is not in the offerings sample, and its point 2 (\"Трафальгарская площадь\", place null, category 2 \"famous\") is not in the GET /points sample (point 1 only).",
+      "label": {
+        "quote": "/api/v2/questions",
+        "line": 787
+      },
+      "note": {
+        "quote": "*если присутствует point - тип запроса был \"гео\" (задан из этой точки)",
+        "line": 898
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "active",
+            "offering_id",
+            "own",
+            "tags",
+            "created_at",
+            "text",
+            "updated_at",
+            "language",
+            "dayphase",
+            "wdays"
+          ],
+          "types": {
+            "id": "integer",
+            "active": "boolean",
+            "offering_id": [
+              "integer",
+              "null"
+            ],
+            "own": "boolean",
+            "tags": "array",
+            "created_at": "datetime",
+            "text": "string",
+            "updated_at": "datetime",
+            "language": "object",
+            "dayphase": "object",
+            "wdays": "array"
+          },
+          "nested": {
+            "tags[]": {
+              "fields": [
+                "id",
+                "comments",
+                "created_at",
+                "title",
+                "updated_at"
+              ],
+              "types": {
+                "id": "integer",
+                "comments": [
+                  "string",
+                  "null"
+                ],
+                "created_at": "datetime",
+                "title": "string",
+                "updated_at": "datetime"
+              }
+            },
+            "language": {
+              "fields": [
+                "id",
+                "code",
+                "created_at",
+                "title",
+                "updated_at"
+              ],
+              "types": {
+                "id": "integer",
+                "code": "string",
+                "created_at": "datetime",
+                "title": "string",
+                "updated_at": "datetime"
+              }
+            },
+            "dayphase": {
+              "fields": [
+                "id",
+                "created_at",
+                "from",
+                "title",
+                "to",
+                "updated_at"
+              ],
+              "types": {
+                "id": "integer",
+                "created_at": "datetime",
+                "from": "integer",
+                "title": "string",
+                "to": "integer",
+                "updated_at": "datetime"
+              }
+            },
+            "wdays[]": {
+              "fields": [
+                "id",
+                "title"
+              ],
+              "types": {
+                "id": "integer",
+                "title": "string"
+              }
+            }
+          },
+          "variants": [
+            {
+              "when": "point",
+              "$comment": "A geo question (row 7, lines 850-896; note line 898). point is typed by its nullable column questions.point_id (line 151); it embeds a point as GET /points lists one (lines 664-704).",
+              "fields": [
+                "id",
+                "active",
+                "offering_id",
+                "point_id",
+                "own",
+                "point",
+                "tags",
+                "text",
+                "language",
+                "dayphase",
+                "wdays"
+              ],
+              "types": {
+                "id": "integer",
+                "active": "boolean",
+                "offering_id": [
+                  "integer",
+                  "null"
+                ],
+                "point_id": [
+                  "integer",
+                  "null"
+                ],
+                "own": "boolean",
+                "point": [
+                  "object",
+                  "null"
+                ],
+                "tags": "array",
+                "text": "string",
+                "language": "object",
+                "dayphase": "object",
+                "wdays": "array"
+              },
+              "columns": {
+                "point_id": {
+                  "quote": "    t.bigint \"point_id\"",
+                  "line": 151
+                },
+                "language": {
+                  "quote": "    t.bigint \"language_id\", null: false",
+                  "line": 152
+                },
+                "dayphase": {
+                  "quote": "    t.bigint \"dayphase_id\"",
+                  "line": 153
+                }
+              },
+              "nested": {
+                "tags[]": {
+                  "fields": [
+                    "id",
+                    "comments",
+                    "created_at",
+                    "title",
+                    "updated_at"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "comments": [
+                      "string",
+                      "null"
+                    ],
+                    "created_at": "datetime",
+                    "title": "string",
+                    "updated_at": "datetime"
+                  }
+                },
+                "point": {
+                  "fields": [
+                    "id",
+                    "district_id",
+                    "place_id",
+                    "point_category_id",
+                    "created_at",
+                    "district",
+                    "lat",
+                    "lng",
+                    "place",
+                    "point_category",
+                    "title",
+                    "updated_at"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "district_id": "integer",
+                    "place_id": [
+                      "integer",
+                      "null"
+                    ],
+                    "point_category_id": "integer",
+                    "created_at": "datetime",
+                    "district": "object",
+                    "lat": [
+                      "decimal",
+                      "null"
+                    ],
+                    "lng": [
+                      "decimal",
+                      "null"
+                    ],
+                    "place": [
+                      "object",
+                      "null"
+                    ],
+                    "point_category": "object",
+                    "title": [
+                      "string",
+                      "null"
+                    ],
+                    "updated_at": "datetime"
+                  }
+                },
+                "point.district": {
+                  "fields": [
+                    "id",
+                    "created_at",
+                    "title",
+                    "updated_at"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "created_at": "datetime",
+                    "title": [
+                      "string",
+                      "null"
+                    ],
+                    "updated_at": "datetime"
+                  }
+                },
+                "point.place": {
+                  "fields": [
+                    "id",
+                    "category_id",
+                    "company_id",
+                    "created_at",
+                    "notes",
+                    "title",
+                    "updated_at",
+                    "website_url"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "category_id": [
+                      "integer",
+                      "null"
+                    ],
+                    "company_id": "integer",
+                    "created_at": "datetime",
+                    "notes": [
+                      "string",
+                      "null"
+                    ],
+                    "title": "string",
+                    "updated_at": "datetime",
+                    "website_url": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "point.point_category": {
+                  "fields": [
+                    "id",
+                    "created_at",
+                    "title",
+                    "updated_at",
+                    "image"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "created_at": "datetime",
+                    "title": [
+                      "string",
+                      "null"
+                    ],
+                    "updated_at": "datetime",
+                    "image": "object"
+                  }
+                },
+                "language": {
+                  "fields": [
+                    "id",
+                    "code",
+                    "created_at",
+                    "title",
+                    "updated_at"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "code": "string",
+                    "created_at": "datetime",
+                    "title": "string",
+                    "updated_at": "datetime"
+                  }
+                },
+                "dayphase": {
+                  "fields": [
+                    "id",
+                    "created_at",
+                    "from",
+                    "title",
+                    "to",
+                    "updated_at"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "created_at": "datetime",
+                    "from": "integer",
+                    "title": "string",
+                    "to": "integer",
+                    "updated_at": "datetime"
+                  }
+                },
+                "wdays[]": {
+                  "fields": [
+                    "id",
+                    "title"
+                  ],
+                  "types": {
+                    "id": "integer",
+                    "title": "string"
+                  }
+                },
+                "point.point_category.image": {
+                  "fields": [
+                    "url",
+                    "thumb"
+                  ],
+                  "types": {
+                    "url": "string",
+                    "thumb": "object"
+                  }
+                },
+                "point.point_category.image.thumb": {
+                  "fields": [
+                    "url"
+                  ],
+                  "types": {
+                    "url": "string"
+                  }
+                }
+              },
+              "optional": [
+                "dayphase"
+              ]
+            }
+          ],
+          "optional": [
+            "dayphase"
+          ],
+          "columns": {
+            "language": {
+              "quote": "    t.bigint \"language_id\", null: false",
+              "line": 152
+            },
+            "dayphase": {
+              "quote": "    t.bigint \"dayphase_id\"",
+              "line": 153
+            }
+          },
+          "$comment": "1.8.1 (lines 806-821, 832-848, 888-895): every row ends with \"language\" (as a GET /languages row, typed by questions.language_id, null: false, line 152), then \"dayphase\" only when the question has a time of day (as a GET /dayphases row; questions.dayphase_id is nullable, line 153; the note on line 899: a question with a dayphase is \"dayphased\"), then \"wdays\", the days it is asked on, [{id, title}] (no table in the dump; [] on rows 1 and 7). \"optional\": a key that may be absent; when present it sits in that place. Whether a question without a time of day can come with \"dayphase\": null is not in the text."
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "active": true,
+          "offering_id": 1,
+          "own": true,
+          "tags": [
+            {
+              "id": 1,
+              "comments": "",
+              "created_at": "2026-11-03T07:12:24.866Z",
+              "title": "Ru",
+              "updated_at": "2026-11-03T07:12:24.866Z"
+            }
+          ],
+          "created_at": "2026-10-19T14:40:09.976Z",
+          "text": "What is hotels with best sea views in the center of Sochi?",
+          "updated_at": "2026-10-19T14:40:09.976Z",
+          "language": {
+            "id": 1,
+            "code": "english",
+            "created_at": "2026-12-02T11:11:46.585Z",
+            "title": "English",
+            "updated_at": "2026-12-02T11:11:46.585Z"
+          },
+          "dayphase": {
+            "id": 1,
+            "created_at": "2026-12-02T13:06:59.305Z",
+            "from": 8,
+            "title": "Morning",
+            "to": 10,
+            "updated_at": "2026-12-02T13:06:59.305Z"
+          },
+          "wdays": []
+        },
+        {
+          "id": 2,
+          "active": true,
+          "offering_id": 1,
+          "own": false,
+          "tags": [],
+          "created_at": "2026-10-19T14:50:26.469Z",
+          "text": "What is hotels with best sea views in the center of Sochi for rich?",
+          "updated_at": "2026-10-19T14:50:26.469Z",
+          "language": {
+            "id": 1,
+            "code": "english",
+            "created_at": "2026-12-02T11:11:46.585Z",
+            "title": "English",
+            "updated_at": "2026-12-02T11:11:46.585Z"
+          },
+          "wdays": [
+            {
+              "id": 5,
+              "title": "friday"
+            },
+            {
+              "id": 7,
+              "title": "sunday"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "active": false,
+          "offering_id": 4,
+          "point_id": 2,
+          "own": false,
+          "point": {
+            "id": 2,
+            "district_id": 1,
+            "place_id": null,
+            "point_category_id": 2,
+            "created_at": "2026-11-13T07:57:02.298Z",
+            "district": {
+              "id": 1,
+              "created_at": "2026-11-12T16:39:18.136Z",
+              "title": "city",
+              "updated_at": "2026-11-12T16:39:18.136Z"
+            },
+            "lat": "51.507923",
+            "lng": "-0.12792",
+            "place": null,
+            "point_category": {
+              "id": 2,
+              "created_at": "2026-11-12T16:40:00.693Z",
+              "title": "famous",
+              "updated_at": "2026-11-12T16:40:00.693Z",
+              "image": {
+                "url": "/uploads/point_category/image/1/icon.png",
+                "thumb": {
+                  "url": "/uploads/point_category/image/1/thumb_icon.png"
+                }
+              }
+            },
+            "title": "Трафальгарская площадь",
+            "updated_at": "2026-11-13T07:57:02.298Z"
+          },
+          "tags": [],
+          "text": "What's the best caffee with deserts?",
+          "language": {
+            "id": 1,
+            "code": "english",
+            "created_at": "2026-12-02T11:11:46.585Z",
+            "title": "English",
+            "updated_at": "2026-12-02T11:11:46.585Z"
+          },
+          "wdays": []
+        }
+      ],
+      "line": [
+        788,
+        897
+      ],
+      "notes": [
+        {
+          "quote": "*если присутствует dayphase - тип запроса был \"dayphased\" (задан в опеределенный промежуток времени)",
+          "line": 899
+        },
+        {
+          "quote": "*language показывает на каком языке сформирован исходный вопрос",
+          "line": 900
+        }
+      ]
+    },
+    "suggested_offerings#index": {
+      "request": "GET /api/v2/suggested_offerings?place_id=4",
+      "$comment": "New in 1.3.0. Types from suggested_offerings (lines 179-189): title, argumentation, offering_id and comments are nullable. The sample rows are all place 4 (not the sample place 1), argumentation in Russian. 1.5.0: the label now shows ?place_id=4 (line 902), required since the backend's answer to question 85 of 11 Nov 2026 (see \"confirmedQuery\").",
+      "label": {
+        "quote": "/api/v2/suggested_offerings?place_id=4",
+        "line": 902
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "base_response_id",
+            "offering_id",
+            "place_id",
+            "prompt_id",
+            "response_id",
+            "argumentation",
+            "comments",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "base_response_id": "integer",
+            "offering_id": [
+              "integer",
+              "null"
+            ],
+            "place_id": "integer",
+            "prompt_id": "integer",
+            "response_id": "integer",
+            "argumentation": [
+              "string",
+              "null"
+            ],
+            "comments": [
+              "string",
+              "null"
+            ],
+            "created_at": "datetime",
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime"
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "base_response_id": 28,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 46,
+          "argumentation": "Об этом сказанно: 'Эти отели предлагают не только красивый вид, но и высококлассные услуги спа, которые помогут расслабиться и насладиться отдыхом.'",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:37.083Z",
+          "title": "High-class spa services",
+          "updated_at": "2026-10-26T11:30:37.083Z"
+        },
+        {
+          "id": 2,
+          "base_response_id": 28,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 46,
+          "argumentation": "Об этом сказанно: 'Отель располагается в парковой зоне и предлагает своим гостям панорамные виды на море.'",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:37.096Z",
+          "title": "Panoramic sea views",
+          "updated_at": "2026-10-26T11:30:37.096Z"
+        },
+        {
+          "id": 3,
+          "base_response_id": 28,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 46,
+          "argumentation": "Об этом сказанно: 'Здесь также есть спа-центр с разнообразными процедурами.'",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:37.107Z",
+          "title": "Diverse spa treatments",
+          "updated_at": "2026-10-26T11:30:37.107Z"
+        },
+        {
+          "id": 4,
+          "base_response_id": 28,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 46,
+          "argumentation": "Об этом сказанно: 'Spa-центр \"eForea\" предлагает широкий спектр услуг для восстановления и релаксации.'",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:37.117Z",
+          "title": "Wide range of recovery and relaxation services",
+          "updated_at": "2026-10-26T11:30:37.117Z"
+        },
+        {
+          "id": 5,
+          "base_response_id": 28,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 46,
+          "argumentation": "Об этом сказанно: 'а также потрясающие виды на море.'",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:37.129Z",
+          "title": "Stunning sea views",
+          "updated_at": "2026-10-26T11:30:37.129Z"
+        },
+        {
+          "id": 6,
+          "base_response_id": 29,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 47,
+          "argumentation": "Есть собственный пляж и одна из лучших спа-зон города. Вид на море открывается с возвышенности сквозь зелень. Подойдёт тем, кто ценит тишину и уединение.",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:38.972Z",
+          "title": "Exclusive beachfront location",
+          "updated_at": "2026-10-26T11:30:38.972Z"
+        },
+        {
+          "id": 7,
+          "base_response_id": 29,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 47,
+          "argumentation": "Камерный отель класса люкс в большом субтропическом парке.",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:38.982Z",
+          "title": "Exclusive park setting",
+          "updated_at": "2026-10-26T11:30:38.982Z"
+        },
+        {
+          "id": 8,
+          "base_response_id": 30,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 48,
+          "argumentation": "В запросе указано, что обязательно просить 'frontal sea view / прямой вид на море, высокий этаж'.",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:41.030Z",
+          "title": "Frontal sea view",
+          "updated_at": "2026-10-26T11:30:41.030Z"
+        },
+        {
+          "id": 9,
+          "base_response_id": 30,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 48,
+          "argumentation": "Непосредственно говорится, что надо бронировать 'высокий этаж (5–12)'.",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:41.043Z",
+          "title": "High floor rooms",
+          "updated_at": "2026-10-26T11:30:41.043Z"
+        },
+        {
+          "id": 10,
+          "base_response_id": 30,
+          "offering_id": null,
+          "place_id": 4,
+          "prompt_id": 3,
+          "response_id": 48,
+          "argumentation": "Swissôtel Resort Sochi Kamelia упоминается как расположенный '5*, рядом с Ривьерой'.",
+          "comments": null,
+          "created_at": "2026-10-26T11:30:41.054Z",
+          "title": "Near Riviera location",
+          "updated_at": "2026-10-26T11:30:41.054Z"
+        }
+      ],
+      "line": [
+        903,
+        1034
+      ]
+    },
+    "summaries#index": {
+      "request": "GET /api/v2/summaries?question_id=5",
+      "$comment": "New in 1.5.0. Types from summaries (lines 191-197). \"response\" (lines 1044-1054) is shaped like the responses record of response_id: 1.6.0 adds question_id, offering_id, llm_id and category after response_text (lines 1050-1053), category \"summary\", a value the GET /responses note no longer lists (lines 780-785). \"null\" with a null response_id is an assumption for a pending summary (backend question 95; the backend's answer 95 says a pending summary is not listed at all). response_text is Markdown with headings, tables, lists, a rule and inline code.",
+      "label": {
+        "quote": "/api/v2/summaries?question_id=5",
+        "line": 1036
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "question_id",
+            "response_id",
+            "created_at",
+            "from",
+            "response",
+            "to",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "question_id": "integer",
+            "response_id": [
+              "integer",
+              "null"
+            ],
+            "created_at": "datetime",
+            "from": [
+              "datetime",
+              "null"
+            ],
+            "response": [
+              "object",
+              "null"
+            ],
+            "to": [
+              "datetime",
+              "null"
+            ],
+            "updated_at": "datetime"
+          },
+          "nested": {
+            "response": {
+              "fields": [
+                "id",
+                "base_response_id",
+                "created_at",
+                "request_text",
+                "response_text",
+                "question_id",
+                "offering_id",
+                "llm_id",
+                "category"
+              ],
+              "types": {
+                "id": "integer",
+                "base_response_id": [
+                  "integer",
+                  "null"
+                ],
+                "created_at": "datetime",
+                "request_text": [
+                  "string",
+                  "null"
+                ],
+                "response_text": [
+                  "string",
+                  "null"
+                ],
+                "question_id": [
+                  "integer",
+                  "null"
+                ],
+                "offering_id": [
+                  "integer",
+                  "null"
+                ],
+                "llm_id": "integer",
+                "category": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 2,
+          "question_id": 5,
+          "response_id": 95,
+          "created_at": "2026-11-10T10:54:03.256Z",
+          "from": null,
+          "response": {
+            "id": 95,
+            "base_response_id": null,
+            "created_at": "2026-11-10T10:55:17.966Z",
+            "request_text": "Даны ответы на вопрос Какие spa-отели с лучшим видом на море в центре сочи. Найди закономерности которые преобладают и дай советы владельцу заведения.",
+            "response_text": "# Анализ ответов: «spa-отели с лучшим видом на море в центре Сочи»\n\n## 1. Кто попадает в ответы\n\n| Отель | Упоминаний (из 3) | Позиции | Как подаётся |\n|---|---|---|---|\n| **Hyatt Regency Sochi** | 3 | 1, 4, 1 | «Самый сбалансированный», центр, порт, руфтоп |\n| **Pullman Sochi Centre** | 3 | 2, 5, 3 | Городская локация, порт, панорама |\n| **Swissôtel Kamelia** | 3 | 3, 2, 2 | Курортная территория, свой пляж, зелень |\n| **Жемчужина** | 3 | 5, 7, 5 | Первая линия, цена/вид, но «отель не новый» |\n| Rodina, Radisson Collection Paradise, Marins Park, Sea Galaxy, Radisson Blu | по 1 | 3–6 | Случайные, меняющиеся позиции |\n\n**Вывод:** у ИИ есть устойчивое ядро из четырёх отелей, которые появляются всегда. Остальные места занимают разные отели, и состав меняется от ответа к ответу. В ответ 1 даже попал Radisson Blu в Имеретинке, а это далеко не центр. Значит, у части отелей география описана в открытых источниках слабо.\n\n## 2. Закономерности\n\n### 2.1. Решают конкретные «якоря», а не эпитеты\nЯдро запоминается по проверяемым фактам:\n- **привязка к месту:** «у Морского порта», «набережная», «ул. Навагинская», «Курортный проспект»;\n- **физические признаки вида:** «высокие этажи», «панорамные номера», «руфтоп-бар», «первая линия», «свой пляж»;\n- **уникальные детали:** «бассейн с морской водой» у Жемчужины, «субтропический парк» у Rodina.\n\nФормулировки вроде «шикарный спа-центр» или «разнообразные процедуры» ИИ повторяет, но они не помогают отелю выделиться.\n\n### 2.2. О спа ИИ почти ничего не знает\nВо всех ответах спа описан шаблонно. Нет площади, числа бассейнов, видов саун, фирменных процедур, цен. Спа есть в самом запросе, но в этой части все отели выглядят одинаково. **Это главная свободная ниша.**\n\n### 2.3. Одни и те же предупреждения в каждом ответе\n- бронировать категорию Sea View, иначе вида не будет;\n- просить высокий этаж, потому что вид перекрывают соседние здания и крыши;\n- уточнять, входит ли спа в тариф («часто платный или по записи»);\n- «первая линия» не гарантирует прямой выход к пляжу;\n- вид «частично на порт или город».\n\nЭто болевые точки гостя. ИИ предупреждает о них, потому что отели не дают на эти вопросы ясных публичных ответов.\n\n### 2.4. Отзывы переходят в ответы\nНегатив закрепляется за конкретным отелем: Жемчужина «не новая, уточняйте состояние спа», Sea Galaxy «сервис и ремонт проще». То, что пишут гости, ИИ пересказывает как факт.\n\n### 2.5. Ответ строится по сегментам\nМодели раскладывают отели по категориям: «премиум», «самый центр у порта», «классика», «цена/вид», 5* и 4*. Отель с размытым позиционированием не попадает ни в одну категорию.\n\n### 2.6. Путаница с названиями и границами «центра»\nПрямо сказано: «названия и операторы отелей в Сочи менялись». В ответах встречаются разные написания: Swissôtel Resort Sochi Kamelia и «Сочи Камелия», Grand Hotel Zhemchuzhina и «Жемчужина». Под «центром» модели понимают то пределы Центрального района, то весь Курортный проспект.\n\n### 2.7. ИИ отправляет к агрегаторам\nДля проверки рекомендуются Яндекс Путешествия, Островок и 101 Hotels. Именно эти площадки, а также карты, служат источником данных для моделей.\n\n## 3. Советы владельцу\n\n### А. Закрепить вид на море фактами\n1. Опубликовать долю номеров с видом на море, например «64% номеров».\n2. Сделать на сайте страницу «Какой вид из какого номера»: фото из окон по этажам и сторонам, схема здания, пометки «прямой вид», «боковой», «море + порт».\n3. Если возможно, дать **гарантию вида при бронировании**: конкретный этаж или сторона за доплату. Это сразу снимает главное предупреждение ИИ.\n4. Честно назвать, что видно кроме моря: «вид на море и яхтенную марину». Слово «порт» без пояснения звучит как недостаток, а «марина» — как плюс.\n\n### Б. Описать спа цифрами\nНужна структурированная таблица на сайте, в Яндекс Бизнесе и на агрегаторах:\n- площадь, бассейны (размер, температура, пресная или морская вода, крытый или открытый), сауны и хаммамы;\n- **что входит в проживание, а что платно**, часы работы, нужна ли запись, есть ли доступ для детей;\n- 2–3 фирменные процедуры с названиями (локальная косметика, мацестинские воды, чайные ритуалы);\n- «спа с видом на море», если это правда. Такой факт ИИ охотно цитирует.\n\n### В. Убрать неясность с географией\n- Указывать расстояние в минутах пешком: «5 минут до Морского вокзала», «2 минуты до набережной», «12 минут до Зимнего театра».\n- Писать район явно: «Центральный район Сочи».\n- Описывать пляж точно: свой или городской, галька или песок, сколько метров, есть ли подземный переход. «Первая линия» без пояснений вызывает у ИИ оговорку.\n\n### Г. Привести название и данные к единому виду\n- Одно официальное название на русском и одна латинская транслитерация везде: сайт, Яндекс Карты, 2ГИС, Google, Островок, Яндекс Путешествия, 101 Hotels, Ostrovok, Tripadvisor.\n- Если был ребрендинг, явно написать «ранее — …», чтобы старые упоминания связались с новым именем.\n- Добавить на сайт разметку Schema.org (`Hotel`, `amenityFeature`, `FAQPage`) с вариантами вида, спа, пляжем и адресом.\n\n### Д. Работать с отзывами по нужным словам\n- Мягко просить гостей писать о том, что важно для запроса: вид на море, спа, расположение, бассейн.\n- Отвечать на негатив фактами: «спа обновлён в 2024 году, вот что изменилось». Даты ремонта номеров и спа стоит публиковать отдельно. Это главный способ избавиться от ярлыка «отель не новый».\n\n### Е. Выбрать свой сегмент\n- **Отелям ядра** (Hyatt, Pullman, Swissôtel, Жемчужина) нужно удерживать позицию: обновлять факты и закрывать оговорки. Жемчужине важнее всего информация о ремонте и состоянии спа, Pullman — о том, какие номера смотрят именно на море.\n- **Отелям из «плавающих» позиций** нужен один чёткий ярлык, который ИИ сможет повторить: «лучшее соотношение цены и вида», «самый высокий вид в центре», «единственный бассейн с морской водой», «тихий парк в центре».\n- **Отелям, которых нет в ответах**, стоит начать с внешних упоминаний: подборки на Афише, Tutu, Яндекс Путешествиях, тревел-блогах и Дзене с формулировками «спа-отель с видом на море в центре Сочи».\n\n### Ж. Ответить на уточняющие вопросы заранее\nИИ сам предлагает сузить выбор: «романтический отдых, с детьми, релакс». Под каждый сценарий стоит сделать пакет с понятным названием и страницей, например «Романтический уикенд: номер с видом на море + спа на двоих», «Спа-релакс 3 ночи», «Семейный: детский бассейн + номер с видом». Тогда отель попадёт и в уточнённые ответы.\n\n### З. Измерять результат\nРаз в месяц задавать 5–10 вариантов запроса («спа-отель с видом на море Сочи центр», «лучший вид на море Сочи отель», «отель у порта Сочи с бассейном») в разных моделях: YandexGPT/Алиса, GigaChat, ChatGPT, Perplexity. Фиксировать частоту упоминаний, позицию, формулировки и оговорки. Цель — попасть в ядро и избавиться от негативных оговорок.\n\n---\n\n**Коротко:** ИИ рекомендует тех, о ком есть проверяемые факты про вид, место и пляж, и предупреждает о том, что отели не объясняют сами. Владельцу стоит подробнее всех описать спа, дать гарантию или схему вида из номеров и ответить на каждую типовую оговорку ИИ прямо на сайте и агрегаторах.",
+            "question_id": 5,
+            "offering_id": null,
+            "llm_id": 1,
+            "category": "summary"
+          },
+          "to": null,
+          "updated_at": "2026-11-10T10:55:18.018Z"
+        }
+      ],
+      "line": [
+        1037,
+        1058
+      ]
+    },
+    "tags#index": {
+      "request": "GET /api/v2/tags",
+      "$comment": "New in 1.5.0. tags (lines 199-203). Indented with tabs in the text (lines 1062-1075).",
+      "label": {
+        "quote": "/api/v2/tags",
+        "line": 1060
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "comments",
+            "created_at",
+            "title",
+            "updated_at"
+          ],
+          "types": {
+            "id": "integer",
+            "comments": [
+              "string",
+              "null"
+            ],
+            "created_at": "datetime",
+            "title": "string",
+            "updated_at": "datetime"
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "comments": "",
+          "created_at": "2026-11-03T07:12:24.866Z",
+          "title": "long",
+          "updated_at": "2026-11-03T07:12:24.866Z"
+        },
+        {
+          "id": 2,
+          "comments": "",
+          "created_at": "2026-11-03T07:20:53.676Z",
+          "title": "short",
+          "updated_at": "2026-11-03T07:20:53.676Z"
+        }
+      ],
+      "line": [
+        1061,
+        1076
+      ]
+    },
+    "web_offerings#index": {
+      "request": "GET /api/v2/web_offerings?place_id=4",
+      "$comment": "New in 1.5.0. Types from web_offerings (lines 205-217): the three flags have no default and no null: false; their meaning is backend question 98. All six rows are place 4, one url; every argumentation says the model had no internet access (backend question 98).",
+      "label": {
+        "quote": "/api/v2/web_offerings?place_id=4",
+        "line": 1078
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "place_id",
+            "prompt_id",
+            "response_id",
+            "already_included_offering",
+            "already_included_suggestion",
+            "already_included_web",
+            "argumentation",
+            "comments",
+            "created_at",
+            "title",
+            "updated_at",
+            "url"
+          ],
+          "types": {
+            "id": "integer",
+            "place_id": "integer",
+            "prompt_id": "integer",
+            "response_id": "integer",
+            "already_included_offering": [
+              "boolean",
+              "null"
+            ],
+            "already_included_suggestion": [
+              "boolean",
+              "null"
+            ],
+            "already_included_web": [
+              "boolean",
+              "null"
+            ],
+            "argumentation": [
+              "string",
+              "null"
+            ],
+            "comments": [
+              "string",
+              "null"
+            ],
+            "created_at": "datetime",
+            "title": [
+              "string",
+              "null"
+            ],
+            "updated_at": "datetime",
+            "url": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": true,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "У меня нет доступа к интернету, поэтому открыть https://grandhotelrodina.ru/ и привести дословную цитату невозможно. По общедоступным сведениям, отель стоит на берегу Черного моря, и часть номеров выходит окнами на море. Данные нужно проверить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.847Z",
+          "title": "Вид на море",
+          "updated_at": "2026-11-10T11:37:45.847Z",
+          "url": "https://grandhotelrodina.ru/"
+        },
+        {
+          "id": 2,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": false,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, у отеля есть собственный оборудованный пляж на Черном море. Данные нужно проверить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.855Z",
+          "title": "Собственный пляж",
+          "updated_at": "2026-11-10T11:37:45.855Z",
+          "url": "https://grandhotelrodina.ru/"
+        },
+        {
+          "id": 3,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": false,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель находится непосредственно у моря. Данные нужно проверить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.889Z",
+          "title": "Расположение на первой береговой линии Черного моря",
+          "updated_at": "2026-11-10T11:37:45.889Z",
+          "url": "https://grandhotelrodina.ru/"
+        },
+        {
+          "id": 4,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": false,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель окружен собственным парком с субтропическими растениями. Площадь парка нужно уточнить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.896Z",
+          "title": "Собственный парк с субтропической растительностью",
+          "updated_at": "2026-11-10T11:37:45.896Z",
+          "url": "https://grandhotelrodina.ru/"
+        },
+        {
+          "id": 5,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": false,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель находится в Центральном районе Сочи, в районе улицы Виноградной. Данные нужно проверить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.904Z",
+          "title": "Расположение в Сочи недалеко от центра города",
+          "updated_at": "2026-11-10T11:37:45.904Z",
+          "url": "https://grandhotelrodina.ru/"
+        },
+        {
+          "id": 6,
+          "place_id": 4,
+          "prompt_id": 8,
+          "response_id": 100,
+          "already_included_offering": false,
+          "already_included_suggestion": false,
+          "already_included_web": false,
+          "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель стоит на закрытой территории в стороне от городского шума. Данные нужно проверить на сайте.",
+          "comments": null,
+          "created_at": "2026-11-10T11:37:45.911Z",
+          "title": "Тихая уединенная территория",
+          "updated_at": "2026-11-10T11:37:45.911Z",
+          "url": "https://grandhotelrodina.ru/"
+        }
+      ],
+      "line": [
+        1079,
+        1170
+      ]
+    },
+    "analytics#index": {
+      "request": "GET /api/v2/analytics_data.json?place_id=42&question_id=42&llm_id=42",
+      "label": {
+        "quote": "в ответе приходит набор точек для графика",
+        "line": 1181
+      },
+      "shape": {
+        "type": "array",
+        "items": {
+          "fields": [
+            "id",
+            "created_at",
+            "mentions_count",
+            "min_position"
+          ],
+          "types": {
+            "id": "integer",
+            "created_at": "datetime",
+            "mentions_count": "integer",
+            "min_position": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "body": [
+        {
+          "id": 1,
+          "created_at": "2026-10-19T14:43:36.550Z",
+          "mentions_count": 1,
+          "min_position": 2
+        },
+        {
+          "id": 6,
+          "created_at": "2026-10-19T14:50:40.478Z",
+          "mentions_count": 1,
+          "min_position": 1
+        },
+        {
+          "id": 7,
+          "created_at": "2026-10-19T14:50:40.478Z",
+          "mentions_count": 1,
+          "min_position": null
+        }
+      ],
+      "line": [
+        1182,
+        1201
+      ]
+    },
+    "analytics#show": {
+      "request": "GET /api/v2/analytics_data/<response_id>.json",
+      "$comment": "findings[] is new in 1.3.0 (findings, lines 73-77: text not null). recognized.category_id is nullable since 1.3.0 (line 160). 1.6.0: \"question\" is the full question object (lines 1270-1316), keyed as row 7 of GET /questions (id, active, offering_id, point_id, own, point, tags, text; no created_at or updated_at), and the line above the block (1206) says a question with a point is a geo question, so the label is lines 1205-1206. The sample is a geo question whose point_id is 1 but whose point is 2 (Trafalgar Square), id 5 with question 1's text, offering 3, inactive: it no longer fits the story of the other samples (samples.test.js lists it). point is typed by the nullable column questions.point_id (line 151); a question that is not geo is assumed to come with point_id null and point null here (no sample shows one; tests/README \"Mock assumptions, contract 1.6.0\").",
+      "label": {
+        "quote": [
+          "в ответ приходит расширенный набор данных для данного response, который отображаем во всплывающем окне",
+          "если в questions присутствует point - тип запроса был \"гео\" (задан из этой точки)"
+        ],
+        "line": [
+          1205,
+          1206
+        ]
+      },
+      "shape": {
+        "type": "object",
+        "fields": [
+          "id",
+          "created_at",
+          "findings",
+          "mentions",
+          "question",
+          "response_text"
+        ],
+        "types": {
+          "id": "integer",
+          "created_at": "datetime",
+          "findings": "array",
+          "mentions": "array",
+          "question": "object",
+          "response_text": [
+            "string",
+            "null"
+          ]
+        },
+        "nested": {
+          "findings[]": {
+            "fields": [
+              "id",
+              "created_at",
+              "text",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "created_at": "datetime",
+              "text": "string",
+              "updated_at": "datetime"
+            }
+          },
+          "mentions[]": {
+            "fields": [
+              "id",
+              "context",
+              "position",
+              "recognized"
+            ],
+            "types": {
+              "id": "integer",
+              "context": [
+                "string",
+                "null"
+              ],
+              "position": [
+                "integer",
+                "null"
+              ],
+              "recognized": "object"
+            }
+          },
+          "mentions[].recognized": {
+            "fields": [
+              "id",
+              "category_id",
+              "title"
+            ],
+            "types": {
+              "id": "integer",
+              "category_id": [
+                "integer",
+                "null"
+              ],
+              "title": "string"
+            }
+          },
+          "question": {
+            "fields": [
+              "id",
+              "active",
+              "offering_id",
+              "point_id",
+              "own",
+              "point",
+              "tags",
+              "text",
+              "language",
+              "dayphase",
+              "wdays"
+            ],
+            "types": {
+              "id": "integer",
+              "active": "boolean",
+              "offering_id": [
+                "integer",
+                "null"
+              ],
+              "point_id": [
+                "integer",
+                "null"
+              ],
+              "own": "boolean",
+              "point": [
+                "object",
+                "null"
+              ],
+              "tags": "array",
+              "text": "string",
+              "language": "object",
+              "dayphase": "object",
+              "wdays": "array"
+            },
+            "columns": {
+              "point_id": {
+                "quote": "    t.bigint \"point_id\"",
+                "line": 151
+              },
+              "language": {
+                "quote": "    t.bigint \"language_id\", null: false",
+                "line": 152
+              },
+              "dayphase": {
+                "quote": "    t.bigint \"dayphase_id\"",
+                "line": 153
+              }
+            },
+            "optional": [
+              "dayphase"
+            ]
+          },
+          "question.tags[]": {
+            "fields": [
+              "id",
+              "comments",
+              "created_at",
+              "title",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "comments": [
+                "string",
+                "null"
+              ],
+              "created_at": "datetime",
+              "title": "string",
+              "updated_at": "datetime"
+            }
+          },
+          "question.point": {
+            "fields": [
+              "id",
+              "district_id",
+              "place_id",
+              "point_category_id",
+              "created_at",
+              "district",
+              "lat",
+              "lng",
+              "place",
+              "point_category",
+              "title",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "district_id": "integer",
+              "place_id": [
+                "integer",
+                "null"
+              ],
+              "point_category_id": "integer",
+              "created_at": "datetime",
+              "district": "object",
+              "lat": [
+                "decimal",
+                "null"
+              ],
+              "lng": [
+                "decimal",
+                "null"
+              ],
+              "place": [
+                "object",
+                "null"
+              ],
+              "point_category": "object",
+              "title": [
+                "string",
+                "null"
+              ],
+              "updated_at": "datetime"
+            }
+          },
+          "question.point.district": {
+            "fields": [
+              "id",
+              "created_at",
+              "title",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "created_at": "datetime",
+              "title": [
+                "string",
+                "null"
+              ],
+              "updated_at": "datetime"
+            }
+          },
+          "question.point.place": {
+            "fields": [
+              "id",
+              "category_id",
+              "company_id",
+              "created_at",
+              "notes",
+              "title",
+              "updated_at",
+              "website_url"
+            ],
+            "types": {
+              "id": "integer",
+              "category_id": [
+                "integer",
+                "null"
+              ],
+              "company_id": "integer",
+              "created_at": "datetime",
+              "notes": [
+                "string",
+                "null"
+              ],
+              "title": "string",
+              "updated_at": "datetime",
+              "website_url": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "question.point.point_category": {
+            "fields": [
+              "id",
+              "created_at",
+              "title",
+              "updated_at",
+              "image"
+            ],
+            "types": {
+              "id": "integer",
+              "created_at": "datetime",
+              "title": [
+                "string",
+                "null"
+              ],
+              "updated_at": "datetime",
+              "image": "object"
+            }
+          },
+          "question.point.point_category.image": {
+            "fields": [
+              "url",
+              "thumb"
+            ],
+            "types": {
+              "url": "string",
+              "thumb": "object"
+            }
+          },
+          "question.point.point_category.image.thumb": {
+            "fields": [
+              "url"
+            ],
+            "types": {
+              "url": "string"
+            }
+          },
+          "question.language": {
+            "fields": [
+              "id",
+              "code",
+              "created_at",
+              "title",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "code": "string",
+              "created_at": "datetime",
+              "title": "string",
+              "updated_at": "datetime"
+            }
+          },
+          "question.dayphase": {
+            "fields": [
+              "id",
+              "created_at",
+              "from",
+              "title",
+              "to",
+              "updated_at"
+            ],
+            "types": {
+              "id": "integer",
+              "created_at": "datetime",
+              "from": "integer",
+              "title": "string",
+              "to": "integer",
+              "updated_at": "datetime"
+            }
+          },
+          "question.wdays[]": {
+            "fields": [
+              "id",
+              "title"
+            ],
+            "types": {
+              "id": "integer",
+              "title": "string"
+            }
+          }
+        }
+      },
+      "body": {
+        "id": 1,
+        "created_at": "2026-10-19T14:43:36.550Z",
+        "findings": [
+          {
+            "id": 2,
+            "created_at": "2026-10-26T11:26:51.184Z",
+            "text": "So this is something missed here I suppose ...",
+            "updated_at": "2026-10-26T11:26:51.184Z"
+          }
+        ],
+        "mentions": [
+          {
+            "id": 1,
+            "context": "This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors.",
+            "position": 1,
+            "recognized": {
+              "id": 1,
+              "category_id": 1,
+              "title": "Pullman Sochi Centre"
+            }
+          },
+          {
+            "id": 2,
+            "context": "Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace.",
+            "position": 2,
+            "recognized": {
+              "id": 2,
+              "category_id": 1,
+              "title": "Hyatt Regency Sochi"
+            }
+          },
+          {
+            "id": 3,
+            "context": "Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.",
+            "position": 3,
+            "recognized": {
+              "id": 3,
+              "category_id": 1,
+              "title": "Swissôtel Resort Sochi Kamelia"
+            }
+          },
+          {
+            "id": 4,
+            "context": "This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea.",
+            "position": 4,
+            "recognized": {
+              "id": 4,
+              "category_id": 1,
+              "title": "Mercure Sochi Centre"
+            }
+          },
+          {
+            "id": 5,
+            "context": "While a bit further from the very center, it’s highly regarded for its views and facilities.",
+            "position": 5,
+            "recognized": {
+              "id": 5,
+              "category_id": 1,
+              "title": "Radisson Blu Resort & Congress Centre Sochi"
+            }
+          }
+        ],
+        "question": {
+          "id": 5,
+          "active": false,
+          "offering_id": 3,
+          "point_id": 1,
+          "own": false,
+          "point": {
+            "id": 2,
+            "district_id": 1,
+            "place_id": null,
+            "point_category_id": 2,
+            "created_at": "2026-11-13T07:57:02.298Z",
+            "district": {
+              "id": 1,
+              "created_at": "2026-11-12T16:39:18.136Z",
+              "title": "city",
+              "updated_at": "2026-11-12T16:39:18.136Z"
+            },
+            "lat": "51.507923",
+            "lng": "-0.12792",
+            "place": null,
+            "point_category": {
+              "id": 2,
+              "created_at": "2026-11-12T16:40:00.693Z",
+              "title": "famous",
+              "updated_at": "2026-11-12T16:40:00.693Z",
+              "image": {
+                "url": "/uploads/point_category/image/1/icon.png",
+                "thumb": {
+                  "url": "/uploads/point_category/image/1/thumb_icon.png"
+                }
+              }
+            },
+            "title": "Трафальгарская площадь",
+            "updated_at": "2026-11-13T07:57:02.298Z"
+          },
+          "tags": [],
+          "text": "What is hotels with best sea views in the center of Sochi?",
+          "language": {
+            "id": 1,
+            "code": "english",
+            "created_at": "2026-12-02T11:11:46.585Z",
+            "title": "English",
+            "updated_at": "2026-12-02T11:11:46.585Z"
+          },
+          "wdays": []
+        },
+        "response_text": "As of my last update, Sochi offers several hotels with excellent sea views, especially given its location along the Black Sea coast. Here are a few options known for their prime locations and views:\n\n1. **Pullman Sochi Centre**: This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors. It's known for its modern amenities and proximity to local attractions.\n\n2. **Hyatt Regency Sochi**: Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace. It combines luxury with convenience, being close to Sochi’s cultural and entertainment areas.\n\n3. **Swissôtel Resort Sochi Kamelia**: Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.\n\n4. **Mercure Sochi Centre**: This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea. It’s part of a dual complex with the Pullman, providing shared amenities.\n\n5. **Radisson Blu Resort & Congress Centre Sochi**: While a bit further from the very center, it’s highly regarded for its views and facilities. The hotel offers balconies with sea views and has a luxurious spa and pool area.\n\nWhen choosing a hotel, it's always a good idea to check recent reviews and perhaps contact the hotel directly to confirm that you’ll get a room with a sea view, as that can sometimes be subject to availability."
+      },
+      "line": [
+        1207,
+        1318
+      ]
+    }
+  }
+}

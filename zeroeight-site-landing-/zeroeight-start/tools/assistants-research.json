@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Kimi",
+    "maker": "Moonshot AI (Beijing Moonshot Technology Co., Ltd)",
+    "country": "China",
+    "consumer": true,
+    "availability": "Global: app in the UK App Store, web chat at kimi.com",
+    "langs": "111111",
+    "sources": [
+      "https://apps.apple.com/gb/app/kimi/id6474233312"
+    ],
+    "note": "The UK App Store listing gives 16 app languages, including English, Arabic, French, German, Simplified/Traditional Chinese and Spanish (checked 21.11.2026, v3.2.0)."
+  },
+  {
+    "name": "Jais Chat",
+    "maker": "MBZUAI (Mohamed bin Zayed University of AI); originally Inception / Core42 (G42)",
+    "country": "UAE",
+    "consumer": true,
+    "availability": "App in the UK App Store; can be used without an account",
+    "langs": "1----1",
+    "sources": [
+      "https://apps.apple.com/gb/app/jais-chat/id6480010004"
+    ],
+    "note": "The listing calls it an Arabic-first assistant that chats in Gulf, Levantine, Egyptian and Modern Standard Arabic, plus English. Its Languages field shows only 'English', but the description states Arabic and English. The App Store seller is now MBZUAI."
+  },
+  {
+    "name": "Falcon Chat",
+    "maker": "Technology Innovation Institute (TII)",
+    "country": "UAE",
+    "consumer": true,
+    "availability": "Public web chat (sign-up required) at chat.falconllm.tii.ae; no app; no country limit stated",
+    "langs": "1----1",
+    "sources": [
+      "https://chat.falconllm.tii.ae/",
+      "https://falconllm.tii.ae/falcon-models.html",
+      "https://www.khaleejtimes.com/business/tech/uae-arabic-ai-model-outperforms-systems-twice-its-size",
+      "https://huggingface.co/blog/tiiuae/falcon-h1"
+    ],
+    "note": "Web playground for TII's own models (Falcon-H1 Arabic, Falcon-Emirati and others); the interface is in English. TII's Falcon-H1 model card lists FR/DE/ES/ZH as model languages, but TII says nothing about those languages for Falcon Chat itself, so they are marked '-'. The Falcon models are also released as open weights."
+  },
+  {
+    "name": "HUMAIN Chat",
+    "maker": "HUMAIN (owned by Saudi PIF), ALLaM model",
+    "country": "Saudi Arabia",
+    "consumer": true,
+    "availability": "Launched for Saudi Arabia (Aug 2025); the app is listed in the UK App Store, but I did not confirm that UK sign-up works",
+    "langs": "1----1",
+    "sources": [
+      "https://apps.apple.com/gb/app/humain-chat/id6747641024",
+      "https://www.arabnews.com/node/2613023"
+    ],
+    "note": "The listing says 'Chat in Arabic or English' and lets you switch between the two in the same chat. App languages: Arabic and English."
+  },
+  {
+    "name": "Fanar",
+    "maker": "QCRI, Hamad Bin Khalifa University (Qatar Foundation)",
+    "country": "Qatar",
+    "consumer": true,
+    "availability": "App in the UK App Store; web chat at chat.fanar.qa",
+    "langs": "1----1",
+    "sources": [
+      "https://apps.apple.com/gb/app/fanar-%D9%81%D9%86%D8%A7%D8%B1/id6741857943",
+      "https://chat.fanar.qa/"
+    ],
+    "note": "The listing says you can use Fanar in English, Modern Standard Arabic or Arabic dialects, by text or speech. App languages: Arabic and English."
+  },
+  {
+    "name": "Wenxin / ERNIE (文心, formerly ERNIE Bot / 文心一言)",
+    "maker": "Baidu",
+    "country": "China",
+    "consumer": true,
+    "availability": "App (in Chinese) listed in the UK App Store; web chat at wenxin.baidu.com; aimed at China. Registration from outside China not checked",
+    "langs": "p---1-",
+    "sources": [
+      "https://apps.apple.com/gb/app/id6446882473",
+      "https://ernie.baidu.com/"
+    ],
+    "note": "The description is Chinese-only and focuses on Chinese ('深耕中文'). English is mentioned only for the AI-PPT feature (中英双语). The App Store lists EN as an app language, but Baidu says nothing about English chat, hence 'p'. ernie.baidu.com is a model showcase/API page, not a chat."
+  },
+  {
+    "name": "Alice AI (Алиса AI, YandexGPT)",
+    "maker": "Yandex",
+    "country": "Russia",
+    "consumer": true,
+    "availability": "App listed in the UK App Store; Yandex help pages give availability as 'Russia and Belarus'",
+    "langs": "1-----",
+    "sources": [
+      "https://apps.apple.com/gb/app/alice-ai-chat-photo-gpt/id6621272550",
+      "https://alice.yandex.ru/support/ru/assistant/language-english"
+    ],
+    "note": "Russian-first ('Russian-language AI chat'). The Yandex help page says Alice converses in English like a native speaker in the Alice AI chat. App languages: EN and RU. No official statement for FR/DE/ES/ZH/AR."
+  },
+  {
+    "name": "GigaChat (ГигаЧат)",
+    "maker": "Sber",
+    "country": "Russia",
+    "consumer": true,
+    "availability": "Web chat at giga.chat, Russian-only interface, aimed at Russia; no official app in the UK App Store (search results show only third-party look-alikes). Not confirmed usable from the UK",
+    "langs": "p-----",
+    "sources": [
+      "https://giga.chat/"
+    ],
+    "note": "The official site description says it speaks Russian and understands English ('Говорит на русском и понимает английский'), so English is 'p'."
+  },
+  {
+    "name": "Indus by Sarvam",
+    "maker": "Sarvam AI (seller: Axonwise Private Limited)",
+    "country": "India",
+    "consumer": true,
+    "availability": "Beta with a waitlist; TechCrunch (Feb 2026) says access appears limited to India, although the app is listed in the UK App Store",
+    "langs": "1-----",
+    "sources": [
+      "https://apps.apple.com/gb/app/indus-by-sarvam/id6758622680",
+      "https://techcrunch.com/2026/02/20/indias-sarvam-launches-indus-ai-chat-app-as-competition-heats-up/"
+    ],
+    "note": "The listing names Hindi, English and Tamil; it is built for Indian languages. None of FR/DE/ES/ZH/AR is mentioned."
+  },
+  {
+    "name": "Lumo",
+    "maker": "Proton AG",
+    "country": "Switzerland",
+    "consumer": true,
+    "availability": "Global: app in the UK App Store, web chat at lumo.proton.me",
+    "langs": "1111pp",
+    "sources": [
+      "https://apps.apple.com/gb/app/lumo-ai-by-proton/id6746714949",
+      "https://proton.me/support/lumo-getting-started",
+      "https://proton.me/support/lumo-dictation"
+    ],
+    "note": "The app is translated into EN/FR/DE/ES (and others, but not Chinese or Arabic). Proton help: 'Lumo supports English, French, German, Spanish, and more.' Lumo's dictation (voice input) accepts Arabic and Chinese, but the app is not translated into them, hence 'p'."
+  },
+  {
+    "name": "CLOVA X",
+    "maker": "Naver",
+    "country": "South Korea",
+    "consumer": false,
+    "availability": "Discontinued: Naver closed CLOVA X in April 2026 and folded it into Naver search (AI Briefing / AI Tab)",
+    "langs": "------",
+    "sources": [
+      "https://koreatimes.co.kr/business/tech-science/20260907/naver-winds-down-services-to-bolster-ai-commerce-businesses"
+    ],
+    "note": "No consumer chat any more; clova-x.naver.com did not respond when checked. Leave out of the table."
+  },
+  {
+    "name": "Krutrim / Kruti",
+    "maker": "Krutrim (Ola group)",
+    "country": "India",
+    "consumer": false,
+    "availability": "Offline since mid-April 2026: gone from the App Store, Google Play and the web; the company has pivoted to enterprise cloud",
+    "langs": "------",
+    "sources": [
+      "https://inc42.com/buzz/ola-krutrims-kruti-ai-chatbot-goes-offline/"
+    ],
+    "note": "No consumer chat available today. Leave out of the table."
+  }
+]

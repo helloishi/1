@@ -1,0 +1,835 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Техплан Zero Eight по нишам</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#F4F5F2; --surface:#FBFCFA; --sunk:#EDEFEA;
+  --ink:#1A2422; --ink-soft:#3C4945; --muted:#5E6A66; --faint:#8A958F;
+  --rule:#D6DAD3; --rule-soft:#E4E7E0;
+  --go:#0B6E5C; --go-bg:#0B6E5C14; --go-ink:#FBFCFA;
+  --flag:#8A6A16; --flag-bg:#8A6A1614;
+  --stop:#9B3B2E; --stop-bg:#9B3B2E14;
+  --f-head:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --pad:clamp(18px,4.5vw,48px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#101614; --surface:#171F1C; --sunk:#141B19;
+    --ink:#E8EDE9; --ink-soft:#C4CEC9; --muted:#93A099; --faint:#6E7A75;
+    --rule:#2A3531; --rule-soft:#212B28;
+    --go:#4FBFA3; --go-bg:#4FBFA31A; --go-ink:#0C1512;
+    --flag:#D2A94A; --flag-bg:#D2A94A18;
+    --stop:#E08A7A; --stop-bg:#E08A7A1C;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101614; --surface:#171F1C; --sunk:#141B19;
+  --ink:#E8EDE9; --ink-soft:#C4CEC9; --muted:#93A099; --faint:#6E7A75;
+  --rule:#2A3531; --rule-soft:#212B28;
+  --go:#4FBFA3; --go-bg:#4FBFA31A; --go-ink:#0C1512;
+  --flag:#D2A94A; --flag-bg:#D2A94A18;
+  --stop:#E08A7A; --stop-bg:#E08A7A1C;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding-block:var(--pad) 80px;padding-inline:var(--pad)}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);font-weight:700}
+h2{font-size:clamp(22px,3.2vw,28px);font-weight:600}
+h3{font-size:18px;font-weight:600;letter-spacing:-.005em}
+h4{font-size:15px;font-weight:600}
+p{margin:0;max-width:66ch}
+a{color:var(--go);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:19px;line-height:1.5;color:var(--ink-soft);max-width:60ch}
+.small{font-size:14.5px;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:13px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:20px;padding-block:clamp(30px,5vw,48px);border-top:1px solid var(--rule)}
+header.top{display:flex;flex-direction:column;gap:16px;padding-bottom:clamp(24px,4vw,40px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--f-mono);font-size:12px;padding-top:6px}
+.toc a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
+.toc a:hover{color:var(--go);border-color:var(--go)}
+/* verdict tiles */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.tile{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--go);padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:17px}
+.tile p{font-size:15px;color:var(--ink-soft)}
+.tile .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--go)}
+/* niche cards */
+.niche{background:var(--surface);border:1px solid var(--rule);display:flex;flex-direction:column}
+.niche__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:14px 18px;border-bottom:1px solid var(--rule-soft);background:var(--sunk)}
+.niche__head h3{flex:1 1 auto;min-width:200px}
+.score{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.chip.a{border-color:var(--go);color:var(--go);background:var(--go-bg)}
+.chip.b{border-color:var(--flag);color:var(--flag);background:var(--flag-bg)}
+.chip.c{border-color:var(--rule);color:var(--muted)}
+.chip.x{border-color:var(--stop);color:var(--stop);background:var(--stop-bg)}
+.niche__grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media (max-width:700px){.niche__grid{grid-template-columns:1fr}}
+.cell{padding:14px 18px;border-bottom:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:6px}
+.niche__grid .cell:nth-child(odd){border-right:1px solid var(--rule-soft)}
+@media (max-width:700px){.niche__grid .cell:nth-child(odd){border-right:0}}
+.cell .lab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cell ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.cell p{font-size:15px;color:var(--ink-soft)}
+.niche__foot{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+@media (max-width:700px){.niche__foot{grid-template-columns:1fr}}
+.niche__foot .cell{border-bottom:0}
+.niche__foot .cell:not(:last-child){border-right:1px solid var(--rule-soft)}
+@media (max-width:700px){.niche__foot .cell:not(:last-child){border-right:0;border-bottom:1px solid var(--rule-soft)}}
+/* roadmap */
+.phase{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);background:var(--surface)}
+.phase__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:14px 18px;background:var(--sunk);border-bottom:1px solid var(--rule-soft)}
+.phase__head h3{flex:1 1 auto}
+.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;padding:12px 18px;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.item:last-child{border-bottom:0}
+.item .id{font-family:var(--f-mono);font-size:12px;color:var(--go);font-weight:600}
+.item .t{font-size:15.5px;color:var(--ink)}
+.item .t b{font-family:var(--f-head);font-weight:600}
+.item .t span{color:var(--muted);font-size:14px}
+.item .d{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.item{grid-template-columns:44px 1fr}.item .d{grid-column:2}}
+/* spec cards */
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.specs{grid-template-columns:1fr}}
+.spec{background:var(--surface);border:1px solid var(--rule);padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.spec h3{font-size:16.5px}
+.spec p,.spec li{font-size:15px;color:var(--ink-soft)}
+.spec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.spec pre{margin:0;background:var(--sunk);border:1px solid var(--rule-soft);padding:10px 12px;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;overflow-x:auto;color:var(--ink)}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);background:var(--sunk);font-weight:500}
+td{padding:10px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-family:var(--f-head);font-weight:600}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+/* callouts */
+.note{background:var(--flag-bg);border:1px solid var(--flag);padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.note .eyebrow{color:var(--flag)}
+.note p{font-size:15px}
+.stopbox{background:var(--stop-bg);border:1px solid var(--stop);padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.stopbox .eyebrow{color:var(--stop)}
+.stopbox p{font-size:15px}
+.copy{border-left:2px solid var(--go);padding:4px 0 4px 14px;font-style:italic;color:var(--ink-soft);font-size:15.5px;max-width:66ch}
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.list li{color:var(--ink-soft);font-size:15.5px}
+.list li b{color:var(--ink);font-family:var(--f-head);font-weight:600}
+.srcs{columns:2;column-gap:28px;font-size:13.5px}
+@media (max-width:700px){.srcs{columns:1}}
+.srcs h4{margin-bottom:6px;break-after:avoid}
+.srcs ul{margin:0 0 16px;padding-left:16px;break-inside:avoid}
+.srcs li{margin-bottom:3px;color:var(--muted);overflow-wrap:anywhere}
+.mermaid{background:var(--surface);border:1px solid var(--rule);padding:12px;overflow-x:auto}
+footer{border-top:1px solid var(--rule);padding-top:22px;margin-top:8px}
+footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){a{transition:color .12s ease}}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Zero Eight · тех-специалист · 21 сентября 2026</div>
+  <h1>Что построить, чтобы сервис заработал в новых нишах</h1>
+  <p class="lede">Из таблицы лидеров — десять ниш. Восемь из них не требуют нового продукта: требуют трёх структурных изменений в платформе и по одному нишевому пакету вопросов на каждую. Два из трёх изменений — про приватность, и они не опциональны: без них нельзя честно работать даже с отелями, которые уже есть.</p>
+  <div class="meta">
+    <span><b>Фаза A</b> — 10 рабочих дней до октябрьских тестов</span>
+    <span><b>Фаза B</b> — ноябрь–декабрь</span>
+    <span><b>Фаза C</b> — 2027</span>
+    <span>Оценки в днях — чистая работа соло-разработчика с Claude</span>
+  </div>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#three">Три изменения</a><a href="#matrix">Матрица по нишам</a><a href="#roadmap">Роадмап</a><a href="#specs">Спеки фич</a><a href="#data">Модель данных</a><a href="#channels">Каналы</a><a href="#integrations">Интеграции</a><a href="#compliance">Комплаенс</a><a href="#competitors">Конкуренты</a><a href="#dont">Не делать</a><a href="#sources">Источники</a>
+  </nav>
+</header>
+
+<section id="three">
+  <div class="stack">
+    <div class="eyebrow">Ядро</div>
+    <h2>Три изменения, которые открывают восемь ниш</h2>
+    <p>Всё остальное — пакеты вопросов, экраны, отчёты — надстройка над этими тремя. Если сделать только их, залы, short-let и фуд-холлы уже можно тестировать.</p>
+  </div>
+  <div class="three">
+    <div class="tile">
+      <div class="k">01 · модель</div>
+      <h3>Точка касания и иерархия вместо «точки»</h3>
+      <p>Сегодня: заведение → QR, плюс «номер» у отелей. Нужно: <b>Organisation → Site → Touchpoint → Unit</b>. Touchpoint — стол, номер, квартира, ресепшн, раздевалка, дверь студии, прилавок трейдера, вкладыш в пакет, ссылка в сообщении. Unit — узел атрибуции: номер, квартира, трейдер. Зал с тремя QR, PM с 30 квартирами, холл с 14 трейдерами и паб с номерами — одна модель.</p>
+    </div>
+    <div class="tile">
+      <div class="k">02 · сигнал</div>
+      <h3>Второй контур: мгновенный алерт</h3>
+      <p>Понедельник остаётся продуктом. Но «нет горячей воды в юните 12, 21:00» не может ждать пять дней. Каждый ответ при приёме получает тему и срочность; правила отправляют urgent в канал за минуты (Telegram-бот и email в MVP), с тихими часами. Для care homes и детских ниш этот контур неотключаемый.</p>
+    </div>
+    <div class="tile">
+      <div class="k">03 · приватность</div>
+      <h3>Приватность как ограничение архитектуры</h3>
+      <p>Ответ из номера 12 в известную дату — псевдоним, не анонимность: отель знает, кто там жил. Отсюда: разрез по юниту только при ≥3 ответах за период; никакого localStorage для «уже отвечал» (PECR); PII-скраббинг и strip EXIF до хранения и до LLM; ноль внешних скриптов на странице опроса; слово «anonymous» из интерфейса убрать.</p>
+    </div>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="stack">
+    <div class="eyebrow">Матрица</div>
+    <h2>Ниша → что добавить во фронт и бэк</h2>
+    <p>Оценка из таблицы лидеров (из 35), фаза, в которой ниша становится продаваемой, и дельта сверх платформенных изменений. Ссылки на платформенные пункты — A1…C5 из роадмапа ниже.</p>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Независимые залы, reformer-студии, CrossFit, скалодромы</h3><span class="score">28 / 35 · скалодромы 25</span><span class="chip a">Фаза A</span><span class="chip">+6–8 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Три QR на точку с метками: раздевалка, дверь студии, ресепшн (A1)</li>
+        <li>Микро-режим: 1–2 вопроса за визит, ~15 секунд — постоянный посетитель не пройдёт пятёрку трижды в неделю (A4)</li>
+        <li>Ветка «будешь здесь через 3 месяца?» ≤3 → свободный текст → отдельный экран с согласием на контакт (A5)</li>
+        <li>Ветка «травма» → «скажите сотруднику сейчас, чтобы попало в accident book; 999 в экстренном случае» (A5)</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Атрибуция по точке касания в дайджесте: «раздевалка — 9 из 14 жалоб» (A1)</li>
+        <li>Серверный троттлинг вместо флага на устройстве: ключ = hash(touchpoint + недельная соль + IP), лимит N/неделю; ротация набора по дню недели (A4)</li>
+        <li>Корзины по часу: «толпа 18:30» читается из timestamp скана (B8)</li>
+        <li>Правило churn-alert: ≥K ответов «≤3» за неделю → строка в понедельнике с цитатами (A3)</li>
+        <li>Скалодромы: поле «дата последнего пересеттинга» → корреляция жалоб на трассы с днями с перестановки</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>Залы — 50 новых; скалодромы — +20. Структура JSON банка подходит без изменений.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>Только QR. У Glofox, ClubRight, Wodify, Zen Planner нативного фидбека нет; TeamUp и Wodify дают триггер «клиент отметился на классе» через Zapier — фаза C, и только с opt-in члена на SMS/email.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Mindbody и TeamUp (£20 add-on) уже шлют именную оценку после визита с пушем в Google. Наш ответ — не именной канал между визитами. RIDDOR: травма reportable только если увезли в больницу с места.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Независимые ветклиники</h3><span class="score">28 / 35</span><span class="chip a">Фаза A</span><span class="chip">+5–7 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Q1 — тип визита: рутина / вакцинация / экстренно / операция / забрать лекарства → разные ветки</li>
+        <li>Экран-исход «хочу пожаловаться» → процедура клиники → VCMS (бесплатная медиация, финансирует RCVS) → RCVS только при serious misconduct (A5)</li>
+        <li>Подсказка под свободным текстом: «Tell us about the visit, not about your pet's medical details»</li>
+        <li>Согласованный обратный звонок отдельным экраном (A5)</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Экраны-исходы по веткам из конфига, не из кода (A5)</li>
+        <li>Несколько получателей: владелец + practice manager, разные роли (B3)</li>
+        <li>Urgent-классификатор для welfare/safety → немедленно (A3)</li>
+        <li>Экспорт «услышали → изменили» за период — доказательство для RCVS PSS Client Service award (B1, B6)</li>
+        <li>Измерение «вид животного» для сегментации дайджеста</li>
+        <li>Словарь health-терминов → «[health detail removed]» до сохранения (A8)</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>50 новых. Только про сервис, ожидание, понятность объяснений и прозрачность цены — никаких вопросов про лечение.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR в приёмной. Provet Cloud (OAuth2, 60+ вебхуков, без платы) — единственная реалистичная интеграция, фаза C. ezyVet, RxWorks/Vision, Merlin — партнёрские программы с платой, не делать.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>«Почему сейчас»: реформы CMA вступают в силу осенью 2026, комплаенс до начала 2027. Питч: «пока CMA заставляет вывесить цены — узнайте, что реально злит клиентов, до того как они уйдут».</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Малые short-let операторы и co-hosts, 5–50 юнитов</h3><span class="score">29 / 35 · с поправкой 26</span><span class="chip a">Фаза A</span><span class="chip">+8–10 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Дерево org → property → unit в админке; QR и ссылка на юнит; магнит на холодильник из print-kit (A2, A6)</li>
+        <li>Параметр источника: <code>/u/{unit}?src=magnet</code> против <code>?src=msg</code> — какой канал реально работает</li>
+        <li>Первый вопрос «Что-то не так прямо сейчас?» → fast-track в алерт, остальные четыре — после (A3)</li>
+        <li>Язык гостя: автоопределение + переключатель на первом экране (B2)</li>
+        <li>Честная копия: «{Host} sees which flat, not your name»</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Иерархия, обобщённая из «номера» отеля (A2)</li>
+        <li>Pipeline алертов + тихие часы 22:00–08:00, кроме urgent (A3)</li>
+        <li>Журнал проблем по юниту: open → fixed, заметка «что сделали» → экспорт «you said, we did» (B1)</li>
+        <li>Разрез по юниту в дайджесте только при ≥3 ответах; иначе — до здания (A8)</li>
+        <li>Тарифы за портфель в Stripe: ≤5 / ≤25 / ≤50 юнитов (B4)</li>
+        <li>CSV-импорт юнитов сейчас; вебхуки Hostaway / Hospitable / Smoobu с per-stay токеном — фаза C (C1)</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>Отельные 150 переиспользуются целиком; +20 про самозаезд, кейбокс, Wi-Fi, house manual, уборку.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>«Вечер дня 1» без API: статическая per-unit ссылка в custom field шаблона Hostaway, Guesty, Hospitable или Smoobu с триггером «после check-in». Booking.com — добавить домен в approved links в экстранете, иначе ссылка вырезается.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p><b>Airbnb Off-Platform Policy</b> запрещает просить гостя пройти опрос вне платформы — ссылку в чат Airbnb не слать вообще. Для гостей Airbnb только QR в юните. Hostaway/Guesty уже шлют именной mid-stay «как дела?» — наш канал не именной.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Фуд-холлы: оператор + трейдеры</h3><span class="score">27 / 35</span><span class="chip a">Фаза A</span><span class="chip">+5–6 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Q1 «у кого брали?» — пикер трейдеров с логотипами → еда ветвится на трейдера</li>
+        <li>Два вида QR: на столе (общий, посадка/чистота/туалеты) и на прилавке (атрибутированный) (A1)</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Иерархия operator → hall → traders; трейдер — Unit (A2)</li>
+        <li>Правила маршрутизации: еда → трейдер; посадка, чистота, туалеты, очередь у входа → оператор</li>
+        <li>Два дайджеста: оператору — рейтинг трейдеров и главная жалоба по каждому; трейдеру — только своё (B3)</li>
+        <li>Ростер трейдеров с датами: они меняются каждый месяц</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>Кафе и ресторанные наборы подходят; +10 про поиск стола, возврат подносов, общие туалеты.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR. Никаких интеграций. Цена — за холл или за трейдера (B4).</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Это канал, а не ниша: KERB уже в сентябрьском плейбуке. Один договор с оператором = 10–20 трейдеров.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Независимые serviced apartments</h3><span class="score">26 / 35</span><span class="chip b">Фаза B</span><span class="chip">+3 дня поверх short-let</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Как short-let, плюс ротация набора по неделе проживания: неделя 1 — заезд и кухня, неделя 2 — сон и уборка, неделя 3 — «продлили бы?»</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Планировщик повторных промптов по длительности стая</li>
+        <li>Месячный отчёт для корпоративного клиента — PDF или ссылка, агрегаты без цитат с PII (B6)</li>
+        <li>Мультибилдинг под одной организацией (A2)</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>Отельные 150.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR на кухонной стойке + ссылка в welcome-email. GuestRevu Lite ($0) и Core ($34.99) — прямая ценовая альтернатива; выигрыш — юнит и одно действие.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Killer use — «корпоративный гость три недели молчит, вы узнаете до того, как travel manager не продлит». Отчёт для клиента — и есть продукт.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Частные стоматологии</h3><span class="score">26 / 35</span><span class="chip b">Фаза B</span><span class="chip">+4–5 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>FFT-режим: вопрос дословно «Overall, how was your experience of our service?» с шестью опциями Very good / Good / Neither good nor poor / Poor / Very poor / Don't know + свободный текст</li>
+        <li>Конфиг практики NHS / private / mixed → signposting: практика → Dental Complaints Service (private) или ICB, затем PHSO (NHS) (A5)</li>
+        <li>Подсказка «без медицинских деталей»</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Экспорт FFT-счётчиков CSV под форму NHSBSA — открыта с 1-го по 12-й рабочий день месяца, практика вбивает руками (B6)</li>
+        <li>Жёсткая ретенция: сырой текст 30 дней вместо 12 месяцев</li>
+        <li>Art. 9: словарь health-терминов, вопросы только про сервис (A8)</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>40 новых.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR в приёмной. Dentally — API только для approved partners; EXACT — через Henry Schein One API Exchange с платой. Не делать.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Working Feedback и Doctify уже там, FFT закрывается ими. Идти только если тест покажет дыру: они про публичные отзывы, мы — про тихую жалобу до recall.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Гаражи и MOT-станции</h3><span class="score">25 / 35</span><span class="chip b">Фаза B</span><span class="chip">+2–3 дня</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Q1 тип визита: MOT / сервис / ремонт; ветка «счёт объяснили до работ?»</li>
+        <li>Финальный экран: кнопка «оставить публичный отзыв» на Good Garage Scheme или Trust My Garage (B7)</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Ничего сверх кафе-продукта; корзины по времени</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>30 новых.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR в зале ожидания (45–60 минут) + статическая ссылка в SMS «машина готова» из Garage Hive / Autowork Online. У GGS и TMG нет API — их не кормим, только дополняем.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>GGS-карточка обязательна для членов, но она публичная. Питч: «ваша карточка — публичный отзыв, наша — то, что клиент не скажет вслух».</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Care homes — респондент родственник</h3><span class="score">27 / 35 · с поправкой 22</span><span class="chip c">Парк · только с партнёром</span><span class="chip">+6–8 дней</span></div>
+    <div class="niche__grid">
+      <div class="cell"><div class="lab">Фронт</div><ul>
+        <li>Киоск-флаг на QR/планшете: автосброс через 60 секунд и после отправки, ничего не хранить, без автозаполнения, один вопрос на экран, база 18 px (B9)</li>
+        <li>Экран safeguarding с телефоном местной safeguarding-службы, 999/101 и cqc.org.uk/give-feedback-on-care (A5)</li>
+      </ul></div>
+      <div class="cell"><div class="lab">Бэк</div><ul>
+        <li>Urgent-маршрутизация неотключаемая: email + SMS registered manager и заместителю, обходит скраббинг и дайджест, аудит-лог (A3)</li>
+        <li>Телефон LA safeguarding — обязательное поле онбординга</li>
+        <li>Экспорт журнала «complaints → actions» для CQC «Listening to and involving people» (B1)</li>
+      </ul></div>
+    </div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>25 новых — про вещи и процесс, не про людей.</p></div>
+      <div class="cell"><div class="lab">Канал и интеграции</div><p>QR у визит-книги + планшет в семейной гостиной.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Care Act s.42, CQC Reg. 13, 16, 18: провайдер обязан расследовать и уведомлять CQC «без промедления». Это юридическая нагрузка — для соло-фаундера только через партнёра-консультанта, с DPIA-приложением.</p></div>
+    </div>
+  </div>
+
+  <div class="niche">
+    <div class="niche__head"><h3>Pubs with rooms</h3><span class="score">28 / 35 · в Лондоне мало</span><span class="chip a">Фаза A</span><span class="chip">+0 после A1</span></div>
+    <div class="niche__foot">
+      <div class="cell"><div class="lab">Фронт и бэк</div><p>Две точки касания с разными наборами — номер и стол в баре — в один дайджест. Ровно то, что даёт A1.</p></div>
+      <div class="cell"><div class="lab">Пакет вопросов</div><p>Отельные + кафе, ничего нового.</p></div>
+      <div class="cell"><div class="lab">Особое</div><p>Резерв для выхода за M25 через Stay in a Pub.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="stack">
+    <div class="eyebrow">Порядок</div>
+    <h2>Роадмап в три фазы</h2>
+    <p>Фаза A закрывает октябрьские тесты — залы ногами, short-let через Outreach Studio — и ноябрьских ветеринаров. Фаза B — то, без чего нельзя брать деньги с портфелей и сетей. Фаза C — интеграции, которые окупаются только при десятках клиентов в нише.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase__head"><h3>Фаза A · до октябрьских тестов</h3><span class="chip a">≈10 рабочих дней</span></div>
+    <div class="item"><span class="id">A1</span><span class="t"><b>Touchpoint-модель.</b> Несколько QR на точку с метками, динамический редирект <code>/q/{id}</code>, счёт сканов, атрибуция в дайджесте. <span>→ залы, пабы, холлы</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">A2</span><span class="t"><b>Иерархия org → site → unit,</b> обобщённая из «номера»; ссылки <code>/u/{unit}?src=</code>; CSV-импорт юнитов. <span>→ short-let, serviced, холлы</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">A3</span><span class="t"><b>Мгновенные алерты.</b> Классификация при приёме (тема, срочность, тон), правила, тихие часы, Telegram-бот + email; неотключаемый режим для care и детских. <span>→ short-let, веты, care</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">A4</span><span class="t"><b>Микро-режим и ротация.</b> 1–2 вопроса за визит, серверный троттлинг по hash(touchpoint + недельная соль + IP), набор по дню недели. <span>→ залы, скалодромы, коворкинги</span></span><span class="d">1 день</span></div>
+    <div class="item"><span class="id">A5</span><span class="t"><b>Экраны-исходы</b> по спеке ниже: код-награда (уже есть), signposting жалоб, травма, safeguarding; согласованный контакт отдельным экраном. <span>→ веты, стоматологии, care, залы</span></span><span class="d">1 день</span></div>
+    <div class="item"><span class="id">A6</span><span class="t"><b>Print-kit.</b> PDF в цветах бренда: тент A6/DL, магнит A7, винил-стикер 70–100 мм, карточка на дверь; печать через Solopress — 50 тентов от £33.85. <span>50 залов × 3 точки = 150 карточек руками не сделать</span></span><span class="d">1 день</span></div>
+    <div class="item"><span class="id">A7</span><span class="t"><b>Пакеты вопросов:</b> залы 50, ветеринары 50, short-let 20 — по структуре банка (why / decision / caution).</span><span class="d">1 день</span></div>
+    <div class="item"><span class="id">A8</span><span class="t"><b>Приватность-минимум.</b> PII-скраббинг и strip EXIF до хранения и до LLM; TTL-джоба (текст 12 мес., фото 90 дн., контакты 90 дн.); первый экран; убрать localStorage и внешние скрипты, self-host шрифтов; ICO Tier 1 (£52); DPA внутри ToS; k≥3 для разреза по юниту.</span><span class="d">1 день + бумаги</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="phase__head"><h3>Фаза B · ноябрь–декабрь</h3><span class="chip b">≈15 рабочих дней</span></div>
+    <div class="item"><span class="id">B1</span><span class="t"><b>Журнал проблем</b> по юниту/точке: open → fixed, заметка; экспорт «you said, we did». <span>→ short-let, care, RCVS/CQC</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">B2</span><span class="t"><b>Мультиязычность.</b> Перевод вопросов при публикации (LLM, кеш по hash → i18n-JSON), перевод ответов в дайджест на язык владельца, переключатель, RTL. <span>→ short-let, отели, serviced</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">B3</span><span class="t"><b>Роли и scope,</b> несколько получателей: оператор/трейдер, PM/уборка, владелец/practice manager, registered manager/заместитель.</span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">B4</span><span class="t"><b>Stripe:</b> тарифы за точку, за портфель (≤5/≤25/≤50), за холл. <span>Пока цена «за site» — short-let не продаётся</span></span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">B5</span><span class="t"><b>Self-serve онбординг</b> из шаблонов Demo Studio — тот же механизм «ссылка без перепубликации» из ТЗ Outreach Studio.</span><span class="d">3 дня</span></div>
+    <div class="item"><span class="id">B6</span><span class="t"><b>Отчёты и venue-контролы:</b> месячный PDF для корпоративных, FFT CSV, сырой CSV; удалить ответ / purge / экспорт / удалить аккаунт.</span><span class="d">2 дня</span></div>
+    <div class="item"><span class="id">B7</span><span class="t"><b>Кнопка «оставьте отзыв»</b> (Google, GGS/TMG) на финальном экране как опция venue — table stakes у всех конкурентов; в Demo Studio кнопка на финальном экране уже есть.</span><span class="d">0.5 дня</span></div>
+    <div class="item"><span class="id">B8</span><span class="t"><b>Срез по часам и дням недели</b> в дайджесте — как HappyOrNot, но из timestamp.</span><span class="d">0.5 дня</span></div>
+    <div class="item"><span class="id">B9</span><span class="t"><b>Киоск-режим</b> как флаг на QR: автосброс, один вопрос на экран, крупный текст, WCAG 2.2 AA.</span><span class="d">1 день</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="phase__head"><h3>Фаза C · 2027</h3><span class="chip c">по мере клиентов в нише</span></div>
+    <div class="item"><span class="id">C1</span><span class="t"><b>Webhook-приёмники</b> Hostaway, Hospitable, Smoobu: per-stay токен, ссылка по событию check-in.</span><span class="d">2–3 дня каждый</span></div>
+    <div class="item"><span class="id">C2</span><span class="t"><b>TeamUp / Wodify через Zapier;</b> Provet Cloud по OAuth2 — единственная вет-интеграция.</span><span class="d">1–3 дня каждый</span></div>
+    <div class="item"><span class="id">C3</span><span class="t"><b>WhatsApp utility-шаблоны</b> для алертов после Business verification — ≈1.6p за сообщение, у британских владельцев WhatsApp «везде».</span><span class="d">2 дня + модерация</span></div>
+    <div class="item"><span class="id">C4</span><span class="t"><b>Бенчмарки по нише</b> — «средний по залам Лондона» — только с анонимными агрегатами и при n≥30 точек. Это ров, которого нет у Tally и бандлов.</span><span class="d">3 дня</span></div>
+    <div class="item"><span class="id">C5</span><span class="t"><b>NFC</b> как второй слой на той же карточке: NTAG213, £0.3–0.4 за метку, iPhone читает фоном без приложения.</span><span class="d">0.5 дня</span></div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="stack">
+    <div class="eyebrow">Спеки</div>
+    <h2>Платформенные фичи в деталях</h2>
+  </div>
+  <div class="specs">
+    <div class="spec">
+      <h3>A1–A2 · Touchpoint и иерархия</h3>
+      <ul>
+        <li><b>Touchpoint</b>: type ∈ {table, room, unit, reception, changing_room, studio_door, trader_counter, bag_insert, message_link}, label, qr_id, survey_config, mode ∈ {full, micro}, kiosk: bool</li>
+        <li><b>Unit</b>: kind ∈ {room, flat, trader, building}, parent, active_from/to (ростер трейдеров)</li>
+        <li>QR ведёт на <code>/q/{qr_id}</code> — редирект, который вы контролируете: смена опроса без перепечатки, счёт сканов, A/B. Короткий домен; редирект — единая точка отказа, мониторить</li>
+        <li>Ссылка на юнит: <code>/u/{unit}?src=magnet|msg|email</code> — источник сохраняется в Response</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>A3 · Pipeline алертов</h3>
+      <ul>
+        <li>При приёме: PII-скраббинг → классификация LLM (theme, severity ∈ {info, concern, urgent}, sentiment) → правила</li>
+        <li>urgent → канал немедленно, с сырым текстом, обходит дайджест; concern → в понедельник с пометкой; info → понедельник</li>
+        <li>Тихие часы 22:00–08:00 по умолчанию; urgent в care/children не подчиняется; дедуп одной проблемы по юниту за 24 ч</li>
+        <li>Каналы: Telegram-бот (0 £, лимит 30 сообщений/с), email (Resend бесплатно до 3k/мес, Postmark $15 за 10k); SMS ≈ 4p как fallback; WhatsApp — фаза C</li>
+        <li>Алерт всегда указывает юнит — это его смысл; порог k≥3 применяется к дайджесту и отчётам, не к urgent</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>A4 · Микро-режим без хранения на устройстве</h3>
+      <ul>
+        <li>Флаг «answered this week» в localStorage — под PECR reg. 6 требует согласия: «strictly necessary» трактуется с точки зрения пользователя, дедупликация — удобство оператора</li>
+        <li>Вместо него: серверный троттлинг, ключ = hash(touchpoint_id + weekly_salt + ip), лимит N в неделю, соль ротируется еженедельно; legitimate interests, ничего на устройстве</li>
+        <li>Ротация: пул вопросов на точку, выбор по дню недели → тот же гость в среду видит другой вопрос, чем в понедельник</li>
+        <li>Допустимо: sessionStorage с булевым флагом от двойного submit, без ID, с упоминанием на первом экране</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>A5 · Экран-исход</h3>
+      <p>Терминальный узел ветки описывается конфигом, не кодом:</p>
+      <pre>{
+  "severity": "info | concern | urgent",
+  "title": "...", "body_md": "...",
+  "links": [{"label": "VCMS", "url": "..."}],
+  "alert": {"channels": ["telegram","email","sms"],
+            "roles": ["manager","deputy"],
+            "sla": "immediate | weekly"},
+  "retain_raw": true,
+  "locale": "en"
+}</pre>
+      <p>Примеры: код-награда (DROP08); «хочу пожаловаться» → процедура → VCMS / DCS / ICB; травма в зале → accident book; safeguarding → LA + CQC. Согласие на контакт — отдельный экран после submit, unticked checkbox, контакт в отдельной таблице по одноразовому токену, в дайджест и в LLM не попадает, TTL 90 дней.</p>
+    </div>
+    <div class="spec">
+      <h3>A8 · Приватность в коде</h3>
+      <ul>
+        <li>Скраббинг regex + NER до записи: телефоны, email, postcode, имена, имена сотрудников → «[staff member]»; health-словарь → «[health detail removed]»</li>
+        <li>Фото: strip EXIF (GPS, серийники) на сервере, блюр лиц и номеров, TTL 90 дней, копия «Photo of the issue only — no people, please»</li>
+        <li>Сырой текст шифрован, TTL 12 мес. (стоматологии — 30 дн.); агрегаты — бессрочно только если реально анонимны</li>
+        <li>k≥3: разрез по юниту в дайджесте/экспорте только при ≥3 ответах за период, иначе до этажа/здания; порог в настройках</li>
+        <li>Страница опроса: ноль внешних скриптов, self-hosted шрифты, счётчики на сервере — cookie-баннер не нужен</li>
+        <li>LLM только по API с DPA: no-training, ≤30 дней или ZDR, UK-адендум; скраббинг до отправки</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>A6 · Print-kit</h3>
+      <ul>
+        <li>Генерация PDF из палитры venue (та же, что в Demo Studio): тент A6/DL — рестораны, холлы; магнит A7 — short-let, serviced; винил 70–100 мм — раздевалка, дверь студии, care; карточка на дверь — отели</li>
+        <li>QR на карточке — всегда динамический <code>/q/{id}</code>; NFC — второй слой, не замена</li>
+        <li>Печать: Solopress A6 table talkers 50 шт от £33.85 ex VAT с бесплатной доставкой; магниты и винил — £20–50 за 50 (не проверено)</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>B2 · Мультиязычность</h3>
+      <ul>
+        <li>Вопросы переводятся один раз при публикации конфига (LLM, кеш по hash → i18n-JSON); ответы — батчем в дайджест на язык владельца</li>
+        <li>Цена за 1M символов: Claude Haiku 4.5 ≈ $1.5, с Batch API ≈ $0.75; Google Translate $20; DeepL ≈ $27 — LLM в 10–20× дешевле и держит тон</li>
+        <li>Детекция: Accept-Language + переключатель на первом экране, до трёх языков на venue + «answer in any language»</li>
+        <li>RTL (ar, he, ur): <code>dir="rtl"</code>, logical properties, зеркалить шкалы и ряд emoji</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>B3–B4 · Роли и тарифы</h3>
+      <ul>
+        <li>Роли: owner, manager, deputy, trader, cleaner, corporate_viewer — scope на org / site / unit; каждый получатель — свой канал и своя частота</li>
+        <li>Тарифы: за точку £29; за портфель short-let ≤5 / ≤25 / ≤50 юнитов; за холл или за трейдера; корпоративный отчёт — add-on</li>
+        <li>90 дней бесплатно остаются: Stripe trial без карты, напоминание за 7 дней</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="stack">
+    <div class="eyebrow">Модель</div>
+    <h2>Модель данных и поток ответа</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Сущность</th><th>Ключевые поля</th><th>Зачем</th></tr></thead>
+    <tbody>
+      <tr><td><b>Organisation</b></td><td>name, plan, billing_customer, privacy_notice_url, safeguarding_phone?</td><td>PM с портфелем, оператор холла, сеть залов</td></tr>
+      <tr><td><b>Site</b></td><td>org, name, address, niche_pack, timezone, quiet_hours, retention_days, k_threshold</td><td>Заведение / здание / зал</td></tr>
+      <tr><td><b>Touchpoint</b></td><td>site, type, label, qr_id, survey_config_id, mode, kiosk</td><td>Каждый QR — своя запись</td></tr>
+      <tr><td><b>Unit</b></td><td>site, kind, name, parent, active_from, active_to</td><td>Номер, квартира, трейдер, этаж/здание для агрегации</td></tr>
+      <tr><td><b>SurveyConfig</b></td><td>version, json (вопросы, ветки, экраны-исходы, палитра), locales[]</td><td>Тот же JSON, что экспортирует Demo Studio</td></tr>
+      <tr><td><b>Response</b></td><td>touchpoint, unit?, ts, locale, source, answers[], raw_text_enc, scrubbed_text, photo_ids[], throttle_key</td><td>Один проход опроса; raw — шифрован, с TTL</td></tr>
+      <tr><td><b>Classification</b></td><td>response, theme, severity, sentiment, model, created_at</td><td>Результат LLM при приёме</td></tr>
+      <tr><td><b>Alert</b></td><td>response, rule, channel, recipient, sent_at, ack_at</td><td>Второй контур; ack — «видел»</td></tr>
+      <tr><td><b>Issue</b></td><td>unit/touchpoint, title, status ∈ {open, fixed}, responses[], resolved_note, resolved_at</td><td>Журнал «you said, we did»</td></tr>
+      <tr><td><b>Digest</b></td><td>site, period, recipient, content, segments, sent_at, opened_at</td><td>Понедельник</td></tr>
+      <tr><td><b>Recipient</b></td><td>user, role, scope (org/site/unit), channel, frequency</td><td>Роли и каналы</td></tr>
+      <tr><td><b>Contact</b></td><td>token → response (одноразовый), value_enc, consent_at, expires_at</td><td>Согласованный контакт — отдельно от ответа</td></tr>
+      <tr><td><b>QuestionBank · NichePack</b></td><td>существующий JSON: category, en, ru, type, options, why, decision, caution, tags</td><td>Пакеты на нишу = подмножество банка + шаблон конфига</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Джобы: классификация при приёме (async, секунды) · оценка правил алертов — немедленно · дайджест — weekly cron по timezone site · перевод — при публикации конфига · ретенция — ежедневно · экспорты — по запросу.</p>
+  <pre class="mermaid">
+flowchart LR
+  A[Скан QR<br/>/q/id или /u/unit] --> B[Опрос<br/>5 вопросов или микро]
+  B --> C[Приём ответа]
+  C --> D[PII-скраббинг<br/>EXIF strip]
+  D --> E[Классификация<br/>тема · срочность]
+  E --> F{Правила}
+  F -->|urgent| G[Алерт за минуты<br/>Telegram / email / SMS]
+  F -->|concern / info| H[Понедельник<br/>одно сообщение]
+  G --> I[Журнал проблем<br/>open → fixed]
+  H --> I
+  I --> J[Экспорт<br/>you said, we did · FFT · PDF]
+  </pre>
+</section>
+
+<section id="channels">
+  <div class="stack">
+    <div class="eyebrow">Доставка</div>
+    <h2>Каналы алертов и дайджеста</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Канал</th><th>Цена UK 2026</th><th>Ограничения</th><th>Вердикт</th></tr></thead>
+    <tbody>
+      <tr><td><b>Telegram Bot API</b></td><td class="num">£0</td><td>1 сообщение/с в чат, 30/с broadcast; владелец должен иметь Telegram</td><td>MVP для мгновенных алертов</td></tr>
+      <tr><td><b>Email</b></td><td class="num">Resend: 3k/мес бесплатно · Postmark: $15 за 10k</td><td>Не «мгновенно»; попадание в inbox</td><td>MVP для понедельника и fallback алертов</td></tr>
+      <tr><td><b>SMS (Twilio)</b></td><td class="num">≈ $0.056 за сегмент</td><td>Дорого для дайджеста</td><td>Fallback urgent для тех, кто без Telegram</td></tr>
+      <tr><td><b>WhatsApp Cloud API</b></td><td class="num">utility ≈ £0.016 · marketing ≈ £0.038</td><td>Модерация шаблонов, opt-in обязателен, Business verification</td><td>Фаза C — лучший канал для британских владельцев</td></tr>
+      <tr><td><b>Web push (PWA)</b></td><td class="num">£0</td><td>iOS — только после «Add to Home Screen» и жеста</td><td>Не делать</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="integrations">
+  <div class="stack">
+    <div class="eyebrow">Интеграции</div>
+    <h2>Что реально доступно соло-фаундеру</h2>
+    <p>Правило: ни одной партнёрской программы с ручным одобрением и платой при цене £29 в месяц. Всё, что ниже «MVP», — либо статическая ссылка в чужой шаблон, либо ничего.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Система</th><th>Доступ</th><th>Что даёт</th><th>Вердикт</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hostaway</b></td><td>OAuth2 client credentials, self-serve; вебхуки reservation/message</td><td>Custom field листинга → переменная шаблона; триггер «часы/дни после check-in»</td><td>MVP — ссылка в шаблоне; C1 — вебхуки</td></tr>
+      <tr><td><b>Guesty</b></td><td>Open API только на Pro; Lite без API</td><td>Custom field типа text со ссылкой → переменная</td><td>MVP — ссылка в шаблоне</td></tr>
+      <tr><td><b>Hospitable</b></td><td>Public API v2, PAT; партнёрство бесплатно; вебхуки reservation/message/review</td><td>Custom code со scope на property</td><td>MVP — ссылка; C1 — вебхуки</td></tr>
+      <tr><td><b>Smoobu</b></td><td>API key на Professional (€29–35); без партнёрки</td><td>Placeholder per apartment, триггер Arrival ± дни + час</td><td>MVP — ссылка; C1 — вебхуки</td></tr>
+      <tr><td><b>Uplisting · Lodgify</b></td><td>Invite-only / только Ultimate</td><td>Плейсхолдеры без per-property (не проверено)</td><td>Не делать</td></tr>
+      <tr><td><b>Airbnb</b></td><td>—</td><td>Off-Platform Policy: опрос вне платформы просить нельзя</td><td>Только QR в юните</td></tr>
+      <tr><td><b>Booking.com</b></td><td>Messaging API только Connectivity Partners</td><td>Незарегистрированные ссылки вырезаются; домен — в approved links экстранета</td><td>Инструкция для хоста</td></tr>
+      <tr><td><b>Mindbody</b></td><td>Dev-аккаунт, Live Access по одобрению, плата за вызовы сверх квоты</td><td>Webhook classVisit</td><td>Фаза C, если ≥20 залов на Mindbody</td></tr>
+      <tr><td><b>TeamUp · Wodify</b></td><td>Zapier: «checked off» / «signed into class»</td><td>Пост-класс ссылка (нужен opt-in члена)</td><td>C2</td></tr>
+      <tr><td><b>Glofox · ClubRight · Gymcatch · Zen Planner</b></td><td>Заявка по email / нет API / только sales-партнёрство</td><td>—</td><td>Не делать</td></tr>
+      <tr><td><b>Provet Cloud</b></td><td>OAuth2, 60+ вебхуков, без платы, через Partner Development Manager</td><td>appointment / consultation / invoice</td><td>C2 — единственная вет-интеграция</td></tr>
+      <tr><td><b>ezyVet · RxWorks · Vision · Merlin</b></td><td>Платные партнёрские программы</td><td>—</td><td>Не делать</td></tr>
+      <tr><td><b>Dentally · EXACT · Aerona</b></td><td>Approved partners / API Exchange с платой</td><td>—</td><td>Не делать; FFT — вручную через CSV</td></tr>
+      <tr><td><b>Garage Hive · Autowork · Motasoft</b></td><td>BC API / встроенные SMS / партнёрский API</td><td>Статическая ссылка в SMS-шаблон «машина готова»</td><td>MVP — ссылка</td></tr>
+      <tr><td><b>Good Garage Scheme · Trust My Garage</b></td><td>API нет</td><td>Публичные отзывы на их сайте</td><td>Кнопка-переход, не фид</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="compliance">
+  <div class="stack">
+    <div class="eyebrow">Комплаенс</div>
+    <h2>Минимум для запуска в новой нише за неделю</h2>
+    <p>Всё это — требования к продукту, а не к юристу. Часть уже нужна для отелей.</p>
+  </div>
+  <ol class="list">
+    <li><b>ICO-регистрация Tier 1</b> — £52 в год (−£5 при direct debit); ROPA на две строки. Venue платит свой fee — напоминание в онбординге.</li>
+    <li><b>DPA внутри ToS:</b> venue — controller, Zero Eight — processor; восемь обязательных пунктов Art. 28; публичная страница суб-процессоров с уведомлением за 30 дней. В ToS — только полностью агрегированные метрики для своих целей (бенчмарки).</li>
+    <li><b>Первый экран</b> + генератор privacy notice per venue (имя controller, цели, срок, права, ICO).</li>
+    <li><b>PII-скраббинг, strip EXIF, блюр лиц;</b> TTL: текст 12 мес., фото 90 дн., контакты 90 дн.</li>
+    <li><b>Ноль cookies / localStorage / внешних скриптов</b> на странице опроса, self-hosted шрифты, серверный троттлинг.</li>
+    <li><b>Пакет на нишу без health-вопросов</b> + подсказка + экраны-исходы с правильным signposting: care — телефон LA обязателен; веты — VCMS; стоматологии — DCS или ICB; залы — accident book.</li>
+    <li><b>Urgent-алерт неотключаемый</b> для care и детских ниш — email + SMS, немедленно, с аудитом.</li>
+    <li><b>DPIA-одностраничник</b> платформы + приложение на нишу: критерии ICO «innovative technology», «vulnerable subjects», special category — выполняются.</li>
+    <li><b>LLM-вендор:</b> DPA, no-training, ≤30 дней или ZDR, UK/EU endpoint, UK-адендум или Data Bridge проверены; скраббинг до отправки; никаких consumer-чатов.</li>
+    <li><b>Venue-контролы:</b> удалить ответ / purge / экспорт / удалить аккаунт (всё стёрто за 30 дней); breach runbook (processor → controller без промедления, controller → ICO ≤72 ч); входящие жалобы с подтверждением за 30 дней — правило с 19.06.2026.</li>
+  </ol>
+  <div class="stack">
+    <h3>Копия первого экрана</h3>
+    <p class="copy">5 questions, about 90 seconds. Run by {Venue} using Zero Eight. We don't ask your name — please don't include names, phone numbers or health details. Answers are kept for 12 months, then deleted. Privacy notice ↗ · Complain to the ICO ↗</p>
+    <h3>Копия согласия на контакт</h3>
+    <p class="copy">Want {Venue} to reply? Leave an email or phone. Only the manager sees it, it's used once to respond to this feedback, never for marketing, and deleted within 30 days of the reply (90 days at most). ☐ Yes, {Venue} may contact me about this feedback.</p>
+  </div>
+  <div class="note">
+    <div class="eyebrow">Слово «anonymous»</div>
+    <p>Из интерфейса, лендинга и питча — убрать. ICO: идентифицируемость — спектр и зависит от того, у кого данные; ответ из номера 12 в дату — псевдоним. Честная формула: «We don't ask who you are». Это не ослабляет продукт — это то, что отличает вас от «анонимных» опросов, которым не верят.</p>
+  </div>
+</section>
+
+<section id="competitors">
+  <div class="stack">
+    <div class="eyebrow">Рынок</div>
+    <h2>Что ждут даже за £29, что скопировать, где мы одни</h2>
+  </div>
+  <div class="specs">
+    <div class="spec">
+      <h3>Table stakes</h3>
+      <ul>
+        <li>QR и ссылка без приложения, брендинг, условная логика — есть даже в бесплатном Tally</li>
+        <li>Мультиязычность (GuestRevu, Breezeway)</li>
+        <li>Мгновенный алерт на негатив (Revinate, HappyOrNot, флаг в Mindbody)</li>
+        <li>Кнопка «оставьте отзыв в Google» для довольных — Mindbody, TeamUp, Ovation, Working Feedback</li>
+        <li>Простой отчёт по объектам и периодам; GDPR как заявление; настройка за минуты</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>Скопировать</h3>
+      <ul>
+        <li><b>Tattle AI Coach</b> — одна категория-цель на месяц + 3 действия письмом GM; от $59 и с дашбордом. У нас — неделя и без дашборда</li>
+        <li><b>Ovation</b> — два вопроса → в 18 раз больше ответов; анти-дубль по устройству на QR; метрика recovery</li>
+        <li><b>Breezeway / Enso</b> — «проблема во время стая → задача до чек-аута»</li>
+        <li><b>HappyOrNot</b> — срез по часам и дням недели</li>
+        <li><b>Players 1st</b> — бенчмарк по нише; <b>Care Opinion</b> — анонимность как ценность</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>Белое пятно</h3>
+      <ul>
+        <li>QR в моменте + одно сообщение раз в неделю вместо дашборда — все, от GuestRevu Lite до CustomerSure, продают дашборд</li>
+        <li>Залы (Glofox, ClubRight, Wodify, Zen Planner — ничего), веты (только публичные отзывы), care (бумага freepost), фуд-холлы, скалодромы, гаражи — нативного фидбека нет</li>
+        <li>Диапазон £30–60 с founder-setup пуст: hospitality стартует с $59–125 + интеграции, care/health — £950–2 000 в год</li>
+        <li>Жалоба своими словами + фото — фото ни у кого из списка</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <h3>Риски</h3>
+      <ul>
+        <li><b>Tally / Jotform / Google Forms + QR</b> — бесплатно, с логикой и киоском; владелец «сам прочитает 20 ответов». Ответ — синтез и действие, не сбор</li>
+        <li><b>Бандлы:</b> Mindbody оценка + Google push, TeamUp £20, Hostaway Review Suggestions, Guesty/Breezeway mid-stay — «уже есть в подписке». Все именные; наш канал — нет</li>
+        <li><b>GuestRevu Lite $0 / Core $34.99</b> — прямая альтернатива для отелей</li>
+        <li><b>Care / dental</b> покупают доказательство для CQC/GDC — без экспорта отчёта «понедельника» мало</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dont">
+  <div class="stack">
+    <div class="eyebrow">Границы</div>
+    <h2>Чего не строить</h2>
+  </div>
+  <div class="stopbox">
+    <div class="eyebrow">Не делать</div>
+    <p>Дашборд · приложение · опросы сотрудников · ссылки на опрос в чате Airbnb · партнёрские программы Mindbody, Glofox, Zen Planner, ezyVet, Dentally, EXACT · web push · попытки «кормить» GGS/TMG · localStorage-флаги · внешняя аналитика на странице опроса · слово «anonymous» · парсинг отзывов как подарок (это чужой продукт — см. сентябрьский плейбук).</p>
+  </div>
+  <p class="small">Спека написана без доступа к коду репозитория zeroeight. Подключение репозитория позволит привязать каждый пункт A1–C5 к конкретным модулям и уточнить оценки в днях.</p>
+</section>
+
+<section id="sources">
+  <div class="stack">
+    <div class="eyebrow">Источники</div>
+    <h2>На что опирается план</h2>
+    <p class="small">Часть официальных страниц (ICO, CQC, вендоры) была закрыта прокси во время исследования — содержание взято из поисковых выдач по этим доменам; дословные цитаты не проверялись.</p>
+  </div>
+  <div class="srcs">
+    <h4>Интеграции и каналы</h4>
+    <ul>
+      <li><a href="https://support.hostaway.com/hc/en-us/articles/360002563714-Inbox-Custom-Fields">Hostaway — custom fields в шаблонах</a></li>
+      <li><a href="https://support.hostaway.com/hc/en-us/articles/38069769931547-Inbox-Message-Automation-Send-Time">Hostaway — время отправки автоматизаций</a></li>
+      <li><a href="https://support.hostaway.com/hc/en-us/articles/360009022653-Using-Hostaway-Webhooks">Hostaway — вебхуки</a></li>
+      <li><a href="https://help.guesty.com/hc/en-gb/articles/12563810169117-Setting-up-custom-fields">Guesty — custom fields</a></li>
+      <li><a href="https://www.guesty.com/features/api/">Guesty — Open API (Pro)</a></li>
+      <li><a href="https://help.hospitable.com/en/articles/5561381-property-specific-messages">Hospitable — property-specific messages</a></li>
+      <li><a href="https://developer.hospitable.com/docs/public-api-docs/2a71deffbef2d-webhooks">Hospitable — вебхуки</a></li>
+      <li><a href="https://support.smoobu.com/hc/en-us/articles/360003170840">Smoobu — триггеры сообщений</a></li>
+      <li><a href="https://www.airbnb.com/help/article/2799">Airbnb — Off-Platform Policy</a></li>
+      <li><a href="https://www.airbnb.com/help/article/209">Airbnb — ссылки до и после брони</a></li>
+      <li><a href="https://partner.booking.com/en-us/help/legal-security/security/all-about-our-messaging-security-settings">Booking.com — messaging security settings</a></li>
+      <li><a href="https://developers.mindbodyonline.com/community/questions/46/how-much-are-api-fees.html">Mindbody — API fees</a></li>
+      <li><a href="https://support.goteamup.com/triggers-in-zapier">TeamUp — Zapier triggers</a></li>
+      <li><a href="https://help.wodify.com/hc/en-us/articles/360062291753-Zapier-Wodify-Integration">Wodify — Zapier</a></li>
+      <li><a href="https://apidocs-plat.aws.glofox.com/request-access/">Glofox — request API access</a></li>
+      <li><a href="https://developers.provetcloud.com/restapi/webhooks.html">Provet Cloud — webhooks</a></li>
+      <li><a href="https://developers.ezyvet.com/apply/commercial.html">ezyVet — commercial API</a></li>
+      <li><a href="https://www.england.nhs.uk/fft/fft-dental/">NHS FFT — dental</a></li>
+      <li><a href="https://www.nhsbsa.nhs.uk/activity-payment-and-pension-services/friends-and-family-test-england-only">NHSBSA — FFT submission</a></li>
+      <li><a href="https://www.goodgaragescheme.com/leave-feedback">Good Garage Scheme — feedback</a></li>
+      <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">WhatsApp Cloud API — pricing</a></li>
+      <li><a href="https://www.twilio.com/en-us/sms/pricing/gb">Twilio — SMS GB</a></li>
+      <li><a href="https://core.telegram.org/bots/faq">Telegram — Bots FAQ</a></li>
+      <li><a href="https://postmarkapp.com/pricing">Postmark</a> · <a href="https://resend.com/docs/knowledge-base/what-is-resend-pricing">Resend</a></li>
+      <li><a href="https://www.solopress.com/table-talkers/a6/">Solopress — A6 table talkers</a></li>
+      <li><a href="https://gototags.com/help/ios/nfc/reading/background">iOS — фоновое чтение NFC</a></li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude — pricing</a> · <a href="https://cloud.google.com/products/translate/pricing">Google Translate — pricing</a></li>
+    </ul>
+    <h4>Комплаенс</h4>
+    <ul>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/">ICO — anonymisation</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/how-do-you-determine-whether-you-are-a-controller-or-processor/">ICO — controller или processor</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract/">ICO — что должно быть в DPA</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/">ICO — data protection fee</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/examples-of-processing-likely-to-result-in-high-risk/">ICO — когда нужен DPIA</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/">ICO — right to be informed</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/">ICO — storage limitation</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data/">ICO — special category data</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/">ICO — storage and access technologies, исключения</a></li>
+      <li><a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/09/fact-vs-fiction-ico-debunks-myths-on-storage-and-access-technologies/">ICO — «strictly necessary» с точки зрения пользователя</a></li>
+      <li><a href="https://decoded.legal/blog/2022/02/google-fonts-an-ip-address-and-the-gdpr-must-i-now-self-host-all-my-web-page-resources/">Google Fonts и IP — анализ для UK</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/">ICO — согласие и PECR</a></li>
+      <li><a href="https://www.legislation.gov.uk/ukpga/2014/23/section/42">Care Act 2014 s.42</a> · <a href="https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-13">CQC Reg. 13</a> · <a href="https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-16">Reg. 16</a> · <a href="https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/cqc-registration-regulations/regs-regulation-18">Reg. 18</a></li>
+      <li><a href="https://www.cqc.org.uk/give-feedback-on-care/start">CQC — give feedback on care</a></li>
+      <li><a href="https://www.rcvs.org.uk/animal-owners/concerns-about-veterinary-care">RCVS — concerns</a> · <a href="https://www.vetmediation.co.uk/contacting-us/">VCMS</a></li>
+      <li><a href="https://dcs.gdc-uk.org/patients/what-we-can-help-with">Dental Complaints Service</a> · <a href="https://www.england.nhs.uk/contact-us/feedback-and-complaints/complaint/">NHS complaints</a></li>
+      <li><a href="https://www.hse.gov.uk/riddor/reportable-incidents.htm">HSE — RIDDOR</a></li>
+      <li><a href="https://www.legislation.gov.uk/ukpga/2010/15/section/29">Equality Act 2010 s.29</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-guide-to-international-transfers/are-we-making-a-restricted-transfer/">ICO — restricted transfers</a></li>
+      <li><a href="https://www.anthropic.com/legal/data-processing-addendum">Anthropic — DPA</a> · <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API data retention</a></li>
+      <li><a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/">ICO — breaches</a> · <a href="https://www.legislation.gov.uk/ukpga/2018/12/section/164A">DPA 2018 s.164A</a></li>
+    </ul>
+    <h4>Конкуренты</h4>
+    <ul>
+      <li><a href="https://www.guestrevu.com/packages-pricing">GuestRevu — pricing</a> · <a href="https://www.trustyou.com/pricing/">TrustYou</a> · <a href="https://www.revinate.com/plans-guest-feedback/">Revinate</a></li>
+      <li><a href="https://get.tattleapp.com/pricing">Tattle — pricing</a> · <a href="https://get.tattleapp.com/features/ai-coach/">AI Coach</a></li>
+      <li><a href="https://ovationup.com/summer-2026-release/">Ovation — summer 2026 release</a></li>
+      <li><a href="https://support.hostaway.com/hc/en-us/articles/1500000466041-Guest-Reviews-Overview">Hostaway — reviews</a> · <a href="https://help.breezeway.io/en/articles/8507017-task-creation-from-a-conversation">Breezeway — task from conversation</a> · <a href="https://ensoconnect.com/features/ai-sentiment-recognition">Enso — AI sentiment</a></li>
+      <li><a href="https://support.mindbodyonline.com/s/article/Marketing-Suite-Feedback-Reviews-report">Mindbody — feedback report</a> · <a href="https://support.goteamup.com/en/articles/9327787-the-community-happiness-feature">TeamUp — Community Happiness</a></li>
+      <li><a href="https://www.workingfeedback.co.uk/packages">Working Feedback — packages</a> · <a href="https://www.customersure.com/pricing/">CustomerSure — pricing</a></li>
+      <li><a href="https://www.happy-or-not.com/en/solution/happy-or-not-analytics/">HappyOrNot — analytics</a> · <a href="https://players1st.com/member-survey">Players 1st</a></li>
+      <li><a href="https://tally.so/pricing">Tally — pricing</a> · <a href="https://www.jotform.com/help/571-how-to-use-kiosk-mode-in-jotform-mobile-forms/">Jotform — kiosk mode</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Zero Eight · технический план · три исследования: интеграции, комплаенс, конкуренты · сентябрь 2026</p>
+</footer>
+
+</div>
+
+<!--claude-mermaid-runtime-begin:3477-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:pre.textContent||''};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>

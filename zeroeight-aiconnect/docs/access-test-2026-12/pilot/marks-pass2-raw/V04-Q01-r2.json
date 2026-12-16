@@ -1,0 +1,5 @@
+{
+ "file": "V04-Q01-r2.json",
+ "out": "MARK: MATCH\nEXTRA: no - \"south side\" conflicts only via geography (river is north), not page text",
+ "exit": 0
+}

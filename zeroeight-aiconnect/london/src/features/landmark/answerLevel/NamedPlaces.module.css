@@ -1,0 +1,84 @@
+/* Named places at the answer level: rows between --rule lines, the list number in a narrow right-aligned column, the
+   title 14/21 500 and its context 13/18 --ink-2 under it. The active row has the same --notice-bg as its mark in
+   the text, and a 2 px --ink edge (O-30). */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  composes: blockHeading from '../../../styles/type.module.css';
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--space-6) minmax(0, 1fr);
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-1) var(--space-2);
+  border: 0;
+  border-block-end: 1px solid var(--rule);
+  border-inline-start: 2px solid transparent;
+  background: none;
+  text-align: start;
+}
+
+.active {
+  border-inline-start-color: var(--ink);
+  background: var(--notice-bg);
+}
+
+.position {
+  composes: cell from '../../../styles/type.module.css';
+  padding-block-start: 2px;
+  color: var(--ink-3);
+  text-align: end;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.title {
+  composes: text from '../../../styles/type.module.css';
+  font-weight: 500;
+  /* L-2e §5: a place name breaks between words, never inside one (a single over-long word still wraps). */
+  overflow-wrap: break-word;
+}
+
+/* Answer Replay (L-2e §4.1): rows wait faded until their place lights, then show at full ink with a tick (.lit). */
+.waiting {
+  opacity: 0.45;
+}
+
+.tick {
+  composes: tick tickShown from '../../../ui/tick.module.css';
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+}
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.quote {
+  composes: phrase from '../../../styles/type.module.css';
+  overflow-wrap: anywhere;
+}
+
+/* L-2g: `{n} mentions of websites and apps not shown`, under the list. */
+.hidden {
+  composes: service from '../../../styles/type.module.css';
+}

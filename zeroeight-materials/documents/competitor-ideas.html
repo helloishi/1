@@ -1,0 +1,176 @@
+<title>AI Visibility Tools Ideas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: two A4 sheets. Sheet 1: how local AI visibility works and how we would do it. Sheet 2: ideas we lack, sorted now / later / not for us, plus what only we have. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #D0D0D0;
+  --fill: #F0F0F0;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14.5px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 860px; margin-inline: auto; padding: 40px 46px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
+.sheet + .sheet { margin-top: 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 30px; line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+p { margin: 0; }
+.lede { font-size: 15.5px; color: var(--ink-2); max-width: 72ch; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.step { border-top: 3px solid var(--ink); padding-top: 6px; min-width: 0; }
+.step b { display: block; font-size: 13.5px; line-height: 1.25; margin-bottom: 3px; }
+.step p { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); padding: 0 10px 5px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 3px; width: 132px; flex: none; }
+.grid .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.grid span { height: 40px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 1px solid var(--ink); }
+.grid .on { background: var(--ink); color: var(--paper); }
+.grid .mid { background: #BDBDBD; }
+.howwe { display: flex; gap: 18px; align-items: flex-start; }
+.howwe > div { min-width: 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.cols > div { min-width: 0; }
+ol.ideas { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+ol.ideas b { font-weight: 700; }
+ol.ideas span { color: var(--ink-3); font-size: 12.5px; }
+.box { border: 1.5px solid var(--ink); padding: 12px 14px; }
+.box.dashed { border-style: dashed; }
+.note { font-size: 12px; color: var(--ink-3); }
+.foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  h1 { font-size: 25px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .cols { grid-template-columns: 1fr; }
+  .howwe { flex-direction: column; }
+}
+@media print {
+  @page { size: A4; margin: 11mm 13mm; }
+  body { padding: 0; font-size: 9.5pt; line-height: 1.4; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 8px; break-after: page; }
+  .grid span { height: 32px; }
+  .sheet + .sheet { margin-top: 0; }
+  h1 { font-size: 19pt; } .lede { font-size: 10pt; }
+  table { font-size: 8.8pt; } .step p { font-size: 8.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Конкуренты</span><span>Ноябрь 2026 · 1 из 2</span></div>
+  <h1>Как работает «local» в ИИ-видимости и как сделать это у нас</h1>
+  <p class="lede">Большинство сервисов меряют видимость по стране. Локальные — BrightLocal, Local Falcon, Yext Scout и Peec с настройкой места — привязывают каждый вопрос к конкретной точке на карте. Для независимых заведений это главное: туриста интересует «рядом со мной», а не «в Великобритании».</p>
+
+  <div>
+    <h2>Как это устроено у них</h2>
+    <div class="steps">
+      <div class="step"><b>1. Привязка к месту</b><p>Вопрос задают из конкретной точки: по координатам или с названием места. BrightLocal: «every query we run is anchored to a specific location».</p></div>
+      <div class="step"><b>2. Вопросы по категории</b><p>Сервис сам предлагает вопросы для типа бизнеса, до 20 на точку (BrightLocal).</p></div>
+      <div class="step"><b>3. Сетка точек</b><p>Local Falcon задаёт один вопрос из 9–441 точек и рисует тепловую карту: где ChatGPT вас называет, а где нет.</p></div>
+      <div class="step"><b>4. Соседи</b><p>Конкурентов рядом находят автоматически. Yext сравнивает точку с 20 соседями.</p></div>
+      <div class="step"><b>5. Итог и действия</b><p>Балл 0–100 на точку, доля упоминаний, позиция, источники. Советы: карточки, отзывы, сайты.</p></div>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <tr><th style="width:18%">Сервис</th><th style="width:52%">Что делает в local</th><th style="width:30%">Цена, по их сайтам</th></tr>
+      <tr><td>BrightLocal</td><td>ChatGPT, AI Mode, AI Overviews. До 20 вопросов на точку, балл 0–100, доля голоса, позиция, источники. Проверка дважды в месяц.</td><td>Входит в их тарифы, пробный период 14 дней</td></tr>
+      <tr><td>Local Falcon</td><td>Сетка от 3×3 до 21×21 точек, тепловая карта. Метрика Share of AI Voice: в каком % точек вас называют.</td><td>Не нашли</td></tr>
+      <tr><td>Yext Scout</td><td>Вопросы с координат каждой точки, доля побед против 20 соседей, связь с отзывами и карточками.</td><td>Не нашли</td></tr>
+      <tr><td>Peec</td><td>Место задаётся для каждого вопроса. Метка «Maps», если в ответе есть карта. Город прямо в вопросе: «Best [category] in [city]».</td><td>От $95 в месяц</td></tr>
+      <tr><td>Otterly, ZipTie, Ahrefs</td><td>Только страна. Города и района нет.</td><td>От $26–29 в месяц</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2 style="border:none;padding:0;margin-bottom:8px">Как сделать это у нас: «карта района»</h2>
+    <div class="howwe">
+      <div class="grid" aria-label="Пример сетки 3 на 3: где ИИ называет заведение">
+        <div class="row"><span class="mid">Seven Dials</span><span class="on">Covent G.</span><span>Holborn</span></div>
+        <div class="row"><span class="on">Leicester</span><span class="on">Strand</span><span class="mid">Aldwych</span></div>
+        <div class="row"><span>Trafalgar</span><span class="mid">Embankm.</span><span>Waterloo</span></div>
+      </div>
+      <div>
+        <ul>
+          <li><b>Точки — это места, которые знают туристы:</b> Trafalgar Square, Covent Garden, Strand, Leicester Square. Вопрос: «burger near Trafalgar Square».</li>
+          <li><b>Место задаём официально.</b> В API ChatGPT и Claude у поиска можно указать примерное местоположение: город или район. Детали нужно проверить в документации.</li>
+          <li><b>Те же вопросы на 3–6 языках</b> и по 2 прогона. Это наше отличие от всех сервисов выше.</li>
+          <li><b>Владелец видит сетку:</b> чёрный квадрат — называют часто, серый — иногда, белый — не называют. Понятно без слов.</li>
+          <li><b>Стоимость:</b> 9 точек × 10 вопросов × 3 языка × 2 прогона × 2 модели = 1 080 ответов на заведение в месяц. Можно начать с 4 точек и 1–2 языков.</li>
+        </ul>
+        <p class="note" style="margin-top:6px">Пример выше — выдуманные данные. Google AI Mode через автоматические запросы не трогаем: Google это запрещает.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>По сниппетам сайтов BrightLocal, Local Falcon, Yext, Peec, Otterly, ZipTie, Ahrefs</span><span>zeroeight</span></div>
+</section>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Конкуренты</span><span>2 из 2</span></div>
+  <h1>Что делают они и чего пока нет у нас</h1>
+  <p class="lede">11 сервисов: AnswerThePublic, Peec, SourceSignal, AirOps, Search Genie, Kasper, GrowHero, Otterly, ZipTie, Petra Labs, Ahrefs Brand Radar. Плюс BrightLocal, Local Falcon и Yext для local. Ниже идеи, отсортированные по тому, что нам по силам.</p>
+
+  <div class="cols">
+    <div>
+      <h2>Делать сейчас</h2>
+      <ol class="ideas">
+        <li><b>Один балл 0–100 или A–F</b> с разбивкой по вопросам и моделям. <span>ZipTie, Otterly, BrightLocal</span></li>
+        <li><b>Доля голоса и позиция против 3–5 соседей.</b> <span>Peec, BrightLocal</span></li>
+        <li><b>Карта района</b> по точкам и языкам. <span>Local Falcon, Yext</span></li>
+        <li><b>Проверка каждого утверждения ИИ по паспорту:</b> подтверждено, противоречит, нет данных. <span>Peec</span></li>
+        <li><b>Источники ИИ и список «соседей упоминают, вас нет»</b> — куда попасть. <span>Ahrefs, SourceSignal</span></li>
+        <li><b>Бесплатный скан за минуту</b> как лид-магнит. <span>GrowHero, Otterly, Ahrefs</span></li>
+        <li><b>Отметки «что мы поменяли» на графике</b>, чтобы видеть эффект. <span>ZipTie, AirOps</span></li>
+        <li><b>Проверка, пускает ли сайт ИИ-ботов</b>: robots.txt, читается ли без JavaScript. <span>GrowHero, SourceSignal</span></li>
+        <li><b>Подсказка вопросов по категории и району</b>, плюс вопросы из опросов гостей. <span>Otterly, ZipTie</span></li>
+        <li><b>Письмо, если упоминаний стало меньше</b> заметнее, чем на шум. <span>AirOps, AnswerThePublic</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Позже</h2>
+      <ol class="ideas" start="11">
+        <li><b>Больше моделей:</b> Perplexity, Gemini — только через официальные API.</li>
+        <li><b>Публичный индекс по районам</b>, наш London AI Index. <span>Otterly benchmark, Goodie</span></li>
+        <li><b>Письма изданиям</b> с просьбой исправить или упомянуть, только после одобрения. <span>SourceSignal</span></li>
+        <li><b>Помощник, который готовит правки</b> на сайте с одобрением владельца. <span>GrowHero</span></li>
+        <li><b>Кабинет для агентств</b> и отчёты под их брендом. <span>Otterly, GrowHero</span></li>
+      </ol>
+      <h2 style="margin-top:14px">Не для нас</h2>
+      <ol class="ideas" start="16">
+        <li><b>Атрибуция выручки моделями</b> — для крупных брендов, от $15 000 в месяц. <span>Petra Labs</span></li>
+        <li><b>Автоматические запросы к Google AI Mode</b> — Google это запрещает.</li>
+        <li><b>Базы из миллионов вопросов.</b> <span>Ahrefs</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 style="border:none;padding:0;margin-bottom:6px">Чего нет ни у кого из них</h2>
+    <ul>
+      <li><b>Опросы гостей по QR</b> и подсчёт гостей, пришедших через ИИ. Ни один из 11 сервисов этого не упоминает.</li>
+      <li><b>Вопросы туристов на их языках</b> на уровне района.</li>
+      <li><b>Готовый текст и личная помощь:</b> мы приходим в заведение, а не продаём кабинет.</li>
+      <li><b>Паспорт фактов, подтверждённый владельцем</b>, и честная пометка, когда изменение — шум.</li>
+      <li><b>Фокус на независимых заведениях Лондона.</b> Почти все сервисы выше — для брендов и маркетинговых команд.</li>
+    </ul>
+  </div>
+
+  <div class="box dashed">
+    <h2 style="border:none;padding:0;margin-bottom:6px">Цены рынка для ориентира</h2>
+    <p>Самообслуживание: GrowHero от $25, Otterly от $29, ZipTie около $26 в месяц. Средний уровень: Peec $95–495, SourceSignal $299, Ahrefs Brand Radar $199–699. Агентство под ключ: Petra Labs от $15 000. Наши £250–350 с личной работой — между самообслуживанием и агентством.</p>
+  </div>
+  <div class="foot"><span>Данные по сниппетам поиска, ноябрь 2026. Цены и функции проверить на живых страницах.</span><span>zeroeight</span></div>
+</section>

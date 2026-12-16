@@ -1,0 +1,5 @@
+/* The drawer's content fills the drawer region the layout gives it; each level scrolls by itself. */
+
+.drawer {
+  block-size: 100%;
+}

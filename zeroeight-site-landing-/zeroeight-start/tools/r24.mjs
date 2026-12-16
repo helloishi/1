@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+const out = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome' });
+for (const w of [390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 1000 } });
+  await p.goto('http://127.0.0.1:8840/start/surveys', { waitUntil: 'load' });
+  await p.waitForTimeout(900);
+  await p.screenshot({ path: `${out}/r24-top-${w}.png` });
+  const bl = p.locator('#builder');
+  await bl.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+  await bl.screenshot({ path: `${out}/r24-start-${w}.png` });
+  await p.click('#builder [data-act="next"]'); await p.waitForTimeout(700);
+  await p.locator('#builder .svphone').screenshot({ path: `${out}/r24-found-${w}.png` });
+  await p.locator('#builder [data-choose]').nth(1).click(); await p.waitForTimeout(600);
+  await p.locator('#builder [data-pick]').nth(0).click(); await p.click('#builder [data-act="next"]'); await p.waitForTimeout(700);
+  await p.locator('#builder .svphone').screenshot({ path: `${out}/r24-rate-${w}.png` });
+  await p.click('#builder [data-rate="5"]'); await p.waitForTimeout(700);
+  await p.locator('#builder [data-pick]').nth(0).click(); await p.locator('#builder [data-pick]').nth(2).click(); await p.waitForTimeout(400);
+  await p.locator('#builder .svphone').screenshot({ path: `${out}/r24-liked-${w}.png` });
+  await p.click('#builder [data-act="next"]'); await p.waitForTimeout(500);
+  await p.click('#builder [data-act="next"]'); await p.waitForTimeout(500);
+  await p.locator('#builder [data-choose]').nth(0).click(); await p.waitForTimeout(600);
+  await p.click('#builder [data-nps="9"]'); await p.waitForTimeout(1000);
+  await bl.screenshot({ path: `${out}/r24-end-${w}.png` });
+  await p.locator('[data-svdash]').scrollIntoViewIfNeeded(); await p.waitForTimeout(700);
+  await p.locator('[data-svdash]').screenshot({ path: `${out}/r24-dash-${w}.png` });
+  await p.goto('http://127.0.0.1:8840/start/', { waitUntil: 'load' });
+  const hm = p.locator('.svhome'); await hm.scrollIntoViewIfNeeded(); await p.waitForTimeout(900);
+  await hm.screenshot({ path: `${out}/r24-home-${w}.png` });
+  console.log(w, 'overflow', await p.evaluate(() => document.documentElement.scrollWidth > innerWidth));
+  await p.close();
+}
+process.exit(0);

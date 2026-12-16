@@ -1,0 +1,15 @@
+/* `What this map can't tell you`: set off from the tab above by a rule; the lines 13/18 --ink-2 as a bullet list. */
+
+.cantTell {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+}
+
+.lines {
+  composes: phrase from '../../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}

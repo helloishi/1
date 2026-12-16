@@ -1,0 +1,31 @@
+:root{
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;
+--gutter-desktop:40px;--gutter-tablet:24px;--gutter-mobile:16px;
+--grid-gap:16px;
+/* radii */
+--radius-pill:999px;
+--radius-card:16px;
+--radius-card-lg:24px;
+--radius-field:12px;
+--radius-field-sm:8px;
+--radius-thumb:8px;
+/* component heights */
+--button-h-l:48px;--button-h-m:40px;--button-h-s:32px;--button-h-xs:24px;
+--button-px-l:20px;--button-px-m:16px;--button-px-s:12px;--button-px-xs:8px;
+--field-h-l:48px;--field-h-m:40px;--field-h-s:32px;
+--label-h:24px;--label-h-s:20px;
+--icon-l:24px;--icon-m:20px;--icon-s:16px;--icon-stroke:1.5px;
+--border-w:1px;
+/* elevations */
+--shadow-elements:0 4px 24px rgba(13,13,13,.10);
+--shadow-light-mode:0 8px 32px rgba(13,13,13,.08);
+--shadow-dark-mode:0 8px 32px rgba(0,0,0,.35);
+--card-blur:blur(24px); /* @kind other */
+/* motion (kit links to animation refs; defaults) */
+--ease-out:cubic-bezier(.2,.7,.2,1); /* @kind other */
+--dur-fast:150ms; /* @kind other */
+--dur-base:250ms; /* @kind other */
+--dur-slow:500ms; /* @kind other */
+/* custom cursor */
+--cursor-size:96px;
+}

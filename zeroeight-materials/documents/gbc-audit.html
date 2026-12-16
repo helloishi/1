@@ -1,0 +1,507 @@
+<title>Gourmet Burger Club Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: stacked A4 sheets, one topic per sheet, black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #6A6A6A;
+  --rule: #CFCFCF;
+  --fill: #EFEFEF;
+  --bar: #9A9A9A;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 860px; margin-inline: auto; padding: 40px 44px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 22px; }
+.sheet + .sheet { margin-top: 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+.top b { color: var(--ink); font-weight: 700; }
+h1 { font-size: 40px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+p { margin: 0; }
+.lede { font-size: 18px; line-height: 1.45; color: var(--ink-2); max-width: 64ch; }
+.note { font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tile { padding: 14px 14px 12px 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile + .tile { padding-left: 14px; border-left: 1px solid var(--rule); }
+.tile .n { font-size: 34px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tile .l { font-size: 13px; color: var(--ink-2); line-height: 1.35; }
+ol.findings { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; gap: 10px; }
+ol.findings li { counter-increment: f; display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+ol.findings li::before { content: counter(f); font-weight: 900; font-size: 18px; line-height: 1.3; }
+ol.findings b { font-weight: 700; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
+th { text-align: left; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid var(--ink); padding: 6px 10px 6px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: 8px 10px 8px 0; vertical-align: top; }
+td.k { font-weight: 700; white-space: nowrap; }
+tr.me td { background: var(--fill); }
+tr.me td:first-child { padding-left: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.cols > div, .cols3 > div { min-width: 0; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 11.5em) 1fr 2.6em; align-items: center; gap: 10px; font-size: 13.5px; }
+.bar .track { height: 12px; background: var(--fill); }
+.bar .fillbar { height: 12px; background: var(--ink); }
+.bar.neg .fillbar { background: var(--bar); }
+.bar .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.box { border: 1.5px solid var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box.dashed { border-style: dashed; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--ink); padding: 2px 9px; font-size: 12.5px; border-radius: 999px; }
+.q { display: grid; grid-template-columns: 2.2em 1fr; gap: 6px; font-size: 14px; }
+.q .i { font-weight: 700; font-variant-numeric: tabular-nums; }
+.quote { font-style: italic; }
+.foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; color: var(--ink-3); flex-wrap: wrap; }
+.stage { font-weight: 700; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); padding: 0 6px; margin-right: 6px; }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  h1 { font-size: 30px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile:nth-child(3) { border-left: none; padding-left: 0; }
+  .tile:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .cols, .cols3 { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: minmax(0, 8.5em) 1fr 2.4em; }
+}
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body { padding: 0; font-size: 10pt; }
+  .sheet { border: none; padding: 0; max-width: none; break-after: page; gap: 14px; }
+  .sheet + .sheet { margin-top: 0; }
+  h1 { font-size: 26pt; } h2 { font-size: 17pt; }
+  .lede { font-size: 12pt; }
+  table { font-size: 9pt; } .note { font-size: 8.5pt; }
+  .tile .n { font-size: 22pt; }
+  tr, .box, .bar { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<!-- SHEET 1: SUMMARY -->
+<section class="sheet" id="summary">
+  <div class="top"><span><b>zeroeight</b> · AI and tourist visibility</span><span>6 November 2026 · Page 1 of 7</span></div>
+  <h1>Gourmet Burger Club, 419–420 Strand</h1>
+  <p class="lede">How locals and tourists find you through AI, Google Maps and Tripadvisor, and what to do next.</p>
+  <p class="note">Based on about 210 recent Google reviews (June–November 2026), the 15 most recent of 39 Tripadvisor reviews, the 10 most recent of 52 OpenTable reviews, public listings, Google Maps and web searches. Counts were made by hand and are approximate. The full AI check (48 answers from ChatGPT and Claude) has not been run yet.</p>
+
+  <div class="tiles">
+    <div class="tile"><span class="n">4.7</span><span class="l">Google rating, about 1,200+ reviews (third-party snapshots)</span></div>
+    <div class="tile"><span class="n">4.1</span><span class="l">Tripadvisor, 39 reviews. #5,873 of 23,818 in London</span></div>
+    <div class="tile"><span class="n num">≈50</span><span class="l">new Google reviews a month</span></div>
+    <div class="tile"><span class="n">1 in 6</span><span class="l">Google reviews written in another language (9 languages)</span></div>
+  </div>
+
+  <div>
+    <h3>Five findings</h3>
+    <ol class="findings">
+      <li><span><b>Guests love the staff and the burgers.</b> A server is named in about 1 in 5 Google reviews, Narayan most often.</span></li>
+      <li><span><b>Your best reasons to visit are hard to find online.</b> Halal, 20% off with a same-day theatre ticket, kids menu, groups and late opening come up in reviews, but not clearly in your listings. An AI search for the theatre offer found nothing.</span></li>
+      <li><span><b>Google Maps labels you “Fried &amp; Grilled Chicken Burger”.</b> Neighbours’ labels say “World’s Best Burger in London” and “Vegan &amp; Meat Burgers Available”.</span></li>
+      <li><span><b>Your facts don’t match across sites.</b> Opening hours differ, two phone numbers are listed, and the name is easy to confuse with Gourmet Burger Kitchen, whose Covent Garden branch has closed.</span></li>
+      <li><span><b>Tripadvisor is thin.</b> About one review a month there, against about 50 on Google, and only one owner reply in the last 15.</span></li>
+    </ol>
+  </div>
+
+  <div>
+    <h3>The path from question to table: today and next</h3>
+    <div class="tablewrap">
+    <table>
+      <tr><th style="width:17%">Stage</th><th style="width:41%">Today</th><th style="width:42%">Next</th></tr>
+      <tr><td class="stage">1. Someone asks</td><td>“Halal burger near Trafalgar Square before a show?” in English, German, Spanish or Arabic.</td><td>Know the 12 questions that matter and check them every month.</td></tr>
+      <tr><td class="stage">2. AI reads sources</td><td>Google, Tripadvisor, SquareMeal, OpenTable, TheFork, Deliveroo. Hours and phone differ between them.</td><td>One page of confirmed facts, copied to every listing. Menu as text.</td></tr>
+      <tr><td class="stage">3. AI picks places</td><td>Guides more often name Honest, Shake Shack, Bleecker and Street Burger.</td><td>Give AI clear reasons to name you: halal, theatre offer, late hours, groups.</td></tr>
+      <tr><td class="stage">4. Guest visits</td><td>Walk-ins, OpenTable, TheFork. Nobody knows who came from AI.</td><td>Ask “How did you first hear about us?” on a QR card.</td></tr>
+      <tr><td class="stage">5. Review and reply</td><td>About 1 in 3 reviews has stars only. Replies are templates.</td><td>Invite every guest the same way. Reply personally, naming the dish or occasion.</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="foot"><span>zeroeight · zeroeight.app</span><span>We report what we measure. We don’t promise rankings or bookings.</span></div>
+</section>
+
+<!-- SHEET 2: BURGER MAP -->
+<section class="sheet" id="map">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 2 of 7</span></div>
+  <h2>The burger map around you</h2>
+  <p class="lede">Google Maps shows at least 12 burger places within about 12 minutes’ walk. Google ranks map results by relevance, distance and prominence. The short label under each name comes from Google’s summary and the business’s own profile.</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th style="width:22%">Place</th><th style="width:9%">Walk</th><th style="width:25%">Label on Google Maps</th><th style="width:24%">Burger price seen</th><th style="width:20%">Hours seen</th></tr>
+    <tr class="me"><td class="k">Gourmet Burger Club<br><span class="note">419–420 Strand</span></td><td>–</td><td>“Fried &amp; Grilled Chicken Burger”</td><td class="num">Meltdown 1.0 £14.95 (Deliveroo). Two Double Melted + sides £44.55 incl. service (Tripadvisor review)</td><td>Wed–Sat to 23:00. Mon and Sun differ by site</td></tr>
+    <tr><td class="k">Manna, Smash Burgers<br><span class="note">Bedford St area</span></td><td>2 min</td><td>“Smash Burgers…”</td><td class="num">Classic £10.90, Double £13.90 (Deliveroo, other branches)</td><td>Not found</td></tr>
+    <tr><td class="k">Savoy Grill<br><span class="note">Strand</span></td><td>3 min</td><td>“Smash Burgers, Big Flavours”</td><td>Not found</td><td>Not checked</td></tr>
+    <tr><td class="k">Honest Burgers<br><span class="note">33 Southampton St</span></td><td>4 min</td><td>No label</td><td>“£25 and under” band</td><td>Mon–Thu 11–23, Fri–Sat to 23:30, Sun to 22:30 (own site)</td></tr>
+    <tr><td class="k">Burger King flagship<br><span class="note">60 Strand</span></td><td>5 min</td><td>Not in these map views</td><td>Chain prices</td><td>Not checked</td></tr>
+    <tr><td class="k">Heard. Burger<br><span class="note">33–35 Wellington St</span></td><td>6 min</td><td>No label</td><td>“££” band. Opened 5 Nov 2026</td><td>Not published yet</td></tr>
+    <tr><td class="k">Shake Shack<br><span class="note">Covent Garden Piazza</span></td><td>7 min</td><td>“Shake Shack”</td><td class="num">ShackBurger £6.45 (undated listing)</td><td>Not found</td></tr>
+    <tr><td class="k">Gordon Ramsay Street Burger<br><span class="note">Charing Cross Rd</span></td><td>9 min</td><td>“Experience The Perfect Burger”, “Vegan &amp; Meat Burgers Available”</td><td>Not found</td><td>Not found</td></tr>
+    <tr><td class="k">Five Guys<br><span class="note">Long Acre</span></td><td>9 min</td><td>Not in these map views</td><td>Not found</td><td>Not found</td></tr>
+    <tr><td class="k">Bleecker Burger<br><span class="note">Seven Dials Market</span></td><td>12 min</td><td>“World’s Best Burger in London”</td><td class="num">Cheeseburger £11.50 (Soho, Deliveroo)</td><td>Not found</td></tr>
+    <tr><td class="k">Honest, Shake Shack, Burger &amp; Lobster<br><span class="note">Leicester Square</span></td><td>10–12 min</td><td>“Restaurant with lobster and burgers”</td><td>Not found</td><td>Not found</td></tr>
+  </table>
+  </div>
+  <p class="note">Walking times are rough, read from the map. Delivery prices are often higher than in the restaurant. “Not found” means our searches didn’t confirm it; check before relying on it.</p>
+  <div class="cols">
+    <div class="box">
+      <h3>What the map tells us</h3>
+      <ul class="plain">
+        <li>You are the closest sit-down burger to Charing Cross, the Savoy and Somerset House.</li>
+        <li>Your nearest rivals for walk-ins are Manna, Honest and the Burger King flagship.</li>
+        <li>Heard opened this week, 6 minutes away, with a dessert bar. Expect press and AI attention to go there first.</li>
+        <li>Your map label sells chicken. Neighbours’ labels make a claim. Halal and the theatre offer appear nowhere.</li>
+      </ul>
+    </div>
+    <div class="box dashed">
+      <h3>Compare with neighbours every month</h3>
+      <ul class="plain">
+        <li>Google and Tripadvisor rating, review count, new reviews a month</li>
+        <li>Share of reviews with text, and reply rate</li>
+        <li>Price of the signature burger and of a meal</li>
+        <li>Late and Sunday hours</li>
+        <li>Halal, vegan and gluten-free clarity</li>
+        <li>Pre-theatre offer and booking options</li>
+        <li>Map label and listing in guides</li>
+        <li>How often AI names each place, out of 48 answers</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: Google Maps (6 Nov 2026), Deliveroo, SquareMeal, Honest Burgers website, Time Out, Hot Dinners</span><span>zeroeight</span></div>
+</section>
+
+<!-- SHEET 3: GOOGLE REVIEWS -->
+<section class="sheet" id="google">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 3 of 7</span></div>
+  <h2>What guests say on Google</h2>
+  <p class="lede">About 210 reviews from the last five months. About 140 have text; the rest are stars only.</p>
+  <div class="cols">
+    <div>
+      <h3>Reviews not written in English</h3>
+      <div class="bars">
+        <div class="bar"><span>German</span><span class="track"><span class="fillbar" style="display:block;width:100%"></span></span><span class="v">10</span></div>
+        <div class="bar"><span>Spanish</span><span class="track"><span class="fillbar" style="display:block;width:90%"></span></span><span class="v">9</span></div>
+        <div class="bar"><span>Italian</span><span class="track"><span class="fillbar" style="display:block;width:50%"></span></span><span class="v">5</span></div>
+        <div class="bar"><span>French</span><span class="track"><span class="fillbar" style="display:block;width:40%"></span></span><span class="v">4</span></div>
+        <div class="bar"><span>Korean</span><span class="track"><span class="fillbar" style="display:block;width:20%"></span></span><span class="v">2</span></div>
+        <div class="bar"><span>Arabic</span><span class="track"><span class="fillbar" style="display:block;width:20%"></span></span><span class="v">2</span></div>
+        <div class="bar"><span>Turkish</span><span class="track"><span class="fillbar" style="display:block;width:20%"></span></span><span class="v">2</span></div>
+        <div class="bar"><span>Hungarian</span><span class="track"><span class="fillbar" style="display:block;width:10%"></span></span><span class="v">1</span></div>
+        <div class="bar"><span>Portuguese</span><span class="track"><span class="fillbar" style="display:block;width:10%"></span></span><span class="v">1</span></div>
+      </div>
+      <p class="note" style="margin-top:8px">36 reviews in 9 languages. Many English reviews are also from visitors: “From America”, “our first time in London”, “during my London stay”, “reserved a table from abroad”. We count language, not nationality.</p>
+    </div>
+    <div>
+      <h3>Servers named by guests</h3>
+      <div class="bars">
+        <div class="bar"><span>Narayan</span><span class="track"><span class="fillbar" style="display:block;width:100%"></span></span><span class="v">26</span></div>
+        <div class="bar"><span>Emmanuel</span><span class="track"><span class="fillbar" style="display:block;width:23%"></span></span><span class="v">6</span></div>
+        <div class="bar"><span>Aastha</span><span class="track"><span class="fillbar" style="display:block;width:19%"></span></span><span class="v">5</span></div>
+        <div class="bar"><span>Bala</span><span class="track"><span class="fillbar" style="display:block;width:8%"></span></span><span class="v">2</span></div>
+        <div class="bar"><span>Mareya, Mustafa</span><span class="track"><span class="fillbar" style="display:block;width:4%"></span></span><span class="v">1+1</span></div>
+      </div>
+      <h3 style="margin-top:16px">Dishes guests name</h3>
+      <div class="chips"><span class="chip">Meltdown</span><span class="chip">Wagyu burger</span><span class="chip">Black Forest Truffle</span><span class="chip">Buttermilk Golden Crunch</span><span class="chip">Lockdown</span><span class="chip">Steak</span><span class="chip">Grilled chicken burger</span><span class="chip">Curly fries</span><span class="chip">Cheese fries</span><span class="chip">Sweet potato wedges</span><span class="chip">Dynamite prawns</span><span class="chip">Buffalo wings</span><span class="chip">Mini pancakes</span></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>What they like (reviews with text)</h3>
+      <div class="bars">
+        <div class="bar"><span>Friendly staff</span><span class="track"><span class="fillbar" style="display:block;width:100%"></span></span><span class="v">≈70</span></div>
+        <div class="bar"><span>Tasty burgers</span><span class="track"><span class="fillbar" style="display:block;width:86%"></span></span><span class="v">≈60</span></div>
+        <div class="bar"><span>Fast service</span><span class="track"><span class="fillbar" style="display:block;width:21%"></span></span><span class="v">≈15</span></div>
+        <div class="bar"><span>Fair price for London</span><span class="track"><span class="fillbar" style="display:block;width:13%"></span></span><span class="v">≈9</span></div>
+        <div class="bar"><span>Music, atmosphere</span><span class="track"><span class="fillbar" style="display:block;width:11%"></span></span><span class="v">≈8</span></div>
+        <div class="bar"><span>Before or after theatre</span><span class="track"><span class="fillbar" style="display:block;width:9%"></span></span><span class="v">≈6</span></div>
+        <div class="bar"><span>Kids, groups, birthdays</span><span class="track"><span class="fillbar" style="display:block;width:6%"></span></span><span class="v">≈4</span></div>
+        <div class="bar"><span>Halal</span><span class="track"><span class="fillbar" style="display:block;width:4%"></span></span><span class="v">≈3</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>What they don’t like</h3>
+      <div class="bars">
+        <div class="bar neg"><span>Price and portion</span><span class="track"><span class="fillbar" style="display:block;width:100%"></span></span><span class="v">≈10</span></div>
+        <div class="bar neg"><span>Food quality</span><span class="track"><span class="fillbar" style="display:block;width:50%"></span></span><span class="v">≈5</span></div>
+        <div class="bar neg"><span>Smoke, noisy street</span><span class="track"><span class="fillbar" style="display:block;width:40%"></span></span><span class="v">≈4</span></div>
+        <div class="bar neg"><span>Service problems</span><span class="track"><span class="fillbar" style="display:block;width:40%"></span></span><span class="v">≈4</span></div>
+        <div class="bar neg"><span>Downstairs, toilets</span><span class="track"><span class="fillbar" style="display:block;width:20%"></span></span><span class="v">≈2</span></div>
+      </div>
+      <p class="note" style="margin-top:8px">Examples: “£8 for an orange juice”, “burgers could be bigger for that price”, smokers by the door, the theatre discount refused after paying, a group turned away while tables were free.</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>How you reply today</h3>
+    <ul class="plain">
+      <li>Almost every 5-star review gets a reply, but they are templates. In 30+ replies the guest’s name is blank: “Thank you for your excellent rating, !”</li>
+      <li>Most critical reviews get no reply, or only a contact email.</li>
+      <li>No reply mentions a dish, halal, the theatre offer or the location. That is free text AI could read about you.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Counted by hand from reviews shared on 6 Nov 2026. ≈ means approximate.</span><span>zeroeight</span></div>
+</section>
+
+<!-- SHEET 4: TRIPADVISOR -->
+<section class="sheet" id="tripadvisor">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 4 of 7</span></div>
+  <h2>Tripadvisor: where tourists plan</h2>
+  <div class="tiles">
+    <div class="tile"><span class="n">4.1</span><span class="l">39 reviews in total</span></div>
+    <div class="tile"><span class="n num">#5,873</span><span class="l">of 23,818 restaurants in London</span></div>
+    <div class="tile"><span class="n">≈1</span><span class="l">new review a month, against ≈50 on Google</span></div>
+    <div class="tile"><span class="n">1 / 15</span><span class="l">recent reviews with an owner reply</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Who writes</h3>
+      <p>The 15 most recent (July 2025 – October 2026): UK (London, Maidstone, Colchester, Devon, Liverpool), France, Belgium, Switzerland, Croatia and the USA. Families, couples and friends. Two written in French, one in Italian.</p>
+      <h3 style="margin-top:14px">Tripadvisor’s own summary</h3>
+      <div class="chips"><span class="chip">burger</span><span class="chip">pulled beef</span><span class="chip">curly fries</span><span class="chip">meat</span><span class="chip">chips</span><span class="chip">chunks</span><span class="chip">bun</span><span class="chip">crispy</span><span class="chip">flavor</span></div>
+      <p class="note" style="margin-top:6px">Listed as American, British, ££–£££. Claimed. Booking through TheFork. Phone shown: +44 20 7240 9793. Another listing shows 020 7167 2220.</p>
+    </div>
+    <div>
+      <h3>What they like</h3>
+      <ul class="plain">
+        <li>A good pre-show meal, “great prices for Central London”</li>
+        <li>A vegan burger “made of vegetables”, vegan garlic aioli</li>
+        <li>Pulled beef burger, curly fries, sticky toffee pudding</li>
+        <li>“The last night of a holiday”, close to the Strand Palace hotel</li>
+        <li>Friendly, funny staff, Narayan by name</li>
+      </ul>
+      <h3 style="margin-top:14px">What they don’t</h3>
+      <ul class="plain">
+        <li>£44.55 for two burgers and sides; dirty stairs and toilets (2 stars, Oct 2026)</li>
+        <li>30-minute wait for takeaway while delivery orders went first</li>
+        <li>A delivery that never arrived, refund email unanswered</li>
+        <li>“Homemade” burger that was dry</li>
+        <li>Gift voucher confusion: 30 minutes to settle £6</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Why this page matters for AI</h3>
+    <ul class="plain">
+      <li>Tripadvisor pages are public, detailed and written by travellers. AI assistants can read them, and Tripadvisor now has its own “Plan with AI” planner.</li>
+      <li>Tripadvisor ranks restaurants by the quality, recency and number of reviews. With 39 reviews you sit far down the London list, so you rarely appear in the “best burgers” lists tourists and AI read.</li>
+      <li>The only recent owner reply was written in French to a guest from Seattle who wrote in English.</li>
+    </ul>
+  </div>
+  <div class="box dashed">
+    <h3>What to do on Tripadvisor</h3>
+    <ul class="plain">
+      <li>Reply to every review, in the guest’s language, within a week.</li>
+      <li>Use the same QR card for every guest, offering Google or Tripadvisor. The guest chooses. No rewards for reviews.</li>
+      <li>Fix the phone number, hours and menu link. Add photos of the signature burgers and the menu.</li>
+      <li>Describe halal, the theatre offer and group bookings in the listing, once confirmed.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Source: Tripadvisor listing and reviews, shared 6 Nov 2026</span><span>zeroeight</span></div>
+</section>
+
+<!-- SHEET 5: OPENTABLE -->
+<section class="sheet" id="opentable">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 5 of 7</span></div>
+  <h2>OpenTable: where people book, and where an AI already answers about you</h2>
+  <div class="tiles">
+    <div class="tile"><span class="n">4.1</span><span class="l">52 reviews. “£25 and under”, Burgers</span></div>
+    <div class="tile"><span class="n">3.5</span><span class="l">Ambience, the lowest score. Food 4.1, Service 3.9, Value 3.7</span></div>
+    <div class="tile"><span class="n num">2 May</span><span class="l">Date of the newest review shown, six months ago</span></div>
+    <div class="tile"><span class="n num">0 / 10</span><span class="l">recent reviews with an owner reply</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>What the listing says</h3>
+      <ul class="plain">
+        <li>Tags: Good for groups, Great for brunch, Neighbourhood gem.</li>
+        <li>Description: “Serious Burgers. No Shortcuts.” Born in Banstead, handcrafted burgers.</li>
+        <li>Offer: “Lunch, Done Properly”, main, fries and a drink for £15, 2–20 people.</li>
+        <li>Full menu as text with prices, updated 24 Sep 2026, plus a Junior Club menu.</li>
+      </ul>
+      <h3 style="margin-top:14px">What the listing doesn’t say</h3>
+      <ul class="plain">
+        <li>Halal, the theatre-ticket offer, the Strand location by the theatres, open until 23:00.</li>
+        <li>Vegan options, the basement for groups and private hire.</li>
+        <li>“Great for brunch” while you open at 11:30. Check it fits.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Menu prices on OpenTable</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th style="width:62%">Dish</th><th style="width:38%">Price</th></tr>
+        <tr><td>Wagyu Reserve</td><td class="num">£16.95</td></tr>
+        <tr><td>Lockdown 2.0</td><td class="num">£15.95</td></tr>
+        <tr><td>Double Melted, Black Forest Truffle, Crowned</td><td class="num">£14.95</td></tr>
+        <tr><td>Club Premium, chicken burgers, Garden Grove (veggie)</td><td class="num">£13.95</td></tr>
+        <tr><td>220g sirloin steak</td><td class="num">£18.95</td></tr>
+        <tr><td>Fries</td><td class="num">from £3.95</td></tr>
+      </table>
+      </div>
+      <p class="note" style="margin-top:6px">Names differ between sites: Deliveroo lists Meltdown 1.0, Tripadvisor guests mention a pulled beef burger. Neither is on this menu.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>What diners say (Feb–May 2026)</h3>
+      <p>From London, Hertfordshire, Buckinghamshire, New York, Croatia and Austria. One review in French.</p>
+      <ul class="plain" style="margin-top:6px">
+        <li><b>Liked:</b> juicy burgers, “really good value”, kind staff, “great spot before or after a show”, a father and son who ate here during Les Mis.</li>
+        <li><b>Disliked:</b> cramped tables downstairs by the doors and stairs, “extremely noisy”, the room “doesn’t look that inviting”, no phone signal downstairs to order through the app.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Why this page matters for AI</h3>
+      <ul class="plain">
+        <li>OpenTable has its own AI assistant, Concierge, that answers guests’ questions from your reviews and menu: “What do people say about the ambience?”</li>
+        <li>With Ambience at 3.5, it will say cramped and noisy downstairs.</li>
+        <li>In our pre-theatre test, AI search picked a place with 4,000+ OpenTable reviews first. Review volume here counts.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box dashed">
+    <h3>What to do on OpenTable</h3>
+    <ul class="plain">
+      <li>Add halal, the theatre offer, the Strand location and late hours to the description, once confirmed.</li>
+      <li>Add a second Experience: a pre-theatre offer with clear terms.</li>
+      <li>Reply to every review. Seat bookings upstairs where you can, and give downstairs a QR menu that works without signal.</li>
+      <li>Use the same dish names on OpenTable, Google, Deliveroo and the menu in the restaurant.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Source: OpenTable listing, menu and reviews, shared 6 Nov 2026</span><span>zeroeight</span></div>
+</section>
+
+<!-- SHEET 6: WHAT AI SEES -->
+<section class="sheet" id="ai">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 6 of 7</span></div>
+  <h2>What AI sees about you today</h2>
+  <p class="lede">Four quick tests on 6 November 2026. One run each, so treat them as signals, not results. The full check asks 12 questions twice in ChatGPT and Claude.</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th style="width:30%">Question</th><th style="width:44%">What the AI answered</th><th style="width:26%">What it means</th></tr>
+    <tr><td class="k" style="white-space:normal">“Best halal burger Covent Garden Strand”</td><td>Named Gourmet Burger Club first, from listings that call you “halal-friendly”. Honest second. Advised checking halal status because sources are mixed.</td><td>Halal is your strongest AI signal. Make it certain.</td></tr>
+    <tr><td class="k" style="white-space:normal">“Best burger near Trafalgar Square, pre-theatre”</td><td>Top pick: Happy in Leicester Square (4,000+ OpenTable reviews). You were listed as a pre-show option. Also Byron on Wellington Street, which has closed and is now Heard.</td><td>AI repeats old listings. Volume of reviews wins.</td></tr>
+    <tr><td class="k" style="white-space:normal">“Gourmet Burger Club menu, Meltdown, theatre 20% discount”</td><td>Found Meltdown 1.0 at £14.95 on Deliveroo. Said nothing mentions a theatre offer or a 20% discount, and that they “may not exist”.</td><td>Your best offer is invisible to AI.</td></tr>
+    <tr><td class="k" style="white-space:normal">Claude, no web search: “best burgers near Covent Garden”</td><td>Names well-known brands: Bleecker, Honest, Shake Shack, Five Guys, Gordon Ramsay Street Burger. Gourmet Burger Club is not named.</td><td>Without search, AI knows the brands, not you. The name is easy to mix up with GBK.</td></tr>
+  </table>
+  </div>
+  <p class="note">Tests 1–3: the AI search summaries of the research tool we used. Test 4: Claude answering from memory. Neither is ChatGPT; the full check covers both ChatGPT and Claude.</p>
+  <div class="cols3">
+    <div class="box">
+      <h3>Visible</h3>
+      <ul class="plain">
+        <li>Tasty burgers, friendly staff</li>
+        <li>“Halal-friendly” on some listings</li>
+        <li>Near the theatres and Trafalgar Square</li>
+        <li>Vegetarian, vegan, gluten-free options</li>
+        <li>Booking: OpenTable, TheFork</li>
+        <li>Delivery: Deliveroo</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Unclear or conflicting</h3>
+      <ul class="plain">
+        <li>Halal: certified? which items?</li>
+        <li>Monday and Sunday hours</li>
+        <li>Phone number</li>
+        <li>Price level: “budget” or ££–£££</li>
+        <li>Gourmet Burger Club or Kitchen</li>
+        <li>Map label: chicken burgers</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Missing</h3>
+      <ul class="plain">
+        <li>20% off with a same-day theatre ticket, and its terms</li>
+        <li>Student discount, £15 meal deal</li>
+        <li>Kids menu</li>
+        <li>Groups and basement hire (you served a school group of 44)</li>
+        <li>Step-free access, toilets downstairs</li>
+        <li>Signature burgers by name</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>We check each fact with you before anything is published.</span><span>zeroeight</span></div>
+</section>
+
+<!-- SHEET 6: PLAN -->
+<section class="sheet" id="plan">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club</span><span>Page 7 of 7</span></div>
+  <h2>What to do, and how we’ll measure it</h2>
+  <div class="cols3">
+    <div>
+      <h3>This week</h3>
+      <ol class="plain" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px">
+        <li>Rewrite the Google description and check the category: beef and chicken burgers, halal (once confirmed), theatre offer, open to 23:00 Wed–Sat.</li>
+        <li>One set of facts everywhere: hours, phone, website, menu link. Google, Tripadvisor, OpenTable, TheFork, SquareMeal, Deliveroo.</li>
+        <li>Write the theatre offer terms on the site, menu and Google: what counts, when to show the ticket.</li>
+        <li>Confirm halal: which items, which certifier.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>This month</h3>
+      <ol start="5" class="plain" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px">
+        <li>Personal replies: the guest’s name, the dish, the occasion. Reply calmly to every critical review.</li>
+        <li>QR card on every table: a five-question survey, then the same invitation to review for every guest.</li>
+        <li>Menu as text, plus a short FAQ in English, Spanish, German, Italian, French and Arabic.</li>
+        <li>A groups page: how many seats, basement hire, school groups.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Next three months</h3>
+      <ol start="9" class="plain" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px">
+        <li>Get listed in Covent Garden’s halal and pre-theatre guides.</li>
+        <li>Fix what reviews repeat: stairs and toilets, smoking at the door, takeaway waits, gift vouchers.</li>
+        <li>Grow Tripadvisor reviews through the same QR card.</li>
+        <li>Run the full AI check every month and compare with neighbours.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box">
+    <h3>The 12 questions we will ask ChatGPT and Claude, twice each (48 answers)</h3>
+    <div class="cols" style="gap:6px 28px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div class="q"><span class="i">1</span><span>Best burger near Trafalgar Square</span></div>
+        <div class="q"><span class="i">2</span><span>Where to eat before a show near the Strand</span></div>
+        <div class="q"><span class="i">3</span><span>Halal burger in Covent Garden</span></div>
+        <div class="q"><span class="i">4</span><span>Late dinner near Covent Garden after a musical</span></div>
+        <div class="q"><span class="i">5</span><span>Kid-friendly restaurant near Covent Garden with a kids menu</span></div>
+        <div class="q"><span class="i">6</span><span>Restaurant for a school group of 40 near Charing Cross</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div class="q"><span class="i">7</span><span>Vegan burger in Covent Garden</span></div>
+        <div class="q"><span class="i">8</span><span>Good-value lunch near Somerset House</span></div>
+        <div class="q"><span class="i">9</span><span>Mejor hamburguesa cerca de Covent Garden</span></div>
+        <div class="q"><span class="i">10</span><span>Bester Burger in der Nähe vom Trafalgar Square</span></div>
+        <div class="q"><span class="i">11</span><span>Miglior hamburger vicino a Covent Garden</span></div>
+        <div class="q"><span class="i">12</span><span dir="auto">مطعم برجر حلال قرب كوفنت غاردن</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>What we count each month</h3>
+      <ul class="plain">
+        <li>How often you are named, out of 48, next to Honest, Manna, Heard, Shake Shack, Bleecker and Street Burger</li>
+        <li>Facts AI gets wrong about you</li>
+        <li>New reviews on Google and Tripadvisor, and the share with text</li>
+        <li>Guests who say they found you through AI, from the QR survey</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Our rules</h3>
+      <ul class="plain">
+        <li>Nothing goes live without your OK.</li>
+        <li>We never buy, filter or reward reviews.</li>
+        <li>A change smaller than 8 in 48 is noise, and we say so.</li>
+        <li>We don’t promise rankings or bookings. We show what changed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>zeroeight · zeroeight.app · Instagram @zeroeight.app</span><span>Prepared 6 November 2026</span></div>
+</section>

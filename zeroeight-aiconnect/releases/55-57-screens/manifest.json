@@ -1,0 +1,12 @@
+[
+ {
+  "file": "01-aicheck-who-else-also-written-as.png",
+  "width": 1440,
+  "caption": "AI check, Who else gets named, the shared rule after L-2j: GAIL's Bakery (also written as GAIL's Richmond), Pret A Manger (also Pret), Black Sheep Coffee (also Black Sheep), Foo Cafe (also Foo), Time Out Market stays a place; 10 mentions of websites and apps not shown."
+ },
+ {
+  "file": "02-aicheck-answer-one-row-per-place.png",
+  "width": 1440,
+  "caption": "AI check, one answer: Foo Cafe once with 'mentioned again'; 1 mention of a website or app not shown. No map UI screenshot this time: the map change is covered by its unit tests (94/94)."
+ }
+]

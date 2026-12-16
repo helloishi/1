@@ -1,0 +1,340 @@
+
+/* ==========================================================================
+   r22 design pass: Guest surveys – soft pills, round icon badges, calm motion.
+   Appended last: it refines "Guest survey builder: plain and strict" without
+   new class names. Colours: the 8 pastels (as --sv-acc), ink, white, greys.
+   ========================================================================== */
+
+/* icons drawn with CSS masks (they take the text colour) */
+:root {
+  --r22-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --r22-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --r22-card: 0 1px 2px rgba(13, 13, 13, .04), 0 18px 40px -30px rgba(13, 13, 13, .25);
+  --r22-hair: rgba(13, 13, 13, .1);
+}
+
+/* --------------------------------------------------------------------------
+   1. The survey inside the phone
+   -------------------------------------------------------------------------- */
+
+/* shape: buttons follow --sv-r, round badges follow --sv-badge-r */
+.sv { --sv-r: 14px; --sv-badge-r: 50%; --sv-line: rgba(43, 43, 43, .14); --sv-soft: rgba(43, 43, 43, .055); }
+.sv[data-shape="pill"] { --sv-r: 999px; }
+.sv[data-shape="square"] { --sv-r: 4px; --sv-badge-r: 4px; }
+.sv[data-bg="dark"] { --sv-line: rgba(255, 255, 255, .18); --sv-soft: rgba(255, 255, 255, .08); }
+/* ink on the dark background would disappear: white takes its place there (see notes) */
+.sv[data-bg="dark"][style*="--sv-acc: #2B2B2B"] { --sv-acc: #FFFFFF !important; --sv-acc-ink: #2B2B2B !important; }
+
+.sv--phone { container-type: inline-size; gap: 16px; padding: 52px 18px 18px; }
+.sv :focus-visible { outline: 2px solid var(--sv-ink); outline-offset: 2px; }
+.sv ::placeholder { color: var(--sv-mut); }
+
+.sv__top { gap: 10px; padding: 0; }
+.sv__logo { width: 30px; height: 30px; font-size: 10px; letter-spacing: .02em; transition: background-color 300ms, color 300ms; }
+.sv__brand { font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+
+/* slim progress bar; it grows a little on each new screen */
+.sv__bar { height: 4px; margin-top: -2px; border-radius: 999px; background: var(--sv-soft); }
+.sv__bar > span { border-radius: inherit; transform-origin: left center; animation: r22-grow 700ms var(--ease) both; }
+.sv__bar:has(+ .sv__view.is-back) > span { animation-name: r22-shrink; }
+
+/* big friendly type */
+.sv__view { gap: 14px; }
+.sv__q { font-size: 24px; font-size: clamp(22px, 9.6cqi, 27px); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.sv__view:has(> .sv__go) > .sv__q { margin-top: 6px; font-size: 29px; font-size: clamp(27px, 12cqi, 34px); line-height: 1.05; letter-spacing: -.035em; }
+.sv__hi { font-size: 15px; line-height: 1.45; color: var(--sv-mut); }
+.sv__ends { margin-top: -4px; padding: 0 4px; font-size: 12px; }
+
+/* "Take the survey": a strong pill, the arrow in a round badge; it sits low, where the thumb is */
+.sv__go { margin-top: auto; min-height: 58px; padding: 6px 6px 6px 24px; border-radius: var(--sv-r); text-align: left; transition: transform 220ms var(--ease-pop), background-color 300ms, color 300ms; }
+.sv__go .sv-ico { width: 46px; height: 46px; padding: 13px; border-radius: var(--sv-badge-r); background: var(--sv-acc-ink); color: var(--sv-acc); transition: transform 320ms var(--ease-pop), background-color 300ms, color 300ms; }
+.sv__go .sv-ico svg { stroke-width: 2; }
+/* ".sv button { font: inherit }" outranks single classes, so button type is set with .sv in front */
+.sv .sv__go { font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+.sv .sv__opt, .sv .sv__chip, .sv .sv__person { font-weight: 500; line-height: 1.25; }
+.sv .sv__opt[aria-pressed="true"], .sv .sv__again { font-weight: 600; }
+
+/* link buttons (start and end screens): outlined pills with a round icon badge on the left */
+.sv__pills, .sv__links { gap: 8px; }
+.sv a.sv__pill, .sv a.sv__pill:hover, .sv a.sv__pill:visited,
+.sv a.sv__link, .sv a.sv__link:hover, .sv a.sv__link:focus, .sv a.sv__link:visited {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 16px 6px 6px;
+  border: 1px solid var(--sv-line); border-radius: var(--sv-r); background: transparent; color: var(--sv-ink);
+  font-size: 14px; font-weight: 500; line-height: 1.25; text-decoration: none;
+  transition: border-color 220ms, background-color 220ms, transform 260ms var(--ease-pop);
+}
+.sv a.sv__link { justify-content: space-between; }
+.sv__lt { gap: 12px; min-width: 0; }
+.sv__pill .sv-ico, .sv__link .sv-ico { width: 38px; height: 38px; padding: 10px; border-radius: var(--sv-badge-r); background: var(--sv-soft); color: var(--sv-ink); transition: background-color 250ms, color 250ms; }
+.sv__link > span:last-child { flex: none; font-size: 15px; color: var(--sv-mut); transition: transform 260ms var(--ease-pop); }
+
+/* answers: soft filled pills; the picked one takes the survey colour */
+.sv__opts, .sv__chips, .sv__staff { gap: 8px; }
+.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person {
+  border: 1px solid transparent; background: var(--sv-soft); color: var(--sv-ink); -webkit-tap-highlight-color: transparent;
+  transition: background-color 220ms, color 220ms, border-color 220ms, transform 260ms var(--ease-pop);
+}
+.sv__opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px 12px 18px; border-radius: var(--sv-r); font-size: 15px !important; }
+.sv__opt::after { content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sv-line); }
+.sv__opt[aria-pressed="true"]::after { box-shadow: none; background: currentColor; -webkit-mask: var(--r22-check) center / 16px no-repeat; mask: var(--r22-check) center / 16px no-repeat; }
+.sv__chip { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 6px 16px 6px 12px; border-radius: var(--sv-r); font-size: 14px !important; text-align: left; }
+.sv__chip::before { content: ''; flex: none; width: 14px; height: 14px; background: currentColor; opacity: .45; -webkit-mask: var(--r22-plus) center / contain no-repeat; mask: var(--r22-plus) center / contain no-repeat; transition: opacity 200ms; }
+.sv__chip[aria-pressed="true"]::before { opacity: 1; -webkit-mask-image: var(--r22-check); mask-image: var(--r22-check); }
+.sv__opt[aria-pressed="true"], .sv__chip[aria-pressed="true"], .sv__r[aria-pressed="true"], .sv__n[aria-pressed="true"], .sv__person[aria-pressed="true"] {
+  border-color: var(--sv-acc); background: var(--sv-acc); color: var(--sv-acc-ink);
+}
+
+/* 1–5: soft capsules with a line face */
+.sv__rate { gap: 6px; }
+.sv__r { gap: 8px; padding: 14px 0 12px; border-radius: var(--sv-r); }
+.sv__r .sv-ico { width: 28px; height: 28px; }
+.sv__r b { font-size: 15px; }
+
+/* 0–10: round number buttons, the second row centred */
+.sv__nps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sv__n { display: grid; flex: 0 0 calc((100% - 30px) / 6); place-items: center; aspect-ratio: 1; padding: 0; border-radius: var(--sv-badge-r); font-size: 15px !important; font-weight: 600 !important; }
+
+/* team: pills with a round initial */
+.sv__person { gap: 8px; min-height: 48px; padding: 5px 12px 5px 5px; border-radius: var(--sv-r); font-size: 14px !important; }
+.sv__ava { width: 36px; height: 36px; border-radius: var(--sv-badge-r); background: var(--sv-bg); color: var(--sv-ink); font-size: 13px; transition: background-color 220ms, color 220ms; }
+.sv__person[aria-pressed="true"] .sv__ava { background: var(--sv-acc-ink); color: var(--sv-acc); }
+
+/* text fields */
+.sv__text, .sv__field { border: 1px solid transparent; border-radius: min(var(--sv-r), 20px); background: var(--sv-soft); color: var(--sv-ink); font-size: 15px; transition: border-color 200ms, background-color 200ms; }
+.sv__text { min-height: 112px; padding: 14px 16px; line-height: 1.45; }
+.sv__field { min-height: 50px; padding: 0 16px; }
+.sv__text:focus, .sv__field:focus { border-color: var(--sv-line); background: var(--sv-bg); }
+
+/* bottom row */
+.sv__nav { padding-top: 8px; }
+.sv__cta { min-height: 50px; padding: 0 28px; border-radius: var(--sv-r); font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0; transition: transform 220ms var(--ease-pop), background-color 300ms, color 300ms; }
+.sv__back { display: inline-flex; align-items: center; min-height: 44px; margin-left: -12px; padding: 0 14px 0 12px; border-radius: 999px; font-size: 14px !important; transition: background-color 200ms, color 200ms; }
+.sv__again { min-height: 44px; padding: 0 18px; border-radius: var(--sv-r); background: var(--sv-soft); color: var(--sv-ink); font-size: 14px !important; text-decoration: none; transition: background-color 200ms; }
+
+/* end screen: offer and "did you know" */
+.sv__coupon, .sv__dyk { align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: min(var(--sv-r), 22px); font-size: 13px; line-height: 1.4; }
+.sv__coupon { border: 1.5px dashed var(--sv-line); }
+.sv__coupon b { font-size: 14px; font-weight: 600; }
+.sv__coupon > span:last-child { color: var(--sv-mut); }
+.sv__coupon > span:last-child b { color: var(--sv-ink); }
+.sv__coupon .sv-ico, .sv__dyk .sv-ico { width: 36px; height: 36px; padding: 9px; border-radius: var(--sv-badge-r); }
+.sv__coupon .sv-ico { background: var(--sv-acc); color: var(--sv-acc-ink); }
+.sv__dyk .sv-ico { background: var(--sv-bg); }
+
+/* --------------------------------------------------------------------------
+   2. Motion: screens slide in, items follow one by one, a tap pops
+   -------------------------------------------------------------------------- */
+@keyframes r22-screen { from { opacity: 0; transform: translateX(14px); } }
+@keyframes r22-screen-back { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes r22-item { from { opacity: 0; translate: 0 10px; } }
+@keyframes r22-pop { 0% { scale: 1; } 30% { scale: .93; } 65% { scale: 1.04; } 100% { scale: 1; } }
+@keyframes r22-grow { from { transform: scaleX(.8); } }
+@keyframes r22-shrink { from { transform: scaleX(1.2); } }
+@keyframes r22-rise { from { opacity: 0; translate: 0 12px; } }
+
+.sv__view { animation: r22-screen 420ms var(--ease) both; }
+.sv__view.is-back { animation-name: r22-screen-back; }
+.sv__view > *,
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > * {
+  animation: r22-item 460ms var(--ease) calc(var(--sv-dl, 0ms) + var(--sv-i, 0) * 30ms) both;
+}
+.sv__view > :is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) { animation: none; }
+.sv__view > :nth-child(2) { --sv-dl: 50ms; }
+.sv__view > :nth-child(3) { --sv-dl: 100ms; }
+.sv__view > :nth-child(4) { --sv-dl: 150ms; }
+.sv__view > :nth-child(5) { --sv-dl: 190ms; }
+.sv__view > :nth-child(n+6) { --sv-dl: 230ms; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(2) { --sv-i: 1; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(3) { --sv-i: 2; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(4) { --sv-i: 3; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(5) { --sv-i: 4; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(6) { --sv-i: 5; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(7) { --sv-i: 6; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(8) { --sv-i: 7; }
+:is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > :nth-child(n+9) { --sv-i: 8; }
+/* the picked answer pops (the entrance stays first in the list, so it doesn't replay) */
+:is(.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person)[aria-pressed="true"] {
+  animation: r22-item 460ms var(--ease) calc(var(--sv-dl, 0ms) + var(--sv-i, 0) * 30ms) both, r22-pop 420ms ease-out;
+}
+:is(.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person, .sv__go, .sv__cta, .sv__pill, .sv__link, .sv__again):active { transform: scale(.97); transition-duration: 90ms; }
+
+/* desktop: a gentle lift under the pointer */
+@media (hover: hover) and (pointer: fine) {
+  :is(.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person):not([aria-pressed="true"]):hover { border-color: var(--sv-line); }
+  :is(.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person):hover { box-shadow: 0 8px 18px -12px rgba(13, 13, 13, .45); } /* a shadow, not a lift: a lift makes the edge flicker under the cursor */
+  .sv a.sv__pill:hover, .sv a.sv__link:hover { border-color: var(--sv-mut); box-shadow: 0 8px 18px -12px rgba(13, 13, 13, .45); }
+  .sv a.sv__pill:hover .sv-ico, .sv a.sv__link:hover .sv-ico { background: var(--sv-acc); color: var(--sv-acc-ink); }
+  .sv a.sv__link:hover > span:last-child { transform: translate(2px, -2px); }
+  .sv__go:hover, .sv__cta:hover { box-shadow: 0 10px 22px -12px rgba(13, 13, 13, .5); }
+  .sv__go:hover .sv-ico { transform: translateX(3px); }
+  .sv__back:hover { background: var(--sv-soft); color: var(--sv-ink); }
+  .sv__again:hover { background: var(--sv-line); }
+}
+
+/* --------------------------------------------------------------------------
+   3. Builder panel: numbered steps on a line, chips with round badges, big swatches
+   -------------------------------------------------------------------------- */
+.builder__view { border-radius: 36px; background: rgba(13, 13, 13, .04); }
+.svp { gap: 0; }
+.svp__g { position: relative; gap: 12px; padding: 0 0 28px 44px; border-bottom: 0; }
+.svp__g::before { content: ''; position: absolute; top: 36px; bottom: 6px; left: 14px; width: 1.5px; border-radius: 2px; background: var(--r22-hair); }
+.svp__g:last-child { padding-bottom: 0; }
+.svp__g:last-child::before { display: none; }
+.svp__k { min-height: 30px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
+.svp__k b { position: absolute; top: 0; left: 0; width: 30px; height: 30px; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.svp__row { gap: 8px; }
+
+.svp__o { position: relative; gap: 8px; min-height: 38px; padding: 4px 15px; border: 1px solid rgba(13, 13, 13, .14); background: var(--white); font-size: 14px; font-weight: 500; transition: background-color 200ms, color 200ms, border-color 200ms, transform 220ms var(--ease-pop); }
+.svp__o .sv-ico { width: 28px; height: 28px; padding: 6.5px; border-radius: 50%; background: rgba(13, 13, 13, .06); transition: background-color 200ms; }
+.svp__o[aria-pressed="true"] .sv-ico { background: rgba(255, 255, 255, .16); }
+.svp__o:has(> .sv-ico), .svp__o:is([data-set="start"], [data-set="staff"], [data-set="nps"]) { padding-left: 4px; }
+/* on/off chips without an icon: "+" when off, a tick when on, inside a round badge */
+.svp__o:is([data-set="start"], [data-set="staff"], [data-set="nps"])::before { content: ''; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(13, 13, 13, .06); }
+.svp__o:is([data-set="start"], [data-set="staff"], [data-set="nps"])::after { content: ''; position: absolute; top: 50%; left: 11px; width: 14px; height: 14px; margin-top: -7px; background: currentColor; opacity: .55; -webkit-mask: var(--r22-plus) center / contain no-repeat; mask: var(--r22-plus) center / contain no-repeat; }
+.svp__o:is([data-set="start"], [data-set="staff"], [data-set="nps"])[aria-pressed="true"]::before { background: rgba(255, 255, 255, .16); }
+.svp__o:is([data-set="start"], [data-set="staff"], [data-set="nps"])[aria-pressed="true"]::after { opacity: 1; -webkit-mask-image: var(--r22-check); mask-image: var(--r22-check); }
+/* button shape and background chips show a tiny preview */
+.svp__o:is([data-set="shape"], [data-set="bg"])::before { content: ''; flex: none; border: 1.5px solid currentColor; opacity: .8; }
+.svp__o[data-set="shape"]::before { width: 20px; height: 12px; }
+.svp__o[data-set="shape"][data-v="round"]::before { border-radius: 4px; }
+.svp__o[data-set="shape"][data-v="pill"]::before { border-radius: 999px; }
+.svp__o[data-set="shape"][data-v="square"]::before { border-radius: 0; }
+.svp__o[data-set="bg"]::before { width: 14px; height: 14px; border-radius: 50%; background: var(--white); }
+.svp__o[data-set="bg"][data-v="dark"]::before { background: var(--ink); }
+.svp__o[data-set="bg"][data-v="dark"][aria-pressed="true"]::before { border-color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .svp__o:hover { border-color: var(--ink); } }
+.svp__o:active { transform: scale(.96); }
+
+/* colour: eight large round swatches; the picked one has a ring and a tick */
+.svp__row:has(> .svp__sw) { display: grid; grid-template-columns: repeat(8, minmax(0, 38px)); gap: 8px; padding: 4px 0 0 2px; }
+.svp__sw { position: relative; width: 100%; height: auto; aspect-ratio: 1; border: 0; box-shadow: inset 0 0 0 1px rgba(13, 13, 13, .1); transition: transform 220ms var(--ease-pop), box-shadow 220ms; }
+.svp__sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+.svp__sw[aria-pressed="true"]::after { content: ''; position: absolute; inset: 0; background: var(--ink); -webkit-mask: var(--r22-check) center / 46% no-repeat; mask: var(--r22-check) center / 46% no-repeat; }
+.svp__sw[data-v="#2B2B2B"]::after { background: var(--white); }
+.svp__sw:focus-visible { outline-offset: 7px; }
+@media (hover: hover) and (pointer: fine) { .svp__sw:hover { transform: scale(1.08); } }
+
+/* --------------------------------------------------------------------------
+   4. Beside the phone: "You get", the steps map and the owner card
+   -------------------------------------------------------------------------- */
+.builder__side { gap: 12px; }
+.svgain__in { gap: 8px; padding: 22px 24px 24px; border-radius: 28px; box-shadow: var(--r22-card); animation: r22-rise 420ms var(--ease) both; }
+.svgain__k, .sv-owner__k, .db__k { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border: 1px solid var(--r22-hair); border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.svgain__k::before, .sv-owner__k::before, .db__h::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.svgain__t { margin-top: 10px; font-size: 26px; line-height: 1.12; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.svgain__p { font-size: 16px; line-height: 1.45; color: rgba(13, 13, 13, .64); }
+/* the dashboard figure this step feeds, with a mini bar chart */
+.svgain__m { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border: 0; border-radius: 999px; background: rgba(13, 13, 13, .05); font-size: 13px; font-weight: 500; }
+.svgain__m::before { content: ''; flex: none; width: 13px; height: 11px; background: linear-gradient(currentColor, currentColor) 0 100% / 3px 5px no-repeat, linear-gradient(currentColor, currentColor) 5px 100% / 3px 11px no-repeat, linear-gradient(currentColor, currentColor) 10px 100% / 3px 8px no-repeat; }
+
+/* steps map: a white card, a line of dots, the step you are on stands out */
+.svflow { padding: 20px 24px; border-radius: 28px; background: var(--white); box-shadow: var(--r22-card); }
+.svflow::before { content: 'Survey steps'; display: block; margin-bottom: 10px; font-size: 13px; font-weight: 500; color: rgba(13, 13, 13, .55); }
+.svflow__list { padding: 0; }
+.svflow__n { gap: 4px 10px; min-height: 36px; padding: 6px 0 6px 30px; font-size: 15px; color: rgba(13, 13, 13, .45); }
+.svflow__n::before { left: 7px; width: 1.5px; background: var(--r22-hair); }
+.svflow__dot { width: 16px; height: 16px; border: 1.5px solid rgba(13, 13, 13, .22); background: var(--white); }
+.svflow__n.is-done { color: var(--ink); }
+.svflow__n.is-done::before { background: var(--ink); }
+.svflow__n.is-done .svflow__dot { border-color: var(--ink); background: var(--ink); }
+.svflow__n.is-done .svflow__dot::after { content: ''; position: absolute; inset: 0; background: var(--white); -webkit-mask: var(--r22-check) center / 10px no-repeat; mask: var(--r22-check) center / 10px no-repeat; }
+.svflow__n.is-now .svflow__dot { border: 5px solid var(--ink); background: var(--white); box-shadow: 0 0 0 5px rgba(13, 13, 13, .08); transform: translateY(-50%); }
+.svflow__n.is-now .svflow__l { font-weight: 600; }
+.svflow__br { gap: 4px; }
+.svflow__br span { padding: 3px 9px; border: 1px solid var(--r22-hair); font-size: 12px; font-weight: 500; transition: background-color 250ms, color 250ms; }
+.svflow__br span.is-on { border-color: var(--ink); }
+
+/* what the owner sees: the one dark card */
+.sv-owner__card { gap: 0; padding: 22px 24px 14px; border-radius: 28px; animation: r22-rise 460ms var(--ease) both; }
+.sv-owner__k { margin-bottom: 10px; border-color: rgba(255, 255, 255, .2); color: var(--white); }
+.sv-owner__l { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.sv-owner__k + .sv-owner__l { border-top: 0; }
+.sv-owner__lk { color: rgba(255, 255, 255, .6); }
+
+/* --------------------------------------------------------------------------
+   5. Owner dashboard: soft white cards, big light numbers, pill bars (ink and greys)
+   -------------------------------------------------------------------------- */
+.db { gap: 12px; padding: 32px; border-radius: 36px; background: rgba(13, 13, 13, .04); }
+.db__head { margin-bottom: 12px; }
+.db__tabs { gap: 2px; padding: 4px; border: 0; background: var(--white); box-shadow: var(--r22-card); }
+.db__tab { min-height: 34px; padding: 4px 16px; font-weight: 500; transition: background-color 220ms, color 220ms; }
+.db__tab:not([aria-pressed="true"]):hover { background: rgba(13, 13, 13, .05); }
+.db__kpis { gap: 12px; }
+.db__kpi { gap: 6px; padding: 20px 24px 24px; border-radius: 28px; background: var(--white); box-shadow: var(--r22-card); }
+.db__k { order: -1; margin: 0 0 20px; }
+.db__k::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.db__v { font-size: clamp(44px, 4.6vw, 68px); line-height: .95; font-weight: 400; letter-spacing: -.05em; }
+.db__s { font-size: 13px; color: rgba(13, 13, 13, .55); }
+.db__grid { gap: 12px; }
+.db__card { gap: 18px; padding: 20px 24px 22px; border: 0; border-radius: 28px; box-shadow: var(--r22-card); }
+.db__h { display: flex; margin: 0; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--r22-hair); border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; }
+.db__why { padding-top: 4px; border-top: 0; color: rgba(13, 13, 13, .55); }
+.db__bars { gap: 12px; }
+.db__bt { height: 14px; background: rgba(13, 13, 13, .06); }
+/* rating by day: tall pills in light tracks, value and day under each, the latest in ink */
+.db__cols { gap: 8px; justify-content: space-between; height: 196px; padding-bottom: 44px; }
+.db__col { position: relative; isolation: isolate; max-width: 64px; gap: 0; }
+.db__col::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(13, 13, 13, .05); }
+.db__colbar { min-height: 10px; background: rgba(13, 13, 13, .2); }
+.db__col:last-child .db__colbar { background: var(--ink); }
+.db__col > b, .db__col > span:not(.db__colbar) { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; }
+.db__col > b { top: calc(100% + 8px); font-size: 13px; font-weight: 600; }
+.db__col > span:not(.db__colbar) { top: calc(100% + 26px); font-size: 11px; }
+.db__list { gap: 8px; }
+.db__list li { padding: 11px 14px; border-radius: 18px; background: rgba(13, 13, 13, .04); }
+
+/* --------------------------------------------------------------------------
+   6. Hero cards and the home block
+   -------------------------------------------------------------------------- */
+.qcard { gap: 12px; padding: 22px; border: 0; border-radius: 30px; box-shadow: 0 1px 2px rgba(13, 13, 13, .05), 0 30px 60px -34px rgba(13, 13, 13, .35); }
+.qcard--1 { width: 312px; }
+.qcard__q { font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
+.qcard__opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; border: 0; border-radius: 999px; background: rgba(13, 13, 13, .05); font-size: 14px; font-weight: 500; }
+.qcard__nums { gap: 6px; }
+.qcard__nums b { height: auto; aspect-ratio: 1; border: 0; border-radius: 50%; background: rgba(13, 13, 13, .05); }
+.qcard__chips i { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 11px; border: 0; background: rgba(13, 13, 13, .05); font-weight: 500; }
+.qcard__chips i::before { content: ''; flex: none; width: 12px; height: 12px; background: currentColor; opacity: .45; -webkit-mask: var(--r22-plus) center / contain no-repeat; mask: var(--r22-plus) center / contain no-repeat; }
+.qcard__opt.is-on, .qcard__nums .is-on, .qcard__chips .is-on { border-color: transparent; color: var(--ink); }
+.qcard__opt.is-on { background: #E6D3A3; }
+.qcard__opt.is-on::after { content: ''; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--r22-check) center / contain no-repeat; mask: var(--r22-check) center / contain no-repeat; }
+.qcard__nums .is-on { background: #AFC4D6; }
+.qcard__chips .is-on { background: #E8C4B8; }
+.qcard__chips .is-on::before { opacity: 1; -webkit-mask-image: var(--r22-check); mask-image: var(--r22-check); }
+
+.svhome { border-radius: 36px; background: rgba(13, 13, 13, .04); }
+.svhome__list { gap: 10px; }
+.svhome__list li { display: flex; align-items: center; gap: 12px; padding-left: 0; background: none; }
+.svhome__list li::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2B2B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: var(--r22-card); }
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 759.98px) {
+  .builder__view { border-radius: 28px; }
+  .svgain__in, .svflow { padding: 18px 20px 20px; border-radius: 24px; }
+  .svgain__t { font-size: 23px; }
+  .sv-owner__card { padding: 18px 20px 10px; border-radius: 24px; }
+  .sv-owner__l { grid-template-columns: 96px minmax(0, 1fr); }
+  .svp__g { padding-left: 42px; }
+  .db { padding: 16px; border-radius: 28px; }
+  .db__kpi { padding: 16px 16px 18px; border-radius: 24px; }
+  .db__k { margin-bottom: 14px; padding: 0; border: 0; font-size: 12px; color: rgba(13, 13, 13, .7); }
+  .db__card { padding: 16px 18px 18px; border-radius: 24px; }
+  .db__bar { grid-template-columns: minmax(0, 104px) minmax(0, 1fr) 34px; }
+  .qcard--1 { width: 250px; }
+  .svhero__art { height: 440px; } .qcard--2 { top: 146px; } /* the 1–5 row stays clear of the third card */
+  .qcard__q { font-size: 17px; }
+  .svhome { padding-bottom: 28px; }
+  .qcard__opt { padding: 9px 14px; font-size: 13px; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no slides, pops, lifts or floating cards
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sv__view, .sv__view > *, .sv__bar > span, .svgain__in, .sv-owner__card, .qcard,
+  :is(.sv__opts, .sv__chips, .sv__rate, .sv__nps, .sv__staff, .sv__pills, .sv__links) > *,
+  :is(.sv__opt, .sv__chip, .sv__r, .sv__n, .sv__person)[aria-pressed="true"] { animation: none !important; }
+  .sv *, .svp *, .db * { transition: none !important; }
+  .sv *:hover, .sv *:active, .sv *:hover .sv-ico, .sv *:hover > span, .svp__o:hover, .svp__o:active, .svp__sw:hover { transform: none !important; }
+}

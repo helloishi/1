@@ -1,0 +1,12 @@
+/* A tab body: block heading 13/18 600 (t:1472), then its parts 12 px apart. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.heading {
+  composes: blockHeading from '../../../styles/type.module.css';
+}

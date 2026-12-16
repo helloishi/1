@@ -1,0 +1,82 @@
+1. **Отели: одна гостиница в трёх районах**
+- **Где**: ## Отели — карточка 01, From finding to action (FtA).
+- **Сейчас**: «**Your hotel**: quiet side street, breakfast included» (King's Cross) при FtA «(Sussex Gardens, Paddington)», «Breakfast costs extra.», «14 of 36 guests» (Hidden strengths: 17).
+- **Стало**: `Quiet hotel near Paddington, breakfast included?` → 1. Hotel A: quiet mews, breakfast included · 2. **Your hotel**: two minutes from the Heathrow Express · 3. Hotel C: bigger rooms, no lift. FtA: `17 of 36 guests`.
+- **Почему**: по FtA ИИ не знает о тишине и завтраке.
+- **Вес**: блокер.
+
+2. **Кафе: Broadway Market или Northcote Road**
+- **Где**: ## Кафе и рестораны — карточка 01, FtA, Hidden strengths.
+- **Сейчас**: «Café near Broadway Market»; FINDS «Garden at the back» при «Garden at the back 11 / 0».
+- **Стало**: `Brunch near Clapham Junction with outdoor seating?` → 1. Café A: big tables, good for groups · 2. **Your café**: garden at the back · 3. Café C: step-free, room for pushchairs. Hidden strengths: сад → `Room for pushchairs 11 / 0`, и в заголовке.
+- **Почему**: отзыв и FtA — Northcote Road; «найден» ≠ «0».
+- **Вес**: блокер.
+
+3. **Салоны: в истории салона — клиника**
+- **Где**: ## Салоны и клиники — карточка 01, FtA.
+- **Сейчас**: «Referral needed.»; «14 of 40 clients came after work. | Add it to … the passport» (уже в паспорте; Hidden strengths: 16); «11 of 40» (там 13); «Two minutes from Clapham Junction, easy parking»; «Salon C, quiet upstairs room».
+- **Стало**: GETS WRONG — `“Appointments only.” You take walk-ins for cuts, Tuesday to Friday.`, справа `People who want a cut today stop ruling you out.`; DOESN'T FIND — `Open until 8pm on Thursdays. 16 of 40 clients mention it.` | `Copy it from the passport to Google and your site.`, ниже `13 of 40`; FINDS — `On Northcote Road, near Clapham Junction.` Карточка 01: 1. Salon A: open late Thursdays · 2. **Your salon**: on Northcote Road, near Clapham Junction · 3. Salon C: takes walk-ins.
+- **Почему**: направление GP — не про салон; «after work» опрос не измеряет; от станции 6–15 минут.
+- **Вес**: блокер.
+
+4. **Бренды: карточка 01 против таблицы**
+- **Где**: ## Магазины и бренды — карточки 01, 03; FtA; FAQ.
+- **Сейчас**: «Brand A, recycled sole · **Your brand**, shop on Redchurch Street» при «Online only.» и FINDS «Recycled sole»; «Add it to … the passport» при CONFIRMED; «Two days» при «Next-day delivery»; «Every theme goes into the passport.»
+- **Стало**: 1. Brand A: shop near Old Street · 2. **Your brand**: recycled sole, online only · 3. Brand C: wide fit. FtA: `Copy it from the passport to your site FAQ.` Отзыв: `Next day, free returns.` FAQ: `You choose which themes go into the passport.`
+- **Почему**: в паспорте — только подтверждённое владельцем.
+- **Вес**: блокер.
+
+5. **12 вопросов — не шаблон для одного бизнеса**
+- **Где**: «12 вопросов к ИИ», все табы.
+- **Сейчас**: «Cartwright Gardens» и «Norfolk Square» у одного отеля; «Salon A», «Brand A» — конкуренты из карточки 01.
+- **Стало** (подборки / ситуации / факты):
+  - Отель, Sussex Gardens: Small hotels near Paddington? Best-reviewed hotels on Sussex Gardens? Family hotels near Paddington? Hyde Park hotels under £150? / Quiet hotel near Paddington, breakfast included? Paddington hotel for an early Heathrow flight? Room for four near Paddington? Paddington hotel with luggage storage? / Does [your hotel] have a lift? Is breakfast included at [your hotel]? Check-out time at [your hotel]? Can I leave bags at [your hotel]?
+  - Кафе, Northcote Road: Best brunch near Clapham Junction? Best coffee on Northcote Road? Cafés with a garden in Battersea? Family-friendly cafés near Northcote Road? / Brunch near Clapham Junction with outdoor seating? Sunday roast near Clapham Junction? Pushchair-friendly café on Northcote Road? Breakfast near Clapham Junction before 8am? / Is [your café] open on Mondays? Does [your café] have oat milk? Are dogs allowed in [your café]? When does [your café] stop serving roast?
+  - Салон, Northcote Road: Best hair salons near Northcote Road? Balayage specialists near Clapham Junction? Well-reviewed salons in Battersea? Salons for sensitive skin in Battersea? / Balayage near Northcote Road under £150? Thursday evening haircut near Clapham Junction? Walk-in haircut near Northcote Road today? Gentle facial near Northcote Road? / Is [your salon] open late on Thursdays? Does [your salon] take walk-ins? Do I need a patch test at [your salon]? Is [your salon] step-free?
+  - Бренд, Redchurch Street: Best vegan trainers under £100? Wide-fit vegan trainers? Independent trainer shops in Shoreditch? Trainer shops on Redchurch Street? / Vegan trainers to try on in Shoreditch? Wide-fit trainers with free returns? Trainer repairs near Shoreditch? Vegan trainers with next-day delivery? / Does [your brand] have a London shop? Does [your brand] do free returns? Are [your brand] trainers vegan, glue included? Is the [your brand] shop open on Sundays?
+- **Почему**: вопрос о чужом районе даёт ноль.
+- **Вес**: блокер.
+
+6. **Разработчику: п. 4 спорит с таблицей, цифры не сходятся**
+- **Где**: ## Что передать разработчику; ## Блоки страницы, строки 5, 17, 18.
+- **Сейчас**: «у каждого таба — мини-примеры четырёх карточек, … CTA и FAQ»; «Один список, 4–6 вопросов»; «четыре слова — в eyebrow над H1»; «два-три дня»; ««14», «72» … нуль совпадений»; «на `/pilot` и в образец PDF»; «Цена — только здесь»; «До 18 января».
+- **Стало**: п. 4 — «Таб переключает FtA и строку CTA без цены; карточки, Hidden strengths и FAQ главной — из «Отелей», плюс «What don't you promise?»»; строка 5 — «Убрать»; «около четырёх дней»; искать «14 assistants», «of 72»; «замены 4, 6, 7, 9, 13–17 уходят с блоками шага 1»; шаг про `/pilot` и PDF добавить; цену убрать из таба отелей и CTA кафе; «18 января» сверить с брифом.
+- **Почему**: карточки выше табов; eyebrow занят; 3,5 дня без п. 8; «14» есть в «£149».
+- **Вес**: блокер.
+
+7. **Повторяющиеся элементы разъехались**
+- **Где**: все табы; «Hero без обещаний».
+- **Сейчас**: «Your PDF is read by hand…» и ещё три версии; «Gemini (soon)» / «Gemini next.»; «one list of fixes a month» против «Monday's email»; «Google or Trustpilot».
+- **Стало**:
+  - под кнопкой: `Free. No card. I read every check by hand before it goes out – [Name].`
+  - inbox: `One PDF a month: what AI says and what moved.` / `Each Monday, one 10-minute job: link, field, text ready.` / `Alerts: an unhappy answer reaches your team's phone, with a Resolved button.`
+  - карточка 01: `ASKED IN: ChatGPT · Claude`; FAQ: `Gemini soon.`
+  - hero: `Then we run surveys by QR or link. Each Monday, you get one 10-minute fix.`
+  - карточка 04: `One page of facts, confirmed by you. From it, Monday's email: one 10-minute job.`
+  - последний экран: `Thanks. If you have a minute, a review on Google helps others choose.` [Leave a review]
+  - везде `Guest surveys`, `Reviews by theme`, чип `Add these to Google, your site and the passport.`, `How did you first find us?` с `Asked an AI`.
+- **Почему**: продукт один; ссылка на отзыв одна.
+- **Вес**: важно.
+
+8. **Словарь против текста**
+- **Где**: табы; ## Правила текста; ## Страница новостей.
+- **Сейчас**: «the free check»; «20 snapshots run by hand»; «Your snapshot goes here» (форма); «CONFIRMED»; «ten places»; «Does AI recommend your brand?»
+- **Стало**: `the free AI check`; `20 AI checks, run by hand, [dates]`; `We'll send your PDF here`; `CONFIRMED BY YOU`; `10 London hotels`; удалить.
+- **Почему**: CONFIRMED без субъекта читается как verified.
+- **Вес**: важно.
+
+9. **Факты о Лондоне**
+- **Где**: ## Правила текста, «Карта районов».
+- **Сейчас**: «Petersham Road, не «riverside»»; «площадка уходит под застройку».
+- **Стало**: «Petersham Road, часть отелей — у реки»; «продление подтверждено до конца сентября 2025, дальше не проверено».
+- **Почему**: Bingham Riverhouse на Petersham Road стоит на Темзе. Проверено: Heathrow Express, тихие номера во двор на Sussex Gardens, частые понедельничные выходные ресторанов и салонов. Не проверено: «6am Eurostar», «easy parking». Источники: [Bingham Riverhouse](https://www.mrandmrssmith.com/luxury-hotels/bingham-riverhouse), [Boxpark](https://www.morningadvertiser.co.uk/Article/2025/02/06/boxpark-shoreditch-has-been-granted-an-extension-until-the-end-of-september-2025), [Northcote Road](https://www.accessable.co.uk/london-borough-of-wandsworth-council/access-guides/clapham-junction-railway-station-brighton-yard-to-south-circular-road-a205-northcote-road).
+- **Вес**: важно.
+
+10. **Шлифовка: английский и русский**
+- **Где**: все табы; ## Ответ коротко; ## Блоки страницы; ## Страница новостей.
+- **Сейчас → Стало**: «13:00», «17:00», «20:00», «7:30» рядом с «6am» → `1pm`, `5pm`, `8pm`, `7:30am`; «» → “ ”; ` — ` → ` – `; «24 November» / «24 Nov» → `24 Nov 2026`; `wide fit options` → `wide-fit options`; `Both can.` → `Yes, both matter.`; «по мере готовности» — удалить; «no score or rank» (такой строки нет) → «ничего не обещаем»; «Три записи… сейчас» → «Две записи сейчас, третья — после 20 проверок».
+- **Почему**: одна норма.
+- **Вес**: шлифовка.
+
+**Предложения, меняют решённое**
+- Переключатель типа — над карточками, для их примеров, FtA и Hidden strengths; меняет порядок блоков.

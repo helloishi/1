@@ -1,0 +1,7 @@
+/* The note under Period (L-2 spec §2.4): 12/16 --ink-3 (service). It sits 4 px under the Period row, the filters'
+   12 px gap less 8 px (app/LeftPanel.module.css), so it reads as Period's note rather than Neighbourhood's. */
+
+.note {
+  composes: service from '../../styles/type.module.css';
+  margin-block-start: calc(var(--space-1) - var(--space-3));
+}

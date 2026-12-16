@@ -1,0 +1,11 @@
+{
+ "venue": "V01",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into Wigmore Hall in London?",
+ "askedAt": "2026-12-01T23:50:55+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Wigmore Hall has step-free access from Wigmore Street into the foyer and the main auditorium, with wheelchair spaces in the stalls and a lift to other levels. It also has accessible toilets and an infrared hearing system, and it welcomes assistance dogs.\n\nI can't check the current details from here, so please confirm them before your visit, particularly if you need a specific seat location, a companion seat, or access to the Bechstein Room, the basement bar or the restaurant areas. The best sources are:\n\n- **Wigmore Hall website:** wigmore-hall.org.uk has an Access page with up-to-date information.\n- **Box office:** 020 7935 2141. They can book wheelchair spaces and advise on your route into the building.",
+ "stderr": ""
+}

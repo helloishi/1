@@ -1,0 +1,20 @@
+/* The hover tooltip (t:1571): centred above the plaque at the screen point --x, --y set from code (useMapAnchor).
+   Map coordinates are physical pixels, hence left/top rather than logical insets. */
+
+.tooltip {
+  composes: control from '../styles/type.module.css';
+  --tooltip-gap: 14px; /* clears the 26 px selected plaque, the largest */
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  left: 0;
+  top: 0;
+  max-inline-size: var(--tooltip-max-w);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  color: var(--ink);
+  pointer-events: none;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 100% - var(--tooltip-gap)));
+}

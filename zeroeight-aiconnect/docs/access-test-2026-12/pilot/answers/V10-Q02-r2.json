@@ -1,0 +1,11 @@
+{
+ "venue": "V10",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does Battersea Arts Centre in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:53+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Battersea Arts Centre (BAC) has step-free access to its main public areas, and it has accessible toilets for wheelchair users. I can't check its current website from here, so I can't confirm the details, such as how many there are, which floors they're on, or whether there's a Changing Places facility.\n\nSince the building is a Grade II* listed former town hall, access can vary by space and event. Before you go, I'd check:\n\n- **BAC's Access page** on battersea.org.uk, which usually lists toilet locations, lifts, and step-free routes.\n- **The box office or access team**, who can answer specific questions and note your needs for a particular show.\n\nIf you tell me which show or space you're visiting, I can suggest what to ask them.",
+ "stderr": ""
+}

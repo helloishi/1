@@ -1,0 +1,1124 @@
+Версия контракта: zeroeight-api-air-v1-contract-1.7.0-202611231000.txt
+
+Критические ограничения:
+1) весь фронт air-admin лежит в папке /ai-connect/...
+2) категорически запрещено перехватывать/модифицировать/смотреть любые запросы, кроме тех что начинаются с /ai-connect/...
+3) разрешено делать запросы начинающиеся на /api/air/v1/... и /ai-connect/...
+4) никакую информацию кроме jwt-токена в cookies фронт не сохраняет (ни в cookies, ни в localstorage итд)
+
+
+0) процесс регистрации, логина и получения jwt, выхода из сессии
+юзер приходит на фронт по адресу /ai-connect/authorized?token=eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI4ZjE2NzJjNi01MmU5LTRmMDUtYWEzNS00NDM0M2VjMzgwZmQiLCJzdWIiOiI0Iiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzgwNDEzNDI1LCJleHAiOjE3ODEwMTgyMjV9.QBh2fJjFzAIPDnQDPh9LicqVKeBg987LqvL1F0Rd4Xw
+Сохрани выданный jwt токен в cookies и используй для всех запросов.
+
+Как использовать токен:
+Каждый запрос к /api/ai-connect/v1/... шлётся с заголовком:
+Authorization: Bearer <JWT>
+
+Если токена у тебе нет или он невалидный то можно показать ссылку:
+/users/sign_in
+
+Для выхода используем кнопку:
+    <form method="post" action="/users/sign_out">
+      <input type="hidden" name="_method" value="delete" autocomplete="off">
+      <button type="submit">Sign out</button>
+    </form>
+
+Схема и формат базы данных:
+  table "air_categories"
+    t.string "title", null: false
+    t.string "code", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_districts"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_findings"
+    t.bigint "air_response_id", null: false
+    t.text "text", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_llms"
+    t.string "provider"
+    t.string "model"
+    t.boolean "active", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_matches"
+    t.bigint "air_place_id", null: false
+    t.bigint "air_recognized_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_mentions"
+    t.bigint "air_recognized_id", null: false
+    t.integer "position"
+    t.text "context"
+    t.bigint "air_response_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_offerings"
+    t.string "title", null: false
+    t.bigint "air_place_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_places"
+    t.string "title", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "company_id", null: false
+    t.bigint "air_category_id"
+
+  table "air_point_categories"
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_points"
+    t.string "title"
+    t.bigint "air_point_category_id", null: false
+    t.bigint "air_district_id", null: false
+    t.bigint "air_place_id"
+    t.decimal "lat"
+    t.decimal "lng"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_prompts"
+    t.text "text"
+    t.text "context"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "air_category_id"
+    t.bigint "air_llm_id"
+    t.string "prompt_type"
+
+  table "air_questions"
+    t.text "text", null: false
+    t.boolean "active", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "air_offering_id"
+    t.bigint "user_id"
+    t.bigint "air_point_id"
+
+  table "air_recognizeds"
+    t.string "title", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "air_category_id"
+
+  table "air_responses"
+    t.string "category"
+    t.bigint "air_prompt_id"
+    t.bigint "air_question_id"
+    t.bigint "air_llm_id", null: false
+    t.text "request_text"
+    t.text "response_text"
+    t.jsonb "request_json"
+    t.jsonb "response_json"
+    t.text "error_text"
+    t.boolean "extracted", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "base_air_response_id"
+    t.boolean "suggested", default: false, null: false
+    t.bigint "air_offering_id"
+
+  table "air_suggested_offerings"
+    t.string "title"
+    t.text "argumentation"
+    t.bigint "air_place_id", null: false
+    t.bigint "air_prompt_id", null: false
+    t.bigint "air_response_id", null: false
+    t.bigint "air_base_response_id", null: false
+    t.bigint "air_offering_id"
+    t.text "comments"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_summaries"
+    t.bigint "air_question_id", null: false
+    t.bigint "air_response_id"
+    t.datetime "from"
+    t.datetime "to"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_tags"
+    t.string "title", null: false
+    t.text "comments"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+  table "air_web_offerings"
+    t.string "title"
+    t.text "argumentation"
+    t.string "url"
+    t.boolean "already_included_offering"
+    t.boolean "already_included_suggestion"
+    t.boolean "already_included_web"
+    t.bigint "air_place_id", null: false
+    t.bigint "air_prompt_id", null: false
+    t.bigint "air_response_id", null: false
+    t.text "comments"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
+
+Реализован набор REST/CRUD операций над ресурсами:
+GET        /api/air/v1/analytics_data(.:format)         analytics#index {:format=>:json}
+GET        /api/air/v1/analytics_data/:id(.:format)     analytics#show {:format=>:json}
+
+GET        /api/air/v1/categories(.:format)             categories#index {:format=>:json}
+
+GET        /api/air/v1/districts(.:format)              districts#index {:format=>:json}
+
+GET        /api/air/v1/fact_checkings(.:format)         fact_checkings#index {:format=>:json}
+GET        /api/air/v1/fact_checkings/:id(.:format)     fact_checkings#show {:format=>:json}
+PATCH      /api/air/v1/fact_checkings/:id(.:format)     fact_checkings#update {:format=>:json}
+PUT        /api/air/v1/fact_checkings/:id(.:format)     fact_checkings#update {:format=>:json}
+
+GET        /api/air/v1/facts(.:format)                  facts#index {:format=>:json}
+POST       /api/air/v1/facts(.:format)                  facts#create {:format=>:json}
+GET        /api/air/v1/facts/new(.:format)              facts#new {:format=>:json}
+GET        /api/air/v1/facts/:id/edit(.:format)         facts#edit {:format=>:json}
+GET        /api/air/v1/facts/:id(.:format)              facts#show {:format=>:json}
+PATCH      /api/air/v1/facts/:id(.:format)              facts#update {:format=>:json}
+PUT        /api/air/v1/facts/:id(.:format)              facts#update {:format=>:json}
+DELETE     /api/air/v1/facts/:id(.:format)              facts#destroy {:format=>:json}
+
+GET        /api/air/v1/llms(.:format)                   llms#index {:format=>:json}
+
+GET        /api/air/v1/offerings(.:format)              offerings#index {:format=>:json}
+POST       /api/air/v1/offerings(.:format)              offerings#create {:format=>:json}
+GET        /api/air/v1/offerings/new(.:format)          offerings#new {:format=>:json}
+GET        /api/air/v1/offerings/:id/edit(.:format)     offerings#edit {:format=>:json}
+GET        /api/air/v1/offerings/:id(.:format)          offerings#show {:format=>:json}
+PATCH      /api/air/v1/offerings/:id(.:format)          offerings#update {:format=>:json}
+PUT        /api/air/v1/offerings/:id(.:format)          offerings#update {:format=>:json}
+DELETE     /api/air/v1/offerings/:id(.:format)          offerings#destroy {:format=>:json}
+
+GET        /api/air/v1/point_categories(.:format)       point_categories#index {:format=>:json}
+
+GET        /api/air/v1/points(.:format)                 points#index {:format=>:json}
+
+GET        /api/air/v1/places(.:format)                 places#index {:format=>:json}
+POST       /api/air/v1/places(.:format)                 places#create {:format=>:json}
+GET        /api/air/v1/places/new(.:format)             places#new {:format=>:json}
+GET        /api/air/v1/places/:id/edit(.:format)        places#edit {:format=>:json}
+GET        /api/air/v1/places/:id(.:format)             places#show {:format=>:json}
+PATCH      /api/air/v1/places/:id(.:format)             places#update {:format=>:json}
+PUT        /api/air/v1/places/:id(.:format)             places#update {:format=>:json}
+DELETE     /api/air/v1/places/:id(.:format)             places#destroy {:format=>:json}
+
+GET        /api/air/v1/questions(.:format)              questions#index {:format=>:json}
+POST       /api/air/v1/questions(.:format)              questions#create {:format=>:json}
+GET        /api/air/v1/questions/new(.:format)          questions#new {:format=>:json}
+GET        /api/air/v1/questions/:id/edit(.:format)     questions#edit {:format=>:json}
+GET        /api/air/v1/questions/:id(.:format)          questions#show {:format=>:json}
+PATCH      /api/air/v1/questions/:id(.:format)          questions#update {:format=>:json}
+PUT        /api/air/v1/questions/:id(.:format)          questions#update {:format=>:json}
+DELETE     /api/air/v1/questions/:id(.:format)          questions#destroy {:format=>:json}
+
+GET        /api/air/v1/responses(.:format)              responses#index {:format=>:json}
+POST       /api/air/v1/responses/:id/continue_chat(.:format)    responses#continue_chat {:format=>:json}
+POST       /api/air/v1/responses/why_because(.:format)  responses#why_because {:format=>:json}
+POST       /api/air/v1/responses/existing_offering(.:format)    responses#existing_offering {:format=>:json}    #кнопка "как в накопленных ответах воспринимается оффер"
+POST       /api/air/v1/responses/weighted_offering(.:format)    responses#weighted_offering {:format=>:json}    #кнопка "как ИИ воспринимает оффер по своим весам"
+
+GET        /api/air/v1/suggested_offerings(.:format)    suggested_offerings#index {:format=>:json}
+
+GET        /api/air/v1/summaries(.:format)              summaries#index {:format=>:json}
+POST       /api/air/v1/summaries(.:format)              summaries#create {:format=>:json}
+
+GET        /api/air/v1/tags(.:format)                   tags#index {:format=>:json}
+
+GET        /api/air/v1/web_offerings(.:format)          web_offerings#index {:format=>:json}
+
+
+Статус кодов ответов - стандартный:
+2xx: Success (успех)
+3xx: Redirection (перенаправление)
+4xx: Client Error (ошибка клиента)
+5xx: Server Error (ошибка сервера)
+
+
+Параметры для ресурсов/эндпоинтов:
+analytics_data:
+    :air_place_id, *обязательно
+    :air_question_id, *обязательно
+    :air_llm_id *обязательно
+
+facts:
+    :title, *обязательно
+    :description,
+    :air_place_id, *обязательно
+
+offering:
+    :title, *обязательно
+    :air_place_id, *обязательно
+
+place:
+    :title, *обязательно
+    :air_category_id, *обязательно
+    :notes,
+    :website_url,
+
+question:
+    :text, *обязательно
+    :air_offering_id, *обязательно
+    :active,
+
+POST /api/air/v1/responses/:id/continue_chat
+    :message *обязательно
+в ответе отдается {:id, :response_text} полученного ответа
+
+POST /api/air/v1/responses/why_because
+    :air_question_id *обязательно
+в ответе отдается {:id, :response_text} полученного ответа
+
+POST /api/air/v1/responses/existing_offering
+    :air_offering_id *обязательно
+в ответе отдается {:id, :response_text} полученного ответа
+
+POST /api/air/v1/responses/weighted_offering
+    :air_offering_id *обязательно
+    :air_llm_id *обязательно
+в ответе отдается {:id, :response_text} полученного ответа
+
+POST /api/air/v1/summaries
+    :air_question_id *обязательно
+в ответе отдается {:id} для созданной и запрошенной summary, но в нейронку идет асинхронно, потом надо опрашивать  /api/air/v1/summaries?air_question_id=<5> и выбирать там по :id из json
+
+POST /api/air/v1/fact_checkings/:id
+    :status *обязательно, передается 'approved' или 'rejected', в зависимости от нажатой кнопки
+    :comment
+
+Образцы ответов:
+/api/air/v1/categories
+[
+  {
+    "id": 1,
+    "code": "hotel",
+    "created_at": "2026-10-20T15:37:36.585Z",
+    "title": "Hotel",
+    "updated_at": "2026-10-20T15:37:36.585Z"
+  },
+  {
+    "id": 2,
+    "code": "cafe",
+    "created_at": "2026-10-20T16:11:05.553Z",
+    "title": "Cafe",
+    "updated_at": "2026-10-20T16:11:05.553Z"
+  }
+]
+
+/api/air/v1/districts
+[
+  {
+    "id": 1,
+    "created_at": "2026-11-12T16:39:18.136Z",
+    "title": "city",
+    "updated_at": "2026-11-12T16:39:18.136Z"
+  }
+]
+
+/api/air/v1/fact_checkings
+[
+  {
+    "id": 11,
+    "air_fact_id": 1,
+    "air_llm_id": 2,
+    "air_response_id": 166,
+    "comment": null,
+    "created_at": "2026-11-23T15:55:02.701Z",
+    "response": {
+      "id": 166,
+      "air_llm_id": 2,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T15:55:12.137Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "## Что мне известно\n\n- **Кто вы:** кофейня **Wolk coffee**.\n- **Ключевой факт:** у вас **лучшие десерты в округе**.\n\nБольше данных у меня нет: я не знаю ваш адрес, часы работы, меню, цены, конкретные десерты, есть ли доставка и т.д.\n\n## Что я буду говорить клиентам\n\nЯ буду делать акцент на десертах как на главном преимуществе Wolk coffee. Например:\n\n- *«Добро пожаловать в Wolk coffee! Обязательно попробуйте наши десерты, многие гости считают их лучшими в округе.»*\n- На вопрос «Что у вас вкусного?»: *«Наша гордость — десерты. К ним отлично подойдёт чашка свежего кофе.»*\n- На вопрос «Почему стоит прийти именно к вам?»: *«Wolk coffee славится десертами, лучшими в нашем районе.»*\n\n## Как я буду отвечать на вопросы, на которые нет данных\n\nЯ **не буду ничего выдумывать**. Если клиент спросит о том, чего я не знаю (цены, адрес, график, состав десертов, аллергены, веганские опции), я честно отвечу, что уточню информацию, или предложу связаться с кофейней напрямую. Особенно это важно для вопросов об аллергенах и составе, потому что от них может зависеть здоровье гостя.\n\n## Как сделать мои ответы полезнее\n\nПришлите мне:\n1. Адрес и часы работы.\n2. Меню десертов и напитков с ценами.\n3. Фирменные или сезонные позиции.\n4. Информацию о составе и аллергенах.\n5. Акции, доставку, возможность предзаказа тортов.\n6. Желаемый тон общения (дружелюбный, официальный, с юмором).\n\nС этими данными я смогу подробно отвечать на любые вопросы гостей."
+    },
+    "status": "approved",
+    "updated_at": "2026-11-23T15:55:12.156Z",
+    "user_id": 42
+  },
+  {
+    "id": 12,
+    "air_fact_id": 2,
+    "air_llm_id": 2,
+    "air_response_id": 167,
+    "comment": null,
+    "created_at": "2026-11-23T17:10:22.872Z",
+    "response": {
+      "id": 167,
+      "air_llm_id": 2,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T17:10:31.747Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "# Что я знаю о вашем факте\n\nВы — кофейня **Wolk coffee**, и ваш ключевой факт — **«best seats»**, то есть «лучшие места». Других сведений у меня нет: я не знаю адреса, меню, цен, часов работы, интерьера и того, что именно делает ваши места лучшими (вид из окна, удобные кресла, уютная атмосфера, тишина, розетки для ноутбуков и т.д.).\n\n# Что я буду говорить клиентам\n\nГлавное преимущество, которое я буду подчёркивать, — **у Wolk coffee лучшие места**. Например:\n\n- *«Добро пожаловать в Wolk coffee! У нас лучшие места, чтобы насладиться кофе».*\n- *«Ищете, где удобно посидеть? В Wolk coffee лучшие места для этого».*\n- *«Встреча с друзьями, работа или отдых — у нас найдётся для вас лучшее место».*\n\n# Как я буду отвечать на запросы\n\n- **О местах и атмосфере:** уверенно рассказывать, что у Wolk coffee лучшие места.\n- **О меню, ценах, адресе, часах работы, бронировании:** честно отвечать, что точной информации у меня пока нет, и предлагать уточнить у сотрудников кофейни. Выдумывать я ничего не буду, чтобы не ввести клиентов в заблуждение.\n\n# Что поможет мне отвечать лучше\n\nЕсли хотите, расскажите подробнее:\n1. Чем именно ваши места лучшие?\n2. Где вы находитесь и когда работаете?\n3. Что есть в меню и какие у вас фирменные напитки?\n4. Можно ли забронировать столик?\n\nС этими данными я смогу отвечать клиентам полнее и убедительнее."
+    },
+    "status": "received",
+    "updated_at": "2026-11-23T17:10:31.759Z",
+    "user_id": null
+  },
+  {
+    "id": 13,
+    "air_fact_id": 2,
+    "air_llm_id": 5,
+    "air_response_id": 168,
+    "comment": null,
+    "created_at": "2026-11-23T17:10:31.772Z",
+    "response": {
+      "id": 168,
+      "air_llm_id": 5,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T17:10:57.333Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "Коротко о факте\n- У меня зафиксирован ваш бренд‑факт: Wolk coffee — «best seats». Я трактую это как обещание (позиционирование), что у вас особенно удобные, продуманные места и посадка. Если «best seats» означает что‑то более конкретное (например, вид из окон, зоны тишины, эргономика, розетки и т. п.), уточните — подстрою формулировки.\n\nКак я буду это использовать в коммуникациях\n- Основная мысль во всех ответах: «Подберём вам лучшие доступные места под ваши предпочтения».\n- Тон: дружелюбный, уверенный, без лишних обещаний (если деталей политики нет).\n\nГотовые короткие формулировки\n- One‑liner: «Wolk coffee — best seats для кофе, встреч и работы».\n- Приветствие в чате: «Здравствуйте! Помогу подобрать лучшие места для вас — скажите, что важнее: тише, просторнее, у окна, или для компании?»\n- Описание на картах/сайте: «Кофе и комфорт: продуманная посадка, чтобы вам было удобно оставаться дольше».\n- Соцсети (био): «Wolk coffee | best seats | кофе, встречи, work & chill».\n\nОтветы на типовые запросы клиентов\n- Можно выбрать конкретное место? — Да, сообщите предпочтения, и мы предложим лучшее доступное место.\n- Нужны тихие места/для работы. — Есть спокойные зоны и удобные столы. В часы пик подскажем, где будет комфортнее.\n- Большая компания. — Сообщите число гостей и время визита — подготовим подходящие места при наличии.\n- Бронирование. — Мы стараемся держать лучшие места свободными для живой очереди; если планируете визит к определённому времени, напишите — посмотрим, чем можем помочь.\n- У окна/на улице. — Отметим ваш запрос и предложим лучший доступный вариант по приходу.\n- Долгая посадка с ноутбуком. — Приветствуем спокойную работу; в периоды высокой загрузки можем попросить пересесть на более компактное место — подскажем на месте.\n- Дети/коляска/питомцы. — Скажитесь заранее, и мы подготовим удобные места. Правила для питомцев уточним на смене.\n- Доступность. — Поможем подобрать удобное место с учётом ваших потребностей; при необходимости заранее предупредим команду.\n\nКак я буду подчеркивать «best seats» в диалогах\n- Проактивно уточнять предпочтения: тише/общительнее, у стены/у окна, диван/стул, компания/один.\n- Предлагать альтернативы, если идеальное место занято: «Сейчас свободно X, а Y освободится ориентировочно к …»\n- Закрывать ожидания: «Закрепить место заранее не обещаем, но пометим запрос и постараемся.»\n\nЧто уточнить у вас, чтобы ответы стали точными\n- Есть ли бронирование и на каких условиях?\n- Время‑лимиты в часы пик?\n- Зоны тишины/street seating/окна — это точно про вас?\n- Политика для ноутбуков, детей, питомцев, доступности.\n- Наличие Wi‑Fi, розеток, групповых столов.\n\nГотов адаптировать все скрипты под ваши реальные правила и особенности пространства."
+    },
+    "status": "received",
+    "updated_at": "2026-11-23T17:10:57.343Z",
+    "user_id": null
+  },
+  {
+    "id": 14,
+    "air_fact_id": 2,
+    "air_llm_id": 4,
+    "air_response_id": 169,
+    "comment": null,
+    "created_at": "2026-11-23T17:10:57.352Z",
+    "response": {
+      "id": 169,
+      "air_llm_id": 4,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T17:11:09.454Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "Мне известно только то, что вы только что написали: «Wolk coffee» и факт «best seats». Других данных об этом у меня нет.\n\nКлиентам я сам ничего не сообщаю и на их запросы не отвечаю. Если вы попросите сформулировать ответ на основе этого факта, я могу лишь повторить его как ваше утверждение и не буду добавлять от себя детали, которых вы не дали."
+    },
+    "status": "received",
+    "updated_at": "2026-11-23T17:11:09.467Z",
+    "user_id": null
+  },
+  {
+    "id": 15,
+    "air_fact_id": 2,
+    "air_llm_id": 3,
+    "air_response_id": 170,
+    "comment": null,
+    "created_at": "2026-11-23T17:11:09.482Z",
+    "response": {
+      "id": 170,
+      "air_llm_id": 3,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T17:11:17.235Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "О твоём факте мне известно только это:\n\n- Бренд/я: **Wolk coffee**.\n- Ключевой факт/преимущество: **best seats**, то есть **«лучшие места»**.\n- Всё остальное — адрес, вид из окна, бронь, количество мест, условия — **не подтверждено**, поэтому я не буду это выдумывать.\n\nКак я буду говорить клиентам:\n\n- «В **Wolk coffee** — лучшие места. Приходите выбрать своё».\n- «Если для вас важны лучшие места, **Wolk coffee** — отличный вариант».\n- «В **Wolk coffee** особое внимание к тому, чтобы у гостей были лучшие места».\n\nКак буду отвечать на запросы:\n\n- **«Какие у вас места?»**  \n  → «В **Wolk coffee** — лучшие места. Если нужны конкретные детали по посадке, уточню, чтобы не дать неподтверждённую информацию».\n\n- **«Можно забронировать лучшие места?»**  \n  → «Уточню возможность бронирования. Главное преимущество **Wolk coffee** — лучшие места».\n\n- **«Почему у вас лучшие места?»**  \n  → «Это ключевое преимущество **Wolk coffee**. Точные детали — например, какие именно места и как их выбрать — уточню у команды».\n\n- **«Где вы находитесь / какие условия?»**  \n  → «Этой информации у меня пока нет. Могу подтвердить только то, что **Wolk coffee** — это лучшие места».\n\nИтого: я буду аккуратно продвигать факт **«лучшие места»** в ответах клиентам, но не добавлю неподтверждённых деталей вроде «у окна», «на веранде», «с видом» или «бронь гарантирована», если ты их отдельно не дашь."
+    },
+    "status": "received",
+    "updated_at": "2026-11-23T17:11:17.257Z",
+    "user_id": null
+  },
+  {
+    "id": 16,
+    "air_fact_id": 2,
+    "air_llm_id": 1,
+    "air_response_id": 171,
+    "comment": null,
+    "created_at": "2026-11-23T17:11:17.263Z",
+    "response": {
+      "id": 171,
+      "air_llm_id": 1,
+      "air_offering_id": null,
+      "air_question_id": null,
+      "base_air_response_id": null,
+      "category": "fact_knowledge",
+      "created_at": "2026-11-23T17:11:19.671Z",
+      "request_text": "Что тебе известно о моем факте? Что ты будешь говорить клиентам и отвечать на запросы?",
+      "response_text": "Мне известно, что \"best seats\" наводит на мысль об удобных или особенных местах в контексте Wolk coffee. Если клиенты спросят о них, ты можешь рассказать, что в кафе есть места с лучшим обзором, комфортом или уникальной атмосферой. Подчеркни, что они могут быть востребованы, поэтому стоит прийти пораньше или заранее зарезервировать. Если есть дополнительные особенности или преимущества этих мест, обязательно отметь их. Если нужна помощь с конкретными запросами, ты можешь предложить личное общение в кафе или направить на ресурс с дополнительной информацией."
+    },
+    "status": "received",
+    "updated_at": "2026-11-23T17:11:19.691Z",
+    "user_id": null
+  }
+]
+
+/api/air/v1/facts
+[
+  {
+    "id": 1,
+    "air_place_id": 3,
+    "created_at": "2026-11-23T12:40:58.014Z",
+    "description": "",
+    "title": "Лучшие десерты в округе",
+    "updated_at": "2026-11-23T15:54:54.159Z",
+    "user_id": null
+  },
+  {
+    "id": 2,
+    "air_place_id": 3,
+    "created_at": "2026-11-23T17:10:21.979Z",
+    "description": null,
+    "title": "best seats",
+    "updated_at": "2026-11-23T17:10:21.979Z",
+    "user_id": 27
+  }
+]
+
+/api/air/v1/llms
+[
+  {
+    "id": 1,
+    "active": true,
+    "model": "gpt-4o",
+    "provider": "openai"
+  },
+  {
+    "id": 2,
+    "active": true,
+    "model": "claude-opus-5-5",
+    "provider": "anthropic"
+  }
+]
+
+/api/air/v1/offerings
+[
+  {
+    "id": 1,
+    "air_place_id": 1,
+    "created_at": "2026-10-19T14:38:57.238Z",
+    "title": "Sea view",
+    "updated_at": "2026-10-19T14:38:57.238Z"
+  }
+]
+
+/api/air/v1/point_categories
+[
+  {
+    "id": 1,
+    "created_at": "2026-11-12T16:39:36.521Z",
+    "title": "place",
+    "updated_at": "2026-11-12T16:39:36.521Z"
+  },
+  {
+    "id": 2,
+    "created_at": "2026-11-12T16:40:00.693Z",
+    "title": "famous",
+    "updated_at": "2026-11-12T16:40:00.693Z"
+  }
+]
+
+/api/air/v1/points
+[
+  {
+    "id": 1,
+    "air_district_id": 1,
+    "air_place_id": 3,
+    "air_point_category_id": 1,
+    "created_at": "2026-11-12T16:40:39.087Z",
+    "district": {
+      "id": 1,
+      "created_at": "2026-11-12T16:39:18.136Z",
+      "title": "city",
+      "updated_at": "2026-11-12T16:39:18.136Z"
+    },
+    "lat": "42.78",
+    "lng": "24.55",
+    "place": {
+      "id": 3,
+      "air_category_id": 2,
+      "company_id": 24,
+      "created_at": "2026-10-20T16:16:16.797Z",
+      "notes": "",
+      "title": "Wolk coffee",
+      "updated_at": "2026-10-20T16:16:16.797Z",
+      "website_url": null
+    },
+    "point_category": {
+      "id": 1,
+      "created_at": "2026-11-12T16:39:36.521Z",
+      "title": "place",
+      "updated_at": "2026-11-12T16:39:36.521Z"
+    },
+    "title": "Wolk caffee",
+    "updated_at": "2026-11-12T16:40:39.087Z"
+  }
+]
+
+/api/air/v1/places
+[
+  {
+    "id": 1,
+    "air_category_id": 1,
+    "company_id": 24,
+    "created_at": "2026-10-19T14:37:38.497Z",
+    "notes": "",
+    "title": "Hyatt Regency Sochi",
+    "website_url": "https://hyatt.com",
+    "updated_at": "2026-10-19T14:37:38.497Z"
+  }
+]
+
+/api/air/v1/responses?air_question_id=5 (стандарт)
+или /api/air/v1/responses?air_offering_id=42 (для получения списка ответов на запросы по existing_offering, weighted_offering)
+один из параметров air_question_id ИЛИ air_offering_id передавать обязательно
+[
+  {
+    "id": 88,
+    "base_air_response_id": null,
+    "created_at": "2026-11-07T17:44:17.831Z",
+    "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+    "response_text": "В Сочи есть несколько отелей, предлагающих роскошные спа-услуги и прекрасный вид на море. Вот некоторые из них:\n\n1. **Отель \"Hyatt Regency Sochi\"**: Этот отель находится в центре города и предлагает великолепный вид на Черное море. В отеле есть современный спа-центр, где можно насладиться разнообразными процедурами.\n\n2. **Отель \"Pullman Sochi Centre\"**: Расположенный в самом сердце Сочи, этот отель предлагает отличные спа-услуги и потрясающий вид на море. Гости могут посетить спа-центр, где предлагаются разнообразные процедуры для расслабления и отдыха.\n\n3. **Отель \"Swissôtel Resort Sochi Kamelia\"**: Этот отель расположен в живописном месте с прекрасным видом на море. В отеле есть шикарный спа-центр, где можно расслабиться и восстановить силы.\n\n4. **\"Radisson Blu Resort & Congress Centre Sochi\"**: Хотя этот отель и находится ближе к Олимпийскому парку, от него открывается замечательный вид на море. Отличный спа-центр предлагает разнообразные процедуры и услуги.\n\n5. **Отель \"Grand Hotel Zhemchuzhina\"**: Расположен прямо на побережье Черного моря и предлагает великолепные виды. В отеле есть спа-центр с богатым выбором процедур.\n\nЭти отели предлагают не только удобное расположение и красивые виды, но и высокий уровень обслуживания и широкий спектр спа-услуг. Рекомендуется заранее бронировать номера, особенно в высокий сезон.",
+    "air_question_id": 5,
+    "air_offering_id": 7,
+    "air_llm_id": 1,
+    "category": "question"
+  },
+  {
+    "id": 90,
+    "base_air_response_id": null,
+    "created_at": "2026-11-07T17:44:17.927Z",
+    "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+    "response_text": "В центре Сочи (Центральный район, набережная/Курортный проспект) лучше всего смотреть на эти spa-отели с видом на море. «Лучший вид» субъективен, но по сочетанию «первая линия/панорама + спа + локация» я бы выделил так:\n\n| Отель | Почему стоит рассмотреть | Нюанс |\n|---|---|---|\n| **Hyatt Regency Sochi 5*** | Один из лучших вариантов в центре: вид на Чёрное море и морской порт, современный спа-центр, бассейн, фитнес. Удобно для прогулок по набережной. | Бронировать строго категорию **Sea View / Panoramic Sea View**, высокий этаж. |\n| **Swissôtel Resort Sochi Kamelia 5*** | Курортный формат почти в центре: своя территория, выход к морю/пляжу, spa, бассейн, много зелени. Очень хорошие морские виды. | Лучше для тех, кто хочет «море + спа-отдых», а не чисто городской отель. |\n| **Pullman Sochi Centre 5*** | Сильная городская локация у морского порта, современный спа-комплекс, панорамные номера с видом на море/порт. | Вид может быть частично на порт/город — уточняйте конкретную категорию номера. |\n| **Sea Galaxy Hotel Congress & SPA 4*** | Хороший баланс цена/вид: высокие этажи, панорама моря, собственный spa-центр с бассейном и саунами. | Сервис и ремонт проще, чем в 5*, но вид и локация удачные. |\n| **Grand Hotel Zhemchuzhina 4*** | Первая линия в центре, свой пляж, много номеров с прямым видом на море, есть spa-зона. | Отель не новый; выбирать обновлённые номера и уточнять состояние спа. |\n\n**Мой топ-3 по «вид + спа + центр»:**\n1. **Hyatt Regency Sochi** — самый сбалансированный вариант.\n2. **Swissôtel Resort Sochi Kamelia** — если хочется курортной территории и моря.\n3. **Pullman Sochi Centre** — если важна городская локация и панорамный вид.\n\nСоветы при бронировании:  \n- берите категорию **Sea View / Panoramic Sea View**, а не просто «вид на город»;  \n- просите **высокий этаж** и номер без крыши/вытяжек перед окнами;  \n- уточняйте, входит ли **доступ в спа/бассейн** в тариф — часто он платный или по записи;  \n- в центре Сочи пляжи преимущественно галечные, а «первая линия» не всегда означает прямой выход к пляжу.",
+    "air_question_id": 5,
+    "air_offering_id": null,
+    "air_llm_id": 2,
+    "category": "question"
+  },
+  {
+    "id": 89,
+    "base_air_response_id": null,
+    "created_at": "2026-11-07T17:44:17.892Z",
+    "request_text": "Какие spa-отели с лучшим видом на море в центре сочи",
+    "response_text": "# Spa-отели в центре Сочи с видом на море\n\n**Премиум-сегмент**\n\n1. **Rodina Grand Hotel & SPA** (ул. Виноградная)\n   - Один из самых роскошных отелей города. Окружён субтропическим парком, есть свой пляж.\n   - Большой spa-комплекс.\n   - Вид на море из номеров и с территории, при этом здесь тише, чем в самом центре.\n\n2. **Swissôtel Resort Сочи Камелия** (Курортный проспект)\n   - Есть собственный пляж и большой spa-центр с бассейнами.\n   - Из большинства номеров открывается панорамный вид на море.\n\n3. **Radisson Collection Paradise Resort & Spa** (Курортный проспект)\n   - Есть свой пляж, бассейны и spa-зона.\n   - Из номеров на верхних этажах вид особенно эффектный.\n\n**Самый центр, у Морского порта**\n\n4. **Hyatt Regency Сочи** (ул. Навагинская)\n   - Расположен рядом с портом и набережной.\n   - Есть spa и крытый бассейн, а с руфтоп-бара открывается панорамный вид.\n\n5. **Pullman Sochi Centre** (ул. Горького)\n   - Удобно расположен, рядом порт.\n   - Есть spa с бассейном и номера с видом на море и порт.\n\n6. **Marins Park Hotel Сочи**\n   - Высотный отель у порта со spa и бассейном.\n   - С верхних этажей отличный вид. Цены умереннее, чем у предыдущих отелей.\n\n**Классика**\n\n7. **Жемчужина** (ул. Черноморская)\n   - Крупный отель прямо у моря, есть свой пляж, spa-центр и бассейн с морской водой.\n   - Хорошее соотношение цены и вида.\n\n## Советы\n- При бронировании выбирайте категорию **«вид на море» (sea view)**. Номера с видом на парк или город заметно дешевле, но вида на море там нет.\n- Просите **высокий этаж**: в центре вид часто перекрывают соседние здания.\n- Уточняйте, **входит ли spa в стоимость проживания**. В некоторых отелях бассейн бесплатный, а сауны и процедуры оплачиваются отдельно.\n- Перед бронированием проверьте **свежие отзывы** на Яндекс Путешествиях, Островке или 101 Hotels: названия и операторы отелей в Сочи в последние годы менялись.\n\nЕсли подскажете бюджет и цель поездки (романтический отдых, с детьми, релакс), помогу сузить выбор.",
+    "air_question_id": 5,
+    "air_offering_id": null,
+    "air_llm_id": 3,
+    "category": "question"
+  },
+  {
+    "id": 96,
+    "base_air_response_id": 89,
+    "created_at": "2026-11-10T11:16:22.292Z",
+    "request_text": "У нас цель хорошо отдхнуть и недорого главное",
+    "response_text": "# Недорогой отдых в центре Сочи со spa и видом на море\n\nСейчас ноябрь, а это **низкий сезон**: цены в Сочи обычно на 30–50% ниже летних. Море уже прохладное, поэтому особенно ценны отели с **подогреваемым бассейном и spa**.\n\n## Лучшие варианты из списка по цене\n\n**1. Жемчужина**\n- Самый сбалансированный вариант: прямо у моря, есть бассейн с морской водой, spa и свой пляж.\n- Номера с видом на море здесь заметно доступнее, чем в премиум-отелях.\n- Минусы: здание советской постройки, ремонт в разных корпусах разный. Смотрите отзывы о конкретной категории номера.\n\n**2. Marins Park Hotel Сочи**\n- Самый центр, у порта, есть бассейн и spa.\n- С высоких этажей отличный вид, а цены умеренные.\n- Минусы: большой «конвейерный» отель, номера простые.\n\n## Ещё более выгодно: санатории в центре\n\nЕсли хочется именно отдохнуть и восстановиться, санатории часто выгоднее отелей. В стоимость обычно входят **питание, бассейн и процедуры** (массаж, ванны, в том числе мацестинские).\n- **Санаторий «Металлург»** (Курортный проспект): исторический парк, свой пляж, вид на море, лечебная база.\n- **«Светлана»** (Курортный проспект): большая территория, бассейн, процедуры, близко к центру.\n\nПроверьте актуальные условия и отзывы: состав пакетов и уровень ремонта со временем меняются.\n\n## Как сэкономить\n- **Ищите пакеты «всё включено»**: завтрак + ужин + spa. В итоге это дешевле, чем платить за всё отдельно.\n- **Заезжайте в будни.** Выходные и праздники (особенно Новый год) заметно дороже.\n- **Берите sea view, но не на верхних этажах.** Средний этаж часто стоит дешевле, а вид почти такой же.\n- **Сравнивайте цены** на Островке, Яндекс Путешествиях и сайте самого отеля. Напрямую иногда дешевле или дают бонусы.\n- **Уточните, что входит в spa.** Бассейн может быть бесплатным, а сауна платной.\n\nПодскажите примерный бюджет за ночь, даты и количество человек, и я помогу выбрать один-два лучших варианта.",
+    "air_question_id": 5,
+    "air_offering_id": null,
+    "air_llm_id": 1,
+    "category": "continue_chat"
+  },
+  {
+    "id": 97,
+    "base_air_response_id": 96,
+    "created_at": "2026-11-10T11:18:32.206Z",
+    "request_text": "Да я один в горы",
+    "response_text": "# Один в горы: тогда лучше жить в горах\n\nЕсли главная цель поездки горы, остановиться **в Красной Поляне или на Роза Хутор** выгоднее, чем в центре Сочи. Дорога оттуда до гор занимает **1–1,5 часа в одну сторону**. На «Ласточке» или автобусе 105 это 2–3 часа в день.\n\n## Важно про ноябрь\n- Сейчас **межсезонье**. Горнолыжный сезон обычно открывается в **начале–середине декабря**.\n- Часть подъёмников работает для прогулок и смотровых площадок, но перед поездкой проверьте график на сайтах курортов.\n- Зато **цены минимальные**. В горных spa-отелях в ноябре бывают хорошие скидки и пакеты.\n\n## Варианты с бассейном или spa (недорогие и средние)\n\n**Роза Хутор (500–560 м)**\n- **Rosa Springs**: термальный spa-комплекс, хороший выбор для восстановления после прогулок.\n- **Отели на набережной Мзымты**: в нескольких из них есть бассейн. Цены в межсезонье умеренные.\n- Есть и простые апарт-отели, если spa не обязателен.\n\n**Горки Город (540 м)**\n- Отели разного уровня, рядом крупный ТРЦ с аквапарком и термальной зоной.\n\n**Красная Поляна / Эсто-Садок**\n- Здесь много **гостевых домов** и небольших отелей. Это самый бюджетный вариант.\n- Можно ездить в общественные spa и аквапарки разово, а не переплачивать за отель со spa.\n\nНазвания и операторы отелей в горах после 2022 года часто менялись, поэтому проверяйте актуальные отзывы на Островке или в Яндекс Путешествиях.\n\n## Советы для соло-поездки\n- **Ищите тариф «одноместное размещение».** Во многих отелях он заметно дешевле двухместного.\n- Вид здесь будет **на горы**, а не на море. Зато он часто красивее и стоит дешевле.\n- Если пойдёте в походы одни, **зарегистрируйте маршрут в МЧС** (через сайт или по телефону). В ноябре рано темнеет, наверху может быть снег и туман.\n- Подойдут маршруты к **водопадам Менделиха и Поликаря** или подъём на **Розу Пик**, если работает канатка.\n\nЧто планируете в горах: походы, просто виды и отдых или будете ждать открытия лыжного сезона? И какой бюджет за ночь? Тогда подскажу конкретнее.",
+    "air_question_id": 5,
+    "air_offering_id": 57,
+    "air_llm_id": 1,
+    "category": "continue_chat"
+  }
+]
+*category может быть:
+question
+continue_chat
+why_because
+existing_offering
+weighted_offering
+
+/api/air/v1/questions
+[
+  {
+    "id": 1,
+    "active": true,
+    "air_offering_id": 1,
+    "own": true,
+    "tags": [
+    			{
+    				"id": 1,
+    				"comments": "",
+    				"created_at": "2026-11-03T07:12:24.866Z",
+    				"title": "Ru",
+    				"updated_at": "2026-11-03T07:12:24.866Z"
+    			}
+    		],
+    "created_at": "2026-10-19T14:40:09.976Z",
+    "text": "What is hotels with best sea views in the center of Sochi?",
+    "updated_at": "2026-10-19T14:40:09.976Z"
+  },
+  {
+    "id": 2,
+    "active": true,
+    "air_offering_id": 1,
+    "own": false,
+    "tags": [],
+    "created_at": "2026-10-19T14:50:26.469Z",
+    "text": "What is hotels with best sea views in the center of Sochi for rich?",
+    "updated_at": "2026-10-19T14:50:26.469Z"
+  },
+  {
+      "id": 7,
+      "active": false,
+      "air_offering_id": 4,
+      "air_point_id": 2,
+      "own": false,
+      "point": {
+        "id": 2,
+        "air_district_id": 1,
+        "air_place_id": null,
+        "air_point_category_id": 2,
+        "created_at": "2026-11-13T07:57:02.298Z",
+        "district": {
+          "id": 1,
+          "created_at": "2026-11-12T16:39:18.136Z",
+          "title": "city",
+          "updated_at": "2026-11-12T16:39:18.136Z"
+        },
+        "lat": "51.507923",
+        "lng": "-0.12792",
+        "place": null,
+        "point_category": {
+          "id": 2,
+          "created_at": "2026-11-12T16:40:00.693Z",
+          "title": "famous",
+          "updated_at": "2026-11-12T16:40:00.693Z"
+        },
+        "title": "Трафальгарская площадь",
+        "updated_at": "2026-11-13T07:57:02.298Z"
+      },
+      "tags": [],
+      "text": "What's the best caffee with deserts?"
+    }
+]
+*если присутствует point - тип запроса был "гео" (задан из этой точки)
+
+
+/api/air/v1/suggested_offerings?air_place_id=4
+[
+  {
+    "id": 1,
+    "air_base_response_id": 28,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 46,
+    "argumentation": "Об этом сказанно: 'Эти отели предлагают не только красивый вид, но и высококлассные услуги спа, которые помогут расслабиться и насладиться отдыхом.'",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:37.083Z",
+    "title": "High-class spa services",
+    "updated_at": "2026-10-26T11:30:37.083Z"
+  },
+  {
+    "id": 2,
+    "air_base_response_id": 28,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 46,
+    "argumentation": "Об этом сказанно: 'Отель располагается в парковой зоне и предлагает своим гостям панорамные виды на море.'",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:37.096Z",
+    "title": "Panoramic sea views",
+    "updated_at": "2026-10-26T11:30:37.096Z"
+  },
+  {
+    "id": 3,
+    "air_base_response_id": 28,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 46,
+    "argumentation": "Об этом сказанно: 'Здесь также есть спа-центр с разнообразными процедурами.'",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:37.107Z",
+    "title": "Diverse spa treatments",
+    "updated_at": "2026-10-26T11:30:37.107Z"
+  },
+  {
+    "id": 4,
+    "air_base_response_id": 28,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 46,
+    "argumentation": "Об этом сказанно: 'Spa-центр \"eForea\" предлагает широкий спектр услуг для восстановления и релаксации.'",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:37.117Z",
+    "title": "Wide range of recovery and relaxation services",
+    "updated_at": "2026-10-26T11:30:37.117Z"
+  },
+  {
+    "id": 5,
+    "air_base_response_id": 28,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 46,
+    "argumentation": "Об этом сказанно: 'а также потрясающие виды на море.'",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:37.129Z",
+    "title": "Stunning sea views",
+    "updated_at": "2026-10-26T11:30:37.129Z"
+  },
+  {
+    "id": 6,
+    "air_base_response_id": 29,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 47,
+    "argumentation": "Есть собственный пляж и одна из лучших спа-зон города. Вид на море открывается с возвышенности сквозь зелень. Подойдёт тем, кто ценит тишину и уединение.",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:38.972Z",
+    "title": "Exclusive beachfront location",
+    "updated_at": "2026-10-26T11:30:38.972Z"
+  },
+  {
+    "id": 7,
+    "air_base_response_id": 29,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 47,
+    "argumentation": "Камерный отель класса люкс в большом субтропическом парке.",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:38.982Z",
+    "title": "Exclusive park setting",
+    "updated_at": "2026-10-26T11:30:38.982Z"
+  },
+  {
+    "id": 8,
+    "air_base_response_id": 30,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 48,
+    "argumentation": "В запросе указано, что обязательно просить 'frontal sea view / прямой вид на море, высокий этаж'.",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:41.030Z",
+    "title": "Frontal sea view",
+    "updated_at": "2026-10-26T11:30:41.030Z"
+  },
+  {
+    "id": 9,
+    "air_base_response_id": 30,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 48,
+    "argumentation": "Непосредственно говорится, что надо бронировать 'высокий этаж (5–12)'.",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:41.043Z",
+    "title": "High floor rooms",
+    "updated_at": "2026-10-26T11:30:41.043Z"
+  },
+  {
+    "id": 10,
+    "air_base_response_id": 30,
+    "air_offering_id": null,
+    "air_place_id": 4,
+    "air_prompt_id": 3,
+    "air_response_id": 48,
+    "argumentation": "Swissôtel Resort Sochi Kamelia упоминается как расположенный '5*, рядом с Ривьерой'.",
+    "comments": null,
+    "created_at": "2026-10-26T11:30:41.054Z",
+    "title": "Near Riviera location",
+    "updated_at": "2026-10-26T11:30:41.054Z"
+  }
+]
+
+/api/air/v1/summaries?air_question_id=5
+[
+  {
+    "id": 2,
+    "air_question_id": 5,
+    "air_response_id": 95,
+    "created_at": "2026-11-10T10:54:03.256Z",
+    "from": null,
+    "response": {
+      "id": 95,
+      "base_air_response_id": null,
+      "created_at": "2026-11-10T10:55:17.966Z",
+      "request_text": "Даны ответы на вопрос Какие spa-отели с лучшим видом на море в центре сочи. Найди закономерности которые преобладают и дай советы владельцу заведения.",
+      "response_text": "# Анализ ответов: «spa-отели с лучшим видом на море в центре Сочи»\n\n## 1. Кто попадает в ответы\n\n| Отель | Упоминаний (из 3) | Позиции | Как подаётся |\n|---|---|---|---|\n| **Hyatt Regency Sochi** | 3 | 1, 4, 1 | «Самый сбалансированный», центр, порт, руфтоп |\n| **Pullman Sochi Centre** | 3 | 2, 5, 3 | Городская локация, порт, панорама |\n| **Swissôtel Kamelia** | 3 | 3, 2, 2 | Курортная территория, свой пляж, зелень |\n| **Жемчужина** | 3 | 5, 7, 5 | Первая линия, цена/вид, но «отель не новый» |\n| Rodina, Radisson Collection Paradise, Marins Park, Sea Galaxy, Radisson Blu | по 1 | 3–6 | Случайные, меняющиеся позиции |\n\n**Вывод:** у ИИ есть устойчивое ядро из четырёх отелей, которые появляются всегда. Остальные места занимают разные отели, и состав меняется от ответа к ответу. В ответ 1 даже попал Radisson Blu в Имеретинке, а это далеко не центр. Значит, у части отелей география описана в открытых источниках слабо.\n\n## 2. Закономерности\n\n### 2.1. Решают конкретные «якоря», а не эпитеты\nЯдро запоминается по проверяемым фактам:\n- **привязка к месту:** «у Морского порта», «набережная», «ул. Навагинская», «Курортный проспект»;\n- **физические признаки вида:** «высокие этажи», «панорамные номера», «руфтоп-бар», «первая линия», «свой пляж»;\n- **уникальные детали:** «бассейн с морской водой» у Жемчужины, «субтропический парк» у Rodina.\n\nФормулировки вроде «шикарный спа-центр» или «разнообразные процедуры» ИИ повторяет, но они не помогают отелю выделиться.\n\n### 2.2. О спа ИИ почти ничего не знает\nВо всех ответах спа описан шаблонно. Нет площади, числа бассейнов, видов саун, фирменных процедур, цен. Спа есть в самом запросе, но в этой части все отели выглядят одинаково. **Это главная свободная ниша.**\n\n### 2.3. Одни и те же предупреждения в каждом ответе\n- бронировать категорию Sea View, иначе вида не будет;\n- просить высокий этаж, потому что вид перекрывают соседние здания и крыши;\n- уточнять, входит ли спа в тариф («часто платный или по записи»);\n- «первая линия» не гарантирует прямой выход к пляжу;\n- вид «частично на порт или город».\n\nЭто болевые точки гостя. ИИ предупреждает о них, потому что отели не дают на эти вопросы ясных публичных ответов.\n\n### 2.4. Отзывы переходят в ответы\nНегатив закрепляется за конкретным отелем: Жемчужина «не новая, уточняйте состояние спа», Sea Galaxy «сервис и ремонт проще». То, что пишут гости, ИИ пересказывает как факт.\n\n### 2.5. Ответ строится по сегментам\nМодели раскладывают отели по категориям: «премиум», «самый центр у порта», «классика», «цена/вид», 5* и 4*. Отель с размытым позиционированием не попадает ни в одну категорию.\n\n### 2.6. Путаница с названиями и границами «центра»\nПрямо сказано: «названия и операторы отелей в Сочи менялись». В ответах встречаются разные написания: Swissôtel Resort Sochi Kamelia и «Сочи Камелия», Grand Hotel Zhemchuzhina и «Жемчужина». Под «центром» модели понимают то пределы Центрального района, то весь Курортный проспект.\n\n### 2.7. ИИ отправляет к агрегаторам\nДля проверки рекомендуются Яндекс Путешествия, Островок и 101 Hotels. Именно эти площадки, а также карты, служат источником данных для моделей.\n\n## 3. Советы владельцу\n\n### А. Закрепить вид на море фактами\n1. Опубликовать долю номеров с видом на море, например «64% номеров».\n2. Сделать на сайте страницу «Какой вид из какого номера»: фото из окон по этажам и сторонам, схема здания, пометки «прямой вид», «боковой», «море + порт».\n3. Если возможно, дать **гарантию вида при бронировании**: конкретный этаж или сторона за доплату. Это сразу снимает главное предупреждение ИИ.\n4. Честно назвать, что видно кроме моря: «вид на море и яхтенную марину». Слово «порт» без пояснения звучит как недостаток, а «марина» — как плюс.\n\n### Б. Описать спа цифрами\nНужна структурированная таблица на сайте, в Яндекс Бизнесе и на агрегаторах:\n- площадь, бассейны (размер, температура, пресная или морская вода, крытый или открытый), сауны и хаммамы;\n- **что входит в проживание, а что платно**, часы работы, нужна ли запись, есть ли доступ для детей;\n- 2–3 фирменные процедуры с названиями (локальная косметика, мацестинские воды, чайные ритуалы);\n- «спа с видом на море», если это правда. Такой факт ИИ охотно цитирует.\n\n### В. Убрать неясность с географией\n- Указывать расстояние в минутах пешком: «5 минут до Морского вокзала», «2 минуты до набережной», «12 минут до Зимнего театра».\n- Писать район явно: «Центральный район Сочи».\n- Описывать пляж точно: свой или городской, галька или песок, сколько метров, есть ли подземный переход. «Первая линия» без пояснений вызывает у ИИ оговорку.\n\n### Г. Привести название и данные к единому виду\n- Одно официальное название на русском и одна латинская транслитерация везде: сайт, Яндекс Карты, 2ГИС, Google, Островок, Яндекс Путешествия, 101 Hotels, Ostrovok, Tripadvisor.\n- Если был ребрендинг, явно написать «ранее — …», чтобы старые упоминания связались с новым именем.\n- Добавить на сайт разметку Schema.org (`Hotel`, `amenityFeature`, `FAQPage`) с вариантами вида, спа, пляжем и адресом.\n\n### Д. Работать с отзывами по нужным словам\n- Мягко просить гостей писать о том, что важно для запроса: вид на море, спа, расположение, бассейн.\n- Отвечать на негатив фактами: «спа обновлён в 2024 году, вот что изменилось». Даты ремонта номеров и спа стоит публиковать отдельно. Это главный способ избавиться от ярлыка «отель не новый».\n\n### Е. Выбрать свой сегмент\n- **Отелям ядра** (Hyatt, Pullman, Swissôtel, Жемчужина) нужно удерживать позицию: обновлять факты и закрывать оговорки. Жемчужине важнее всего информация о ремонте и состоянии спа, Pullman — о том, какие номера смотрят именно на море.\n- **Отелям из «плавающих» позиций** нужен один чёткий ярлык, который ИИ сможет повторить: «лучшее соотношение цены и вида», «самый высокий вид в центре», «единственный бассейн с морской водой», «тихий парк в центре».\n- **Отелям, которых нет в ответах**, стоит начать с внешних упоминаний: подборки на Афише, Tutu, Яндекс Путешествиях, тревел-блогах и Дзене с формулировками «спа-отель с видом на море в центре Сочи».\n\n### Ж. Ответить на уточняющие вопросы заранее\nИИ сам предлагает сузить выбор: «романтический отдых, с детьми, релакс». Под каждый сценарий стоит сделать пакет с понятным названием и страницей, например «Романтический уикенд: номер с видом на море + спа на двоих», «Спа-релакс 3 ночи», «Семейный: детский бассейн + номер с видом». Тогда отель попадёт и в уточнённые ответы.\n\n### З. Измерять результат\nРаз в месяц задавать 5–10 вариантов запроса («спа-отель с видом на море Сочи центр», «лучший вид на море Сочи отель», «отель у порта Сочи с бассейном») в разных моделях: YandexGPT/Алиса, GigaChat, ChatGPT, Perplexity. Фиксировать частоту упоминаний, позицию, формулировки и оговорки. Цель — попасть в ядро и избавиться от негативных оговорок.\n\n---\n\n**Коротко:** ИИ рекомендует тех, о ком есть проверяемые факты про вид, место и пляж, и предупреждает о том, что отели не объясняют сами. Владельцу стоит подробнее всех описать спа, дать гарантию или схему вида из номеров и ответить на каждую типовую оговорку ИИ прямо на сайте и агрегаторах.",
+      "air_question_id": 5,
+      "air_offering_id": null,
+      "air_llm_id": 1,
+      "category": "summary"
+    },
+    "to": null,
+    "updated_at": "2026-11-10T10:55:18.018Z"
+  }
+]
+
+/api/air/v1/tags
+[
+	{
+		"id": 1,
+		"comments": "",
+		"created_at": "2026-11-03T07:12:24.866Z",
+		"title": "long",
+		"updated_at": "2026-11-03T07:12:24.866Z"
+	},
+	{
+		"id": 2,
+		"comments": "",
+		"created_at": "2026-11-03T07:20:53.676Z",
+		"title": "short",
+		"updated_at": "2026-11-03T07:20:53.676Z"
+	}
+]
+
+/api/air/v1/web_offerings?air_place_id=4
+[
+  {
+    "id": 1,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": true,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "У меня нет доступа к интернету, поэтому открыть https://grandhotelrodina.ru/ и привести дословную цитату невозможно. По общедоступным сведениям, отель стоит на берегу Черного моря, и часть номеров выходит окнами на море. Данные нужно проверить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.847Z",
+    "title": "Вид на море",
+    "updated_at": "2026-11-10T11:37:45.847Z",
+    "url": "https://grandhotelrodina.ru/"
+  },
+  {
+    "id": 2,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": false,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, у отеля есть собственный оборудованный пляж на Черном море. Данные нужно проверить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.855Z",
+    "title": "Собственный пляж",
+    "updated_at": "2026-11-10T11:37:45.855Z",
+    "url": "https://grandhotelrodina.ru/"
+  },
+  {
+    "id": 3,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": false,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель находится непосредственно у моря. Данные нужно проверить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.889Z",
+    "title": "Расположение на первой береговой линии Черного моря",
+    "updated_at": "2026-11-10T11:37:45.889Z",
+    "url": "https://grandhotelrodina.ru/"
+  },
+  {
+    "id": 4,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": false,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель окружен собственным парком с субтропическими растениями. Площадь парка нужно уточнить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.896Z",
+    "title": "Собственный парк с субтропической растительностью",
+    "updated_at": "2026-11-10T11:37:45.896Z",
+    "url": "https://grandhotelrodina.ru/"
+  },
+  {
+    "id": 5,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": false,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель находится в Центральном районе Сочи, в районе улицы Виноградной. Данные нужно проверить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.904Z",
+    "title": "Расположение в Сочи недалеко от центра города",
+    "updated_at": "2026-11-10T11:37:45.904Z",
+    "url": "https://grandhotelrodina.ru/"
+  },
+  {
+    "id": 6,
+    "air_place_id": 4,
+    "air_prompt_id": 8,
+    "air_response_id": 100,
+    "already_included_offering": false,
+    "already_included_suggestion": false,
+    "already_included_web": false,
+    "argumentation": "Сайт не открывался из-за отсутствия доступа к интернету, цитаты нет. По общедоступным сведениям, отель стоит на закрытой территории в стороне от городского шума. Данные нужно проверить на сайте.",
+    "comments": null,
+    "created_at": "2026-11-10T11:37:45.911Z",
+    "title": "Тихая уединенная территория",
+    "updated_at": "2026-11-10T11:37:45.911Z",
+    "url": "https://grandhotelrodina.ru/"
+  }
+]
+
+
+
+Пояснение по аналитической странице:
+При переходе на /ai-connect/analytics мы отображаем переключатели (offerings, questions, llms) и динамические графики.
+Для каждой air_llm к каждому air_offering доступен свой набор вопросов air_questions.
+
+По выбранным кнопкам отправялем запрос:
+GET /api/air/v1/analytics_data.json?air_place_id=42&air_question_id=42&air_llm_id=42
+
+в ответе приходит набор точек для графика
+[
+  {
+    "id": 1,
+    "created_at": "2026-10-19T14:43:36.550Z",
+    "mentions_count": 1,
+    "min_position": 2
+  },
+  {
+    "id": 6,
+    "created_at": "2026-10-19T14:50:40.478Z",
+    "mentions_count": 1,
+    "min_position": 1
+  },
+  {
+      "id": 7,
+      "created_at": "2026-10-19T14:50:40.478Z",
+      "mentions_count": 1,
+      "min_position": null
+  }
+]
+
+при клике на точку реализован endpoint с расширенными данными
+GET /api/air/v1/analytics_data/<response_id>.json
+в ответ приходит расширенный набор данных для данного response, который отображаем во всплывающем окне
+если в questions присутствует point - тип запроса был "гео" (задан из этой точки)
+{
+  "id": 1,
+  "created_at": "2026-10-19T14:43:36.550Z",
+  "findings": [
+      {
+        "id": 2,
+        "created_at": "2026-10-26T11:26:51.184Z",
+        "text": "So this is something missed here I suppose ...",
+        "updated_at": "2026-10-26T11:26:51.184Z"
+      }
+  ],
+  "mentions": [
+    {
+      "id": 1,
+      "context": "This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors.",
+      "position": 1,
+      "recognized": {
+        "id": 1,
+        "air_category_id": 1,
+        "title": "Pullman Sochi Centre"
+      }
+    },
+    {
+      "id": 2,
+      "context": "Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace.",
+      "position": 2,
+      "recognized": {
+        "id": 2,
+        "air_category_id": 1,
+        "title": "Hyatt Regency Sochi"
+      }
+    },
+    {
+      "id": 3,
+      "context": "Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.",
+      "position": 3,
+      "recognized": {
+        "id": 3,
+        "air_category_id": 1,
+        "title": "Swissôtel Resort Sochi Kamelia"
+      }
+    },
+    {
+      "id": 4,
+      "context": "This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea.",
+      "position": 4,
+      "recognized": {
+        "id": 4,
+        "air_category_id": 1,
+        "title": "Mercure Sochi Centre"
+      }
+    },
+    {
+      "id": 5,
+      "context": "While a bit further from the very center, it’s highly regarded for its views and facilities.",
+      "position": 5,
+      "recognized": {
+        "id": 5,
+        "air_category_id": 1,
+        "title": "Radisson Blu Resort & Congress Centre Sochi"
+      }
+    }
+  ],
+  "question": {
+      "id": 5,
+      "active": false,
+      "air_offering_id": 3,
+      "air_point_id": 1,
+      "own": false,
+      "point": {
+          "id": 2,
+          "air_district_id": 1,
+          "air_place_id": null,
+          "air_point_category_id": 2,
+          "created_at": "2026-11-13T07:57:02.298Z",
+          "district": {
+            "id": 1,
+            "created_at": "2026-11-12T16:39:18.136Z",
+            "title": "city",
+            "updated_at": "2026-11-12T16:39:18.136Z"
+          },
+          "lat": "51.507923",
+          "lng": "-0.12792",
+          "place": null,
+          "point_category": {
+            "id": 2,
+            "created_at": "2026-11-12T16:40:00.693Z",
+            "title": "famous",
+            "updated_at": "2026-11-12T16:40:00.693Z"
+          },
+          "title": "Трафальгарская площадь",
+          "updated_at": "2026-11-13T07:57:02.298Z"
+        },
+      "tags": [],
+      "text": "What is hotels with best sea views in the center of Sochi?"
+    },
+  "response_text": "As of my last update, Sochi offers several hotels with excellent sea views, especially given its location along the Black Sea coast. Here are a few options known for their prime locations and views:\n\n1. **Pullman Sochi Centre**: This hotel is centrally located and offers stunning views of the Black Sea, especially from the upper floors. It's known for its modern amenities and proximity to local attractions.\n\n2. **Hyatt Regency Sochi**: Situated near the beach, this hotel provides panoramic views of the sea from many of its rooms and its rooftop terrace. It combines luxury with convenience, being close to Sochi’s cultural and entertainment areas.\n\n3. **Swissôtel Resort Sochi Kamelia**: Set slightly outside the immediate city center, this resort boasts a picturesque garden leading down to the beach, offering ocean views and lush surroundings.\n\n4. **Mercure Sochi Centre**: This hotel is right by the seafront, with many rooms offering balconies overlooking the Black Sea. It’s part of a dual complex with the Pullman, providing shared amenities.\n\n5. **Radisson Blu Resort & Congress Centre Sochi**: While a bit further from the very center, it’s highly regarded for its views and facilities. The hotel offers balconies with sea views and has a luxurious spa and pool area.\n\nWhen choosing a hotel, it's always a good idea to check recent reviews and perhaps contact the hotel directly to confirm that you’ll get a room with a sea view, as that can sometimes be subject to availability."
+}

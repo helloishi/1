@@ -1,0 +1,47 @@
+/* The switch (L-2 spec §2.8, O-54 PROPOSED): a 32 px row, 13/16 weight 500 like the other controls, with a 16 px box;
+   on, the border turns --ink and the shared tick shows. */
+
+.switch {
+  composes: control from '../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: var(--control-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--ink);
+  text-align: start;
+}
+
+/* A 1 px --ink-3 border: a control's edge at 3:1 or more, as the chips. */
+.box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.checked .box {
+  border-color: var(--ink);
+}
+
+/* Drawn in currentColor, so it survives forced colours. */
+.tick {
+  composes: tick from './tick.module.css';
+}
+
+.checked .tick {
+  display: block;
+}
+
+/* An unavailable switch keeps its look, with no pointer, since its click does nothing (as the last ticked chip). */
+.unavailable {
+  cursor: default;
+}

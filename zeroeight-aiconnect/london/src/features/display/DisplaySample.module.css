@@ -1,0 +1,32 @@
+/* The samples (L-2 spec §2.8, O-54 PROPOSED): 1 px --ink-3 lines, which read on --surface (--base-line would be about
+   1.6:1 at this size); the landmark plaque is a filled --ink square, as on the map. */
+
+.sample {
+  flex: none;
+  inline-size: 24px;
+  block-size: 16px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.plaque {
+  fill: var(--ink);
+  stroke: none;
+}
+
+/* Town centres (L-2d §3.6): the layer's own warm fill under the dotted outline. */
+.centre {
+  fill: color-mix(in srgb, var(--town-centre) 12%, transparent);
+  stroke: var(--town-centre);
+}
+
+/* Streets AI names (L-2e §4.9): the named street in --ink, the other one faded, as on the map. */
+.named {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.faded {
+  opacity: 0.35;
+}

@@ -1,0 +1,12 @@
+/* 16 px line icons in the current text colour: 1.5 px stroke, square caps (t:1516). */
+
+.icon {
+  flex: none;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}

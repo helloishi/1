@@ -1,0 +1,11 @@
+{
+ "venue": "V03",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into the Royal Opera House in Covent Garden, London?",
+ "askedAt": "2026-12-01T23:51:06+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, the Royal Opera House is generally step-free for visitors. This is from my general knowledge rather than a live check, so confirm details before you go.\n\n- **Entrances:** The main Bow Street entrance and the Piazza entrance have step-free access into the building.\n- **Inside:** Lifts serve the public floors, including the Paul Hamlyn Hall, bars, and the main auditorium levels.\n- **Auditorium:** There are wheelchair spaces and transfer seats at various price points, and some are in the stalls circle and boxes. Book these through the access team rather than online, so you get the right seating.\n- **Other facilities:** There are accessible toilets, and assistance dogs are welcome. Audio description, captioning, and infrared or hearing loop support are offered at selected performances.\n- **Getting there:** Covent Garden Underground station has lifts, but they can be very busy, and the station is sometimes recommended against for step-free travel. Check TfL's step-free map for alternatives, such as Holborn or Charing Cross, depending on your route.\n\nFor the latest information or to book access seating, contact the ROH Access team through the access page on roh.org.uk or by phone via the box office. Tell them about any specific needs, such as wheelchair size or companion seats, and they can advise on the best entrance and seating.",
+ "stderr": ""
+}

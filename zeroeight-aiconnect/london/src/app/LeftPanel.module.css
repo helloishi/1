@@ -1,0 +1,69 @@
+/* The left panel (spec §2.2, §2.3): a 320 px --surface column from 1280 px; below, a 56 px strip and an overlay.
+   The breakpoint matches NARROW in LeftPanel.tsx. */
+
+.strip {
+  display: none;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-block-size: 0;
+  padding: var(--gutter);
+  overflow-y: auto;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--rule);
+}
+
+.overlayBar {
+  display: none;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.periodRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The footer sits at the bottom of the panel (spec §2.2 item 7). */
+.footer {
+  margin-block-start: auto;
+}
+
+@media (width < 1280px) {
+  .strip {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-3);
+    background: var(--surface);
+    border-inline-end: 1px solid var(--rule);
+  }
+
+  .panel {
+    display: none;
+    position: absolute;
+    z-index: var(--z-panel-overlay);
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--panel-w);
+    box-shadow: var(--shadow-max);
+  }
+
+  .overlayOpen {
+    display: flex;
+  }
+
+  .overlayBar {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: calc(-1 * var(--space-4));
+  }
+}

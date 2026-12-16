@@ -1,0 +1,70 @@
+/* Global base: reset, page background, default text, focus ring and links. Light theme only (t:1399); numbers
+   use tabular lining figures everywhere (t:1526). The `font` shorthand is never used: it would reset
+   font-variant-numeric. Spec §7. */
+
+:root {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  block-size: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* the app is one fixed screen; regions scroll by themselves (spec §2.3: no page scroll) */
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-variant-numeric: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Links: --ink, 1 px underline with a 3 px offset (t:1515). */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* One focus ring for every control: 2 px --focus, 2 px offset (t:1509). */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

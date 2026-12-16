@@ -1,0 +1,29 @@
+/* The signed-out card (spec §3): --surface, radius 8, the strongest shadow allowed, centred over the map by the
+   layout. One width for both of its texts, so signed out and session expired look the same. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  inline-size: min(var(--card-w), 100%);
+  padding: var(--space-6);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+}
+
+.title {
+  composes: drawerTitle from '../../styles/type.module.css';
+}
+
+.text {
+  composes: text from '../../styles/type.module.css';
+  color: var(--ink-2);
+}
+
+.signIn {
+  composes: control from '../../styles/type.module.css';
+  margin-block-start: var(--space-2);
+}

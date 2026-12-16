@@ -1,0 +1,47 @@
+{
+ "format": "intro",
+ "slug": "turie-w1",
+ "name": "Turie",
+ "word": "TURIE",
+ "owner": "Morgan",
+ "area": "Marylebone W1",
+ "kind_word": "café",
+ "near": "Marylebone",
+ "asks": [
+  "Healthy lunch near Marylebone station?",
+  "A café to work on a laptop in Marylebone?",
+  "Where can I get a good Saturday brunch in Marylebone?"
+ ],
+ "chain": [
+  "Healthy lunch near Marylebone station?",
+  "We work so that Turie is one of them, for its fresh salads and organic coffee.",
+  "Lunch today, a takeaway box tomorrow, brunch on Saturday."
+ ],
+ "offers": [
+  "The salad lunch",
+  "Breakfast",
+  "Takeaway boxes",
+  "Saturday brunch",
+  "A glass of wine in the evening",
+  "Coffee",
+  "Bakery to take away"
+ ],
+ "guests": [
+  "Office lunch crowd",
+  "Locals and regulars",
+  "Visitors and hotel guests",
+  "People working on a laptop",
+  "Families",
+  "Evening guests",
+  "Groups and small events"
+ ],
+ "times": [
+  "Weekday mornings",
+  "Lunchtime",
+  "Afternoons",
+  "Evenings",
+  "Saturday",
+  "Sunday"
+ ],
+ "easy_miss": "vegan or gluten-free dishes, catering for offices, seats outside, a quiet corner to work"
+}

@@ -1,0 +1,14 @@
+7. **Повторяющиеся элементы разъехались**
+- **Где**: все табы; «Hero без обещаний».
+- **Сейчас**: пять версий строки под кнопкой, у главного hero — ни одной; у салонов и брендов в inbox нет понедельничного дела; «Gemini (soon)» / без Gemini / «Gemini next.»; «one list of fixes a month» против «Monday's email: one 10-minute job»; четыре последних экрана, у брендов «Google or Trustpilot».
+- **Стало**, везде одинаково:
+  - под кнопкой — `Free. No card. I read every check by hand before it goes out — [Name].`
+  - inbox — `One PDF a month: what AI says and what moved.` / `Each Monday, one 10-minute job: link, field, text ready.` / `Alerts: an unhappy answer reaches your team's phone, with a Resolved button.`
+  - карточка 01 — `ASKED IN: ChatGPT · Claude`; FAQ — `Gemini soon.`
+  - hero и герои типов — `Each Monday, you get one 10-minute fix.` вместо «send one list of fixes a month» и «You get one list of what to fix».
+  - карточка 04 — `One page of facts, confirmed by you. From it, Monday's email: one 10-minute job.`
+  - последний экран — `Thanks. If you have a minute, a review on Google helps others choose.` [Leave a review]; «Same link for every guest» убрать — это для владельца, есть в FAQ.
+  - `Guest surveys` (имя модуля) и `Reviews by theme` во всех табах; чип Hidden strengths и замена 8 — `Add these to Google, your site and the passport.`; в опросе — `How did you first find us?` с `Asked an AI`.
+- **Почему**: продукт один; две площадки — две ссылки; вопрос про ИИ — единственная общая метрика.
+- **Вес**: важно.
+

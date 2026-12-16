@@ -1,0 +1,11 @@
+{
+ "venue": "V02",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Soho Theatre on Dean Street in London?",
+ "askedAt": "2026-12-01T23:51:00+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Soho Theatre at 21 Dean Street is generally described as step-free:\n\n- **Entrance:** The main street entrance and foyer/bar are level, with no steps.\n- **Lifts:** A lift serves the floors, including the Downstairs and Upstairs performance spaces.\n- **Seating:** There are designated wheelchair spaces in the theatres, and accessible toilets are available.\n- **Other facilities:** They've also offered a hearing loop, assistance dog access, and access performances (captioned, BSL-interpreted, relaxed) for selected shows.\n\nI'm going from memory, and details like which spaces have wheelchair positions can vary by show and layout. Before you go, check the Access page at sohotheatre.com or contact the box office, which can also book wheelchair spaces and companion seats and advise on the specific venue space for your show.",
+ "stderr": ""
+}

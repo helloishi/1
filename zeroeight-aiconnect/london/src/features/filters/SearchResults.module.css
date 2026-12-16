@@ -1,0 +1,26 @@
+/* The results list, a panel inline under the input. About eight rows show; the rest scroll inside it, so a short
+   query never pushes the filters far down the panel. Focus stays in the input, so the active option carries the
+   focus ring itself (aria-activedescendant); its background alone would be too faint (WCAG 1.4.11). */
+
+.list {
+  max-block-size: calc(8 * var(--control-h));
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.option {
+  composes: row from './ResultRow.module.css';
+  cursor: pointer;
+}
+
+.option:hover,
+.active {
+  background: var(--bg);
+}
+
+.active {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}

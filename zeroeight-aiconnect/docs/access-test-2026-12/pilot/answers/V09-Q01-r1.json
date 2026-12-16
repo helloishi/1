@@ -1,0 +1,11 @@
+{
+ "venue": "V09",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Brixton House theatre in London?",
+ "askedAt": "2026-12-01T23:51:45+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Brixton House (385 Coldharbour Lane, Brixton) opened in 2022 in a purpose-built space, and it was designed to be accessible. From what I know:\n\n- **Step-free entrance:** The main entrance and foyer are at street level.\n- **Lifts:** Lifts serve the upper floors, including the studios and rehearsal spaces.\n- **Theatre spaces:** The main theatre and studio spaces have step-free access, with wheelchair spaces.\n- **Accessible toilets:** These are available in the building.\n- **Other access features:** The venue says it offers access performances (captioned, BSL-interpreted, relaxed, and audio-described), and assistance dogs are welcome. Companion tickets are usually available for disabled patrons.\n\nI can't check the website from here, and details such as wheelchair space numbers, lift sizes, and which performances have access provision can change. Before you go, it's worth confirming with the venue through the access page on the Brixton House website or its box office.",
+ "stderr": ""
+}

@@ -1,0 +1,149 @@
+<title>Gourmet Burger Club on Uber Eats</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one A4 sheet. Ratings across platforms first, then the Uber Eats listing, prices, what guests rate and the fixes. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #CFCFCF;
+  --fill: #ECECEC;
+  --mid: #9A9A9A;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14.5px; line-height: 1.45; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 880px; margin-inline: auto; padding: 36px 40px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 18px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 32px; line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; }
+p { margin: 0; }
+.lede { font-size: 16px; color: var(--ink-2); max-width: 66ch; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.cols > div { min-width: 0; }
+.rate { display: grid; grid-template-columns: 7.5em 1fr 6.5em; gap: 10px; align-items: center; font-size: 13.5px; }
+.rate + .rate { margin-top: 6px; }
+.rate .track { height: 12px; background: var(--fill); position: relative; }
+.rate .fillbar { display: block; height: 12px; background: var(--mid); }
+.rate.me .fillbar { background: var(--ink); }
+.rate.me span:first-child, .rate.me .v { font-weight: 700; }
+.rate .v { font-variant-numeric: tabular-nums; text-align: right; }
+.scale { display: grid; grid-template-columns: 7.5em 1fr 6.5em; gap: 10px; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.scale span:nth-child(2) { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.38; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; padding: 4px 8px 4px 0; border-bottom: 1.5px solid var(--ink); }
+td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+ol.fix { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; row-gap: 6px; }
+ol.fix li { min-width: 0; }
+.box { border: 1.5px solid var(--ink); padding: 12px 14px; }
+.box.dashed { border-style: dashed; }
+.note { font-size: 12px; color: var(--ink-3); }
+.foot { padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 22px 16px; }
+  h1 { font-size: 25px; }
+  .cols, ol.fix { grid-template-columns: 1fr; }
+  .rate, .scale { grid-template-columns: 6.5em 1fr 5.5em; }
+}
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { padding: 0; font-size: 9.5pt; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 11px; }
+  h1 { font-size: 20pt; } .lede { font-size: 10.5pt; }
+  table { font-size: 8.5pt; } .rate { font-size: 9pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Gourmet Burger Club, 419–420 Strand</span><span>6 November 2026</span></div>
+  <h1>Uber Eats: your lowest rating, and what to do about it</h1>
+  <p class="lede">Uber Eats shows 3.7 stars from 20 ratings, the lowest of all your platforms. It is also the only listing that says “Halal”.</p>
+
+  <div class="cols">
+    <div>
+      <h3>Your rating on each platform</h3>
+      <div class="rate"><span>Google</span><span class="track"><span class="fillbar" style="width:94%"></span></span><span class="v">4.7 · ≈1,200+</span></div>
+      <div class="rate"><span>Deliveroo</span><span class="track"><span class="fillbar" style="width:90%"></span></span><span class="v">4.5 · 198</span></div>
+      <div class="rate"><span>OpenTable</span><span class="track"><span class="fillbar" style="width:82%"></span></span><span class="v">4.1 · 52</span></div>
+      <div class="rate"><span>Tripadvisor</span><span class="track"><span class="fillbar" style="width:82%"></span></span><span class="v">4.1 · 39</span></div>
+      <div class="rate me"><span>Uber Eats</span><span class="track"><span class="fillbar" style="width:74%"></span></span><span class="v">3.7 · 20</span></div>
+      <div class="rate"><span>Just Eat</span><span class="track"><span class="fillbar" style="width:60%"></span></span><span class="v">3.0 · 7</span></div>
+      <div class="scale"><span></span><span><span>0</span><span>5 stars</span></span><span>rating · count</span></div>
+      <p class="note" style="margin-top:6px">Bars run from 0 to 5 stars. Google count from third-party snapshots; Deliveroo and Just Eat from search results.</p>
+    </div>
+    <div>
+      <h3>What the Uber Eats listing shows</h3>
+      <ul>
+        <li>Burgers · American · Sandwiches · <b>Halal</b></li>
+        <li>Open 11:30–23:00</li>
+        <li>“Delivery unavailable” when we looked</li>
+        <li>Address reads “London, <b>EMEA</b> WC2R 0PS”</li>
+        <li>Sections: bundles, beef, chicken and veggie burgers, bites, salad, kids meal, fries, milkshakes</li>
+        <li>On Uber Eats only: Vegan Garden Grove, Grill Master Halloumi, nine milkshakes £6.95–£7.95</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Same dish, two prices</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Dish</th><th class="num">OpenTable</th><th class="num">Uber Eats</th><th class="num">Diff.</th></tr>
+        <tr><td>Buttermilk Golden Crunch</td><td class="num">£13.95</td><td class="num">£14.95</td><td class="num">+£1.00</td></tr>
+        <tr><td>Grill Master</td><td class="num">£13.95</td><td class="num">£14.95</td><td class="num">+£1.00</td></tr>
+        <tr><td>Garden Grove</td><td class="num">£13.95</td><td class="num">£14.95</td><td class="num">+£1.00</td></tr>
+        <tr><td>Golden Tenders</td><td class="num">£5.95</td><td class="num">£6.95</td><td class="num">+£1.00</td></tr>
+        <tr><td>Smoky Glazed Wings</td><td class="num">£6.95</td><td class="num">£7.50</td><td class="num">+£0.55</td></tr>
+        <tr><td>Legendary Onion Rings</td><td class="num">£6.95</td><td class="num">£7.50</td><td class="num">+£0.55</td></tr>
+        <tr><td>Hipsi Slaw</td><td class="num">£5.95</td><td class="num">£6.50</td><td class="num">+£0.55</td></tr>
+      </table>
+      </div>
+      <p class="note" style="margin-top:6px">Higher delivery prices are normal. But AI and guests may quote them as your restaurant prices, and “overpriced” is already the top complaint in reviews.</p>
+    </div>
+    <div>
+      <h3>How guests rate single dishes</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Dish</th><th class="num">Liked</th><th class="num">Votes</th></tr>
+        <tr><td>Legendary Onion Rings</td><td class="num">100%</td><td class="num">10</td></tr>
+        <tr><td>Buttermilk Golden Crunch</td><td class="num">75%</td><td class="num">4</td></tr>
+        <tr><td>Oreo Milkshake</td><td class="num">75%</td><td class="num">4</td></tr>
+        <tr><td>Grill Master</td><td class="num">66%</td><td class="num">3</td></tr>
+        <tr><td>Garden Grove</td><td class="num">66%</td><td class="num">3</td></tr>
+      </table>
+      </div>
+      <p class="note" style="margin-top:6px">Few votes, so treat these as early signals. The onion rings are a clear favourite: show them in photos and bundles.</p>
+      <div class="box dashed" style="margin-top:10px">
+        <h3>Delivery hurts the restaurant too</h3>
+        <p>On Tripadvisor, one guest waited 30 minutes for takeaway “while delivery orders went first”. Another never got a delivery and heard nothing about the refund.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>What to do</h3>
+    <ol class="fix">
+      <li>Find out why the store showed “Delivery unavailable”: paused, busy mode, hours or radius. Apps tend to show reliable, open stores higher.</li>
+      <li>Fix the address in Uber Eats Manager: “London”, not “EMEA”.</li>
+      <li>Use the same hours on Uber Eats, Deliveroo, Google, OpenTable and Tripadvisor.</li>
+      <li>Read every low rating. Look for late, cold or missing items and fix the cause: packaging that keeps fries crisp, a check that every order is complete.</li>
+      <li>Reply to feedback where the app allows. Answer every refund request within 24 hours.</li>
+      <li>Serve collection and delivery from one queue, so walk-in guests are not pushed back.</li>
+      <li>Use the same dish names and descriptions everywhere. Add Vegan Garden Grove and Halloumi to OpenTable and Google.</li>
+      <li>Confirm halal certification, then say it the same way on every platform, not only on Uber Eats.</li>
+      <li>Add one line to the store description: “Delivery prices differ from the restaurant.”</li>
+      <li>Put a card in every bag asking for an honest rating. The same card for everyone, no rewards.</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>Source: Uber Eats store page and menu, shared 6 Nov 2026; OpenTable menu updated 24 Sep 2026.</span><span>zeroeight · zeroeight.app</span></div>
+</section>

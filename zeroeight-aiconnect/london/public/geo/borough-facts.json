@@ -1,0 +1,302 @@
+{
+  "E09000001": {
+    "name": "City of London",
+    "residents": 15631,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 155353906,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000002": {
+    "name": "Barking and Dagenham",
+    "residents": 238295,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 15175614,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000003": {
+    "name": "Barnet",
+    "residents": 408087,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 7290338,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000004": {
+    "name": "Bexley",
+    "residents": 257103,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 12946942,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000005": {
+    "name": "Brent",
+    "residents": 352201,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 25184994,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000006": {
+    "name": "Bromley",
+    "residents": 336048,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 32618284,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000007": {
+    "name": "Camden",
+    "residents": 216658,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 202266598,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 529778,
+      "month": "September 2026"
+    }
+  },
+  "E09000008": {
+    "name": "Croydon",
+    "residents": 410085,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 44624490,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000009": {
+    "name": "Ealing",
+    "residents": 387072,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 33482444,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000010": {
+    "name": "Enfield",
+    "residents": 329400,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 23166280,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000011": {
+    "name": "Greenwich",
+    "residents": 301225,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 44680018,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 160639,
+      "month": "September 2026"
+    }
+  },
+  "E09000012": {
+    "name": "Hackney",
+    "residents": 266241,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 44607238,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 54740,
+      "month": "September 2026"
+    }
+  },
+  "E09000013": {
+    "name": "Hammersmith and Fulham",
+    "residents": 190216,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 12685996,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000014": {
+    "name": "Haringey",
+    "residents": 266218,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 31547554,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000015": {
+    "name": "Harrow",
+    "residents": 272612,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 8754256,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000016": {
+    "name": "Havering",
+    "residents": 280787,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 26965130,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000017": {
+    "name": "Hillingdon",
+    "residents": 326671,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 29627970,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000018": {
+    "name": "Hounslow",
+    "residents": 299486,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 11053850,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000019": {
+    "name": "Islington",
+    "residents": 224551,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 102656164,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000020": {
+    "name": "Kensington and Chelsea",
+    "residents": 145734,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 2737016,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 820991,
+      "month": "September 2026"
+    }
+  },
+  "E09000021": {
+    "name": "Kingston upon Thames",
+    "residents": 172761,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 21150766,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000022": {
+    "name": "Lambeth",
+    "residents": 314298,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 113624656,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000023": {
+    "name": "Lewisham",
+    "residents": 301037,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 46977134,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 43755,
+      "month": "September 2026"
+    }
+  },
+  "E09000024": {
+    "name": "Merton",
+    "residents": 218891,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 21091038,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000025": {
+    "name": "Newham",
+    "residents": 376542,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 94486626,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 41800,
+      "month": "September 2026"
+    }
+  },
+  "E09000026": {
+    "name": "Redbridge",
+    "residents": 321829,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 25923130,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000027": {
+    "name": "Richmond upon Thames",
+    "residents": 196713,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 27005820,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000028": {
+    "name": "Southwark",
+    "residents": 312366,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 99325836,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 413538,
+      "month": "September 2026"
+    }
+  },
+  "E09000029": {
+    "name": "Sutton",
+    "residents": 213972,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 10902482,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000030": {
+    "name": "Tower Hamlets",
+    "residents": 334240,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 73928564,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 208131,
+      "month": "September 2026"
+    }
+  },
+  "E09000031": {
+    "name": "Waltham Forest",
+    "residents": 283713,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 17774682,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000032": {
+    "name": "Wandsworth",
+    "residents": 339859,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 49224134,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365
+  },
+  "E09000033": {
+    "name": "Westminster",
+    "residents": 212367,
+    "residentsPeriod": "mid-2025",
+    "railJourneys": 199996000,
+    "railPeriod": "Apr 2025 – Mar 2026",
+    "railDays": 365,
+    "museums": {
+      "visits": 622234,
+      "month": "September 2026"
+    }
+  }
+}

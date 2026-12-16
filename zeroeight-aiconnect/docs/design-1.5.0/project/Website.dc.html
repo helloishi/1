@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website field and globe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#141413}a:hover{color:#4D4B46}
+input::placeholder{color:#72706B;opacity:1}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; box-sizing: border-box; background: #FAF9F6; color: #141413; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden;">
+
+  <!-- divider between the two halves -->
+  <div aria-hidden="true" style="position: absolute; left: 720px; top: 0; width: 1px; height: 940px; background: #E6E3DC;"></div>
+
+  <!-- =================== LEFT HALF: the built new business form =================== -->
+  <div style="position: absolute; left: 56px; top: 0; width: 608px;">
+
+    <!-- header -->
+    <header style="display: flex; align-items: center; justify-content: space-between; height: 56px; box-sizing: border-box; border-bottom: 1px solid #141413;">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600;">AI check 08 / 1110</div>
+      <nav aria-label="Account" style="display: flex; gap: 20px; font-size: 14px; line-height: 20px;">
+        <a href="#" style="text-underline-offset: 3px;">Back to start</a>
+        <a href="#" style="text-underline-offset: 3px;">Sign out</a>
+      </nav>
+    </header>
+
+    <!-- path line -->
+    <ol aria-label="Steps" style="display: flex; margin: 24px 0 0; padding: 0; list-style: none; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">
+      <li aria-current="step" style="color: #141413; font-weight: 600;">Business</li>
+      <li><span aria-hidden="true" style="padding: 0 8px;">·</span>What you offer</li>
+      <li><span aria-hidden="true" style="padding: 0 8px;">·</span>Answers</li>
+    </ol>
+
+    <h1 style="margin: 8px 0 0; font-family: Georgia, 'Times New Roman', Times, serif; font-weight: 400; font-size: 34px; line-height: 40px;">What are we checking?</h1>
+
+    <!-- category -->
+    <fieldset style="border: 0; margin: 24px 0 0; padding: 0; min-width: 0;">
+      <legend style="width: 100%; padding: 0 0 6px; border-bottom: 1px solid #CFCAC0; color: #4D4B46; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Category</legend>
+      <label style="display: flex; align-items: center; justify-content: space-between; height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; font-size: 16px; line-height: 24px; cursor: pointer;">
+        <span>Hotel</span>
+        <input type="radio" name="cat" value="hotel" checked style="width: 20px; height: 20px; margin: 0; accent-color: #141413;">
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between; height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; font-size: 16px; line-height: 24px; cursor: pointer;">
+        <span>Cafe</span>
+        <input type="radio" name="cat" value="cafe" style="width: 20px; height: 20px; margin: 0; accent-color: #141413;">
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between; height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; font-size: 16px; line-height: 24px; cursor: pointer;">
+        <span>Restaurant</span>
+        <input type="radio" name="cat" value="restaurant" style="width: 20px; height: 20px; margin: 0; accent-color: #141413;">
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between; height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; font-size: 16px; line-height: 24px; cursor: pointer;">
+        <span>Company</span>
+        <input type="radio" name="cat" value="company" style="width: 20px; height: 20px; margin: 0; accent-color: #141413;">
+      </label>
+    </fieldset>
+
+    <!-- name -->
+    <label for="nb-name" style="display: block; margin: 20px 0 0; color: #4D4B46; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Name</label>
+    <input id="nb-name" type="text" value="The Petersham Hotel" aria-describedby="nb-name-hint" style="display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 4px 0 0; padding: 10px 12px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; color: #141413; font: 16px/24px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+    <p id="nb-name-hint" style="margin: 6px 0 0; font-size: 14px; line-height: 20px; color: #4D4B46;">We'll check what AI assistants say about it</p>
+
+    <!-- website, three states stacked -->
+    <label id="web-label" for="web-empty" style="display: block; margin: 22px 0 0; color: #4D4B46; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Website (optional)</label>
+
+    <!-- Empty -->
+    <div id="cap-empty" style="margin: 8px 0 0; font-size: 12px; line-height: 16px; color: #72706B;"><span style="font-weight: 600; color: #4D4B46;">Empty</span> · optional, never blocks Continue</div>
+    <input id="web-empty" type="url" placeholder="e.g. example.com" aria-labelledby="web-label cap-empty" aria-describedby="hint-empty" style="display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 4px 0 0; padding: 10px 12px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; color: #141413; font: 16px/24px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+    <p id="hint-empty" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Your own website, not a booking or review page. We add https:// if you leave it out.</p>
+
+    <!-- Valid -->
+    <div id="cap-valid" style="margin: 14px 0 0; font-size: 12px; line-height: 16px; color: #72706B;"><span style="font-weight: 600; color: #4D4B46;">Valid</span> · typed “petershamhotel.co.uk”; https:// is put in the field before sending</div>
+    <input id="web-valid" type="url" value="https://petershamhotel.co.uk" aria-labelledby="web-label cap-valid" aria-describedby="hint-valid" style="display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 4px 0 0; padding: 10px 12px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; color: #141413; font: 16px/24px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+    <p id="hint-valid" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Your own website, not a booking or review page. We add https:// if you leave it out.</p>
+
+    <!-- Invalid -->
+    <div id="cap-invalid" style="margin: 14px 0 0; font-size: 12px; line-height: 16px; color: #72706B;"><span style="font-weight: 600; color: #4D4B46;">Invalid</span> · shown on Continue; nothing is sent, the focus goes to the field</div>
+    <input id="web-invalid" type="url" value="petersham hotel" aria-invalid="true" aria-labelledby="web-label cap-invalid" aria-describedby="err-invalid hint-invalid" style="display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 4px 0 0; padding: 10px 12px; border: 1px solid #A3161A; border-radius: 2px; background: #FFFFFF; color: #141413; font: 16px/24px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+    <p id="err-invalid" style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: #A3161A;">Enter a website address, like example.com</p>
+    <p id="hint-invalid" style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">Your own website, not a booking or review page. We add https:// if you leave it out.</p>
+
+    <!-- Continue -->
+    <div style="display: flex; align-items: center; gap: 24px; margin: 24px 0 0;">
+      <button type="button" style="flex: none; width: 240px; height: 48px; box-sizing: border-box; border: 1px solid #141413; border-radius: 2px; background: #141413; color: #FAF9F6; font: 600 15px/20px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; cursor: pointer;">Continue</button>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 30px; box-sizing: border-box; border-radius: 2px; background: #F1EFE9; color: #4D4B46; font-size: 12px; line-height: 16px; font-weight: 600;">Continue</span>
+        <span style="font-size: 12px; line-height: 16px; color: #72706B; max-width: 230px;">Tinted until a category and a name are set; the website never holds it. Label in ink-2 on tint (AA).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== RIGHT HALF: where the marker shows =================== -->
+  <div style="position: absolute; left: 760px; top: 0; width: 620px;">
+
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 56px; box-sizing: border-box; padding-bottom: 10px; border-bottom: 1px solid #CFCAC0;">
+      <h2 style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #141413;">Where the marker shows</h2>
+      <div style="font-size: 12px; line-height: 16px; color: #72706B;">Always the globe with the host. No website: nothing.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+
+      <!-- (a) start screen -->
+      <section aria-labelledby="blk-a">
+        <h3 id="blk-a" style="margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">A · Start screen “Your businesses”</h3>
+        <div style="border: 1px solid #E6E3DC; border-radius: 2px; padding: 18px 24px 16px; background: #FAF9F6;">
+          <div style="font-family: Georgia, 'Times New Roman', Times, serif; font-size: 24px; line-height: 30px;">Your businesses</div>
+          <ul style="list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid #CFCAC0;">
+            <li>
+              <a href="#" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; color: #141413; text-decoration: none;">
+                <span style="display: flex; align-items: baseline; gap: 12px; min-width: 0;">
+                  <span style="font-size: 17px; line-height: 24px; font-weight: 600;">The Petersham Hotel</span>
+                  <span style="display: inline-flex; align-items: center; gap: 5px; align-self: center; font-size: 13px; line-height: 18px; color: #72706B;">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" style="display: block; flex: none; color: #72706B;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>
+                    <span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">Website: </span>petershamhotel.co.uk</span>
+                  </span>
+                </span>
+                <span aria-hidden="true" style="flex: none; color: #4D4B46; font-size: 15px;">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; color: #141413; text-decoration: none;">
+                <span style="font-size: 17px; line-height: 24px; font-weight: 600;">WOLK</span>
+                <span aria-hidden="true" style="flex: none; color: #4D4B46; font-size: 15px;">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p style="margin: 8px 0 0; font-size: 12px; line-height: 16px; color: #72706B;">After the name: the globe and the host (13px ink-3), cut with plain string steps (drop https://, www. and a trailing /), so an .рф host stays readable. WOLK has no website: nothing, no crossed-out globe.</p>
+      </section>
+
+      <!-- (b) analytics header -->
+      <section aria-labelledby="blk-b">
+        <h3 id="blk-b" style="margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">B · Analytics header, top right</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #E6E3DC; border-radius: 2px; background: #FAF9F6;">
+          <div style="padding: 14px 20px 16px; border-right: 1px solid #E6E3DC;">
+            <div style="font-size: 12px; line-height: 16px; color: #72706B;">With a website</div>
+            <div aria-hidden="true" style="margin-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #141413; font-size: 13px; line-height: 18px; font-weight: 600;">AI check 08 / 1110</div>
+            <div style="margin-top: 12px; display: flex; flex-direction: column; align-items: flex-end; text-align: right;">
+              <div style="font-size: 15px; line-height: 20px; font-weight: 600; color: #4D4B46;">The Petersham Hotel</div>
+              <div style="display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: #72706B;">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" style="display: block; flex: none; color: #72706B;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>
+                <span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">Website: </span>petershamhotel.co.uk</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 14px 20px 16px;">
+            <div style="font-size: 12px; line-height: 16px; color: #72706B;">No website</div>
+            <div aria-hidden="true" style="margin-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #141413; font-size: 13px; line-height: 18px; font-weight: 600;">AI check 08 / 1110</div>
+            <div style="margin-top: 12px; display: flex; flex-direction: column; align-items: flex-end; text-align: right;">
+              <div style="font-size: 15px; line-height: 20px; font-weight: 600; color: #4D4B46;">WOLK</div>
+              <a href="#" style="font-size: 13px; line-height: 18px; text-underline-offset: 3px;">Add your website</a>
+              <div style="margin-top: 2px; max-width: 200px; text-wrap: balance; font-size: 12px; line-height: 16px; color: #72706B;">(owner question, only after From your website ships)</div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 8px 0 0; font-size: 12px; line-height: 16px; color: #72706B;">Name on line 1, globe and host on line 2 (13/18 ink-3). A host longer than 32ch is cut with “…”; the full address stays in the accessible name. A status, not a link (decision 82).</p>
+      </section>
+
+      <!-- (c) offers screen -->
+      <section aria-labelledby="blk-c">
+        <h3 id="blk-c" style="margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">C · Offers screen, under the name</h3>
+        <div style="display: grid; grid-template-columns: 1fr 160px; border: 1px solid #E6E3DC; border-radius: 2px; background: #FAF9F6;">
+          <div style="padding: 14px 20px 16px; border-right: 1px solid #E6E3DC;">
+            <div style="font-size: 12px; line-height: 16px; color: #72706B;">With a website</div>
+            <div style="margin-top: 4px; font-family: Georgia, 'Times New Roman', Times, serif; font-size: 26px; line-height: 32px;">The Petersham Hotel</div>
+            <p style="margin: 6px 0 0; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #4D4B46;">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" style="display: block; flex: none; color: #72706B;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>
+              <span>Website: https://petershamhotel.co.uk <span aria-hidden="true">·</span> <a href="#" aria-label="Change website" style="text-underline-offset: 3px;">Change</a></span>
+            </p>
+          </div>
+          <div style="padding: 14px 20px 16px;">
+            <div style="font-size: 12px; line-height: 16px; color: #72706B;">No website</div>
+            <div style="margin-top: 4px; font-family: Georgia, 'Times New Roman', Times, serif; font-size: 26px; line-height: 32px;">WOLK</div>
+            <p style="margin: 6px 0 0; font-size: 14px; line-height: 20px;"><a href="#" style="text-underline-offset: 3px;">Add your website</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- (d) the globe enlarged -->
+      <section aria-labelledby="blk-d">
+        <h3 id="blk-d" style="margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;">D · The globe, drawn on a 16-unit grid</h3>
+        <div style="display: flex; align-items: flex-start; gap: 28px; border: 1px solid #E6E3DC; border-radius: 2px; padding: 16px 20px; background: #FAF9F6;">
+          <svg aria-hidden="true" width="96" height="96" viewBox="0 0 16 16" style="display: block; flex: none; overflow: visible; background: #FFFFFF; color: #72706B;">
+            <path d="M0 0V16 M1 0V16 M2 0V16 M3 0V16 M4 0V16 M5 0V16 M6 0V16 M7 0V16 M8 0V16 M9 0V16 M10 0V16 M11 0V16 M12 0V16 M13 0V16 M14 0V16 M15 0V16 M16 0V16 M0 0H16 M0 1H16 M0 2H16 M0 3H16 M0 4H16 M0 5H16 M0 6H16 M0 7H16 M0 8H16 M0 9H16 M0 10H16 M0 11H16 M0 12H16 M0 13H16 M0 14H16 M0 15H16 M0 16H16" fill="none" stroke="#E6E3DC" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+            <path d="M8 0V16 M0 8H16" fill="none" stroke="#CFCAC0" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+            <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle>
+            <ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse>
+            <line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line>
+          </svg>
+          <div style="flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px;">
+            <ul style="margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; color: #4D4B46;">
+              <li>viewBox 0 0 16 16, inline SVG</li>
+              <li>circle r 6.25</li>
+              <li>meridian ellipse rx 2.75</li>
+              <li>equator line</li>
+              <li>stroke 1.25, currentColor, no fill</li>
+              <li>shown at 14px, aria-hidden</li>
+            </ul>
+            <div>
+              <div style="font-size: 12px; line-height: 16px; color: #72706B;">Actual size</div>
+              <div style="margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: #72706B;">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" style="display: block; flex: none; color: #72706B;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>
+                <span>petershamhotel.co.uk</span>
+              </div>
+              <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #141413;">ink-3 as a marker, never the accent, never a link, never inside a field</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- bottom note -->
+  <div style="position: absolute; left: 56px; top: 954px; width: 1324px; padding-top: 8px; border-top: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; color: #72706B;">
+    <p style="margin: 0;">Phone: the globe and the domain wrap under the name; screen readers hear “Website: petershamhotel.co.uk”. New words (need approval): the placeholder and the hint.</p>
+    <p style="margin: 0;">Left: the new business form as built in 55-36 (category and name set, so Continue is black); only the website field's placeholder and hint are new. No icon inside any field.</p>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

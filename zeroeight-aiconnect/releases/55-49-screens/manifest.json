@@ -1,0 +1,312 @@
+[
+ {
+  "file": "01-menu-start-w1440.png",
+  "width": 1440,
+  "caption": "The menu: the item first in YOUR BUSINESS, \"start here\"."
+ },
+ {
+  "file": "02-first-visit-w1440.png",
+  "width": 1440,
+  "caption": "First visit: why, three steps, the honest line, the made-up example, the form."
+ },
+ {
+  "file": "04-idea-pressed-w1440.png",
+  "width": 1440,
+  "caption": "\"Opening hours\" pressed: the start of a sentence, its example, the caret at the end."
+ },
+ {
+  "file": "05-unfinished-w1440.png",
+  "width": 1440,
+  "caption": "An unfinished sentence is not sent."
+ },
+ {
+  "file": "06-waiting-w1440.png",
+  "width": 1440,
+  "caption": "Added: waiting for the answers (as the press leaves the window)."
+ },
+ {
+  "file": "07-to-check-w1440.png",
+  "width": 1440,
+  "caption": "Two answers to check."
+ },
+ {
+  "file": "08-go-to-w1440.png",
+  "width": 1440,
+  "caption": "\"Go to the next answer\" pressed."
+ },
+ {
+  "file": "09-read-all-w1440.png",
+  "width": 1440,
+  "caption": "A Russian answer, shown whole, said to be in Russian above it."
+ },
+ {
+  "file": "10-after-correct-w1440.png",
+  "width": 1440,
+  "caption": "After Correct."
+ },
+ {
+  "file": "11-wrong-comment-w1440.png",
+  "width": 1440,
+  "caption": "Wrong: the optional note."
+ },
+ {
+  "file": "12-after-wrong-w1440.png",
+  "width": 1440,
+  "caption": "After Wrong: the note and what the owner can do."
+ },
+ {
+  "file": "13-all-marked-w1440.png",
+  "width": 1440,
+  "caption": "Every answer here is marked."
+ },
+ {
+  "file": "14-how-again-w1440.png",
+  "width": 1440,
+  "caption": "How this works, opened again."
+ },
+ {
+  "file": "15-edit-w1440.png",
+  "width": 1440,
+  "caption": "The editor."
+ },
+ {
+  "file": "16-edited-w1440.png",
+  "width": 1440,
+  "caption": "After Save: AI was not asked again."
+ },
+ {
+  "file": "17-delete-w1440.png",
+  "width": 1440,
+  "caption": "Delete asks in place."
+ },
+ {
+  "file": "20-menu-to-check-w1440.png",
+  "width": 1440,
+  "caption": "The menu / the folded phone row: \"3 to check\"."
+ },
+ {
+  "file": "21-several-w1440.png",
+  "width": 1440,
+  "caption": "Several facts: the overview, folded facts with their status."
+ },
+ {
+  "file": "22-go-w1440.png",
+  "width": 1440,
+  "caption": "Go to the next answer."
+ },
+ {
+  "file": "23-question-w1440.png",
+  "width": 1440,
+  "caption": "The question, as written."
+ },
+ {
+  "file": "24-one-marked-w1440.png",
+  "width": 1440,
+  "caption": "One fact: one marked, one waiting."
+ },
+ {
+  "file": "25-judged-w1440.png",
+  "width": 1440,
+  "caption": "A fact judged: correct and wrong, what you can do."
+ },
+ {
+  "file": "26-look-w1440.png",
+  "width": 1440,
+  "caption": "Some answers have not come: look for new answers."
+ },
+ {
+  "file": "26b-none-new-w1440.png",
+  "width": 1440,
+  "caption": "\"Look for new answers\" pressed, nothing came: said where the button was."
+ },
+ {
+  "file": "26c-change-w1440.png",
+  "width": 1440,
+  "caption": "Change: the mark that stands, and Cancel."
+ },
+ {
+  "file": "27-add-open-w1440.png",
+  "width": 1440,
+  "caption": "Add a fact opened."
+ },
+ {
+  "file": "28-couldnt-load-w1440.png",
+  "width": 1440,
+  "caption": "Couldn't load."
+ },
+ {
+  "file": "01-menu-start-w390.png",
+  "width": 390,
+  "caption": "The menu: the item first in YOUR BUSINESS, \"start here\"."
+ },
+ {
+  "file": "02-first-visit-w390.png",
+  "width": 390,
+  "caption": "First visit: why, three steps, the honest line, the made-up example, the form."
+ },
+ {
+  "file": "03-example-w390.png",
+  "width": 390,
+  "caption": "The made-up example opened."
+ },
+ {
+  "file": "03b-form-w390.png",
+  "width": 390,
+  "caption": "The form on a phone."
+ },
+ {
+  "file": "04-idea-pressed-w390.png",
+  "width": 390,
+  "caption": "\"Opening hours\" pressed: the start of a sentence, its example, the caret at the end."
+ },
+ {
+  "file": "05-unfinished-w390.png",
+  "width": 390,
+  "caption": "An unfinished sentence is not sent."
+ },
+ {
+  "file": "06-waiting-w390.png",
+  "width": 390,
+  "caption": "Added: waiting for the answers (as the press leaves the window)."
+ },
+ {
+  "file": "07-to-check-w390.png",
+  "width": 390,
+  "caption": "Two answers to check."
+ },
+ {
+  "file": "08-go-to-w390.png",
+  "width": 390,
+  "caption": "\"Go to the next answer\" pressed."
+ },
+ {
+  "file": "09-read-all-w390.png",
+  "width": 390,
+  "caption": "A Russian answer, shown whole, said to be in Russian above it."
+ },
+ {
+  "file": "10-after-correct-w390.png",
+  "width": 390,
+  "caption": "After Correct."
+ },
+ {
+  "file": "11-wrong-comment-w390.png",
+  "width": 390,
+  "caption": "Wrong: the optional note."
+ },
+ {
+  "file": "12-after-wrong-w390.png",
+  "width": 390,
+  "caption": "After Wrong: the note and what the owner can do."
+ },
+ {
+  "file": "13-all-marked-w390.png",
+  "width": 390,
+  "caption": "Every answer here is marked."
+ },
+ {
+  "file": "14-how-again-w390.png",
+  "width": 390,
+  "caption": "How this works, opened again."
+ },
+ {
+  "file": "15-edit-w390.png",
+  "width": 390,
+  "caption": "The editor."
+ },
+ {
+  "file": "16-edited-w390.png",
+  "width": 390,
+  "caption": "After Save: AI was not asked again."
+ },
+ {
+  "file": "17-delete-w390.png",
+  "width": 390,
+  "caption": "Delete asks in place."
+ },
+ {
+  "file": "20-menu-to-check-w390.png",
+  "width": 390,
+  "caption": "The menu / the folded phone row: \"3 to check\"."
+ },
+ {
+  "file": "21-several-w390.png",
+  "width": 390,
+  "caption": "Several facts: the overview, folded facts with their status."
+ },
+ {
+  "file": "22-go-w390.png",
+  "width": 390,
+  "caption": "Go to the next answer."
+ },
+ {
+  "file": "23-question-w390.png",
+  "width": 390,
+  "caption": "The question, as written."
+ },
+ {
+  "file": "24-one-marked-w390.png",
+  "width": 390,
+  "caption": "One fact: one marked, one waiting."
+ },
+ {
+  "file": "25-judged-w390.png",
+  "width": 390,
+  "caption": "A fact judged: correct and wrong, what you can do."
+ },
+ {
+  "file": "26-look-w390.png",
+  "width": 390,
+  "caption": "Some answers have not come: look for new answers."
+ },
+ {
+  "file": "26b-none-new-w390.png",
+  "width": 390,
+  "caption": "\"Look for new answers\" pressed, nothing came: said where the button was."
+ },
+ {
+  "file": "26c-change-w390.png",
+  "width": 390,
+  "caption": "Change: the mark that stands, and Cancel."
+ },
+ {
+  "file": "27-add-open-w390.png",
+  "width": 390,
+  "caption": "Add a fact opened."
+ },
+ {
+  "file": "28-couldnt-load-w390.png",
+  "width": 390,
+  "caption": "Couldn't load."
+ },
+ {
+  "file": "02-first-visit-w1024.png",
+  "width": 1024,
+  "caption": "First visit: why, three steps, the honest line, the made-up example, the form."
+ },
+ {
+  "file": "07-to-check-w1024.png",
+  "width": 1024,
+  "caption": "Two answers to check."
+ },
+ {
+  "file": "21-several-w1024.png",
+  "width": 1024,
+  "caption": "Several facts: the overview, folded facts with their status."
+ },
+ {
+  "file": "02-first-visit-w320.png",
+  "width": 320,
+  "caption": "First visit: why, three steps, the honest line, the made-up example, the form."
+ },
+ {
+  "file": "07-to-check-w320.png",
+  "width": 320,
+  "caption": "Two answers to check."
+ },
+ {
+  "file": "21-several-w320.png",
+  "width": 320,
+  "caption": "Several facts: the overview, folded facts with their status."
+ }
+]

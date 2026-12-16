@@ -1,0 +1,95 @@
+/* AI answer text (spec §5.7.3): body text 14/21, lists with their markers back, demoted headings at the text's own
+   size, tables that scroll sideways, and the named-place marks (O-30: --notice-bg, a 1 px --ink outline on the
+   active mention). Logical properties only (t:581). */
+
+.markdown {
+  composes: text from '../styles/type.module.css';
+  min-inline-size: 0;
+}
+
+.markdown > * + *,
+.markdown li > * + *,
+.markdown blockquote > * + * {
+  margin-block-start: var(--space-2);
+}
+
+.markdown :is(h4, h5, h6) {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 600;
+}
+
+.markdown :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+
+.markdown ul {
+  list-style: disc;
+}
+
+.markdown ol {
+  list-style: decimal;
+}
+
+.markdown li + li {
+  margin-block-start: var(--space-1);
+}
+
+.markdown blockquote {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 2px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.markdown hr {
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.markdown pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.markdown code {
+  overflow-wrap: anywhere;
+}
+
+.tableScroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.tableScroll table {
+  border-collapse: collapse;
+}
+
+.tableScroll :is(th, td) {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tableScroll th {
+  font-weight: 600;
+}
+
+/* GFM alignment, moved to data-align by lib/tableAlign.ts; start is the default above. */
+.tableScroll [data-align='center'] {
+  text-align: center;
+}
+
+.tableScroll [data-align='end'] {
+  text-align: end;
+}
+
+.markdown mark {
+  border-radius: 2px;
+  background: var(--notice-bg);
+  color: inherit;
+}
+
+.markdown mark[aria-current='true'] {
+  outline: 1px solid var(--ink);
+}

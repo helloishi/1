@@ -1,0 +1,304 @@
+{
+  "version": "L-2j.1 2026-12-06",
+  "about": "One open list for the map and AI check (L-2g spec, docs/L-2g-names-spec.md). Forms are compared after cleanPlaceName(); a form matches only the whole cleaned name, never a part of it. AI check keeps an exact copy in texts.js (PLACE_NAMES); scripts/unit/placeNames.test.mjs checks they are equal. L-2i (level 2, spec section \"Level 2\"): typeWords, genericWords, connectors and notAreas here; the area names are in placeAreas.data.json (written by scripts/names/areas.mjs from the shipped geo files, loaded lazily); AI check copies it as PLACE_AREAS.",
+  "typeWords": [
+    "café",
+    "cafe",
+    "kiosk",
+    "bakery",
+    "tea room",
+    "tea rooms",
+    "tearoom",
+    "tearooms",
+    "coffee",
+    "coffee shop",
+    "coffee house",
+    "restaurant",
+    "bar",
+    "deli",
+    "canteen"
+  ],
+  "genericWords": [
+    "the",
+    "and",
+    "of",
+    "at",
+    "in",
+    "on",
+    "by",
+    "near",
+    "a",
+    "an",
+    "hotel",
+    "pub",
+    "inn",
+    "queen",
+    "queens",
+    "king",
+    "kings",
+    "prince",
+    "princess",
+    "duke",
+    "lord",
+    "lady",
+    "royal",
+    "st",
+    "saint"
+  ],
+  "connectors": ["at", "in", "on", "by", "near"],
+  "joiners": ["of", "and", "the", "a", "an"],
+  "notAreas": [
+    "angel",
+    "arena",
+    "arsenal",
+    "bank",
+    "borough",
+    "centrale",
+    "city",
+    "cyprus",
+    "grays",
+    "lee",
+    "monument",
+    "oval",
+    "temple"
+  ],
+  "guardAreas": [
+    "soho",
+    "mayfair",
+    "kew",
+    "sheen",
+    "fitzrovia",
+    "bloomsbury",
+    "clerkenwell",
+    "belgravia",
+    "notting hill",
+    "petersham",
+    "ham",
+    "marylebone village",
+    "primrose hill"
+  ],
+  "chains": [
+    {
+      "id": "pret",
+      "display": "Pret A Manger",
+      "forms": ["Pret A Manger", "Pret"]
+    },
+    {
+      "id": "costa",
+      "display": "Costa Coffee",
+      "forms": ["Costa Coffee", "Costa"]
+    },
+    {
+      "id": "gails",
+      "display": "GAIL's Bakery",
+      "forms": ["GAIL's Bakery", "GAIL's", "Gails Bakery", "Gails"]
+    },
+    {
+      "id": "nero",
+      "display": "Caffè Nero",
+      "forms": ["Caffè Nero", "Cafe Nero", "Café Nero"]
+    },
+    {
+      "id": "starbucks",
+      "display": "Starbucks",
+      "forms": ["Starbucks", "Starbucks Coffee"]
+    },
+    {
+      "id": "nandos",
+      "display": "Nando's",
+      "forms": ["Nando's"]
+    },
+    {
+      "id": "wagamama",
+      "display": "wagamama",
+      "forms": ["wagamama"]
+    },
+    {
+      "id": "honest",
+      "display": "Honest Burgers",
+      "forms": ["Honest Burgers", "Honest Burger"]
+    },
+    {
+      "id": "francomanca",
+      "display": "Franco Manca",
+      "forms": ["Franco Manca"]
+    },
+    {
+      "id": "leon",
+      "display": "LEON",
+      "forms": ["LEON"]
+    },
+    {
+      "id": "itsu",
+      "display": "itsu",
+      "forms": ["itsu"]
+    },
+    {
+      "id": "wasabi",
+      "display": "Wasabi",
+      "forms": ["Wasabi", "Wasabi Sushi & Bento"]
+    },
+    {
+      "id": "greggs",
+      "display": "Greggs",
+      "forms": ["Greggs"]
+    },
+    {
+      "id": "dishoom",
+      "display": "Dishoom",
+      "forms": ["Dishoom"]
+    },
+    {
+      "id": "flatiron",
+      "display": "Flat Iron",
+      "forms": ["Flat Iron", "Flat Iron Steak"]
+    },
+    {
+      "id": "cote",
+      "display": "Côte",
+      "forms": ["Côte", "Côte Brasserie"]
+    },
+    {
+      "id": "fiveguys",
+      "display": "Five Guys",
+      "forms": ["Five Guys", "Five Guys Burgers and Fries"]
+    },
+    {
+      "id": "pizzaexpress",
+      "display": "PizzaExpress",
+      "forms": ["PizzaExpress", "Pizza Express"]
+    },
+    {
+      "id": "mcdonalds",
+      "display": "McDonald's",
+      "forms": ["McDonald's"]
+    },
+    {
+      "id": "kfc",
+      "display": "KFC",
+      "forms": ["KFC", "Kentucky Fried Chicken"]
+    },
+    {
+      "id": "burgerking",
+      "display": "Burger King",
+      "forms": ["Burger King"]
+    },
+    {
+      "id": "prezzo",
+      "display": "Prezzo",
+      "forms": ["Prezzo"]
+    },
+    {
+      "id": "zizzi",
+      "display": "Zizzi",
+      "forms": ["Zizzi"]
+    },
+    {
+      "id": "ask",
+      "display": "ASK Italian",
+      "forms": ["ASK Italian"]
+    },
+    {
+      "id": "wahaca",
+      "display": "Wahaca",
+      "forms": ["Wahaca"]
+    },
+    {
+      "id": "pattyandbun",
+      "display": "Patty & Bun",
+      "forms": ["Patty & Bun"]
+    },
+    {
+      "id": "blacksheep",
+      "display": "Black Sheep Coffee",
+      "forms": ["Black Sheep Coffee"]
+    },
+    {
+      "id": "joeandthejuice",
+      "display": "Joe & The Juice",
+      "forms": ["Joe & The Juice"]
+    },
+    {
+      "id": "benugo",
+      "display": "Benugo",
+      "forms": ["Benugo"]
+    },
+    {
+      "id": "hawksmoor",
+      "display": "Hawksmoor",
+      "forms": ["Hawksmoor"]
+    }
+  ],
+  "stopList": [
+    {
+      "id": "google",
+      "display": "Google",
+      "forms": ["Google", "Google Maps", "Google Search", "Google Reviews"]
+    },
+    {
+      "id": "tripadvisor",
+      "display": "Tripadvisor",
+      "forms": ["Tripadvisor", "Trip Advisor"]
+    },
+    {
+      "id": "opentable",
+      "display": "OpenTable",
+      "forms": ["OpenTable", "Open Table"]
+    },
+    {
+      "id": "deliveroo",
+      "display": "Deliveroo",
+      "forms": ["Deliveroo"]
+    },
+    {
+      "id": "ubereats",
+      "display": "Uber Eats",
+      "forms": ["Uber Eats", "UberEats"]
+    },
+    {
+      "id": "justeat",
+      "display": "Just Eat",
+      "forms": ["Just Eat", "JustEat"]
+    },
+    {
+      "id": "timeout",
+      "display": "Time Out",
+      "forms": ["Time Out", "TimeOut", "Time Out London"]
+    },
+    {
+      "id": "yelp",
+      "display": "Yelp",
+      "forms": ["Yelp"]
+    },
+    {
+      "id": "instagram",
+      "display": "Instagram",
+      "forms": ["Instagram"]
+    },
+    {
+      "id": "tiktok",
+      "display": "TikTok",
+      "forms": ["TikTok"]
+    },
+    {
+      "id": "resy",
+      "display": "Resy",
+      "forms": ["Resy"]
+    },
+    {
+      "id": "thefork",
+      "display": "TheFork",
+      "forms": ["TheFork"]
+    },
+    {
+      "id": "booking",
+      "display": "Booking.com",
+      "forms": ["Booking.com"]
+    },
+    {
+      "id": "airbnb",
+      "display": "Airbnb",
+      "forms": ["Airbnb"]
+    }
+  ]
+}

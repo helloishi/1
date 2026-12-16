@@ -1,0 +1,11 @@
+{
+ "venue": "V06",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does the Museum of the Home in Hoxton, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:28+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. The Museum of the Home has step-free access throughout the main building and the redeveloped galleries, with lifts between floors, and it provides accessible toilets for wheelchair users. The museum is also free to enter, and it says it welcomes disabled visitors.\n\nI can't browse the web from here, so I can't confirm the current details. If you need a particular facility, such as a Changing Places toilet with a hoist and adult-sized changing bench, or details on toilet locations, door widths or transfer sides, check with the museum before you go:\n\n- **Website:** the \"Visit\" and \"Access\" pages on museumofthehome.org.uk\n- **Contact:** the museum's visitor services team by phone or email. They can also tell you about parking, seating, and any works or closures affecting access.\n\nWebsites like AccessAble also publish detailed access guides for many London venues.",
+ "stderr": ""
+}

@@ -1,0 +1,12 @@
+/* A flat --rule bar on the line of the text it stands for, as wide as a short title; nothing moves. Sized in em, so
+   it fits any heading role. */
+
+.bar {
+  display: inline-block;
+  inline-size: 10em;
+  max-inline-size: 100%;
+  block-size: 0.5em;
+  border-radius: 2px;
+  background: var(--rule);
+  vertical-align: middle;
+}

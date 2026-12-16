@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>/* /start/news/ → /start/news so relative paths resolve in /start/ */if(/[^/]\/+$/.test(location.pathname))location.replace(location.pathname.replace(/\/+$/,'').replace(/^\/+/,'/')+location.search+location.hash)</script>
+<script>/* a note link (?id=…) with the API on (zeroeight.app, or ?api=1 in tests): hide the "News" heading before the first paint so it doesn't flash before the note; main.js shows the result */if((/(^|\.)zeroeight\.app$/.test(location.hostname)||/[?&]api=1(&|$)/.test(location.search))&&/[?&]id=[^&]/.test(location.search))document.documentElement.classList.add('news-wait-one')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News – zeroeight</title>
+<meta name="description" content="What we're doing, how we count, and what we find. Newest first.">
+<meta name="theme-color" content="#FFFCF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232B2B2B'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-family='Arial' font-size='44' font-weight='700' fill='%23FCF6E6'%3E08%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="notes">
+<svg class="sprite" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>
+<div class="notes">
+  <header class="notes__head">
+    <a class="notes__logo" href="./"><span class="notes__mark">08</span><span class="notes__name">zeroeight</span></a>
+    <nav class="notes__nav" aria-label="Page"><a class="notes__home" href="./" data-home><span aria-hidden="true">←</span> Home</a><a class="t-label" href="./#check">Free AI check ↗</a></nav>
+  </header>
+
+  <main>
+    <p class="t-label notes__updated">&nbsp;</p>
+    <h1 class="notes__title">News</h1>
+    <p class="notes__lead">What’s new in zeroeight, stories from the places we work with, and news about AI search from around the world.</p>
+    <div class="notes__filter" role="group" aria-label="Show news by type" hidden></div>
+
+    <div class="notes__list"><noscript><p class="notes__empty">News needs JavaScript to load.</p></noscript></div>
+
+    <div class="notes__press">
+      <span class="notes__press-text">Press: method and data on request</span>
+      <a class="t-label" href="mailto:hello@zeroeight.app">hello@zeroeight.app</a>
+    </div>
+  </main>
+
+  <footer class="footer notes__footer">
+    <a class="footer__big" href="mailto:hello@zeroeight.app">hello@zeroeight.app</a>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="./">Home</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="./#pilot">Pilot</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="news" aria-current="page">News</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="mailto:hello@zeroeight.app">hello@zeroeight.app</a><span class="footer__sep" aria-hidden="true">|</span>
+      <a href="./#privacy">Privacy</a>
+    </nav>
+    <p class="footer__p">Not affiliated with OpenAI or Anthropic.</p>
+  </footer>
+</div>
+<!-- sample cards, shown only in a local preview without the API (main.js); on zeroeight.app the news come from the admin -->
+<script type="application/json" id="notes-demo">[
+ {"id": 901, "published": true, "date": "2026-12-03", "news_category": {"title": "Updates"}, "title": "Guest surveys now send an alert when a rating drops", "description": "Sample card for the local preview. The text of a real update from the admin goes here."},
+ {"id": 902, "published": true, "date": "2026-11-27", "news_category": {"title": "Cases"}, "title": "Sample case: what changed after six weeks of fixes", "description": "Sample card for the local preview."},
+ {"id": 903, "published": true, "date": "2026-11-20", "news_category": {"title": "World"}, "title": "Sample news: AI search around the world", "description": "Sample card for the local preview."},
+ {"id": 904, "published": true, "date": "2026-11-12", "news_category": {"title": "Updates"}, "title": "Sample update: checks in more languages", "description": "Sample card for the local preview."}
+]</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

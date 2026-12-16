@@ -1,0 +1,41 @@
+<%# app/views/devise/sessions/new.html.erb — the sign-in page in the AI check design (55-70).
+    Put sign-in.css into the asset pipeline (or public/) and link it from the layout this view uses, e.g.
+    <%= stylesheet_link_tag "sign-in" %>. Words are PROPOSED; the owner may change them. %>
+<main class="ac-signin">
+  <div class="ac-card">
+    <p class="ac-brand">AI check</p>
+    <h1>Sign in</h1>
+    <p class="ac-lead">See how AI assistants talk about your business.</p>
+
+    <% if alert.present? %><p class="ac-flash ac-flash-alert" role="alert"><%= alert %></p><% end %>
+    <% if notice.present? %><p class="ac-flash ac-flash-notice" role="status"><%= notice %></p><% end %>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="ac-field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, inputmode: "email" %>
+      </div>
+
+      <div class="ac-field">
+        <%= f.label :password, "Password" %>
+        <%= f.password_field :password, autocomplete: "current-password", required: true %>
+      </div>
+
+      <div class="ac-row">
+        <% if devise_mapping.rememberable? %>
+          <label class="ac-check"><%= f.check_box :remember_me %> Remember me</label>
+        <% end %>
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "Forgot your password?", new_password_path(resource_name), class: "ac-link" %>
+        <% end %>
+      </div>
+
+      <%= f.submit "Sign in", class: "ac-button" %>
+    <% end %>
+
+    <% if devise_mapping.registerable? %>
+      <p class="ac-alt">New here? <%= link_to "Create an account", new_registration_path(resource_name), class: "ac-link" %></p>
+    <% end %>
+  </div>
+  <p class="ac-foot">AI check by zeroeight</p>
+</main>

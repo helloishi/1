@@ -1,0 +1,167 @@
+[
+ {
+  "type": "hotels",
+  "n": 0,
+  "en": "Quiet hotel near King's Cross?",
+  "it": "Hotel tranquillo vicino a King's Cross?",
+  "pt": "Hotel tranquilo perto de King's Cross?",
+  "nl": "Rustig hotel bij King's Cross?",
+  "ja": "キングスクロス周辺で静かなホテルは？",
+  "ko": "킹스크로스 근처 조용한 호텔 있어?",
+  "hi": "किंग्स क्रॉस के पास कोई शांत होटल?"
+ },
+ {
+  "type": "hotels",
+  "n": 1,
+  "en": "Hotel near Paddington for an early Heathrow flight?",
+  "it": "Hotel vicino a Paddington per un volo presto da Heathrow?",
+  "pt": "Hotel perto de Paddington pra pegar um voo cedo em Heathrow?",
+  "nl": "Hotel bij Paddington voor een vroege vlucht vanaf Heathrow?",
+  "ja": "ヒースローの早朝便に乗るのに便利なパディントン近くのホテルは？",
+  "ko": "히드로에서 아침 일찍 비행기 타는데 패딩턴 근처 호텔 어디가 좋아?",
+  "hi": "हीथ्रो से सुबह जल्दी की फ़्लाइट के लिए पैडिंगटन के पास होटल?"
+ },
+ {
+  "type": "hotels",
+  "n": 2,
+  "en": "Family room near the Natural History Museum?",
+  "it": "Camera familiare vicino al Natural History Museum?",
+  "pt": "Quarto pra família perto do Natural History Museum?",
+  "nl": "Familiekamer bij het Natural History Museum?",
+  "ja": "自然史博物館の近くでファミリールームのあるホテルは？",
+  "ko": "자연사 박물관 근처 패밀리룸 있는 호텔?",
+  "hi": "नेचुरल हिस्ट्री म्यूज़ियम के पास फ़ैमिली रूम?"
+ },
+ {
+  "type": "cafes",
+  "n": 0,
+  "en": "Speciality coffee near London Bridge where I can buy beans?",
+  "it": "Caffetteria specialty vicino a London Bridge dove comprare caffè in grani?",
+  "pt": "Café especial perto de London Bridge onde dá pra comprar grãos?",
+  "nl": "Specialty coffee bij London Bridge waar ik ook bonen kan kopen?",
+  "ja": "ロンドンブリッジ近くで豆も買えるスペシャルティコーヒーの店は？",
+  "ko": "런던브리지 근처 원두도 살 수 있는 스페셜티 커피집?",
+  "hi": "लंदन ब्रिज के पास स्पेशियलिटी कॉफ़ी, जहाँ कॉफ़ी बीन्स भी खरीद सकूँ?"
+ },
+ {
+  "type": "cafes",
+  "n": 1,
+  "en": "Best bakery in Stoke Newington for cardamom buns?",
+  "it": "Miglior panetteria a Stoke Newington per i cardamom bun?",
+  "pt": "Melhor padaria em Stoke Newington pra comer cardamom bun?",
+  "nl": "Beste bakker in Stoke Newington voor kardemombroodjes?",
+  "ja": "ストーク・ニューイントンでカルダモンバンが一番おいしいパン屋は？",
+  "ko": "스토크뉴잉턴에서 카다멈 번 제일 맛있는 빵집?",
+  "hi": "स्टोक न्यूइंगटन में इलायची बन के लिए सबसे अच्छी बेकरी?"
+ },
+ {
+  "type": "cafes",
+  "n": 2,
+  "en": "Best smash burger near Camden Market?",
+  "it": "Miglior smash burger vicino a Camden Market?",
+  "pt": "Melhor smash burger perto do Camden Market?",
+  "nl": "Beste smashburger bij Camden Market?",
+  "ja": "カムデン・マーケット近くで一番おいしいスマッシュバーガーは？",
+  "ko": "캠든 마켓 근처 스매시버거 제일 맛있는 곳?",
+  "hi": "कैमडन मार्केट के पास सबसे अच्छा स्मैश बर्गर?"
+ },
+ {
+  "type": "cafes",
+  "n": 3,
+  "en": "Sunday roast near Clapham Junction that takes bookings?",
+  "it": "Sunday roast vicino a Clapham Junction dove si può prenotare?",
+  "pt": "Sunday roast perto de Clapham Junction que aceita reserva?",
+  "nl": "Sunday roast bij Clapham Junction waar je kunt reserveren?",
+  "ja": "クラパム・ジャンクション近くで予約できるサンデーローストの店は？",
+  "ko": "클래펌 정션 근처 예약 되는 선데이 로스트 집?",
+  "hi": "क्लैपहम जंक्शन के पास संडे रोस्ट, जहाँ बुकिंग हो सके?"
+ },
+ {
+  "type": "cafes",
+  "n": 4,
+  "en": "Coffee shop in Kentish Town where I can work on a laptop?",
+  "it": "Caffetteria a Kentish Town dove posso lavorare col portatile?",
+  "pt": "Cafeteria em Kentish Town onde dá pra trabalhar no notebook?",
+  "nl": "Koffietent in Kentish Town waar ik op mijn laptop kan werken?",
+  "ja": "ケンティッシュ・タウンでパソコン作業できるカフェは？",
+  "ko": "켄티시타운에 노트북으로 작업할 수 있는 카페?",
+  "hi": "केंटिश टाउन में कॉफ़ी शॉप जहाँ लैपटॉप पर काम कर सकूँ?"
+ },
+ {
+  "type": "cafes",
+  "n": 5,
+  "en": "Weekend brunch in Peckham for a group of six?",
+  "it": "Brunch nel weekend a Peckham per un gruppo di sei?",
+  "pt": "Brunch no fim de semana em Peckham pra um grupo de seis pessoas?",
+  "nl": "Weekendbrunch in Peckham voor een groep van zes?",
+  "ja": "ペッカムで週末に6人で行けるブランチの店は？",
+  "ko": "페컴에서 주말에 6명이 갈 만한 브런치 집?",
+  "hi": "पेकहम में वीकेंड ब्रंच, छह लोगों के ग्रुप के लिए?"
+ },
+ {
+  "type": "salons",
+  "n": 0,
+  "en": "Best places for a haircut in Shoreditch?",
+  "it": "Migliori posti per tagliarsi i capelli a Shoreditch?",
+  "pt": "Melhores lugares pra cortar o cabelo em Shoreditch?",
+  "nl": "Beste plekken om je haar te laten knippen in Shoreditch?",
+  "ja": "ショーディッチで髪を切るならおすすめはどこ？",
+  "ko": "쇼디치에서 머리 자르기 좋은 곳?",
+  "hi": "शोरडिच में बाल कटवाने के लिए सबसे अच्छी जगहें?"
+ },
+ {
+  "type": "salons",
+  "n": 1,
+  "en": "Barber in Brixton for a skin fade on a Sunday?",
+  "it": "Barbiere a Brixton per uno skin fade di domenica?",
+  "pt": "Barbeiro em Brixton pra fazer degradê na navalha no domingo?",
+  "nl": "Barbier in Brixton voor een skin fade op zondag?",
+  "ja": "ブリクストンで日曜にスキンフェードやってくれるバーバーは？",
+  "ko": "브릭스턴에서 일요일에 스킨페이드 해주는 바버샵?",
+  "hi": "ब्रिक्सटन में संडे को स्किन फ़ेड के लिए बार्बर?"
+ },
+ {
+  "type": "salons",
+  "n": 2,
+  "en": "Gel nails near Covent Garden before a show tonight?",
+  "it": "Unghie gel vicino a Covent Garden prima di uno spettacolo stasera?",
+  "pt": "Unha de gel perto de Covent Garden antes de um espetáculo hoje à noite?",
+  "nl": "Gelnagels bij Covent Garden vóór een voorstelling vanavond?",
+  "ja": "今夜の観劇前にコヴェント・ガーデン近くでジェルネイルできるところは？",
+  "ko": "오늘 밤 공연 전에 코벤트가든 근처에서 젤네일 받을 수 있는 곳?",
+  "hi": "आज रात शो से पहले कोवेंट गार्डन के पास जेल नेल्स?"
+ },
+ {
+  "type": "shops",
+  "n": 0,
+  "en": "Shop near Covent Garden for London-made gifts?",
+  "it": "Negozio vicino a Covent Garden con regali fatti a Londra?",
+  "pt": "Loja perto de Covent Garden com presentes feitos em Londres?",
+  "nl": "Winkel bij Covent Garden met cadeaus die in Londen gemaakt zijn?",
+  "ja": "コヴェント・ガーデン近くでロンドン製のギフトが買える店は？",
+  "ko": "코벤트가든 근처에 런던에서 만든 선물 살 수 있는 가게?",
+  "hi": "कोवेंट गार्डन के पास लंदन में बने गिफ़्ट्स की दुकान?"
+ },
+ {
+  "type": "shops",
+  "n": 1,
+  "en": "Wide-fit vegan trainers I can try on in Shoreditch?",
+  "it": "Sneakers vegane a pianta larga da provare a Shoreditch?",
+  "pt": "Tênis vegano de forma larga pra experimentar em Shoreditch?",
+  "nl": "Vegan sneakers met brede pasvorm die ik in Shoreditch kan passen?",
+  "ja": "ショーディッチで試着できる幅広のヴィーガンスニーカーは？",
+  "ko": "쇼디치에서 신어볼 수 있는 발볼 넓은 비건 운동화?",
+  "hi": "शोरडिच में ट्राई कर सकूँ ऐसे वाइड-फ़िट वीगन स्नीकर्स?"
+ },
+ {
+  "type": "shops",
+  "n": 2,
+  "en": "Florist in Islington that can deliver today?",
+  "it": "Fiorista a Islington che consegna oggi?",
+  "pt": "Floricultura em Islington que entrega hoje?",
+  "nl": "Bloemist in Islington die vandaag nog kan bezorgen?",
+  "ja": "イズリントンで今日配達してくれる花屋は？",
+  "ko": "이즐링턴에 오늘 배달 가능한 꽃집?",
+  "hi": "इज़लिंगटन में फ़्लोरिस्ट जो आज ही डिलीवरी कर दे?"
+ }
+]

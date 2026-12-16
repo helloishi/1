@@ -1,0 +1,6 @@
+/* `Compare two boroughs` (L-2e §4.7): a service-size text button under the Neighbourhood lines. */
+
+.link {
+  composes: service from '../../styles/type.module.css';
+  align-self: flex-start;
+}

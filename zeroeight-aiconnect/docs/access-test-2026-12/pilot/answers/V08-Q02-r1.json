@@ -1,0 +1,11 @@
+{
+ "venue": "V08",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does Hackney Empire in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:39+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Hackney Empire has wheelchair-accessible toilets, and the venue has had step-free access and wheelchair spaces since its major restoration and extension. I can't check its current website from here, so I can't confirm exactly where the toilets are or how they're accessed.\n\nBefore you go, I'd confirm these with the venue:\n- **Location:** which floor the accessible toilet is on, and whether it's near the wheelchair spaces in your part of the auditorium.\n- **Access:** whether it needs a RADAR/National Key or is open to use.\n- **Seating:** which levels have wheelchair spaces, and whether companion seats are included.\n\nYou can reach the box office or access team through the Hackney Empire website's Access page, or by phone. Many London theatres also offer free or discounted carer tickets, and the staff can tell you about that too.",
+ "stderr": ""
+}

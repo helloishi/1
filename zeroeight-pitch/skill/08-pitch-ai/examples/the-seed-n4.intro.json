@@ -1,0 +1,42 @@
+{
+ "format": "intro",
+ "slug": "the-seed-n4",
+ "name": "The Seed",
+ "word": "SEED",
+ "owner": "Mohamed",
+ "area": "Finsbury Park N4",
+ "kind_word": "restaurant",
+ "near": "Finsbury Park",
+ "chain": [
+  "A Lebanese restaurant with a garden in Finsbury Park?",
+  "We work so The Seed is one of them, for its charcoal grill, mezze and garden.",
+  "Dinner in the garden, a family lunch, a long table for friends."
+ ],
+ "offers": [
+  "Charcoal mixed grill",
+  "Mezze to share",
+  "The garden room",
+  "Lamb shank",
+  "Vegetarian dishes",
+  "Kids menu",
+  "Takeaway"
+ ],
+ "guests": [
+  "Families with children",
+  "Groups and celebrations",
+  "Couples on a date night",
+  "Locals and regulars",
+  "Arabic-speaking guests",
+  "Vegetarian guests",
+  "Visitors to Finsbury Park"
+ ],
+ "times": [
+  "Weekday lunch",
+  "Weekday evenings",
+  "Friday night",
+  "Saturday",
+  "Sunday lunch",
+  "Match and concert days"
+ ],
+ "easy_miss": "a vegetarian mezze spread, birthday tables, room for big groups, private hire"
+}

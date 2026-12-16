@@ -1,0 +1,140 @@
+**Находки**
+
+**1. Карточка пилота продаёт условия, а не пилот**
+- **Где**: «Правила текста и общие тексты» → «Карточка пилота».
+- **Сейчас**: «Заголовок: `Pilot: 10 independent London hotels, 15–80 rooms, 90 days`», сразу за ним `First 30 days free. From day 31: £149 a month + VAT…`
+- **Стало**: между заголовком и условиями — список `Your first 30 days, free:` (задание 3 ниже); перед строкой мест — `Ten places, because I set up every hotel myself.`
+- **Почему убедит**: владелец видит цену и автосписание, но не видит, за что платит; «10» без причины читается как приём продавца.
+- **Вес**: сильно.
+
+**2. Основатель — только плейсхолдер**
+- **Где**: «Правила текста…» → «Карточка пилота», строка «Основатель».
+- **Сейчас**: «фото, `[Name], founder`, `Or call [Name]: [phone]`».
+- **Стало**: три предложения из задания 2 — между фото и телефоном.
+- **Почему убедит**: пока нет клиентов, единственный поручитель — человек, который сам берёт трубку и сам приезжает.
+- **Вес**: сильно.
+
+**3. Образец PDF собирают из того, что убрали как обещание**
+- **Где**: «Блоки страницы», строки 9 и 12; «Что передать разработчику», п. 1.
+- **Сейчас**: «остальной макет — в образец PDF»; «Таймлайн и Q&A — в образец PDF и в запись Notes о пилоте.»
+- **Стало**: «Образец PDF — бесплатная проверка того же выдуманного отеля с Sussex Gardens, что в табе Hotels, и ничего сверх неё (задание 5). Без таймлайна „4 → 11 of 48“, без „almost double September“, без любых „до → после“. Q&A 4 of 12 — вторая страница. Таймлайн — только в Notes, без цифр результата.»
+- **Почему убедит**: ссылка стоит в hero как «вот что получите»; кривая роста там — то же обещание, а владелец, получив проверку без неё, решит, что его обманули.
+- **Вес**: сильно.
+
+**4. Визит без владельца заканчивается ничем**
+- **Где**: вне сайта — карточка, которую основатель оставляет для владельца на стойке.
+- **Сейчас**: нет.
+- **Стало**: лицевая сторона, от руки: `I asked ChatGPT about hotels near you on [date]. About [Hotel], it said: “[…]”` (или `It named [n] hotels near you. Not [Hotel].`). Оборот: `That was one answer. Your free AI check asks ChatGPT and Claude 48 times: who they name instead of you, and what they get wrong. One PDF by email, read by hand. No card.` · QR на `?for=hotels` · фото · `[Name], [phone]. I'm in [area] most Tuesday to Thursday mornings.`
+- **Почему убедит**: вечером у владельца в руках ошибка про его отель, а не реклама; «one answer» сам объясняет, зачем 48.
+- **Вес**: сильно.
+
+**5. Письмо с PDF — самый внимательный момент, а текста нет**
+- **Где**: вне сайта — письмо, с которым уходит бесплатная проверка.
+- **Сейчас**: нет.
+- **Стало**: тема `[Business]: what ChatGPT and Claude said on [date]`; текст: `Hi [first name], your AI check is attached. Page 1 shows what I'd fix first; it's yours to use either way. If you'd like, I'll go through it with you in 15 minutes, by phone or in person. Reply with a time, or call me on [phone]. If you'd rather not hear from me again, reply “no thanks” and you won't. [Name], zeroeight`
+- **Почему убедит**: помощь без давления и выход одним словом — доказательство, что дожимать не будут.
+- **Вес**: сильно.
+
+**6. «Бесплатно» без ответа на «где подвох»**
+- **Где**: «Правила текста…» → «Hero», нижний повтор формы.
+- **Сейчас**: `Free. No card. I read every check by hand before it goes out – [Name].`
+- **Стало**: `Free. No card. I read every check myself and send it within [n] working days. If yours shows nothing worth fixing, I'll say so – and won't chase you. – [Name]` + та же фотография, 48 px.
+- **Почему убедит**: снимает страх «бесплатный аудит — наживка для звонка» и называет срок.
+- **Вес**: сильно.
+
+**7. В FAQ нет вопроса, который владелец задаёт первым**
+- **Где**: «Правила текста…» → «FAQ», вопрос 3.
+- **Сейчас**: `What's in the free AI check?` — `One PDF by email: how often you're named…`
+- **Стало**: `You're new. Why should I trust you?` — `You don't have to, yet. We're new, so we can't show you anyone else's results. We can show you yours: who ChatGPT and Claude name instead of you, and what they get wrong. Then you decide.` [переписать после первого кейса]
+- **Почему убедит**: честное «клиентов нет» становится причиной, почему проверка бесплатна; состав проверки уже есть в hero и в образце.
+- **Вес**: сильно.
+
+**8. «What we do» над делами владельца**
+- **Где**: разделы четырёх типов → «From finding to action».
+- **Сейчас**: столбец `What we do`: «Correct it on Booking.com and Google; text ready.», «Confirm it in the passport…».
+- **Стало**: заголовок столбца `What you do`; строки не менять.
+- **Почему убедит**: все строки — дела владельца; кто на третий день поймёт, что «we» значило «you», отменит до 31-го.
+- **Вес**: средне.
+
+**9. Еженедельное дело описано телеграфом**
+- **Где**: «Правила текста…» → «What lands in your inbox», строка 2.
+- **Сейчас**: `One 10-minute job a week: link, field, text ready.`
+- **Стало**: `Once a week, one 10-minute job: a link to the right page, and the text to paste.`
+- **Почему убедит**: «открыть и вставить» отвечает на «£149 — полтора дня смены» лучше, чем «field».
+- **Вес**: средне.
+
+**10. Метод спрятан «on request»**
+- **Где**: «Правила текста…» → «Подвал».
+- **Сейчас**: `Press: method and data on request.`
+- **Стало**: `How we count AI answers` (ссылка на запись Notes) · `Press: data on request.`
+- **Почему убедит**: скептик проверяет метод до того, как оставит почту; «по запросу» читается как «прячем».
+- **Вес**: шлифовка.
+
+**Задание 1. Восемь блоков**
+
+| Блок | Работа убеждения | Делает? | Правка |
+| --- | --- | --- | --- |
+| Шапка | настоящая компания, одно действие | да | на десктопе `[phone]` рядом с кнопкой — шлифовка |
+| Hero с формой | за 15 секунд: мне ли, что получу, где подвох | да: район, механизм «48, not once», риск, человек, образец | не трогать |
+| Переключатель и карточки | механизм на примере с его улицы | да | не трогать |
+| From finding to action, Hidden strengths | находки конкретны, правки малы, голос гостей против ИИ | частично | находка 8; заголовок — фраза 3 |
+| Inbox | цена во времени, никакого нового инструмента | частично | находка 9 |
+| Карточка пилота | что получу, сколько, как уйти, с кем, почему 10 | наполовину | находки 1, 2; кнопка — фраза 1 |
+| FAQ и форма | последние возражения у кнопки | частично | находки 6, 7; вопрос 1 — фраза 2 |
+| Подвал | настоящая компания, открытый метод | да | находка 10 |
+
+**Задание 2. Блок основателя**
+
+`I'm [Name], and for now zeroeight is just me, in London. I read every AI check myself, and for pilot hotels I print the room cards and bring them round. If something goes wrong, you call me, not a help desk.`
+
+Вписать самому: [одно правдивое предложение — почему начал: чем занимался раньше или что ИИ сказал неверно о знакомом бизнесе]; [обычное фото, не студийное и не стоковое]; [телефон, на который отвечаешь сам].
+
+**Задание 3. Offer stack**
+
+`Your first 30 days, free:`
+- `Setup: one 20-minute call.`
+- `Room cards with your survey QR code, printed and brought to you by [Name].`
+- `An AI check of your hotel: 48 answers from ChatGPT and Claude, read by hand.`
+- `A five-question guest survey, the morning after the first night; problems reach your team as alerts.`
+- `Your Google, Tripadvisor and Booking.com reviews, read and sorted by theme.`
+- `Your business passport: one page of facts, confirmed by you.`
+- `Each week, one 10-minute job, with the link and the text ready.`
+- [`Your first monthly PDF before day 30.` — только если успеваешь; тогда о £149 решают с отчётом в руках.]
+
+Дальше — нынешняя строка условий без изменений.
+
+**Задание 4. Снятие риска**
+
+- Проверка: `Free, no card. The PDF comes by email; no call needed.`
+- Пилот: `First 30 days free. No card to start.` — только в одном экране со строкой о £149 и списании с 31-го дня.
+- Отмена: `To cancel, email hello@zeroeight.co.uk. One line is enough: no call, no form.`
+- Доступы: `We don't ask for your passwords.`
+- Правки: `You make every change yourself, in your own accounts. If you leave, the changes stay.`
+- Установка: `Nothing to install: no app, no link to your PMS.`
+
+Гарантия: `If your free AI check shows nothing worth fixing, I'll say so in the PDF – and won't chase you.` Решённое не меняет; нужны вариант PDF «ничего срочного» и правило: таким не звонить.
+
+**Задание 5. Первая страница образца PDF**
+
+1. Полоса на каждой странице: `ILLUSTRATIVE EXAMPLE · Made-up hotel, answers and numbers`
+2. `AI check · [Your hotel], Sussex Gardens, Paddington · 24 Oct 2026`
+3. Заголовок — одно предложение, которое основатель пишет руками в каждой проверке: `Asked if breakfast is included, ChatGPT said it costs extra. Your site says it's included in every rate.`
+4. Крупно `Named in 7 of 48 answers`, мелко `12 questions a guest might ask, put to ChatGPT and Claude, twice.`
+5. `Named instead of you`: Hotel A 22 · Hotel B 15 · You 7.
+6. `What AI gets wrong`: цитата дословно · `ChatGPT, 24 Oct 2026, asked: “Is breakfast included at [your hotel]?”` · `Your site says: …` — не больше трёх.
+7. `Where AI reads about you`: четыре сайта со счётом.
+8. `Fix first`: три строки; у первой `Text to paste: “Breakfast is included in every rate.”` [≈5 минут на проверку — реши сам].
+9. Низ: `I read this check myself – [Name], [phone]. AI answers change between runs; this is what they said on 24 Oct 2026.`
+
+Вторая страница — `Question by question`: 12 строк, named / not named, кто вместо. «О» дают пункты 3 и 5: дословная ошибка про свой отель с датой и имя соседа.
+
+**Задание 6. Три фразы продавца и стартапа**
+
+1. `Apply for the pilot` → `Ask about a pilot place`: «apply» — язык акселератора; за £149 заявок не подают.
+2. `Gemini soon.` → `We don't check Gemini yet.`: дорожная карта и обещание → честная граница.
+3. `From finding to action` → `What AI says, and what you do about it`: заголовок слайда → обычные слова, и видно, кто делает. Блок тот же.
+
+**Предложения, меняют решённое**
+
+1. Поддерживаю п. 1 документа — вопрос на 25-й день вместо автосписания: при `No card to start` это самое сильное снятие риска.
+2. Поддерживаю п. 4 — строка из отзывов в бесплатном PDF: на первой странице появится второе «о», `Your reviews praise quiet rooms. AI mentions them in 2 of 48 answers.`, и отличие от бесплатного отчёта Operto видно до оплаты.

@@ -1,0 +1,11 @@
+{
+ "venue": "V06",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does the Museum of the Home in Hoxton, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:28+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes. As far as I know, the Museum of the Home (136 Kingsland Road, Hoxton) has accessible toilets for wheelchair users. The museum is step-free, with lifts between floors, and its accessibility information lists accessible toilets in the main building. I'm working from memory and can't check the website from here, so I can't confirm the details.\n\nI'm not certain whether it has a Changing Places toilet, which has a hoist and an adult-sized changing bench. If you need one, check before you go.\n\nTo confirm, you can:\n- Look at the access page on the museum's website (museumofthehome.org.uk).\n- Contact the visitor services team by phone or email. They can also tell you about lift locations, wheelchair loans and the period rooms, which can be harder to get around.\n- Search the Changing Places toilet map (changing-places.org) if you need that specific facility.",
+ "stderr": ""
+}

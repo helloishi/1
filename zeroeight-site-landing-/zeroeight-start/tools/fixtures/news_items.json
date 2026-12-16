@@ -1,0 +1,245 @@
+[
+ {
+  "id": 1,
+  "title": "Guest surveys now send you an alert when a rating drops",
+  "description": "Sample: when a guest gives 1 or 2 stars, you get a message the same day, with what they said, so you can reply before it becomes a review.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-12-04",
+  "published": true,
+  "created_at": "2026-12-04T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Updates"
+  },
+  "image": {
+   "url": "/uploads/n1.png",
+   "mid": {
+    "url": "/uploads/n1.png"
+   }
+  }
+ },
+ {
+  "id": 2,
+  "title": "Sample case: a café in Hackney, six weeks after the first fixes",
+  "description": "Sample: what we checked, what we fixed, and how often ChatGPT and Claude named the café before and after.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-12-01",
+  "published": true,
+  "created_at": "2026-12-01T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Cases"
+  },
+  "image": {
+   "url": "/uploads/n2.png",
+   "mid": {
+    "url": "/uploads/n2.png"
+   }
+  }
+ },
+ {
+  "id": 3,
+  "title": "Sample world news: AI answers now show more local places",
+  "description": "Sample: a short summary of news about AI search, with a link to the source.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-28",
+  "published": true,
+  "created_at": "2026-11-28T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "World"
+  },
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ },
+ {
+  "id": 4,
+  "title": "Sample update: checks in twelve languages",
+  "description": "Sample: the monthly check now asks in the languages your visitors use.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-25",
+  "published": true,
+  "created_at": "2026-11-25T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Updates"
+  },
+  "image": {
+   "url": "/uploads/n3.png",
+   "mid": {
+    "url": "/uploads/n3.png"
+   }
+  }
+ },
+ {
+  "id": 5,
+  "title": "Sample world news with a much longer title, to see how three lines of a long headline wrap inside a card",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-21",
+  "published": true,
+  "created_at": "2026-11-21T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "World"
+  },
+  "image": {
+   "url": "/uploads/n4.png",
+   "mid": {
+    "url": "/uploads/n4.png"
+   }
+  }
+ },
+ {
+  "id": 6,
+  "title": "Sample case without a picture",
+  "description": "Sample: a card without a picture gets a soft block with its category.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-18",
+  "published": true,
+  "created_at": "2026-11-18T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Cases"
+  },
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ },
+ {
+  "id": 7,
+  "title": "Sample update without a description",
+  "description": "",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-14",
+  "published": true,
+  "created_at": "2026-11-14T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Updates"
+  },
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ },
+ {
+  "id": 8,
+  "title": "Sample world news number eight",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-10",
+  "published": true,
+  "created_at": "2026-11-10T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "World"
+  },
+  "image": {
+   "url": "/uploads/n2.png",
+   "mid": {
+    "url": "/uploads/n2.png"
+   }
+  }
+ },
+ {
+  "id": 9,
+  "title": "Sample update number nine",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-06",
+  "published": true,
+  "created_at": "2026-11-06T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Updates"
+  },
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ },
+ {
+  "id": 10,
+  "title": "Sample case number ten",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-11-02",
+  "published": true,
+  "created_at": "2026-11-02T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Cases"
+  },
+  "image": {
+   "url": "/uploads/n1.png",
+   "mid": {
+    "url": "/uploads/n1.png"
+   }
+  }
+ },
+ {
+  "id": 11,
+  "title": "Sample world news number eleven",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-10-29",
+  "published": true,
+  "created_at": "2026-10-29T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "World"
+  },
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ },
+ {
+  "id": 12,
+  "title": "Sample update number twelve (shown after “Show more”)",
+  "description": "Sample description.",
+  "content": "<p>This is a sample news item for checking the layout locally. It is not real news. A real item comes from the admin with its own text.</p><h2>What changed</h2><p>Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. Short paragraphs read well on a phone, so the text keeps to a few sentences each. </p><ul><li>One point in a list</li><li>Another point, a little longer, to see how it wraps on a narrow screen</li></ul><blockquote>A quote from the owner of the place, in their own words.</blockquote><p>More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. More sample text to give the item a realistic length and a reading time. </p>",
+  "date": "2026-10-24",
+  "published": true,
+  "created_at": "2026-10-24T10:00:00Z",
+  "news_category_id": null,
+  "news_category": {
+   "title": "Updates"
+  },
+  "image": {
+   "url": "/uploads/n3.png",
+   "mid": {
+    "url": "/uploads/n3.png"
+   }
+  }
+ },
+ {
+  "id": 99,
+  "title": "Unpublished sample – must not show",
+  "description": "",
+  "content": "",
+  "date": "2026-12-05",
+  "published": false,
+  "news_category_id": null,
+  "image": {
+   "url": null,
+   "mid": {
+    "url": null
+   }
+  }
+ }
+]

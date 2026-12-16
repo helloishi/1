@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where a QR code actually gets scanned — Zero Eight</title>
+  <meta name="description" content="It's less about the most visible spot and more about the right moment. Eight places worth testing, grouped by when your guest is ready to scan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #F2EFE9; --ink: #0F0E0C; --ink-mid: rgba(15,14,12,.5); --ink-faint: rgba(15,14,12,.28); --border: rgba(15,14,12,.1); --serif: 'Domine', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; }
+    html { font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+    .nav__logo { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+    .nav__back { font-size: 13px; color: var(--ink-mid); transition: color .18s; }
+    .nav__back:hover { color: var(--ink); }
+    .article-wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 96px; }
+    .article__meta { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .article__tag { font-size: 10px; letter-spacing: 0.9px; text-transform: uppercase; background: rgba(15,14,12,.08); padding: 4px 11px; border-radius: 20px; font-weight: 600; }
+    .article__date { font-size: 12px; color: var(--ink-faint); }
+    .article__readtime { font-size: 12px; color: var(--ink-faint); }
+    .article__title { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 24px; }
+    .article__lead { font-family: var(--serif); font-size: 19px; line-height: 1.65; margin-bottom: 8px; letter-spacing: -0.1px; }
+    .article__body { font-size: 16px; line-height: 1.78; }
+    .article__body p + p { margin-top: 20px; }
+    .article__body h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 44px 0 14px; letter-spacing: -0.3px; }
+    .article__body ul { list-style: none; margin: 16px 0 0; padding: 0; }
+    .article__body li { margin-bottom: 16px; padding-left: 0; }
+    .article__body li strong { display: block; margin-bottom: 2px; }
+    .article__note { font-size: 14px; line-height: 1.6; color: var(--ink-mid); font-style: italic; margin-top: 14px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-mid); margin-bottom: 48px; transition: color .18s; }
+    .back-link:hover { color: var(--ink); }
+
+    /* ── Intro callout ── */
+    .article__intro { margin: 8px 0 4px; padding: 22px 24px; background: rgba(15,14,12,.035); border-radius: 12px; border: 1px solid var(--border); font-size: 15.5px; line-height: 1.7; }
+    .article__intro strong { font-weight: 600; }
+
+    /* ── Embedded illustrations (design-component, self-contained) ── */
+    .il3 {
+      --color-white:#fff; --color-black:#0F0E0C;
+      --color-gray-50:#FAFAFA; --color-gray-200:#E4E4E4; --color-gray-300:#CFCFCF;
+      --color-gray-500:#8E8E93; --color-gray-700:#48484A;
+      --bg-page:#F5F1E8; --border-subtle:rgba(15,14,12,.12); --radius-md:10px;
+      --font-serif:'Domine', Georgia, serif; --font-sans:'Inter', system-ui, sans-serif;
+    }
+    .il3-fig { width: min(960px, 94vw); margin: 40px 0; margin-left: 50%; transform: translateX(-50%); }
+    .il3 .card { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-family: var(--font-sans); box-sizing: border-box; }
+    .il3 .tag { font-size: 12px; font-weight: 600; color: var(--color-gray-500); }
+    .il3 .pin { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .il3 .pin-yes { background: var(--color-black); color: var(--color-white); }
+    .il3 .pin-no { border: 1.5px solid var(--color-gray-300); color: var(--color-gray-500); }
+    @media (max-width: 620px) {
+      .il3-fig { width: 94vw; }
+      .il3 .grid2 { grid-template-columns: 1fr !important; }
+      .il3 .grid4 { grid-template-columns: 1fr 1fr !important; }
+    }
+
+    /* ── CTA ── */
+    .article__cta { margin: 24px 0 0; padding: 32px 34px; background: var(--ink); color: var(--bg); border-radius: 14px; }
+    .article__cta h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin-bottom: 10px; color: var(--bg); letter-spacing: -0.3px; }
+    .article__cta p { font-size: 15px; line-height: 1.68; color: rgba(242,239,233,.72); }
+    .article__cta a { color: var(--bg); font-weight: 600; border-bottom: 1px solid rgba(242,239,233,.42); padding-bottom: 1px; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px; max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer__logo { font-family: var(--serif); font-size: 15px; font-weight: 700; }
+    .footer__links { display: flex; gap: 18px; font-size: 13px; color: var(--ink-mid); }
+    .footer__links a:hover { color: var(--ink); }
+    @media (max-width: 600px) { .nav { padding: 16px 20px; } .article-wrap { padding: 40px 20px 72px; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav__logo" href="/start/index.html">zero eight</a>
+    <a class="nav__back" href="/start/news.html">← News</a>
+  </nav>
+
+  <div class="article-wrap">
+
+    <a class="back-link" href="/start/news.html">← All news</a>
+
+    <div class="article__meta">
+      <span class="article__tag">Guide</span>
+      <span class="article__date">May 2026</span>
+      <span class="article__readtime">4 min read</span>
+    </div>
+
+    <h1 class="article__title">A QR code is only as good as the moment you show it</h1>
+
+    <p class="article__lead">Most venues put the QR somewhere visible and leave it at that. Fair enough — but visibility isn't really the thing. Whether a code gets scanned or quietly ignored comes down to timing and context: the guest needs to see it when they already have an opinion, with their phone already in hand, and it mustn't feel like homework.</p>
+
+    <div class="article__intro">
+      A quick word before the list: think of these as <strong>ideas, not rules</strong>. There's no single "correct" spot, and honestly most of them can work — a lot depends on your room, your guests and your rhythm. The trick isn't finding the perfect place first time. It's treating each one as a small experiment: put a code somewhere, watch it for a week, keep what works and move what doesn't. Everything below is simply a good place to start testing.
+    </div>
+
+    <div class="article__body">
+      <h3>It's about the moment, not the wall</h3>
+      <p>A QR code doesn't get scanned because it's big or brightly coloured. It gets scanned because it turns up at the right time. There are really only four of those moments in a visit — while a guest is waiting, when they pay, as they leave, and a little while after. Put a code in each, and you've covered the whole visit without ever nagging anyone.</p>
+    </div>
+
+    <!-- FIG 1 — best vs worst spot -->
+    <div class="il3">
+      <div class="il3-fig">
+        <div class="card" style="width:100%;padding:32px">
+          <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-bottom:20px">Some spots get scanned far more than others</div>
+          <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div class="card" style="padding:20px 22px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="pin pin-no">✕</div>
+                <div class="tag">Lowest scan rate</div>
+              </div>
+              <div style="font-family:var(--font-serif);font-size:19px;font-weight:500;margin-top:12px">In the window, facing outward</div>
+              <div style="height:10px;background:var(--color-gray-200);border-radius:3px;margin-top:16px;width:22%"></div>
+            </div>
+            <div class="card" style="padding:20px 22px;border-color:var(--color-black)">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="pin pin-yes">✓</div>
+                <div class="tag">Highest scan rate</div>
+              </div>
+              <div style="font-family:var(--font-serif);font-size:19px;font-weight:500;margin-top:12px">On the receipt or bill</div>
+              <div style="height:10px;background:var(--color-black);border-radius:3px;margin-top:16px;width:92%"></div>
+            </div>
+          </div>
+          <div class="tag" style="margin-top:16px">The window vs. the receipt — the pattern we see again and again</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article__body">
+      <h3>1 · While they're waiting</h3>
+      <p>This is the calm window — the guest has a moment and nothing to do with it.</p>
+      <ul>
+        <li><strong>🪑 On the table (tent card or sticker)</strong>Great where people have dwell time: restaurants, bars, cafés with seating. They notice it while they wait and often fill it in before they leave.</li>
+        <li><strong>📋 On the menu (inside cover or back page)</strong>By dessert, the guest has been through the menu twice already. A third glance feels natural, not like an ask.</li>
+      </ul>
+      <p class="article__note">Keep it at phone height and add one line: "60 seconds, no app." That single sentence removes the homework feeling.</p>
+
+      <h3>2 · When they pay</h3>
+      <p>Paying is the moment someone is already thinking, quietly, "was that worth it?" — and a screen or a slip of paper is right in front of them.</p>
+      <ul>
+        <li><strong>🧾 On the receipt or bill</strong>The most natural moment there is. They're already holding paper, already reflecting. Consistently the strongest spot in our pilots.</li>
+        <li><strong>🖥 On the card reader screen (small sticker)</strong>They're looking straight at the device anyway. Works nicely for busy, high-turnover places.</li>
+      </ul>
+
+      <h3>3 · On the way out</h3>
+      <p>The experience is fresh and the phone is usually already out.</p>
+      <ul>
+        <li><strong>🚪 Near the exit door</strong>Catches people as they leave, memory still warm. Especially good for coffee shops and bakeries with no table service.</li>
+        <li><strong>🛍 On packaging or takeaway bags</strong>They scan it once they're home. A little later, a little cooler, but still honest and worth having.</li>
+      </ul>
+
+      <h3>4 · A little while after</h3>
+      <p>Some of the most thoughtful answers come once the rush is over and the guest is relaxed.</p>
+      <ul>
+        <li><strong>📱 A follow-up SMS</strong>Private, unhurried, and it lands when they've got a minute. One of the best channels there is — with one rule: only text guests who've actually opted in (a booking, a loyalty sign-up). In the UK that isn't just polite, it's the law.</li>
+        <li><strong>📬 A booking or checkout confirmation (beauty, hotels)</strong>Sent a day or two after. People are reflecting on the whole experience and have time to answer properly.</li>
+      </ul>
+    </div>
+
+    <!-- FIG 2 — timing beats visibility -->
+    <div class="il3">
+      <div class="il3-fig">
+        <div class="card" style="width:100%;padding:32px">
+          <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-bottom:20px">Timing beats visibility</div>
+          <div class="grid4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">🧾</div><div style="font-size:14px">Receipt / bill</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">🖥</div><div style="font-size:14px">Card reader</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">🪑</div><div style="font-size:14px">Table card</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">📋</div><div style="font-size:14px">Menu</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">🚪</div><div style="font-size:14px">Exit door</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">🛍</div><div style="font-size:14px">Packaging</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">📱</div><div style="font-size:14px">Follow-up SMS</div></div>
+            <div class="card" style="padding:14px;display:flex;align-items:center;gap:10px"><div class="pin pin-yes">📬</div><div style="font-size:14px">Confirmation</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article__body">
+      <h3>Right spot, wrong moment</h3>
+      <p>A few places get blamed for "not working," but that's not quite fair — they're perfectly good spots, just not for <em>feedback</em>. The moment is wrong, not the wall.</p>
+      <ul>
+        <li><strong>🪟 The window, facing the street</strong>A passer-by hasn't formed an opinion yet, so for feedback it's near zero. But it's a lovely spot for a different job — "see our menu," "book a table," join the loyalty list. Right place, different question.</li>
+        <li><strong>📌 A notice board</strong>It competes with delivery flyers and opening hours, and people read notice boards as admin, not conversation. Feedback gets lost there.</li>
+        <li><strong>🖼 High on a wall, above eye level</strong>If it's above phone height, people won't crane to reach it. Bring it down to where the phone naturally sits.</li>
+      </ul>
+
+      <h3>One small thing that helps everywhere</h3>
+      <p>Whatever the spot, the words next to the code do a lot of the work. A short, warm line — <strong>"60 seconds · no app · anonymous"</strong> — tells the guest exactly what they're in for and quietly lowers the barrier. Pair that with phone height, and most placements improve on their own.</p>
+    </div>
+
+    <div class="article__cta">
+      <h3>Want the full placement kit?</h3>
+      <p>We send every new venue a short placement guide and a printable QR sticker pack in the first week — the same one we use ourselves. If you'd like it for your place, just say the word at <a href="mailto:hello@zeroeight.app">hello@zeroeight.app</a> and we'll send it over, free.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="site-footer">
+      <span class="footer__logo">zero eight</span>
+      <div class="footer__links">
+        <a href="/start/news.html">← All news</a>
+        <a href="/start/index.html">Home</a>
+        <a href="mailto:hello@zeroeight.app">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

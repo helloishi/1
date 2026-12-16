@@ -1,0 +1,11 @@
+/* The sign-out form takes no space of its own: only its text button shows (spec §2.2). */
+
+.form {
+  display: flex;
+  align-items: center;
+}
+
+/* `Sign out` never breaks over two lines in a narrow header. */
+.button {
+  white-space: nowrap;
+}

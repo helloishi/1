@@ -1,0 +1,82 @@
+# 70 new chains — reasons (draft, not in the project)
+
+Forms are the display name plus the listed extras; spelling variants that only differ by case, apostrophe, accent, '&', punctuation merge by cleaning and are not listed.
+
+- **Pizza Hut** (no extra forms) — US chain, many London restaurants and delivery sites.
+- **Domino's** (Domino's Pizza) — Delivery pizza, dozens of London shops; 'Dominos' merges by cleaning.
+- **Papa John's** (Papa John's Pizza) — Delivery pizza, many London shops.
+- **Taco Bell** (no extra forms) — Several central London sites.
+- **Popeyes** (Popeyes Louisiana Kitchen) — Fried chicken, many London sites since 2021.
+- **Wingstop** (no extra forms) — Chicken wings, many London sites.
+- **Chipotle Mexican Grill** (no extra forms) — Several central London sites; plain 'Chipotle' left out (a chilli, other places use it).
+- **Chopstix** (Chopstix Noodle Bar) — Noodle chain, London stations and high streets.
+- **German Doner Kebab** (GDK) — Kebab chain with London sites; 'German Döner Kebab' merges by cleaning.
+- **Tim Hortons** (no extra forms) — Coffee chain, several London sites; 'Tim Horton's' merges by cleaning.
+- **Krispy Kreme** (no extra forms) — Doughnut shops and station kiosks across London.
+- **Shake Shack** (no extra forms) — Several London sites (Covent Garden etc.).
+- **Gourmet Burger Kitchen** (GBK) — Burger chain; AI often uses the GBK initials.
+- **YO! Sushi** (no extra forms) — Conveyor sushi, many London sites; 'Yo Sushi' merges by cleaning.
+- **Pizza Pilgrims** (no extra forms) — Pizza chain, around 15 London sites.
+- **Pizza Union** (no extra forms) — Several London sites.
+- **Café Rouge** (no extra forms) — French brasserie chain; 'Cafe Rouge' merges by cleaning.
+- **Caffè Concerto** (no extra forms) — Café-patisserie chain, many central London sites.
+- **Brasserie Blanc** (no extra forms) — Raymond Blanc's brasserie chain, London sites.
+- **TGI Fridays** (T.G.I. Friday's) — Several London sites; plain 'Fridays' left out (a common word).
+- **Las Iguanas** (no extra forms) — Latin American chain, several London sites.
+- **Miller & Carter** (Miller & Carter Steakhouse) — Steakhouse chain, London-area sites.
+- **Burger & Lobster** (no extra forms) — Several central London sites.
+- **MEATliquor** (Meat Liquor) — Burger bars, several London sites.
+- **Bone Daddies** (no extra forms) — Ramen chain, several London sites.
+- **Kanada-Ya** (Kanadaya) — Ramen chain, several London sites; the hyphen-less spelling is a real variant.
+- **Shoryu** (Shoryu Ramen) — Ramen chain, several London sites.
+- **Ippudo** (no extra forms) — Ramen chain, several London sites.
+- **Hare & Tortoise** (no extra forms) — Pan-Asian chain, several London sites.
+- **Busaba** (Busaba Eathai) — Thai chain, London sites; old full name kept as a form.
+- **Rosa's Thai** (Rosa's Thai Cafe) — Thai chain, many London sites; plain 'Rosa's' left out (a first name).
+- **Giggling Squid** (no extra forms) — Thai chain with London sites.
+- **Masala Zone** (no extra forms) — Indian chain, several London sites.
+- **Comptoir Libanais** (no extra forms) — Lebanese chain, several London sites.
+- **Din Tai Fung** (no extra forms) — Taiwanese chain, several London sites.
+- **Bodean's** (Bodean's BBQ) — BBQ chain, several London sites.
+- **Benito's Hat** (no extra forms) — Burrito chain, several London sites.
+- **Granger & Co** (no extra forms) — Café-restaurant group, several London sites; 'Granger & Co.' merges by cleaning.
+- **Ottolenghi** (no extra forms) — Deli-restaurants, several London sites; risk: AI may mean the chef, still the same brand.
+- **Le Pain Quotidien** (no extra forms) — Bakery-café chain, many London sites.
+- **Ole & Steen** (no extra forms) — Danish bakery chain, many London sites; 'Ole and Steen' merges by cleaning.
+- **Bread Ahead** (no extra forms) — Bakery with several London sites and schools.
+- **Konditor** (Konditor & Cook) — Bakery chain, several London sites; old name kept as a form.
+- **Crosstown Doughnuts** (no extra forms) — Doughnut shops across London; plain 'Crosstown' left out (a word).
+- **Ben's Cookies** (no extra forms) — Cookie shops across London.
+- **Hotel Chocolat** (no extra forms) — Chocolate shops with cafés across London (not a hotel).
+- **Department of Coffee and Social Affairs** (Department of Coffee) — Coffee chain, many London sites; short form is unique.
+- **WatchHouse** (no extra forms) — Coffee chain, many London sites; 'Watch House' with a space left out (generic).
+- **Farmer J** (no extra forms) — Healthy fast-food chain, City and central London.
+- **Crussh** (no extra forms) — Juice and salad chain, London sites.
+- **Wetherspoon** (Wetherspoons, JD Wetherspoon, J D Wetherspoon) — Pub chain; pubs carry own names but AI often just says Wetherspoons; plain 'Spoons' left out (a word).
+- **All Bar One** (no extra forms) — Bar chain, many London sites.
+- **Slug & Lettuce** (no extra forms) — Bar chain, many London sites.
+- **Be At One** (no extra forms) — Cocktail bar chain, many London sites.
+- **BrewDog** (no extra forms) — Brewery bars, many London sites.
+- **Flight Club** (no extra forms) — Darts bars, several London sites.
+- **Puttshack** (no extra forms) — Mini-golf bars, several London sites.
+- **Boxpark** (no extra forms) — Street-food parks (Shoreditch, Croydon, Wembley).
+- **Premier Inn** (no extra forms) — Hotel chain, dozens of London hotels; branch names like 'Premier Inn London County Hall' stay separate.
+- **hub by Premier Inn** (no extra forms) — Compact hotel brand, many London sites; kept apart from Premier Inn.
+- **Travelodge** (no extra forms) — Hotel chain, dozens of London hotels.
+- **Holiday Inn** (no extra forms) — Hotel chain, many London hotels.
+- **Holiday Inn Express** (no extra forms) — Separate brand from Holiday Inn, many London hotels.
+- **Hampton by Hilton** (no extra forms) — Hotel brand, several London hotels; plain 'Hilton' left out (AI names Hilton hotels by branch).
+- **easyHotel** (no extra forms) — Budget hotels, several London sites; 'easy hotel' with a space left out (generic).
+- **citizenM** (Citizen M) — Hotel chain, several London hotels.
+- **Novotel** (no extra forms) — Hotel chain, several London hotels.
+- **Motel One** (no extra forms) — Hotel chain, several London hotels.
+- **Z Hotels** (Z Hotel) — Compact hotel chain, many central London hotels.
+- **YHA** (no extra forms) — Youth hostel network, several London hostels.
+
+## Considered and left out
+- Subway, Tortilla, Tossed, Caravan, Wildwood, Revolution, Gaucho, Grind, Notes, Bao, Pho, Tonkotsu, Hoppers, Homeslice, Generator, Fridays, Banana Tree, Turtle Bay (a place name), Bella Italia (independents use it), Spoons, Crosstown alone: common words.
+- Paul, Eat, Bill's, Byron, Wendy's, Mildreds, Rudy's, Mowgli, Leonardo: first names / spec already excluded.
+- The Hoxton (cleans to 'hoxton', an area), ibis (a bird), Hilton, Marriott, Radisson, Park Plaza: generic or AI names branches.
+- Young's, Fuller's, Nicholson's, Greene King: pubs carry own names.
+- Coffee Republic, Chick-fil-A, Dunkin', Vapiano, Cosy Club, Market Halls, Bleecker, Carluccio's, Patisserie Valerie, Frankie & Benny's: unsure of current London presence or few sites.
+

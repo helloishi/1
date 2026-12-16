@@ -1,0 +1,11 @@
+{
+ "venue": "V04",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Southwark Cathedral in London?",
+ "askedAt": "2026-12-01T23:51:13+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Southwark Cathedral is generally considered wheelchair accessible, but I haven't checked this against current information, so please confirm before you go.\n\n- **Entrance:** There is step-free access into the cathedral, via the main visitor entrance on the south side, near the Millennium Courtyard and Montague Close.\n- **Inside:** The nave and most of the main areas are on one level. Some parts, such as the choir and certain chapels, may involve steps or uneven historic flooring.\n- **Facilities:** The cathedral has an accessible toilet, and the Refectory caf\u00e9 and shop are generally accessible. I believe there is also a hearing loop for services, though that's worth confirming.\n\nSince this is a medieval building that has been adapted over time, details like ramp locations, which door is open on a given day, and access during events or building works can change. The cathedral's website has an accessibility page, or you can contact the cathedral office or welcome team beforehand. They can also advise on parking, drop-off points and assistance.",
+ "stderr": ""
+}

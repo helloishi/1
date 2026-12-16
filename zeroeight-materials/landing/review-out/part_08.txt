@@ -1,0 +1,7 @@
+8. **Словарь нарушен в самих табах**
+- **Где**: табы; ## Страница новостей.
+- **Сейчас**: «the free check»; «20 snapshots run by hand»; «Your snapshot goes here» в форме нет в заменах; статус «CONFIRMED»; «ten places for London hotels»; «Does AI recommend your brand?»; у клиник — только clients.
+- **Стало**: `the free AI check`; `20 AI checks, run by hand, [dates]`; `We'll send your PDF here`; `CONFIRMED BY YOU`; `Founding pilot: 10 London hotels`; предложение H1 для брендов удалить; `We ask your clients or patients after their appointment.`
+- **Почему**: CONFIRMED без субъекта читается как verified; «recommend» — не то, что считаем.
+- **Вес**: важно.
+

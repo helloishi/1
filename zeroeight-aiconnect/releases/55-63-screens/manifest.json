@@ -1,0 +1,8 @@
+{"build":"55-63","map":"L-2l","date":"2026-12-06","mock":"tests/helpers/mock.js, company 2 (The Ned), Chrome; map: vite preview + mock/server.js","shots":{
+"offer-*.png, summary-*.png":"The reading windows with \"How this works\": what it is, 1-2-3 steps, what comes back (folded after a reply)",
+"facts-back-1440.png":"Left menu: ← Back after Insights closes the open subsection",
+"facts-bottom-1440.png":"Facts bottom before the review fix (old list gone)",
+"facts-readall-1440.png":"Read all opens the whole AI answer in the card",
+"facts-all-open-1440.png":"\"All your facts (N)\": folded list with Edit, Delete, waiting answers, earlier Right/Wrong",
+"map-header-*.png":"Map header: ← AI check (1440, 390, 320, no overflow)",
+"map-full-*.png, map-drawer-1440.png, map-answers-1440.png":"Map in design v4: neutral background, white panels, ink #2B2B2B, pills, AI text in Source Serif 4"}}

@@ -1,0 +1,5 @@
+{
+ "file": "V06-Q05-r2.json",
+ "out": "MARK: MATCH\nEXTRA: no - event spaces/portable loops not contradicted",
+ "exit": 0
+}

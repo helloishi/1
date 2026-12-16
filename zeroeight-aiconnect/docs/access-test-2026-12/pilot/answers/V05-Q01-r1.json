@@ -1,0 +1,11 @@
+{
+ "venue": "V05",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Sadler's Wells Theatre in Islington, London?",
+ "askedAt": "2026-12-01T23:51:19+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Sadler's Wells on Rosebery Avenue has a step-free main entrance, and lifts serve all public levels, including the auditorium, bars and the Lilian Baylis Studio. The auditorium has wheelchair spaces and transfer seats, and there are accessible toilets. Assistance dogs are welcome. The theatre also offers access schemes such as discounted companion tickets, plus hearing loop or infrared support, and it runs captioned, audio-described and relaxed performances for selected shows.\n\nI'm working from memory and haven't checked live information, so details like specific lift arrangements, wheelchair space locations and which performances have audio description or captioning may have changed. Before you go, check the Access section of the Sadler's Wells website or contact their box office or access team. They can also help book wheelchair spaces and answer questions about a particular show.\n\nThe Peacock Theatre, which is run by Sadler's Wells, is in Holborn, not Islington, and has its own access arrangements. If your ticket is for the Peacock, check its details separately.",
+ "stderr": ""
+}

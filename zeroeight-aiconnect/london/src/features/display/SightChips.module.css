@@ -1,0 +1,23 @@
+/* The Places to know chips (L-2c §2.4): one wrapping line under the row's explanation, like the ring chips. */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.last {
+  cursor: default;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+/* The 18 px pictogram box (14 px glyph and its halo room), at its map size. */
+.glyph {
+  margin-inline: -2px;
+}

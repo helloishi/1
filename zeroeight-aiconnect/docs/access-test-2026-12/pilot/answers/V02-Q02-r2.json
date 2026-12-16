@@ -1,0 +1,11 @@
+{
+ "venue": "V02",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does Soho Theatre on Dean Street in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:02+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Soho Theatre at 21 Dean Street is step-free, with lift access to its floors, and it has accessible toilets for wheelchair users. I can't recall exactly which floors they're on, and I can't check the current details from here, so please confirm before your visit.\n\nYou can check in two ways:\n- **The access page** on sohotheatre.com has current details on step-free routes, lifts, and toilets.\n- **The box office or access team** can confirm the toilet location and whether it needs a key. They can also help with wheelchair space bookings, which are usually limited per performance, so it's worth booking those in advance.\n\nIf you tell me which show or space (main Downstairs, Upstairs, or the Hope Theatre-style studios) you're attending, I can help you work out what to ask them.",
+ "stderr": ""
+}

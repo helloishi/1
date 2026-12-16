@@ -1,0 +1,11 @@
+{
+ "venue": "V09",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Brixton House theatre in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:49+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I can't confirm that from memory, and I don't have a way to check their site right now. Brixton House is a new building (opened 2022) and has a strong accessibility focus, so a hearing loop or similar assistive listening system is likely. I don't want to state it as fact, though.\n\nTo get a definite answer:\n- **Check their access page** on the Brixton House website (brixtonhouse.co.uk), which should list assistive listening provisions.\n- **Contact the box office or access team** by phone or email. They can tell you whether the loop covers the main theatre, the studio spaces, and the bar and foyer, since coverage can differ between areas.\n- **Ask about other options** if the loop doesn't suit you. Many venues also offer captioned performances, BSL-interpreted shows, or relaxed performances, and these are usually listed on individual show pages.\n\nIf you tell me which space or show you're going to, I can help you draft a short message to their access team.",
+ "stderr": ""
+}

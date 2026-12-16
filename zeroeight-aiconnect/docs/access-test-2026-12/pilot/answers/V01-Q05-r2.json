@@ -1,0 +1,11 @@
+{
+ "venue": "V01",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Wigmore Hall in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:50:55+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Wigmore Hall has a hearing loop (induction loop) in the main auditorium, and it's generally described as covering most seats. Hearing aid users can switch to the \"T\" (telecoil) setting. Staff can also usually provide loop receivers or headsets for people who don't have a telecoil-equipped hearing aid.\n\nI'm going from memory and haven't checked the current details. Coverage can vary by seat or area, and systems get upgraded. Before you go, I'd confirm with the Hall's box office or access team, who can also tell you about other access arrangements such as seating, step-free access, and captioned or relaxed performances. The Access section of wigmore-hall.org.uk should have the current information.",
+ "stderr": ""
+}

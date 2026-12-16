@@ -1,0 +1,122 @@
+/* A town centre's card (L-2d §3.8): the tour card's quiet paper look, --tour-w wide (never wider than the corner),
+   --surface with the panel radius and the one shadow, scrolling inside when the map is short. Docked (a narrow
+   visible map): fixed at the bottom of the window inside the gutters, above the drawer, at most half the window's
+   height. Tap targets are at least 44 px tall on a touch screen. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: min(var(--tour-w), 100%);
+  max-block-size: 100%;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+  overflow-y: auto;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  pointer-events: auto;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* The drawer's title look, one step smaller: this is context, not the landmark. */
+.heading {
+  composes: blockHeading from '../../styles/type.module.css';
+  composes: target from '../../styles/focus.module.css';
+  min-inline-size: 0;
+  padding-block-start: 7px; /* centres the first line on the 32 px close button */
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex: none;
+}
+
+.meta {
+  composes: service from '../../styles/type.module.css';
+  margin-block-start: calc(-1 * var(--space-2));
+  padding-inline-end: var(--space-2);
+}
+
+.text {
+  composes: text from '../../styles/type.module.css';
+  padding-inline-end: var(--space-1);
+}
+
+.small {
+  composes: service from '../../styles/type.module.css';
+  padding-inline-end: var(--space-1);
+}
+
+.subheading {
+  composes: columnHead from '../../styles/type.module.css';
+}
+
+/* The four food groups: words at the start, the count at the end, numbers lined up. */
+.counts {
+  align-self: stretch;
+  margin: 0;
+  padding: 0 var(--space-1) 0 0;
+  list-style: none;
+}
+
+.count {
+  composes: text from '../../styles/type.module.css';
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink-2);
+}
+
+.number {
+  flex: none;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A group of lines, a hairline above it. */
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  min-block-size: 24px;
+}
+
+@media (pointer: coarse) {
+  .link {
+    min-block-size: 44px;
+  }
+}
+
+.docked {
+  position: fixed;
+  z-index: var(--z-tour-docked);
+  inset-block-end: var(--gutter);
+  inset-inline: var(--gutter);
+  inline-size: auto;
+  max-block-size: 50dvh;
+}

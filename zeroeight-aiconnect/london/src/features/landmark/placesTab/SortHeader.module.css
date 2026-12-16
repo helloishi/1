@@ -1,0 +1,56 @@
+/* A sortable header cell: 12/16 500 --ink-3 (t:1477), sticky with the rest of the header row. The chevron points down
+   for descending and up for ascending. */
+
+.head {
+  composes: stickyHead from './PlacesTable.module.css';
+  text-align: start;
+}
+
+/* No block padding (the browser gives cells 1 px), so a two-line count header fills the 32 px row exactly. */
+.numeric {
+  padding-block: 0;
+  text-align: end;
+}
+
+/* The count headers (L-2 spec §2.1). Their words wrap in a fixed width, with room for `In AI's first 3` (5.5em measured)
+   on the first line and `(of {N})` on the second; the button keeps room for the active-sort chevron and its gap
+   (12 + 4 px, below) whether shown or not. So sorting never re-wraps a header nor moves a column, and the columns
+   never shrink to one word per line beside the full-width place column. A width on the cell itself would not hold:
+   in auto table layout the 100 % place column takes it. A block flex box, so two lines fill the 32 px row exactly
+   (an inline box would add the line's own descent under them). */
+.numeric .button {
+  display: flex;
+  justify-content: flex-end;
+  min-inline-size: calc(6.5em + 16px);
+}
+
+.countLabel {
+  flex: none;
+  inline-size: 6.5em;
+}
+
+/* `(of {N})` never splits. */
+.nowrap {
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.chevron {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.ascending {
+  rotate: 180deg;
+}

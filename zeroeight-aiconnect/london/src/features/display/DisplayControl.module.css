@@ -1,0 +1,43 @@
+/* The Display button and its popover (L-2 spec §2.8; t:225). The button is the same --surface box with --shadow-max as
+   `Whole London` beside it (MapControls.module.css), with the chevron turned up while the popover is open. */
+
+/* The control row takes no pointer events (its gaps drag the map), so the button and the popover take them back. */
+.button {
+  min-block-size: var(--control-h);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  pointer-events: auto;
+}
+
+.chevronOpen {
+  rotate: 180deg;
+}
+
+/* The popover opens upwards from the map's control row, which is its containing block: MapControls.module.css
+   `.buttons` is position: relative and fills the room above the credit, with the controls along its bottom edge. So
+   the popover may use all of that room and scrolls beyond it. While open it keeps the tallest height it has had
+   (useKeepTallest.ts), so hiding the ring chips never moves the switch above them. */
+.panel {
+  position: absolute;
+  inset-block-end: calc(var(--control-h) + var(--space-2));
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  inline-size: min(var(--popover-w), 100%);
+  min-block-size: min(var(--panel-min-h, 0px), 100% - var(--control-h) - var(--space-2));
+  max-block-size: calc(100% - var(--control-h) - var(--space-2));
+  padding: var(--space-3);
+  overflow-y: auto;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  pointer-events: auto;
+}
+
+/* `display: flex` above would otherwise override the hidden attribute. */
+.panel[hidden] {
+  display: none;
+}

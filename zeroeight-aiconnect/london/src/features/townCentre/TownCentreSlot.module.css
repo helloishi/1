@@ -1,0 +1,12 @@
+/* The card's corner (L-2d §3.8): the visible map's top-left, inside a 12 px margin, clear of the drawer
+   (--drawer-inset) and of the control row and credit at the bottom. Only the card takes pointer events. Its layer
+   is the map overlays', under the map's controls, so an open Display popover draws over the card. */
+.slot {
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  inset-block: var(--space-3) calc(var(--control-h) + var(--space-3) + 56px);
+  inset-inline: var(--space-3) calc(var(--drawer-inset, 0px) + var(--space-3));
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}

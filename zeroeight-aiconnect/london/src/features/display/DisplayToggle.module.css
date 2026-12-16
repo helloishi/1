@@ -1,0 +1,30 @@
+/* A Display row (L-2 spec §2.8): the 32 px switch with the sample at its end, then the explanation 12/16 --ink-3 and
+   the chips, both lined up under the label (past the 16 px box and its gap). */
+
+.row {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sample {
+  margin-inline-start: var(--space-2);
+}
+
+.explanation,
+.chips,
+.legend {
+  padding-inline-start: calc(var(--icon-size) + var(--space-2));
+}
+
+.explanation {
+  composes: service from '../../styles/type.module.css';
+}
+
+.chips {
+  padding-block-start: var(--space-2);
+}

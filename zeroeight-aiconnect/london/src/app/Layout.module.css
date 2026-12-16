@@ -1,0 +1,139 @@
+/* The screen grid (t:208, t:232; spec §2.1, §2.3): header 56; left panel 320 (a 56 px strip below 1280 px); the
+   line above the map 40; the map; the drawer 400 (480 from 1440 px) over the map and the line's right end.
+   No horizontal page scroll at any width. */
+
+.app {
+  display: grid;
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.header {
+  min-inline-size: 0;
+}
+
+.body {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--panel-w) minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+/* Layout.tsx sets --drawer-inset here: the open drawer's measured width, 0 when closed. */
+.main {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--phrase-h) minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+/* The drawer covers the line's end, so the text is cut with an ellipsis in the part left visible (spec §2.3). */
+.phrase {
+  min-inline-size: 0;
+  padding-inline-end: var(--drawer-inset, 0px);
+  background: var(--bg);
+  border-block-end: 1px solid var(--rule);
+}
+
+/* The basemap's background shows at once, before any layer arrives (spec §3 "Basemap loading"). */
+.mapRegion {
+  position: relative;
+  min-block-size: 0;
+  background: var(--bg);
+}
+
+/* L-2h: the map's own box; `inert` while the Europe view covers it. No box of its own, so the map lays out as before. */
+.mapLayer {
+  display: contents;
+}
+
+/* The error banner sits at the top of the part of the map the drawer leaves visible (spec §3). */
+.mapTop {
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  inset-block-start: var(--space-3);
+  inset-inline: var(--space-3) calc(var(--drawer-inset, 0px) + var(--space-3));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mapTop > * {
+  pointer-events: auto;
+}
+
+/* With the area switch at the top-left corner, one row below it: centred at the top, it went under the switch once
+   the open drawer narrowed the map, and on a phone always. */
+.underSwitch {
+  inset-block-start: calc(var(--space-3) + var(--control-h) + var(--space-3));
+}
+
+/* The centred messages over the visible map (spec §3): the no-WebGL message and the signed-out card, one above the
+   other when both apply. */
+.mapCentre {
+  position: absolute;
+  z-index: var(--z-map-overlay);
+  inset-block: 0;
+  inset-inline: 0 var(--drawer-inset, 0px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--gutter);
+  pointer-events: none;
+}
+
+.mapCentre > * {
+  pointer-events: auto;
+}
+
+/* The drawer slides in over the map, including over the right end of the line above it (spec §2.1). */
+.drawer {
+  position: absolute;
+  z-index: var(--z-drawer);
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--drawer-w);
+  overflow: hidden;
+  background: var(--surface);
+  border-start-start-radius: var(--radius-panel);
+  border-end-start-radius: var(--radius-panel);
+  box-shadow: var(--shadow-max);
+  transition: translate var(--drawer-slide-ms) ease-out;
+  /* The tour card docked at the window's bottom on a narrow map (TourCard sets it): the drawer keeps its room free. */
+  padding-block-end: var(--tour-dock-h, 0px);
+}
+
+@starting-style {
+  .drawer {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: none;
+  }
+}
+
+@media (width < 1280px) {
+  .body {
+    grid-template-columns: var(--strip-w) minmax(0, 1fr);
+  }
+}
+
+/* L-2i C: said at once when Europe is chosen, before its chunk arrives (usually prefetched, so only on a slow first
+   visit): the Europe view's paper with one line under the switch. */
+.europeLoading {
+  composes: text from '../styles/type.module.css';
+  position: absolute;
+  z-index: var(--z-map-controls);
+  inset-block: 0;
+  inset-inline: 0 var(--drawer-inset, 0px);
+  padding: calc(var(--space-3) + var(--control-h) + var(--space-3)) var(--space-3);
+  background: var(--bg);
+  color: var(--ink-2);
+}

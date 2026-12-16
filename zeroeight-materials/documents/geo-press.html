@@ -1,0 +1,98 @@
+<title>Big Players and AI Search</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one A4 press sheet. Takeaways on top, then a dated table of coverage, UK first. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #CFCFCF;
+  --fill: #EFEFEF;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 900px; margin-inline: auto; padding: 36px 40px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0; display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+h2 span { color: var(--ink-3); font-weight: 500; }
+p { margin: 0; }
+.take { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.take div { padding: 10px 14px 10px 0; min-width: 0; }
+.take div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
+.take b { display: block; font-size: 15px; line-height: 1.25; margin-bottom: 4px; }
+.take p { font-size: 13px; color: var(--ink-2); }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.38; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; padding: 4px 8px 4px 0; border-bottom: 1.5px solid var(--ink); }
+td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.d { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+td.o { color: var(--ink-2); }
+td.w b { font-weight: 700; }
+.kw { display: inline-block; font-size: 10.5px; border: 1px solid var(--ink-3); border-radius: 999px; padding: 0 6px; margin: 2px 3px 0 0; color: var(--ink-2); white-space: nowrap; }
+.v { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.foot { padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 22px 16px; }
+  h1 { font-size: 26px; }
+  .take { grid-template-columns: 1fr; }
+  .take div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+}
+@media print {
+  @page { size: A4; margin: 9mm; }
+  body { padding: 0; font-size: 9pt; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 9px; }
+  h1 { font-size: 20pt; }
+  .take b { font-size: 10pt; } .take p { font-size: 8.5pt; }
+  table { font-size: 8pt; } th { font-size: 7pt; } .kw, .v { font-size: 6.8pt; }
+  td { padding: 3px 6px 3px 0; }
+  tr { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · In the press</span><span>Compiled 6 November 2026</span></div>
+  <h1>Big players are already working on how AI recommends them</h1>
+
+  <div class="take">
+    <div><b>They are moving into ChatGPT.</b><p>IHG, Accor, Carrefour, Starbucks and Little Caesars now have their own apps inside ChatGPT.</p></div>
+    <div><b>AI traffic is small but growing fast.</b><p>Referrals from AI doubled or more in a year, and AI visitors often buy more than average.</p></div>
+    <div><b>A few names take most answers.</b><p>In London, 5 of 25 luxury hotels take 57% of AI recommendations. Most independents are not named at all.</p></div>
+  </div>
+
+  <h2>United Kingdom <span>11 of 14 items</span></h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th style="width:10%">Date</th><th style="width:17%">Outlet</th><th style="width:15%">Who</th><th style="width:58%">What they say</th></tr>
+    <tr><td class="d">16 Apr 2026</td><td class="o">CMOtech UK</td><td>Optimizely survey of 1,000 marketers</td><td class="w">“UK marketers lead global shift to GEO.” <b>65%</b> of UK marketers rank GEO a top priority (39% globally); <b>70%</b> already invest in content for AI answers. <span class="kw">GEO</span><span class="kw">budgets</span></td></tr>
+    <tr><td class="d">3 Jun 2026</td><td class="o">Hotel Dive, Hospitality Net</td><td>IHG, British hotel group</td><td class="w">App inside ChatGPT for <b>7,000+</b> hotels with live prices. Guests are “guided to IHG’s direct booking channels”. AI search on IHG.com followed in August. <span class="kw">ChatGPT app</span><span class="kw">direct booking</span></td></tr>
+    <tr><td class="d">Mar 2026</td><td class="o">Hospitality Net</td><td>LuxDirect study <span class="v">vendor</span></td><td class="w"><b>5 of 25</b> London luxury hotels take <b>57%</b> of AI recommendations, across 2,700 questions on six AI platforms. <span class="kw">London</span><span class="kw">concentration</span></td></tr>
+    <tr><td class="d">2026</td><td class="o">Hospitality Net</td><td>MMGY research</td><td class="w">“<b>52%</b> of UK travelers now plan trips with AI.” “Most hotels are invisible to AI.” <span class="kw">travel planning</span></td></tr>
+    <tr><td class="d">May 2026</td><td class="o">Retail Times</td><td>Bain &amp; Company</td><td class="w">ChatGPT shopping referrals <b>more than doubled</b> in a year in the UK, US, Germany and France. Up to 25% of referral traffic for some retailers, still under 1% of all traffic. <span class="kw">referrals</span></td></tr>
+    <tr><td class="d">23 Sep 2026</td><td class="o">Retail Tech Innovation Hub</td><td>Adobe, UK data</td><td class="w">AI referrals to UK retail sites in August 2026 were <b>149%</b> above August 2025. AI visitors converted <b>20%</b> better. <span class="kw">UK retail</span><span class="kw">conversion</span></td></tr>
+    <tr><td class="d">29 Oct 2026</td><td class="o">IT Brief UK</td><td>Go Up</td><td class="w">AI referrals in Nov–Dec 2025 were <b>329%</b> higher than a year earlier. A brand can rank in search yet be missing when AI compares or recommends. <span class="kw">Black Friday</span></td></tr>
+    <tr><td class="d">Oct 2026</td><td class="o">Goodie AI Visibility Index</td><td>UK quick-service restaurants <span class="v">vendor</span></td><td class="w">34,000 prompts, 2.5 million AI answers. ChatGPT visibility leaders: Dave’s Hot Chicken <b>71.7</b>, McDonald’s 67.2, Wingstop 66.6. <span class="kw">restaurants</span><span class="kw">share of voice</span></td></tr>
+    <tr><td class="d">2026</td><td class="o">booteek.ai analysis</td><td>1,211 venues in 8 UK cities <span class="v">vendor</span></td><td class="w"><b>85%</b> of independent UK restaurants and bars are invisible to AI assistants. <span class="kw">independents</span></td></tr>
+    <tr><td class="d">2026</td><td class="o">Similarweb</td><td>UK home and garden sites</td><td class="w">Referrals from ChatGPT up more than <b>350%</b>. <span class="kw">ChatGPT referrals</span></td></tr>
+    <tr><td class="d">2026</td><td class="o">UKFT</td><td>UK Fashion &amp; Textile Association</td><td class="w">Member webinar: “What does ChatGPT say about your business?” Trade bodies now teach GEO to members. <span class="kw">trade bodies</span></td></tr>
+  </table>
+  </div>
+
+  <h2>United States and France <span>3 of 14 items</span></h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th style="width:10%">Date</th><th style="width:17%">Outlet</th><th style="width:15%">Who</th><th style="width:58%">What they say</th></tr>
+    <tr><td class="d">Aug 2026</td><td class="o">Adobe report</td><td>US travel and retail</td><td class="w">In July 2026, AI traffic to US travel sites rose <b>119%</b> year on year and to retail <b>62%</b>. AI shoppers converted <b>60%</b> better. <span class="kw">USA</span><span class="kw">travel</span></td></tr>
+    <tr><td class="d">Apr 2026</td><td class="o">Nation’s Restaurant News</td><td>Little Caesars, Starbucks</td><td class="w">Both launched apps in ChatGPT: build an order or find a drink in chat, then pay in the brand’s own app. <span class="kw">USA</span><span class="kw">restaurants</span></td></tr>
+    <tr><td class="d">2026</td><td class="o">LSA, Hospitality ON</td><td>Accor, Carrefour</td><td class="w">“GEO is the New SEO.” Accor: the first hotel group with a ChatGPT app, working on GEO since 2024. Carrefour: the first European grocer with a ChatGPT app. <span class="kw">France</span><span class="kw">GEO</span></td></tr>
+  </table>
+  </div>
+
+  <div class="foot"><span>GEO = generative engine optimisation: being named and described correctly in AI answers. <b>Vendor</b> = a study by a company that sells AI visibility services. Figures as reported; check the original before quoting.</span><span>zeroeight · zeroeight.app</span></div>
+</section>

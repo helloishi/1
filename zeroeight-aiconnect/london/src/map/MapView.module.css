@@ -1,0 +1,25 @@
+/* The map fills its region; MapLibre's own stylesheet positions the canvas inside the container. */
+
+.mapView {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The focus ring (t:1509) drawn inside the canvas: MapLibre's container clips anything outside it (overflow: hidden),
+   which would hide base.css's ring with its outward offset. */
+.canvas :global(.maplibregl-canvas):focus-visible {
+  outline-offset: -2px;
+}
+
+/* Over a plaque or a group the cursor says "click" (spec §6.5). interactions/hover.ts sets data-pointer; the
+   selector outranks MapLibre's grab and grabbing cursors without !important. L-2d §3.7: over a town centre too
+   (useTownCentrePointer sets data-pointer-centre). */
+.canvas[data-pointer] :global(.maplibregl-canvas-container.maplibregl-interactive),
+.canvas[data-pointer-centre] :global(.maplibregl-canvas-container.maplibregl-interactive) {
+  cursor: pointer;
+}

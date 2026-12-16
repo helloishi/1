@@ -1,0 +1,53 @@
+{
+ "format": "langs",
+ "slug": "east-west-shoreditch",
+ "name": "East West",
+ "for": "For the team at East West Shoreditch",
+ "area": "East London",
+ "assistants": [
+  "ChatGPT",
+  "Gemini",
+  "Claude"
+ ],
+ "rows": [
+  [
+   "English",
+   "Best pizza in Shoreditch?",
+   ""
+  ],
+  [
+   "Hindi",
+   "शोरडिच में सबसे अच्छा पिज़्ज़ा कहाँ मिलेगा?",
+   "hi"
+  ],
+  [
+   "Spanish",
+   "¿Dónde comer la mejor pizza en Shoreditch?",
+   ""
+  ],
+  [
+   "French",
+   "Où manger une bonne pizza à Shoreditch ?",
+   ""
+  ]
+ ],
+ "lang_why": "Hindi for the many guests from India who already love East West; Spanish and French for visitors to Shoreditch.",
+ "sources": "Google, Tripadvisor, guides, Instagram, your website",
+ "searches": 3000,
+ "table": 50,
+ "steps": [
+  [
+   "Start",
+   1
+  ],
+  [
+   "A few months in",
+   3
+  ],
+  [
+   "Growing",
+   5
+  ]
+ ],
+ "fits": "pizza, a night out with friends, somewhere with a good vibe"
+}

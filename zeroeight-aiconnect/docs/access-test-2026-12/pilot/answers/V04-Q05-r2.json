@@ -1,0 +1,11 @@
+{
+ "venue": "V04",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Southwark Cathedral in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:16+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Southwark Cathedral's accessibility information says it has an induction (hearing) loop covering the main worship areas, and it's generally signposted with the standard \"T\" symbol. I'm answering from memory and haven't checked it live, so coverage and working order may have changed.\n\nBefore you visit, it's worth confirming:\n- **Coverage:** whether the loop covers the whole nave and quire or only certain areas, since this varies in large buildings.\n- **Special events:** whether concerts or services in other spaces, such as the chapels, are also looped.\n- **Setup:** whether you need to ask a verger or steward to switch it on, and to set your hearing aid to the \"T\" (telecoil) setting.\n\nYou can check on the accessibility page of the cathedral's website (cathedral.southwark.anglican.org) or contact the cathedral office directly.",
+ "stderr": ""
+}

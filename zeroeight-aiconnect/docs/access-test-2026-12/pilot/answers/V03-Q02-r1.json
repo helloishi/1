@@ -1,0 +1,11 @@
+{
+ "venue": "V03",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does the Royal Opera House in Covent Garden, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:07+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes. The Royal Opera House has accessible toilets for wheelchair users. The building has step-free access, lifts to the main levels, and wheelchair spaces in the auditorium. I'm going from general knowledge and can't check the current details, so the exact number and locations of the toilets may have changed.\n\nBefore you go, I'd recommend:\n- **Contacting the ROH Access team** through the Access section of roh.org.uk or the box office (020 7304 4000). They can tell you which accessible toilets are nearest your seat or entrance and whether there's a Changing Places facility.\n- **Asking about the Access Scheme**, which gives you information on booking wheelchair spaces and companion tickets.\n- **Checking on the day** with front-of-house staff, who can direct you to the closest accessible toilet and help with lift access.\n\nIf you tell me which area or performance you're attending, I can help draft a message to the Access team.",
+ "stderr": ""
+}

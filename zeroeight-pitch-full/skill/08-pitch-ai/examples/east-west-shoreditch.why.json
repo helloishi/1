@@ -1,0 +1,55 @@
+{
+ "format": "why",
+ "slug": "east-west-shoreditch",
+ "name": "East West",
+ "word": "EASTWEST",
+ "for": "For the team at East West Shoreditch",
+ "area": "Shoreditch",
+ "h1": "People don't only search for pizza.<br><i>They search for <u>a good night out</u>.</i>",
+ "lede": "Some ask AI for the best pizza nearby. Others ask where to meet friends, or simply for a place that feels good. Your guests already describe East West in all of these ways. <b>We help AI read it.</b>",
+ "intents": [
+  [
+   "Pizza, any pizza",
+   "Best pizza in Shoreditch?",
+   [
+    "Best dough ever.",
+    "Outrageously good pizza, I had the fickle pickle and no regrets."
+   ]
+  ],
+  [
+   "Somewhere to meet friends",
+   "Where can we go for a birthday dinner with friends in Shoreditch?",
+   [
+    "super accommodating about bringing out a birthday cake we prepared for a friend",
+    "Little £5 negronis and awesome service"
+   ]
+  ],
+  [
+   "A nice place to be",
+   "A friendly, relaxed restaurant in Shoreditch?",
+   [
+    "Honestly some of the kindest staff members I've ever met living in London",
+    "The staff was extremely kind and welcoming"
+   ]
+  ],
+  [
+   "The vibe, more than the food",
+   "Somewhere with a good vibe for a Friday night in Shoreditch?",
+   [
+    "The food, the music, the vibes.. love the vibes here.",
+    "10/10 pizza and vibes."
+   ]
+  ]
+ ],
+ "key": "When someone asks any of these four questions, <u>East West deserves to be in the answer.</u>",
+ "details": "okra fries, the arancini, £5 negronis, desserts worth saving room for, and a very dog-friendly welcome",
+ "came_for": [
+  "The pizza",
+  "Friends",
+  "The atmosphere",
+  "A celebration"
+ ],
+ "close_for": "for pizza, for friends and for a good night out",
+ "lead_with": "the pizza, the company, the atmosphere",
+ "came_q": "What did you come for tonight?"
+}

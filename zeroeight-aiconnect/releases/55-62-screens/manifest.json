@@ -1,0 +1,5 @@
+{"build":"55-62","date":"2026-12-06","mock":"tests/helpers/mock.js, company 2 (The Ned), Chrome","design":"docs/design-facts-55-60/v4","shots":{
+"00-signin-*.png":"Sign-in, 1440 and 390","01-analytics-*.png":"Main screen in the new style (Instrument Sans, white page, ink #2B2B2B)",
+"02-suggest-*.png":"Suggested from AI answers: pill chips","03-web-1440.png":"From your website","04-facts-*.png":"Facts: \"ChatGPT says:\", no guests",
+"05-answer-*.png":"Answer popup: AI text in Source Serif 4, rounded dialog","07-new-*.png":"New business: rounded fields, e.g. yourbusiness.co.uk",
+"facts-*.png":"Facts flow after the review fixes: marks, leave question, phone sheet"}}

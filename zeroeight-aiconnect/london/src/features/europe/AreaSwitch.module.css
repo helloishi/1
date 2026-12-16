@@ -1,0 +1,12 @@
+/* L-2h: the `London | Europe` switch at the map region's top-left corner, above the Europe view and the map's
+   overlays, on --surface like the map controls. */
+
+.areaSwitch {
+  position: absolute;
+  z-index: var(--z-map-controls);
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+}

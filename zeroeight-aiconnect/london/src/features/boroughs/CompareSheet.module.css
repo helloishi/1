@@ -1,0 +1,86 @@
+/* Compare two boroughs (L-2e §4.7): the `How we count` sheet's frame (features/methodology/MethodologySheet.module.css),
+   a little wider for three columns; its body scrolls. */
+
+.sheet {
+  margin: auto;
+  inline-size: min(560px, 100vw - 2 * var(--gutter));
+  max-block-size: calc(100dvh - 2 * var(--gutter));
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-max);
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet::backdrop {
+  background: rgb(26 26 26 / 0.24);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  composes: blockHeading from '../../styles/type.module.css';
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.intro {
+  composes: text from '../../styles/type.module.css';
+  color: var(--ink-2);
+}
+
+.pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+@media (width < 480px) {
+  .pickers {
+    grid-template-columns: 1fr;
+  }
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.label {
+  composes: groupLabel from '../../styles/type.module.css';
+}
+
+.note {
+  composes: service from '../../styles/type.module.css';
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--rule);
+}

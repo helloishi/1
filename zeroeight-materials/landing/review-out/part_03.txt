@@ -1,0 +1,7 @@
+3. **Салоны: в истории парикмахерской — клиника**
+- **Где**: ## Салоны и клиники — карточка 01, FtA.
+- **Сейчас**: ««Referral needed.» You take bookings without a GP letter.»; «14 of 40 clients came after work. | Add it to Google, your site and the passport.» (в паспорте уже CONFIRMED, в Hidden strengths — 16); «11 of 40» (там — 13); «Two minutes from Clapham Junction, easy parking.»; «Salon C, quiet upstairs room».
+- **Стало**: GETS WRONG — `"Appointments only." You take walk-ins for cuts, Tuesday to Friday.` | `Correct it on Google and Treatwell; text ready.` | `People who want a cut today stop ruling you out.` DOESN'T FIND — `Open until 8pm on Thursdays. 16 of 40 clients mention it.` | `Copy it from the passport to Google and your site.`; `13 of 40 clients mention it.` FINDS — `On Northcote Road, near Clapham Junction.` Карточка 01 — 1. Salon A: open late Thursdays · 2. **Your salon**: on Northcote Road, near Clapham Junction · 3. Salon C: takes walk-ins.
+- **Почему**: GP — не про салон; «after work» опрос не измеряет; до Northcote Road от станции 6–15 минут; тихая комната — ваша сила, не Salon C.
+- **Вес**: блокер.
+

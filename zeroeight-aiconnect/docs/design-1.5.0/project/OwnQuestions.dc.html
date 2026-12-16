@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Own questions editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#141413}a:hover{color:#4D4B46}
+</style>
+</helmet>
+<div style="width: 1900px; height: 980px; box-sizing: border-box; background: #FAF9F6; color: #141413; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden;">
+
+  <!-- Board labels -->
+  <p style="position: absolute; left: 40px; top: 13px; margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4D4B46;">Own and other people's questions · Desktop 1440 × 900 · Edit questions, right after a refused change</p>
+  <p style="position: absolute; left: 1490px; top: 13px; margin: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4D4B46;">Phone 390 × 844 · full-screen sheet</p>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP FRAME (1440 x 900 at x40 y40)                                  -->
+  <!-- ===================================================================== -->
+  <section aria-label="Desktop: Edit questions with read-only rows" style="position: absolute; left: 40px; top: 40px; width: 1440px; height: 900px; overflow: hidden; background: #FAF9F6; box-shadow: 0 0 0 1px #E6E3DC;">
+
+    <!-- Behind: the analytics page (inert, dimmed) -->
+    <div aria-hidden="true" inert="" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px;">
+      <aside style="position: absolute; left: 0; top: 0; width: 200px; height: 900px; box-sizing: border-box; border-right: 1px solid #E6E3DC; background: #FAF9F6;">
+        <div style="height: 56px; box-sizing: border-box; border-bottom: 1px solid #CFCAC0; display: flex; align-items: center; padding: 0 16px;"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4D4B46;">Insights</span></div>
+        <div style="margin: 16px 0 4px; padding: 0 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">Your business</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border-left: 3px solid transparent; font-size: 14px; line-height: 20px; font-weight: 600;"><span>Suggested from AI answers<span style="font-weight: 400; color: #4D4B46;">&nbsp;·&nbsp;5</span></span><svg width="12" height="12" viewBox="0 0 12 12" style="flex: none;"><path d="M4.5 2.5 L8 6 L4.5 9.5" fill="none" stroke="#72706B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        <div style="margin: 20px 0 2px; padding: 0 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #72706B;">This question</div>
+        <div style="padding: 0 16px 6px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 13px; line-height: 18px; color: #72706B;">“Which hotels in Richmond, London have the best reviews?”</div>
+        <div style="min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border-left: 3px solid transparent; font-size: 14px; line-height: 20px; font-weight: 600;">Summary of AI answers</div>
+        <div style="min-height: 44px; box-sizing: border-box; padding: 12px 16px 12px 13px; border-left: 3px solid transparent; font-size: 14px; line-height: 20px; font-weight: 600;">Why am I not in AI answers?</div>
+      </aside>
+
+      <div style="position: absolute; left: 276px; top: 0; width: 1088px; height: 56px; box-sizing: border-box; border-bottom: 1px solid #141413; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 17px; line-height: 24px; font-weight: 600;">AI check 08 / 1110</span>
+        <span style="display: flex; gap: 20px; font-size: 14px; line-height: 20px;"><span style="text-decoration: underline;">Back to start</span><span style="text-decoration: underline;">Sign out</span></span>
+      </div>
+      <div style="position: absolute; left: 276px; top: 88px; font-family: Georgia, 'Times New Roman', serif; font-size: 34px; line-height: 42px;">How AI names your business</div>
+      <div style="position: absolute; left: 276px; top: 140px; width: 620px; font-size: 15px; line-height: 22px; color: #4D4B46;">Each dot on the chart is one answer: the higher the dot, the higher the AI assistant ranked your business.</div>
+      <div style="position: absolute; right: 76px; top: 88px; text-align: right;">
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600;">The Petersham Hotel</div>
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px; font-size: 13px; line-height: 18px; color: #72706B;"><svg width="14" height="14" viewBox="0 0 16 16" style="flex: none;"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></circle><ellipse cx="8" cy="8" rx="2.75" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"></ellipse><line x1="1.75" y1="8" x2="14.25" y2="8" stroke="currentColor" stroke-width="1.25"></line></svg>petershamhotel.co.uk</div>
+      </div>
+
+      <!-- Steps -->
+      <div style="position: absolute; left: 276px; top: 200px; width: 220px;">
+        <div style="display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>1</span><span>What you offer</span></div>
+        <div style="height: 46px; box-sizing: border-box; padding: 12px 16px; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;">Afternoon tea</div>
+        <div style="height: 46px; box-sizing: border-box; padding: 12px 16px; border-left: 3px solid #141413; border-bottom: 1px solid #E6E3DC; background: #F1EFE9; font-size: 15px; line-height: 22px; font-weight: 600;">River views</div>
+        <div style="height: 46px; box-sizing: border-box; padding: 12px 16px; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;">Wedding venue</div>
+        <div style="margin-top: 24px; font-size: 15px; line-height: 22px; text-decoration: underline;">Edit what you offer</div>
+      </div>
+      <div style="position: absolute; left: 528px; top: 200px; width: 280px;">
+        <div style="display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>2</span><span>Questions</span></div>
+        <div style="padding: 16px; border-left: 3px solid #141413; border-bottom: 1px solid #E6E3DC; background: #F1EFE9; font-size: 15px; line-height: 22px; font-weight: 600;">Which hotels in Richmond, London have the best reviews?</div>
+        <div style="padding: 16px; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;">Is there a hotel near Richmond Park with river views?</div>
+        <div style="padding: 16px; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;">Where can I have afternoon tea with a view of the Thames?</div>
+        <div style="padding: 16px; border-left: 3px solid transparent; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;">Romantic hotel for a weekend in Richmond<span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #72706B;">Paused</span></div>
+        <div style="margin-top: 24px; font-size: 15px; line-height: 22px; text-decoration: underline;">Create a question</div>
+        <div style="margin-top: 20px; font-size: 15px; line-height: 22px; text-decoration: underline;">Compare all questions</div>
+      </div>
+      <div style="position: absolute; left: 840px; top: 200px; width: 524px;">
+        <div style="display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>3</span><span>AI assistant</span></div>
+        <div style="height: 48px; display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #E6E3DC; font-size: 15px; line-height: 22px;"><span>ChatGPT · gpt-4o</span><span style="font-weight: 600;">Claude · claude-opus-5-5</span></div>
+        <div style="margin-top: 28px; display: flex; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid #E6E3DC; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4D4B46;"><span>4</span><span>Answers over time</span></div>
+        <p style="margin: 16px 0 0; font-size: 17px; line-height: 26px;">Claude did not name The Petersham Hotel in <b>any of its 6</b> answers to this question.</p>
+        <div style="margin-top: 14px; min-height: 44px; border-top: 1px solid #E6E3DC; border-bottom: 1px solid #E6E3DC; display: flex; align-items: center; font-size: 13px; line-height: 18px;">Latest answer · 11 Nov, 01:02 · <b style="font-weight: 600;">&nbsp;not named</b></div>
+        <svg width="524" height="292" viewBox="0 0 524 292" style="display: block; margin-top: 56px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+          <text x="452" y="13" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">Latest</text>
+          <line x1="0" y1="32.5" x2="468" y2="32.5" stroke="#E6E3DC" stroke-width="1"></line>
+          <line x1="0" y1="106.5" x2="468" y2="106.5" stroke="#E6E3DC" stroke-width="1"></line>
+          <line x1="0" y1="199.5" x2="468" y2="199.5" stroke="#E6E3DC" stroke-width="1"></line>
+          <text x="476" y="36" font-size="12" fill="#4D4B46">1st</text>
+          <text x="476" y="110" font-size="12" fill="#4D4B46">5th</text>
+          <text x="476" y="203" font-size="12" fill="#4D4B46">10th</text>
+          <rect x="0" y="224" width="524" height="32" fill="#F1EFE9"></rect>
+          <text x="476" y="237" font-size="12" fill="#4D4B46">Not</text>
+          <text x="476" y="251" font-size="12" fill="#4D4B46">ranked</text>
+          <circle cx="16" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="116" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="208" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="305.5" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="398" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="452" cy="240" r="4" fill="#F1EFE9" stroke="#D26E00" stroke-width="2"></circle>
+          <circle cx="452" cy="240" r="7.25" fill="none" stroke="#141413" stroke-width="1.5"></circle>
+          <text x="4" y="276" font-size="12" fill="#4D4B46">1 Nov</text>
+          <text x="4" y="290" font-size="12" fill="#4D4B46">21:16</text>
+          <text x="452" y="276" text-anchor="middle" font-size="12" fill="#4D4B46">11 Nov</text>
+          <text x="452" y="290" text-anchor="middle" font-size="12" fill="#4D4B46">01:02</text>
+        </svg>
+      </div>
+
+      <div style="position: absolute; inset: 0; background: rgba(20, 20, 19, 0.4);"></div>
+    </div>
+
+    <!-- THE DIALOG (built questions editor), 960 wide at x240 y54 -->
+    <div role="dialog" aria-modal="true" aria-labelledby="d-title" style="position: absolute; left: 240px; top: 54px; width: 960px; box-sizing: border-box; background: #FFFFFF; border-radius: 2px; box-shadow: 0 12px 40px rgba(20, 20, 19, 0.22); z-index: 2;">
+
+      <header style="height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; display: flex; align-items: center; justify-content: space-between; padding: 0 24px;">
+        <h2 id="d-title" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600;">Edit questions</h2>
+        <button type="button" aria-label="Close" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; cursor: pointer;"><span style="text-decoration: underline; text-underline-offset: 3px;">Close</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2 L10 10 M10 2 L2 10" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+      </header>
+
+      <p style="margin: 0; padding: 8px 24px; border-bottom: 1px solid #E6E3DC; font-size: 13px; line-height: 18px; color: #4D4B46;">The Petersham Hotel · River views</p>
+
+      <div style="padding: 18px 24px 24px;">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4D4B46;">The questions AI check asks AI assistants about “River views”. New questions are asked tonight; answers appear on the chart the next day.</p>
+        <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #4D4B46;">Questions marked “Can't be changed here” were added by someone else. Their answers still show on the chart.<span aria-hidden="true" style="display: inline-flex; vertical-align: -4px; margin-left: 10px; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600;">2</span></p>
+
+        <ul aria-labelledby="d-title" style="list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid #CFCAC0;">
+          <!-- Row 1: someone else's, read-only -->
+          <li style="display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="flex: 1 1 auto; min-width: 0; padding: 11px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Which hotels in Richmond, London have the best reviews?<span aria-hidden="true" style="display: inline-flex; vertical-align: -4px; margin-left: 10px; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600;">1</span></p>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Can't be changed here</span>
+            </div>
+          </li>
+          <!-- Row 2: own -->
+          <li style="display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="flex: 1 1 auto; min-width: 0; padding: 11px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Is there a hotel near Richmond Park with river views?</p>
+            </div>
+            <div style="flex: none; display: flex; gap: 0 16px;">
+              <button type="button" aria-label="Edit “Is there a hotel near Richmond Park with river views?”" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;">Edit</button>
+              <button type="button" aria-label="Delete “Is there a hotel near Richmond Park with river views?”" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;">Delete</button>
+            </div>
+          </li>
+          <!-- Row 3: own; the focus came here after the refusal (nearest row with Edit) -->
+          <li style="display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="flex: 1 1 auto; min-width: 0; padding: 11px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Where can I have afternoon tea with a view of the Thames?</p>
+            </div>
+            <div style="flex: none; display: flex; gap: 0 16px;">
+              <button type="button" aria-label="Edit “Where can I have afternoon tea with a view of the Thames?”" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; margin: 0 -2px; border: 0; background: none; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; outline: 2px solid #141413; outline-offset: 0; border-radius: 2px; cursor: pointer;">Edit</button>
+              <button type="button" aria-label="Delete “Where can I have afternoon tea with a view of the Thames?”" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 14px; line-height: 20px; color: #141413; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;">Delete</button>
+            </div>
+          </li>
+          <!-- Row 4: paused and someone else's (the change to it was just refused) -->
+          <li style="display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="flex: 1 1 auto; min-width: 0; padding: 11px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Romantic hotel for a weekend in Richmond</p>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Paused</span>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Can't be changed here</span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Status line (the mapped 422), above Add -->
+        <p role="status" style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">This question was added by someone else, so it can't be changed.</p>
+
+        <!-- Add a question: always active -->
+        <form style="margin-top: 24px;" onsubmit="return false;">
+          <label for="d-add" style="display: block; font-size: 13px; line-height: 18px; color: #4D4B46;">Add a question</label>
+          <p id="d-add-hint" style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">As a customer would ask it.</p>
+          <div style="display: flex; align-items: flex-end; gap: 12px; margin-top: 8px;">
+            <input id="d-add" type="text" autocomplete="off" aria-describedby="d-add-hint" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; margin: 0; padding: 10px 12px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 24px; color: #141413;">
+            <span style="position: relative; display: inline-flex;">
+              <button type="submit" style="height: 48px; min-width: 88px; box-sizing: border-box; padding: 0 20px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 15px; line-height: 20px; font-weight: 600; color: #141413; cursor: pointer;">Add</button>
+              <span aria-hidden="true" style="position: absolute; right: -10px; top: -10px; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600; box-shadow: 0 0 0 2px #FFFFFF;">3</span>
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Callouts on the right (design notes, not UI) -->
+    <div style="position: absolute; left: 1214px; top: 158px; width: 210px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border-radius: 2px; display: flex; gap: 8px; align-items: flex-start; z-index: 3;">
+      <span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600;">2</span>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: #141413;">One sentence explains why; shown only when such rows exist.</p>
+    </div>
+    <div style="position: absolute; left: 1214px; top: 236px; width: 210px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border-radius: 2px; display: flex; gap: 8px; align-items: flex-start; z-index: 3;">
+      <span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600;">1</span>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: #141413;">Read-only rows stay in full ink: they are still measured.</p>
+    </div>
+    <div style="position: absolute; left: 1214px; top: 330px; width: 210px; box-sizing: border-box; padding: 10px 12px; border: 1px dashed #72706B; border-radius: 2px; background: #FAF9F6; font-size: 12px; line-height: 16px; color: #72706B; z-index: 3;">
+      <div style="font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;">Note</div>
+      No Edit, no Delete, no hover; Tab skips the row. Own rows keep Edit and Delete, as built. ‘Paused’ and ‘Can't be changed here’ each take their own line.
+    </div>
+    <div style="position: absolute; left: 1214px; top: 462px; width: 210px; box-sizing: border-box; padding: 10px 12px; border: 1px dashed #72706B; border-radius: 2px; background: #FAF9F6; font-size: 12px; line-height: 16px; color: #72706B; z-index: 3;">
+      <div style="font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;">Note · a refused change (422)</div>
+      These words, never the raw ‘you is not question owner’. After the re-read the row turns read-only, an open form closes, nothing is re-sent, and the focus goes to the nearest Edit (row 3).
+    </div>
+    <div style="position: absolute; left: 1214px; top: 632px; width: 210px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border-radius: 2px; display: flex; gap: 8px; align-items: flex-start; z-index: 3;">
+      <span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #141413; color: #FFFFFF; font-size: 11px; line-height: 1; font-weight: 600;">3</span>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: #141413;">Add is always active.</p>
+    </div>
+    <div style="position: absolute; left: 240px; top: 716px; width: 960px; box-sizing: border-box; padding: 10px 14px; background: #FFFFFF; border-radius: 2px; display: flex; gap: 32px; z-index: 3; font-size: 13px; line-height: 18px; color: #4D4B46;">
+      <span><b style="font-weight: 600; color: #141413;">Unchanged:</b> the title ‘Edit questions’ in every case · step 2, the matrix and the chart (ownership is about editing, not results).</span>
+      <span style="flex: none;"><b style="font-weight: 600; color: #141413;">Mixed list:</b> the step 2 order is kept.</span>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PHONE INSET (390 x 844 at x1490 y40)                                   -->
+  <!-- ===================================================================== -->
+  <section aria-label="Phone: Edit questions as a full-screen sheet" style="position: absolute; left: 1490px; top: 40px; width: 390px; height: 844px; box-sizing: border-box; outline: 1px solid #CFCAC0; background: #FFFFFF; overflow: hidden;">
+    <div role="dialog" aria-modal="true" aria-labelledby="p-title" style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #FFFFFF;">
+      <header style="flex: none; height: 52px; box-sizing: border-box; border-bottom: 1px solid #E6E3DC; display: flex; align-items: center; justify-content: space-between; padding: 0 16px;">
+        <h2 id="p-title" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600;">Edit questions</h2>
+        <button type="button" aria-label="Close" style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 48px; min-height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; cursor: pointer;"><span style="text-decoration: underline; text-underline-offset: 3px;">Close</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2 L10 10 M10 2 L2 10" fill="none" stroke="#141413" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+      </header>
+      <p style="flex: none; margin: 0; padding: 8px 16px; border-bottom: 1px solid #E6E3DC; font-size: 13px; line-height: 18px; color: #4D4B46;">The Petersham Hotel · River views</p>
+
+      <div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 16px 0;">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4D4B46;">The questions AI check asks AI assistants about “River views”. New questions are asked tonight; answers appear on the chart the next day.</p>
+        <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #4D4B46;">Questions marked “Can't be changed here” were added by someone else. Their answers still show on the chart.</p>
+
+        <ul aria-labelledby="p-title" style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #CFCAC0;">
+          <li style="padding: 8px 0; border-bottom: 1px solid #E6E3DC; min-height: 44px; box-sizing: border-box;">
+            <div style="padding: 4px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Which hotels in Richmond, London have the best reviews?</p>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Can't be changed here</span>
+            </div>
+          </li>
+          <li style="padding: 8px 0 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="padding: 4px 0 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Is there a hotel near Richmond Park with river views?</p>
+            </div>
+            <div style="display: flex; gap: 0 24px;">
+              <button type="button" aria-label="Edit “Is there a hotel near Richmond Park with river views?”" style="display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Edit</button>
+              <button type="button" aria-label="Delete “Is there a hotel near Richmond Park with river views?”" style="display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Delete</button>
+            </div>
+          </li>
+          <li style="padding: 8px 0 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="padding: 4px 0 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Where can I have afternoon tea with a view of the Thames?</p>
+            </div>
+            <div style="display: flex; gap: 0 24px;">
+              <button type="button" aria-label="Edit “Where can I have afternoon tea with a view of the Thames?”" style="display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Edit</button>
+              <button type="button" aria-label="Delete “Where can I have afternoon tea with a view of the Thames?”" style="display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; line-height: 20px; color: #141413; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">Delete</button>
+            </div>
+          </li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E6E3DC;">
+            <div style="padding: 4px 0;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: #141413;">Romantic hotel for a weekend in Richmond</p>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Paused</span>
+              <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #4D4B46;">Can't be changed here</span>
+            </div>
+          </li>
+        </ul>
+
+        <p role="status" style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">This question was added by someone else, so it can't be changed.</p>
+
+        <form style="margin-top: 20px;" onsubmit="return false;">
+          <label for="p-add" style="display: block; font-size: 13px; line-height: 18px; color: #4D4B46;">Add a question</label>
+          <p id="p-add-hint" style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: #4D4B46;">As a customer would ask it.</p>
+          <input id="p-add" type="text" autocomplete="off" aria-describedby="p-add-hint" style="display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 8px 0 0; padding: 10px 12px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 24px; color: #141413;">
+          <button type="submit" style="margin-top: 8px; height: 48px; min-width: 88px; box-sizing: border-box; padding: 0 20px; border: 1px solid #8A857B; border-radius: 2px; background: #FFFFFF; font-family: inherit; font-size: 15px; line-height: 20px; font-weight: 600; color: #141413; cursor: pointer;">Add</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <p style="position: absolute; left: 1490px; top: 896px; width: 390px; margin: 0; font-size: 12px; line-height: 16px; color: #72706B;">Rows at least 44px · the note wraps under the text · Edit and Delete as 44px links · the Add field in 16px text.</p>
+
+  <!-- Note under the frames -->
+  <p style="position: absolute; left: 40px; top: 952px; width: 1840px; margin: 0; white-space: nowrap; font-size: 12px; line-height: 16px; color: #72706B;">Backend 90: only the author, the current user, can edit. New words (need approval): the intro sentence, the mapped refusal. <span style="color: #72706B;">Drawn as built: ‘Can't be changed here’ in 13/18 ink-2, like ‘Paused’. Moved: the status line now sits above Add (built: under it), next to the rows it is about.</span></p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1900,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

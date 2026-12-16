@@ -1,0 +1,7 @@
+{"build":"55-60","date":"2026-12-06","mock":"tests/helpers/mock.js, company 2 (The Ned), Chrome","shots":{
+"01-batch-1440.png":"Facts: batch of 10, AI says cards first",
+"02-marked-1440.png":"Marked cards: Change link, What is right? field, website card marked right",
+"03-foot-1440.png":"Foot: Nothing is sent until you press Send, owner box, date, Send locked",
+"04-ticked-1440.png":"Owner box ticked, Send active, 4 marks will be sent",
+"05-after-send-1440.png":"After Send: Sent: 3 marks. Thank you.",
+"06-batch-390.png":"Phone 390: full-width buttons with thumbs, Skip"}}

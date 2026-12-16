@@ -1,0 +1,13 @@
+# Фразы, которые законно повторяются у разных мест (leaks.py их не ловит).
+# Одна фраза на строку, регистр не важен. Добавлять только общие слова шаблона
+# или общие улицы, где стоят оба места, — никогда цитаты гостей и вопросы.
+a little of your time
+a good day for me to bring the survey cards
+westbourne grove w11
+a good day for me to bring the cards
+a story ai has only just heard
+asked in english and in spanish
+in english and in french
+how did you find us?
+what did you love most?
+anything we could do better?

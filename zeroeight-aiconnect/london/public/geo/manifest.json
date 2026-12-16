@@ -1,0 +1,440 @@
+{
+  "builtAt": "2026-12-04",
+  "osRelease": "2026-10",
+  "maxBounds": [
+    -0.58284,
+    51.24187,
+    0.40657,
+    51.7368
+  ],
+  "londonBounds": [
+    -0.51031,
+    51.28679,
+    0.33404,
+    51.69188
+  ],
+  "sources": [
+    {
+      "name": "Local Authority Districts (May 2026) Boundaries UK BFE",
+      "publisher": "Office for National Statistics",
+      "version": "May 2026",
+      "url": "https://geoportal.statistics.gov.uk/"
+    },
+    {
+      "name": "OS OpenMap - Local",
+      "publisher": "Ordnance Survey",
+      "version": "2026-10",
+      "url": "https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-openmap-local/os-openmap-local-overview"
+    },
+    {
+      "name": "OS Open Greenspace",
+      "publisher": "Ordnance Survey",
+      "version": "2026-10",
+      "url": "https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-overview"
+    },
+    {
+      "name": "OS Open Roads",
+      "publisher": "Ordnance Survey",
+      "version": "2026-10",
+      "url": "https://docs.os.uk/os-downloads/products/transport-network-portfolio/os-open-roads/os-open-roads-overview"
+    },
+    {
+      "name": "National Public Transport Access Nodes (NaPTAN), administrative area 940 (rail and light rail)",
+      "publisher": "Department for Transport",
+      "version": "downloaded 30 Nov 2026",
+      "url": "https://beta-naptan.dft.gov.uk/"
+    },
+    {
+      "name": "Estimates of station usage, April 2025 to March 2026 — Table 1410: Passenger entries and exits and interchanges by station",
+      "publisher": "Office of Rail and Road",
+      "version": "Apr 2025 – Mar 2026, released 19 Nov 2026",
+      "url": "https://dataportal.orr.gov.uk/statistics/usage/estimates-of-station-usage/"
+    },
+    {
+      "name": "Estimates of station usage — Table 1595: Passenger journeys between local authorities",
+      "publisher": "Office of Rail and Road",
+      "version": "Apr 2025 – Mar 2026, released 19 Nov 2026",
+      "url": "https://dataportal.orr.gov.uk/statistics/usage/estimates-of-station-usage/"
+    },
+    {
+      "name": "Population estimates — local authority based by single year of age (Nomis NM_2002_1), mid-2025, all ages, persons",
+      "publisher": "Office for National Statistics",
+      "version": "mid-2025, released 29 Jul 2026",
+      "url": "https://www.nomisweb.co.uk/datasets/pestsyoala"
+    },
+    {
+      "name": "Monthly and Quarterly Visits to DCMS-sponsored Museums and Galleries — to September 2026 data tables (Table 1a)",
+      "publisher": "Department for Culture, Media and Sport",
+      "version": "to September 2026, updated 26 Nov 2026",
+      "url": "https://www.gov.uk/government/statistical-data-sets/museums-and-galleries-monthly-visits"
+    },
+    {
+      "name": "National Trails (England) — the Thames Path",
+      "publisher": "Natural England",
+      "version": "feature service updated 15 May 2026 (Thames Path feature dated 9 Jul 2014), downloaded 30 Nov 2026",
+      "url": "https://www.data.gov.uk/dataset/ac8c851c-99a0-4488-8973-6c8863529c45/national-trails"
+    },
+    {
+      "name": "National Heritage List for England — listed buildings (GOV.UK Planning Data `listed-building`)",
+      "publisher": "Historic England",
+      "version": "obtained on 30 November 2026",
+      "url": "https://www.planning.data.gov.uk/dataset/listed-building"
+    },
+    {
+      "name": "National Heritage List for England — registered parks and gardens (GOV.UK Planning Data `park-and-garden`)",
+      "publisher": "Historic England",
+      "version": "obtained on 30 November 2026",
+      "url": "https://www.planning.data.gov.uk/dataset/park-and-garden"
+    },
+    {
+      "name": "Town Centre Boundaries",
+      "publisher": "Greater London Authority",
+      "version": "updated 23 Dec 2025",
+      "url": "https://data.london.gov.uk/dataset/town-centre-boundaries-e55z7"
+    },
+    {
+      "name": "Food Hygiene Rating Scheme open data, 33 London authorities (local copy)",
+      "publisher": "Food Standards Agency",
+      "version": "copy of 1 Dec 2026",
+      "url": "https://ratings.food.gov.uk/open-data"
+    },
+    {
+      "name": "Census 2021 — TS024 Main language (detailed), lower tier local authorities, England and Wales, version 3",
+      "publisher": "Office for National Statistics",
+      "version": "Census Day 21 Mar 2021; released 29 Nov 2022, version 3 updated 5 Apr 2023",
+      "url": "https://www.ons.gov.uk/datasets/TS024/editions/2021/versions/3"
+    },
+    {
+      "name": "Natural Earth 1:50m Cultural Vectors — Admin 0 Countries",
+      "publisher": "Natural Earth",
+      "version": "version 5.1.2",
+      "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/"
+    }
+  ],
+  "layers": {
+    "boroughs": {
+      "file": "boroughs.geojson",
+      "geometry": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "properties": [
+        "code",
+        "name"
+      ],
+      "features": 33,
+      "bytes": 220586,
+      "gzipBytes": 61906
+    },
+    "borough-labels": {
+      "file": "borough-labels.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "code",
+        "name"
+      ],
+      "features": 33,
+      "bytes": 4524,
+      "gzipBytes": 813
+    },
+    "london-outline": {
+      "file": "london-outline.geojson",
+      "geometry": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "properties": [
+        "name"
+      ],
+      "features": 1,
+      "bytes": 46325,
+      "gzipBytes": 13950
+    },
+    "water": {
+      "file": "water.geojson",
+      "geometry": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "properties": [
+        "kind"
+      ],
+      "features": 322,
+      "bytes": 763707,
+      "gzipBytes": 202269
+    },
+    "parks": {
+      "file": "parks.geojson",
+      "geometry": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "properties": [
+        "area_ha"
+      ],
+      "features": 845,
+      "bytes": 531490,
+      "gzipBytes": 127377
+    },
+    "park-labels": {
+      "file": "park-labels.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "name",
+        "area_ha"
+      ],
+      "features": 179,
+      "bytes": 24375,
+      "gzipBytes": 3605
+    },
+    "roads-main": {
+      "file": "roads-main.geojson",
+      "geometry": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "properties": [
+        "kind",
+        "ref",
+        "name",
+        "tunnel"
+      ],
+      "features": 2369,
+      "bytes": 763863,
+      "gzipBytes": 136389
+    },
+    "roads-b": {
+      "file": "roads-b.geojson",
+      "geometry": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "properties": [
+        "kind",
+        "ref",
+        "name",
+        "tunnel"
+      ],
+      "features": 1193,
+      "bytes": 310037,
+      "gzipBytes": 52004
+    },
+    "rail": {
+      "file": "rail.geojson",
+      "geometry": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "properties": [
+        "kind"
+      ],
+      "features": 2,
+      "bytes": 260448,
+      "gzipBytes": 71712
+    },
+    "stations": {
+      "file": "stations.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "name",
+        "display",
+        "modes",
+        "symbol",
+        "tier",
+        "complex",
+        "complexLead"
+      ],
+      "features": 723,
+      "bytes": 141268,
+      "gzipBytes": 16373
+    },
+    "water-labels": {
+      "file": "water-labels.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "name",
+        "size",
+        "minzoom"
+      ],
+      "features": 756,
+      "bytes": 112760,
+      "gzipBytes": 11607
+    },
+    "area-labels": {
+      "file": "area-labels.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "name",
+        "minzoom"
+      ],
+      "features": 1299,
+      "bytes": 169112,
+      "gzipBytes": 18802
+    },
+    "walks": {
+      "file": "walks.geojson",
+      "geometry": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "properties": [
+        "kind",
+        "name"
+      ],
+      "features": 5,
+      "bytes": 59809,
+      "gzipBytes": 15994
+    },
+    "sights": {
+      "file": "sights.geojson",
+      "geometry": [
+        "Point"
+      ],
+      "properties": [
+        "name",
+        "kind",
+        "tier"
+      ],
+      "features": 76,
+      "bytes": 12024,
+      "gzipBytes": 1723
+    },
+    "town-centres": {
+      "file": "town-centres.geojson",
+      "geometry": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "properties": [
+        "id",
+        "name",
+        "kind",
+        "borough",
+        "hectares",
+        "labelLng",
+        "labelLat",
+        "food"
+      ],
+      "features": 234,
+      "bytes": 436442,
+      "gzipBytes": 112809
+    }
+  },
+  "dataFiles": {
+    "borough-facts.json": {
+      "bytes": 7356,
+      "gzipBytes": 1001
+    },
+    "borough-languages.json": {
+      "bytes": 5157,
+      "gzipBytes": 1485
+    },
+    "europe.json": {
+      "bytes": 15613,
+      "gzipBytes": 6229
+    }
+  },
+  "archive": {
+    "file": "london-14844c6d.pmtiles",
+    "bytes": 32653557,
+    "sha256": "14844c6d57e70cfffabb021be74870d44167b6517883f458de8171ec4533bc6b",
+    "minzoom": 9,
+    "maxzoom": 15,
+    "bounds": [
+      -0.58284,
+      51.24187,
+      0.40657,
+      51.7368
+    ],
+    "layers": {
+      "roads": {
+        "minzoom": 9,
+        "maxzoom": 15,
+        "properties": [
+          "kind",
+          "name",
+          "tunnel",
+          "shared",
+          "len"
+        ]
+      },
+      "buildings": {
+        "minzoom": 15,
+        "maxzoom": 15,
+        "properties": []
+      },
+      "rail": {
+        "minzoom": 9,
+        "maxzoom": 15,
+        "properties": [
+          "kind",
+          "tracks"
+        ]
+      },
+      "water": {
+        "minzoom": 9,
+        "maxzoom": 15,
+        "properties": [
+          "kind"
+        ]
+      },
+      "parks": {
+        "minzoom": 9,
+        "maxzoom": 15,
+        "properties": [
+          "area_ha"
+        ]
+      },
+      "boroughs": {
+        "minzoom": 9,
+        "maxzoom": 15,
+        "properties": [
+          "code"
+        ]
+      },
+      "bridges": {
+        "minzoom": 13,
+        "maxzoom": 15,
+        "properties": [
+          "kind"
+        ]
+      },
+      "walks": {
+        "minzoom": 12,
+        "maxzoom": 15,
+        "properties": [
+          "kind",
+          "name"
+        ]
+      }
+    },
+    "zoomBytes": {
+      "9": 145070,
+      "10": 206282,
+      "11": 305620,
+      "12": 551462,
+      "13": 859714,
+      "14": 4113444,
+      "15": 26453583
+    }
+  },
+  "townCentres": {
+    "file": "town-centres.geojson",
+    "features": 234,
+    "boundariesUpdated": "2025-12-23",
+    "registerCopy": "2026-12-01",
+    "registerFilesFrom": "2026-11-13",
+    "registerFilesTo": "2026-12-01",
+    "nearMetres": 50
+  }
+}

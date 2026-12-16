@@ -1,0 +1,322 @@
+{
+ "home.title": "Guest surveys",
+ "home.text": "Guests answer in 30 seconds. Tap through the example.",
+ "home.bullets": [
+  "What to fix and who to thank",
+  "Where guests found you – including AI",
+  "Your rating and NPS, every week"
+ ],
+ "home.button": "Try a guest survey",
+ "page.metaDescription": "Guest surveys for London venues. Know what your guests like and why – keep what works, fix what doesn’t and win new guests.",
+ "hero.kicker": "Guest surveys",
+ "hero.title": "Know what your guests like – and why.",
+ "hero.lead": "A few short questions after each visit show what to keep, what to fix and what brings new guests in. That’s how sales grow.",
+ "hero.cta1": "Try a survey",
+ "hero.cta2": "WhatsApp us",
+ "steps": [
+  [
+   "We set it up with you",
+   "Your questions, your colours, your QR code."
+  ],
+  [
+   "Guests answer in 30 seconds",
+   "A QR code on the table, counter or receipt."
+  ],
+  [
+   "You act this week",
+   "Alerts as they happen, a summary every week."
+  ]
+ ],
+ "builder.title": "Try it as a guest",
+ "builder.sub": "Pick your business, tap through, then change anything.",
+ "panel.groups": [
+  "Your business",
+  "Start screen",
+  "Questions",
+  "Colour",
+  "More style options",
+  "Thank-you screen"
+ ],
+ "panel.options": {
+  "startScreen": "Show it",
+  "menuLink": "Menu",
+  "instagram": "Instagram",
+  "hours": "Opening hours",
+  "booking": "Booking",
+  "team": "Team question",
+  "nps": "Would you recommend us?",
+  "round": "Rounded",
+  "pill": "Pill",
+  "square": "Square",
+  "light": "White screen",
+  "dark": "Dark screen",
+  "review": "Google review",
+  "discount": "Discount",
+  "dyk": "Fun fact"
+ },
+ "survey.start.sub": "Just a few taps – about 30 seconds.",
+ "survey.start.go": "Take the survey",
+ "survey.start.buttons": {
+  "menu": "See our menu",
+  "instagram": "Follow us on Instagram"
+ },
+ "survey.questions": {
+  "found": "How did you find us?",
+  "asked": "What did you ask the AI?",
+  "rate": "How was everything today?",
+  "liked": "What did you like most?",
+  "more": "Anything else you’d like to tell us?",
+  "better": "What wasn’t quite right?",
+  "improve": "What one thing would make it better?",
+  "wrong": "Sorry to hear that. What went wrong?",
+  "tell": "Tell us what happened",
+  "contact": "Can a manager get in touch to put it right?",
+  "staff": "Who looked after you today?",
+  "nps": "How likely are you to recommend us?"
+ },
+ "survey.found": [
+  "Google",
+  "ChatGPT, Claude or another AI",
+  "A friend told me",
+  "Instagram",
+  "Somewhere else"
+ ],
+ "survey.rateEnds": [
+  "Poor",
+  "Excellent"
+ ],
+ "survey.npsEnds": [
+  "Not likely",
+  "Very likely"
+ ],
+ "survey.contact": {
+  "yes": "Yes, please",
+  "no": "No, thanks",
+  "placeholder": "Phone or email"
+ },
+ "survey.placeholders": {
+  "optional": "Optional",
+  "tell": "A few words help us fix it"
+ },
+ "survey.nav": {
+  "back": "Back",
+  "next": "Next",
+  "skip": "Skip",
+  "again": "Start again"
+ },
+ "survey.review": "Leave a Google review",
+ "gain.label": "You get",
+ "gain": {
+  "start": [
+   "Your links up front",
+   "Menu, Instagram, hours or booking – one tap away."
+  ],
+  "found": [
+   "What brings people in",
+   "Google, AI, friends or Instagram – see what works.",
+   "Where guests come from"
+  ],
+  "asked": [
+   "What people ask AI",
+   "What guests asked before choosing you.",
+   "AI questions"
+  ],
+  "rate": [
+   "A score for every day",
+   "One tap, 1 to 5 – see good and bad days.",
+   "Average rating"
+  ],
+  "liked": [
+   "Words worth sharing",
+   "What guests enjoy, in their words – ready for your site.",
+   "What guests love"
+  ],
+  "better": [
+   "What to fix first",
+   "Ranked by how often guests mention it.",
+   "What to fix"
+  ],
+  "wrong": [
+   "A problem, caught early",
+   "Your team gets an alert straight away.",
+   "Team alerts"
+  ],
+  "more": [
+   "Their own words",
+   "Short notes you can read in a minute.",
+   "Comments"
+  ],
+  "improve": [
+   "Ideas from guests",
+   "The one change they’d most like to see.",
+   "Comments"
+  ],
+  "tell": [
+   "The full story",
+   "What happened, in their words.",
+   "Comments"
+  ],
+  "contact": [
+   "A chance to put it right",
+   "A manager gets in touch – only if they say yes.",
+   "Call-backs"
+  ],
+  "staff": [
+   "Who to thank",
+   "Guests name who looked after them.",
+   "Who guests praise"
+  ],
+  "nps": [
+   "Would they recommend you?",
+   "A 0–10 answer that becomes your NPS.",
+   "NPS"
+  ],
+  "end": [
+   "A reason to come back",
+   "Review, menu, booking or an offer – for every guest.",
+   "Link clicks"
+  ]
+ },
+ "flow.nodes": [
+  "Start screen",
+  "How they found you",
+  "Rating 1–5",
+  "Why that score",
+  "In their words",
+  "Your team",
+  "Would they recommend you",
+  "Thank you"
+ ],
+ "flow.branches": [
+  "4–5: liked",
+  "3: not quite",
+  "1–2: went wrong"
+ ],
+ "flow.detailWithCallback": "In their words + call-back",
+ "owner.title": "What you see",
+ "owner.labels": {
+  "alert": "Team alert",
+  "found": "Found you",
+  "throughAI": "through AI",
+  "rating": "Rating",
+  "liked": "Liked",
+  "better": "Not quite right",
+  "quote": "In their words",
+  "callback": "Call-back",
+  "praised": "Praised",
+  "nps": "Would recommend",
+  "site": "Words to reuse"
+ },
+ "dash.title": "What you see each week",
+ "dash.sub": "{brand} · an example with made-up numbers",
+ "dash.tabs": [
+  "This week",
+  "Last 30 days"
+ ],
+ "dash.kpis": [
+  [
+   "Average rating",
+   "out of 5"
+  ],
+  [
+   "Would recommend you",
+   "NPS"
+  ],
+  [
+   "Answers",
+   "this week"
+  ],
+  [
+   "Found you through AI",
+   "of all answers"
+  ]
+ ],
+ "dash.blocks": [
+  [
+   "Where guests come from",
+   "Put your time and money where it works."
+  ],
+  [
+   "What guests love",
+   "Reuse their words on Google, Instagram and your site."
+  ],
+  [
+   "What to fix",
+   "Pick one thing to fix this week."
+  ],
+  [
+   "Who guests praise",
+   "Thank the right people, by name."
+  ],
+  [
+   "Rating over time",
+   "Spot a dip early and ask why."
+  ],
+  [
+   "Better questions each week",
+   "Changes to the survey – you approve each one."
+  ]
+ ],
+ "dash.smarter": [
+  "Two versions tested",
+  "Dropped"
+ ],
+ "dash.channels": [
+  "Google",
+  "AI assistants",
+  "Friends",
+  "Instagram",
+  "Somewhere else"
+ ],
+ "dash.data": {
+  "week": {
+   "answers": 140,
+   "rating": 4.5,
+   "npsMixPromotersPassivesDetractors": [
+    60,
+    29,
+    11
+   ],
+   "channelsPercent": [
+    31,
+    7,
+    24,
+    15,
+    23
+   ],
+   "ratingByDay": [
+    4.6,
+    4.5,
+    4.6,
+    4.5,
+    4.4,
+    4.2,
+    4.5
+   ]
+  },
+  "month": {
+   "answers": 596,
+   "rating": 4.5,
+   "npsMix": [
+    57,
+    31,
+    12
+   ],
+   "channelsPercent": [
+    33,
+    6,
+    23,
+    14,
+    24
+   ],
+   "ratingByWeek": [
+    4.4,
+    4.6,
+    4.5,
+    4.5
+   ]
+  }
+ },
+ "cta.title": "Start hearing from your guests",
+ "cta.text": "Tell us about your place – we’ll set it up with you."
+}

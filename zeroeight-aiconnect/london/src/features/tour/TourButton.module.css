@@ -1,0 +1,6 @@
+/* The tour button in the line above the map (L-2c §4.3): a text button that never wraps or shrinks. */
+
+.button {
+  flex: none;
+  white-space: nowrap;
+}

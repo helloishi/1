@@ -1,0 +1,7 @@
+/* The separator dot keeps its place when the line around it is cut short; its colour follows the line. A little room
+   on each side, so `famous · city` does not read as one word in Instrument Sans (spec §7.4). */
+
+.separator {
+  flex: none;
+  margin-inline: var(--separator-room);
+}

@@ -1,0 +1,179 @@
+<title>AI Visibility Tools Wording</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: two A4 sheets. Sheet 1: their strongest lines grouped by what each line does. Sheet 2: what they sell, how they talk to buyers, what we borrow (rewritten honestly) and what we never borrow. Black on white. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #D0D0D0;
+  --fill: #F0F0F0;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14.5px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 860px; margin-inline: auto; padding: 40px 46px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
+.sheet + .sheet { margin-top: 24px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 30px; line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+p { margin: 0; }
+.lede { font-size: 15.5px; color: var(--ink-2); max-width: 72ch; }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.groups > div { min-width: 0; }
+.q { display: flex; flex-direction: column; gap: 6px; }
+.q p { font-size: 14px; line-height: 1.35; }
+.q p b { font-weight: 700; }
+.q p span { display: block; font-size: 11.5px; color: var(--ink-3); }
+.why { font-size: 12.5px; color: var(--ink-2); background: var(--fill); padding: 6px 9px; margin-top: 2px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); padding: 0 10px 5px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { color: var(--ink-3); }
+td:last-child { font-weight: 500; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.cols > div { min-width: 0; }
+.box { border: 1.5px solid var(--ink); padding: 12px 14px; }
+.box.dashed { border-style: dashed; }
+.foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  h1 { font-size: 25px; }
+  .groups, .cols { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 11mm 13mm; }
+  body { padding: 0; font-size: 9.5pt; line-height: 1.4; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 10px; break-after: page; }
+  .sheet + .sheet { margin-top: 0; }
+  h1 { font-size: 19pt; } .lede { font-size: 10pt; }
+  .q p { font-size: 9.2pt; } table { font-size: 9pt; } .why { font-size: 8.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Слова конкурентов</span><span>Ноябрь 2026 · 1 из 2</span></div>
+  <h1>Самые сильные слова и фразы на их сайтах</h1>
+  <p class="lede">Фразы взяты из поисковых сниппетов, это заявления самих компаний. Сгруппировал их по тому, какую работу фраза делает для покупателя.</p>
+
+  <div class="groups">
+    <div class="q">
+      <h2>Обещание: «вас будут рекомендовать»</h2>
+      <p><b>“Be the brand AI recommends”</b><span>SourceSignal</span></p>
+      <p><b>“Make your brand the answer AI gives.”</b><span>ZipTie</span></p>
+      <p><b>“Turn AI Into Your Newest Sales Channel”</b><span>Ahrefs</span></p>
+      <p class="why">Сильно, но это обещание результата. Нам такое нельзя.</p>
+    </div>
+    <div class="q">
+      <h2>Ясность: «увидьте, где вы»</h2>
+      <p><b>“see exactly where you stand on the invisible shelf”</b><span>Kasper</span></p>
+      <p><b>“see whether ChatGPT, Gemini, Claude and Perplexity recommend your business”</b><span>GrowHero</span></p>
+      <p><b>“See what people are searching everywhere, from Google to ChatGPT”</b><span>AnswerThePublic</span></p>
+      <p class="why">Глагол «see» продаёт знание, а не обещание. Это нам подходит.</p>
+    </div>
+    <div class="q">
+      <h2>Действие: «мы не только показываем, но и делаем»</h2>
+      <p><b>“Turn visibility into action in one platform.”</b><span>AirOps</span></p>
+      <p><b>“we apply the fix on your site, with your approval”</b><span>GrowHero</span></p>
+      <p><b>“Built to execute.”</b> · <b>“Your AI search team”</b><span>Petra Labs</span></p>
+      <p class="why">Покупатель устал от дашбордов. «With your approval» снимает страх.</p>
+    </div>
+    <div class="q">
+      <h2>Страх невидимости</h2>
+      <p><b>“Share of Invisible Shelf™”</b><span>Kasper</span></p>
+      <p><b>“We otter know where your brand shows up on AI Search”</b><span>Otterly, шутка про выдру</span></p>
+      <p class="why">«Невидимая полка» — образ, который запоминается за секунду.</p>
+    </div>
+    <div class="q">
+      <h2>Доказательства и масштаб</h2>
+      <p><b>“542 million+ search-backed prompts”</b><span>Ahrefs</span></p>
+      <p><b>“40,000+ marketing professionals”</b><span>Otterly; на других страницах 20k и 30k</span></p>
+      <p><b>“#1 AI search platform”</b>, 4.9/5 на G2<span>Peec</span></p>
+      <p><b>“27×” AI-referred traffic</b><span>Petra Labs, кейс</span></p>
+      <p class="why">Цифры работают, только если их можно проверить. У Otterly они расходятся.</p>
+    </div>
+    <div class="q">
+      <h2>Без риска: кнопки</h2>
+      <p><b>“Get started for free”</b> · <b>“Start Free Trial”</b><span>AnswerThePublic, Peec</span></p>
+      <p><b>“Get Your Free KASPER Report”</b><span>Kasper</span></p>
+      <p><b>“7-day free trial”, “no credit card”</b><span>ZipTie, Otterly</span></p>
+      <p class="why">Везде «free» и «отчёт». Бесплатный первый шаг — норма рынка.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Цитаты короткие, по сниппетам. Перед использованием сверить с живыми страницами.</span><span>zeroeight</span></div>
+</section>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · Слова конкурентов</span><span>2 из 2</span></div>
+  <h1>Что они продают и что из этого взять нам</h1>
+
+  <div class="cols">
+    <div>
+      <h2>Что продают почти все</h2>
+      <ul>
+        <li><b>Один балл:</b> 0–100, A–F или своё название — AI Success Score, Brand Inclusion Rate™.</li>
+        <li><b>Сравнение с конкурентами</b>: доля голоса, позиция.</li>
+        <li><b>Источники</b>, на которые опирается ИИ.</li>
+        <li><b>Действия</b>: карточки задач, правки, письма изданиям.</li>
+        <li><b>Бесплатный первый отчёт</b> или пробный период.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Как они говорят с покупателем</h2>
+      <ul>
+        <li><b>Короткие глаголы:</b> see, know, track, fix, win.</li>
+        <li><b>Образ вместо термина:</b> «invisible shelf», «the answer AI gives».</li>
+        <li><b>Контроль у клиента:</b> «with your approval».</li>
+        <li><b>Цифры масштаба</b> вместо отзывов клиентов.</li>
+        <li><b>Жаргон для маркетологов:</b> GEO, AEO, share of voice. Владельцу кафе он не нужен.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <h2>Что взять нам, переписав честно</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th style="width:44%">У них</th><th style="width:56%">У нас</th></tr>
+      <tr><td>“see exactly where you stand”</td><td>See where you stand when visitors ask AI about places like yours</td></tr>
+      <tr><td>“invisible shelf”</td><td>Is your café on AI’s shortlist, or the café next door?</td></tr>
+      <tr><td>“we apply the fix… with your approval”</td><td>We write the fix. You approve it. Nothing goes live without your OK.</td></tr>
+      <tr><td>“Turn visibility into action”</td><td>Not a dashboard. One list of fixes, with the text ready.</td></tr>
+      <tr><td>“AI Brand Perception and Fact-Checking”</td><td>Your facts, checked against what AI says about you</td></tr>
+      <tr><td>“Get Your Free Report”</td><td>Get my free AI check · Ready in a week · No card, no contract</td></tr>
+      <tr><td>Цифры масштаба</td><td>48 answers from ChatGPT and Claude, in your guests’ languages</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2 style="border:none;padding:0;margin-bottom:6px">Не брать никогда</h2>
+      <ul>
+        <li>«Be the brand AI recommends» и любые обещания рекомендаций.</li>
+        <li>«#1» и рейтинги, которые мы не можем доказать.</li>
+        <li>Цифры, которые расходятся между страницами.</li>
+        <li>Знаки ™ и придуманные индексы.</li>
+        <li>GEO, AEO, LLM в текстах для владельцев.</li>
+      </ul>
+    </div>
+    <div class="box dashed">
+      <h2 style="border:none;padding:0;margin-bottom:6px">Наши слова, которых нет у них</h2>
+      <ul>
+        <li>«In your guests’ languages»</li>
+        <li>«What your guests tell you»</li>
+        <li>«Guests who found you through AI, at least the ones we can count»</li>
+        <li>«I come to your café with the results»</li>
+        <li>«Confirmed by you»</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>zeroeight · Kirill Dedeshin · 07586 533390</span><span>zeroeight.app/start</span></div>
+</section>

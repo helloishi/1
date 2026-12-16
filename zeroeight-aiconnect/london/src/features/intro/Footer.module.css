@@ -1,0 +1,21 @@
+/* Footer lines: 12/16 --ink-3 (spec §2.2 item 7). */
+
+.footer {
+  composes: service from '../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* `How we count` only where the header has left it out: below 600 px (app/Header/Header.module.css). */
+/* Inside .footer, so this wins over the button's own display whatever order the stylesheets load in. */
+.footer .howWeCount {
+  display: none;
+}
+
+@media (width < 600px) {
+  .footer .howWeCount {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "file": "01-week-w1440.png",
+  "width": 1440,
+  "caption": "This week: 3 small checks (the mock has 3) — the progress bar under \"0 of 3 done\", the order as one small line."
+ },
+ {
+  "file": "02-how-w1440.png",
+  "width": 1440,
+  "caption": "How this works: three short lines (what and how much, how, the honest line); the published order as fine print."
+ },
+ {
+  "file": "03-all-done-w1440.png",
+  "width": 1440,
+  "caption": "\"All 3 done. That's this week.\" — the small finish (the marks still waiting for Undo)."
+ },
+ {
+  "file": "04-week-w390.png",
+  "width": 390,
+  "caption": "Phone: roomier rows, stacked full-width marks, every press at least the tap size."
+ }
+]

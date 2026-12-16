@@ -1,0 +1,8 @@
+/* The no-WebGL message (t:1573): body text in --ink-2. The layout centres it in the map region, whose --bg shows in
+   place of the map. */
+
+.text {
+  composes: text from '../../styles/type.module.css';
+  color: var(--ink-2);
+  text-align: center;
+}

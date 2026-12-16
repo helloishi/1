@@ -1,0 +1,124 @@
+<title>Gourmet Burger Club and zeroeight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one A4 sheet for the owner. What you get, then a dated plan for the first month, then today's baseline we will track, then what we need. Black on white for black-and-white printing. Single light look by choice. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3D3D3D;
+  --ink-3: #666666;
+  --rule: #CFCFCF;
+  --fill: #EFEFEF;
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.sheet { max-width: 860px; margin-inline: auto; padding: 38px 42px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 20px; }
+.top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.top b { color: var(--ink); }
+h1 { font-size: 34px; line-height: 1.06; font-weight: 900; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 8px; }
+p { margin: 0; }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 64ch; }
+.gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.gets > div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.gets > div:not(:nth-child(3n+1)) { padding-left: 14px; border-left: 1px solid var(--rule); }
+.gets b { display: block; font-size: 15px; line-height: 1.25; margin-bottom: 4px; }
+.gets p { font-size: 13.5px; color: var(--ink-2); }
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.step { border-top: 3px solid var(--ink); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.step .w { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.step p { font-size: 13.5px; color: var(--ink-2); }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.38; }
+th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; padding: 5px 10px 5px 0; border-bottom: 1.5px solid var(--ink); }
+td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { font-weight: 700; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; }
+.cols > div { min-width: 0; }
+.box { border: 1.5px solid var(--ink); padding: 12px 14px; }
+.box.dashed { border-style: dashed; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.foot { padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sheet { padding: 24px 18px; }
+  h1 { font-size: 27px; }
+  .gets, .timeline, .cols { grid-template-columns: 1fr; }
+  .gets > div:not(:nth-child(3n+1)) { padding-left: 0; border-left: none; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; font-size: 10pt; }
+  .sheet { border: none; padding: 0; max-width: none; gap: 13px; }
+  h1 { font-size: 22pt; } .lede { font-size: 11pt; }
+  .gets p, .step p, table { font-size: 9pt; } ul { font-size: 9.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+
+<section class="sheet">
+  <div class="top"><span><b>zeroeight</b> · For Gourmet Burger Club, 419–420 Strand</span><span>November 2026</span></div>
+  <h1>What changes when we start working together</h1>
+  <p class="lede">You already have what visitors look for: staff guests name in their reviews, burgers they rave about, halal food, a theatre offer, late opening and a spot by Trafalgar Square. AI doesn’t know most of this yet. We fix that, and show you every month what changed.</p>
+
+  <div>
+    <h3>What you get</h3>
+    <div class="gets">
+      <div><b>See what AI tells visitors</b><p>What ChatGPT and Claude say about you in six languages every month, and who they name instead.</p></div>
+      <div><b>One set of facts everywhere</b><p>The same hours, phone, address, menu names and offers on Google, Tripadvisor, OpenTable, Uber Eats and Deliveroo.</p></div>
+      <div><b>Your strengths in words AI can read</b><p>Halal, the 20% theatre offer, groups, kids menu and late opening, written clearly once you confirm them.</p></div>
+      <div><b>Reviews that say more</b><p>One QR card invites every guest the same way. Personal replies that name the dish or the occasion.</p></div>
+      <div><b>Know who came from AI</b><p>“How did you first hear about us?” on the table card, counted every month.</p></div>
+      <div><b>Fewer repeat complaints</b><p>We show what keeps coming back: noise downstairs, smoke at the door, delivery waits.</p></div>
+    </div>
+  </div>
+
+  <div>
+    <h3>Your first month</h3>
+    <div class="timeline">
+      <div class="step"><span class="w">Week 1</span><p>Full AI check: 12 questions, asked twice in ChatGPT and Claude, 48 answers. Your page of facts, for you to confirm.</p></div>
+      <div class="step"><span class="w">Week 2</span><p>Fix the listings: Google description and map label, hours, phone, the Uber Eats address. QR cards on the tables.</p></div>
+      <div class="step"><span class="w">Weeks 3–4</span><p>Halal and the theatre offer everywhere. Menu as text. A short FAQ in six languages. Personal review replies.</p></div>
+      <div class="step"><span class="w">Every month</span><p>The check again, and one page: what changed, how you compare with your neighbours, the next three tasks.</p></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Where you start, and what we track</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th style="width:42%">What we count</th><th style="width:58%">Today</th></tr>
+        <tr><td>AI answers that name you</td><td>Measured in week 1, out of 48</td></tr>
+        <tr><td>Facts that disagree online</td><td>At least 4: hours, phone, address, map label</td></tr>
+        <tr><td>Your best offer seen by AI</td><td>No: the AI search found no theatre offer</td></tr>
+        <tr><td>Tripadvisor reviews a month</td><td>About 1 (Google: about 50)</td></tr>
+        <tr><td>Lowest platform rating</td><td>Uber Eats 3.7 (20 ratings)</td></tr>
+        <tr><td>Guests who found you via AI</td><td>Unknown. Counted from week 2</td></tr>
+      </table>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="box">
+        <h3>What we need from you</h3>
+        <ul>
+          <li>Confirm halal (which dishes, which certifier) and the theatre offer terms.</li>
+          <li>One contact for content and one for the website and bookings.</li>
+          <li>About 10 minutes a week to approve changes.</li>
+        </ul>
+      </div>
+      <div class="box dashed">
+        <h3>Our promise</h3>
+        <ul>
+          <li>Nothing goes live without your OK.</li>
+          <li>We never buy, filter or reward reviews.</li>
+          <li>We don’t promise rankings or bookings. You see what changed, measured.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Central London from £350 a month, plus VAT. Monthly, stop anytime.</span><span>zeroeight · zeroeight.app · Instagram @zeroeight.app</span></div>
+</section>

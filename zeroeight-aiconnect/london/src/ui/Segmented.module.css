@@ -1,0 +1,35 @@
+/* Joined segments: one 1 px --ink outline, the selected segment filled --ink (t:1524). */
+
+.group {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill); /* L-2l design v4 */
+  overflow: hidden;
+}
+
+.segment {
+  composes: control from '../styles/type.module.css';
+  min-block-size: calc(var(--control-h) - 2px);
+  padding-inline: var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.segment + .segment {
+  border-inline-start: 1px solid var(--ink);
+}
+
+.checked {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.segment:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--surface);
+}
+
+.segment:not(.checked):focus-visible {
+  outline-color: var(--focus);
+}

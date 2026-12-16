@@ -1,0 +1,94 @@
+/* `Where models disagree` (L-2c §4.4): under the table, set off by a rule. The two pickers side by side; the three
+   groups stacked in a 400 px drawer and in three columns from a 480 px drawer (a container query on the section's
+   own width, so the drawer decides, not the window). */
+
+.lens {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--rule);
+}
+
+.heading {
+  composes: blockHeading from '../../../styles/type.module.css';
+}
+
+.line {
+  composes: phrase from '../../../styles/type.module.css';
+}
+
+.note {
+  composes: service from '../../../styles/type.module.css';
+}
+
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.label {
+  composes: groupLabel from '../../../styles/type.module.css';
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container (width >= 440px) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.groupHeading {
+  composes: columnHead from '../../../styles/type.module.css';
+}
+
+.places {
+  composes: phrase from '../../../styles/type.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A place and its two fractions; in a narrow column the fractions go under the name. */
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  /* L-2e §5: a place name breaks between words, never inside one. */
+  overflow-wrap: break-word;
+}
+
+.shares {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.more {
+  color: var(--ink-3);
+}

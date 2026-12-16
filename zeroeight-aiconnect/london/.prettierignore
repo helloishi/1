@@ -1,0 +1,6 @@
+# Not ours to format: built data, the basemap workstream and the binding spec.
+dist
+public
+scripts
+docs
+package-lock.json

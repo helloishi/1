@@ -1,0 +1,16 @@
+/* The title block (t:1715-1717; spec §2.2 item 1, §7.3): H1 22/28 weight 500, the no-ads line 13/18 --ink-2
+   directly under it. */
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.h1 {
+  composes: h1 from '../../styles/type.module.css';
+}
+
+.noAds {
+  composes: noAds from '../../styles/type.module.css';
+}

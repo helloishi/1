@@ -1,0 +1,17 @@
+/* The tick of a pressed chip and of a combobox's chosen row (t:1524; L-2 spec §2.5.1). Drawn with borders, so it needs
+   no icon outside the TZ's set (t:1516). Decorative: aria-pressed, or the field's value, carries the meaning. */
+
+.tick {
+  display: none;
+  flex: none;
+  inline-size: 5px;
+  block-size: 9px;
+  margin-block-start: -3px;
+  border-block-end: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+
+.tickShown {
+  display: block;
+}

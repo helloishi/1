@@ -1,0 +1,11 @@
+{
+ "venue": "V09",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does Brixton House theatre in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:47+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Brixton House is a purpose-built venue that opened in 2022 on Coldharbour Lane (it replaced Ovalhouse), and it was designed to be step-free, with lifts between floors and accessible toilets. I can't check live information from here, so I can't confirm the details, such as how many accessible toilets there are, which floors they're on, or whether there's a Changing Places facility with a hoist and changing bench.\n\nFor the specifics, you could:\n- Check the Access page on the Brixton House website (brixtonhouse.co.uk).\n- Contact the box office or access team. They can usually advise on toilet locations, wheelchair spaces, and step-free routes, and can note your needs ahead of your visit.\n\nIf you need a Changing Places toilet in particular, ask them directly, or check the Changing Places online map.",
+ "stderr": ""
+}

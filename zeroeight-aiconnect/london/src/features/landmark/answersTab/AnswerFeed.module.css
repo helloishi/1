@@ -1,0 +1,18 @@
+/* The virtualised feed (spec §9.3 recipe): the spacer is as tall as all rows together (--list-h, set from code) and
+   each row sits at its own offset (--row-y, set from code). Logical properties, as rows hold AI text (t:581). */
+
+.feed {
+  min-inline-size: 0;
+}
+
+.spacer {
+  position: relative;
+  block-size: var(--list-h, 0);
+}
+
+.row {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  transform: translateY(var(--row-y, 0));
+}

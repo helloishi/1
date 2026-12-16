@@ -1,0 +1,14 @@
+/* `FILTERS` on the left, `Reset (n)` on the right (t:260). The label is 11/16 uppercase via CSS (t:1480). Both line
+   boxes are 16 px and centred, so the row keeps its height when `Reset (n)` appears and the panel never shifts. */
+
+.filtersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  composes: groupLabel from '../../styles/type.module.css';
+  composes: target from '../../styles/focus.module.css';
+}

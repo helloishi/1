@@ -1,0 +1,11 @@
+{
+ "venue": "V10",
+ "question": "Q05",
+ "repeat": 2,
+ "asked": "Does Battersea Arts Centre in London have a hearing loop?",
+ "askedAt": "2026-12-01T23:51:55+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "I'll check their website rather than rely on memory.\n\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">curl -sL --max-time 20 https://bac.org.uk/access/ | sed 's/<[^>]*>/ /g' | grep -i -E -B2 -A2 \"loop|hearing|infrared|induction\" | head -60</parameter>\n</invoke>",
+ "stderr": ""
+}

@@ -1,0 +1,16 @@
+/* Above the feed: the warning 13/18 --ink with no icon (t:1388), the chips, the counter 12/16 --ink-3. */
+
+.above {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.warning {
+  composes: phrase from '../../../styles/type.module.css';
+  color: var(--ink);
+}
+
+.counter {
+  composes: service from '../../../styles/type.module.css';
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This week: things to check (mockup)</title>
+<style>
+:root{--paper:#FAF9F6;--surface:#fff;--ink:#141413;--ink-2:#4D4B46;--ink-3:#72706B;--hairline:#E6E3DC;--hairline-strong:#CFCAC0;--field:#8A857B;--tint:#F1EFE9;--accent:#0E6B66;--accent-tint:#E4EFEC;--warn:#F3ECD8;--error:#A3161A;--serif:Georgia,'Times New Roman',Times,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+.example{background:var(--warn);border:1px solid var(--hairline-strong);padding:8px 12px;font-size:14px;margin-bottom:20px}
+h1{font:400 32px/1.2 var(--serif);margin:0 0 4px}
+.sub{color:var(--ink-2);margin:0 0 16px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);margin-bottom:20px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 16px;font:inherit;cursor:pointer;color:var(--ink-2);min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom:3px solid var(--accent);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;color:var(--ink-2)}
+.bar{flex:1;height:6px;background:var(--tint);border:1px solid var(--hairline)}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.card{background:var(--surface);border:1px solid var(--hairline-strong);padding:16px;margin-bottom:12px}
+.card.done{background:var(--tint);opacity:.85}
+.card .tag{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.card .tag.contra{color:var(--error);font-weight:600}
+.fact{font:400 20px/1.3 var(--serif);margin:4px 0 8px}
+.meta{font-size:14px;color:var(--ink-2);margin:2px 0}
+.meta b{color:var(--ink)}
+.ai{background:var(--tint);padding:8px 10px;margin:8px 0;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns button,.btn{min-height:44px;min-width:76px;padding:0 16px;font:inherit;border:1px solid var(--field);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:2px}
+.btns button:hover,.btn:hover{background:var(--tint)}
+.btns .yes{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.answer{font-size:14px;color:var(--accent);margin-top:10px}
+.fix{display:none;border-top:1px solid var(--hairline);margin-top:12px;padding-top:12px}
+.fix.open{display:block}
+.fix label{display:block;font-size:14px;margin:8px 0 2px;color:var(--ink-2)}
+.fix input[type=text],.fix input[type=url],.fix textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--field);border-radius:2px;background:#fff}
+.fix input[type=file]{font:inherit;max-width:100%}
+.note{font-size:13px;color:var(--ink-3);margin-top:6px}
+.more{text-align:center;margin:16px 0}
+.panel{background:var(--surface);border:1px solid var(--hairline-strong);padding:16px;position:sticky;top:16px}
+.panel h2{font:400 20px var(--serif);margin:0 0 8px}
+.badge{display:inline-block;background:var(--accent-tint);color:var(--accent);padding:2px 8px;font-size:13px;margin-bottom:8px}
+pre{background:var(--tint);padding:10px;font:12px/1.5 var(--mono);overflow:auto;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.steps{list-style:none;padding:0;margin:12px 0}
+.steps li{padding:10px 12px 10px 36px;position:relative;border-left:2px solid var(--accent);margin-bottom:8px;background:var(--surface)}
+.steps li:before{content:"\2713";position:absolute;left:12px;color:var(--accent)}
+.steps li.later:before{content:"\2192";color:var(--ink-3)}
+.steps li.later{border-left-color:var(--hairline-strong)}
+.hidden{display:none}
+.pf{list-style:none;margin:8px 0;padding:0;border-top:1px solid var(--hairline)}
+.pf li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--hairline);font-size:14px}
+.pf .pn{min-width:0;overflow-wrap:anywhere}
+.sw{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.sw.off{opacity:.5;cursor:not-allowed}
+.hint{font-size:13px;background:var(--warn);padding:6px 10px;margin:8px 0}
+.hint.ok{background:var(--accent-tint)}
+@media(max-width:900px){.panel{position:static}}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="example">Mockup. All data is fictional: "Example Café" is a made-up place, not a real business.</div>
+<h1>This week: <span id="n">5</span> things to check</h1>
+<p class="sub">Example Café, Facts about your business. Facts where sources disagree and the basics (hours, address, booking) come first.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="list">Checks</button>
+<button role="tab" aria-selected="false" data-tab="done">After you sent a correction</button>
+</div>
+
+<div class="layout">
+<main>
+<section id="tab-list">
+<div class="progress"><span id="pt">0 of 5 answered</span><div class="bar"><i id="pb"></i></div></div>
+<div id="cards"></div>
+<div class="more"><button class="btn" id="more">Show 5 more</button><div class="note" id="morenote">The next 5 are less urgent: kids menu, dogs, payment.</div></div>
+</section>
+
+<section id="tab-done" class="hidden">
+<div class="card">
+<span class="tag">Correction received</span>
+<p class="fact">AI said: "Example Café has no kids menu." You said: "There is one."</p>
+<p class="meta">Sent today, 5 Dec 2026, 10:42. Attachment: <b>menu-photo.jpg</b> (1 photo). Answered by: owner (signed in).</p>
+<ul class="steps">
+<li><b>We got your menu photo.</b> It is stored with your answer and the text version you saw.</li>
+<li><b>Added "Kids menu: yes"</b> to your facts as an owner's statement (the photo stays private and is not published).</li>
+<li><b>Not published yet.</b> Switch Publish on for this one fact in the panel (it unlocks after ownership is proven). Shown as "Confirmed by the owner on 5 Dec 2026".</li>
+<li class="later"><b>Tip: add it to your own website too.</b> AI reads your site first. A kids menu named only in a photo is invisible to it. See the site-check "Kids Menu" fix.</li>
+</ul>
+<div class="btns"><button class="btn">Undo this answer</button><button class="btn">Open site-check: Kids Menu</button></div>
+<p class="note">We never publish allergen or gluten-free claims, even if the photo mentions them.</p>
+</div>
+</section>
+</main>
+
+<aside class="panel">
+<h2>Your facts page</h2>
+<span class="badge">Confirmed by the owner on 5 Dec 2026</span>
+<p class="meta" id="pcount"></p>
+<p class="meta">Each fact has its own Publish switch. Nothing goes public by default, and the page stays hidden from search until 5 facts are published.</p>
+<ul class="pf" id="pf"></ul>
+<p class="hint" id="phint">Publish switches are locked until you prove you own this business.</p>
+<p class="meta"><b>Ownership:</b> <span id="own">not proven yet</span></p>
+<p class="meta">Add this to your site's &lt;head&gt;, or confirm by email to your domain.</p>
+<pre>&lt;meta name="zeroeight-owner"
+ content="EXAMPLE-CODE-1234"&gt;</pre>
+<button class="btn" id="prove" type="button">Demo: pretend ownership is proven</button>
+<p class="meta" style="margin-top:16px">Embed for your site (later stage, plain HTML, no script):</p>
+<pre>&lt;p&gt;Example Café is a cafe at
+12 Example Street, London E0 0XX.
+&lt;a href="https://facts.example/london/example-cafe-e0"
+ rel="nofollow"&gt;Facts confirmed by the owner&lt;/a&gt;&lt;/p&gt;</pre>
+<p class="note">No opening hours in the embed, so they cannot go out of date on your site.</p>
+<p class="note">Still true? We ask again after 90 days.</p>
+</aside>
+</div>
+</div>
+
+<script>
+var DATA=[
+{t:"Check first",c:1,f:"Opening hours: Sat 09:00-17:00",src:"Your website, 2 Dec 2026",ai:"ChatGPT and Gemini say: closed on Saturdays. Google profile says 09:00-15:00."},
+{t:"Check first",c:1,f:"Booking: online at example.test/book",src:"Your website, 2 Dec 2026",ai:"Claude says: walk-in only. ChatGPT says: book by phone."},
+{t:"Hours",f:"Opening hours: Mon-Fri 08:00-18:00",src:"Your website, 2 Dec 2026",ai:"Perplexity says: 07:30-17:00."},
+{t:"Address",f:"12 Example Street, London E0 0XX",src:"Your website footer, 2 Dec 2026",ai:"All 4 models agree."},
+{t:"Phone",f:"Phone: 020 0000 0000",src:"Your website, 2 Dec 2026",ai:"Gemini shows a different number (old)."},
+{t:"Booking",f:"Groups of 8+ must book ahead",src:"Entered by our team from your site, 3 Dec 2026",ai:"No model mentions it."},
+{t:"Kids",f:"Kids menu: no",src:"AI answer, 4 Dec 2026 (not yet a fact)",ai:"ChatGPT: \"no kids menu\". Your site does not mention one."},
+{t:"Dogs",f:"Dogs welcome inside",src:"Your Google profile (live lookup), 4 Dec 2026",ai:"Not mentioned by any model."},
+{t:"Payment",f:"Cards accepted, no cash",src:"Your website, 2 Dec 2026",ai:"Perplexity says: cash only."},
+{t:"High chairs",f:"High chairs available",src:"Entered by you, 20 Nov 2026",ai:"Not mentioned by any model."}
+];
+var answered=0,total=5,box=document.getElementById('cards');
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+DATA.forEach(function(d,i){
+ var e=document.createElement('div');e.className='card'+(i>=5?' hidden':'');e.id='c'+i;
+ e.innerHTML='<span class="tag'+(d.c?' contra':'')+'">'+d.t+(d.c?' - sources disagree':'')+'</span>'+
+ '<p class="fact">'+esc(d.f)+'</p>'+
+ '<p class="meta"><b>Source:</b> '+esc(d.src)+'</p>'+
+ '<div class="ai"><b>What AI says:</b> '+esc(d.ai)+'</div>'+
+ '<div class="btns"><button class="yes" data-a="Yes">Yes</button><button data-a="No">No</button><button data-a="Fix">Fix</button><button data-a="Not sure">Not sure - ask me later</button></div>'+
+ '<form class="fix"><label>Link</label><input type="url" placeholder="https://"><label>Text</label><textarea rows="2" placeholder="What is correct?"></textarea><label>File or photo (menu, sign) - later stage</label><input type="file" accept="image/*,.pdf"><label>Comment</label><input type="text" placeholder="Anything we should know"><div class="btns"><button type="submit" class="btn primary">Send correction</button></div><p class="note">Optional. Without a file we use your word for simple facts like hours. Never for allergens.</p></form>'+
+ '<div class="answer"></div>';
+ box.appendChild(e);
+ e.querySelector('.btns').addEventListener('click',function(ev){
+  var a=ev.target.getAttribute('data-a');if(!a)return;
+  if(a==='Fix'){e.querySelector('.fix').classList.toggle('open');return}
+  finish(e,a);
+ });
+ e.querySelector('form').addEventListener('submit',function(ev){ev.preventDefault();finish(e,'Fix sent')});
+});
+function refresh(){
+ document.getElementById('pt').textContent=answered+' of '+total+' answered';
+ document.getElementById('pb').style.width=(answered*100/total)+'%';
+ document.getElementById('n').textContent=total-answered;
+}
+function finish(e,a){
+ if(!e.classList.contains('done')){answered++;e.classList.add('done')}
+ e.querySelector('.fix').classList.remove('open');
+ e.querySelector('.answer').textContent='Answer: '+a+'. Recorded: you, 5 Dec 2026 10:4'+(answered%10)+', text version v1. Undo';
+ refresh();
+}
+document.getElementById('more').addEventListener('click',function(){
+ total=DATA.length;box.querySelectorAll('.card.hidden').forEach(function(c){c.classList.remove('hidden')});
+ this.classList.add('hidden');
+ document.getElementById('morenote').textContent='That is all for this week.';refresh();
+});
+var FACTS=[{n:"Address: 12 Example Street, London E0 0XX",p:false},{n:"Phone: 020 0000 0000",p:false},{n:"Opening hours: Mon-Fri 08:00-18:00",p:false},{n:"Kids menu: yes (owner's statement)",p:false}],owned=false;
+function drawFacts(){
+ var ul=document.getElementById('pf');ul.innerHTML='';var np=0;
+ FACTS.forEach(function(f,i){
+  if(f.p)np++;
+  var li=document.createElement('li');
+  li.innerHTML='<span class="pn">'+esc(f.n)+'</span><label class="sw'+(owned?'':' off')+'"><input type="checkbox"'+(f.p?' checked':'')+(owned?'':' disabled')+' aria-label="Publish: '+esc(f.n)+'"> Publish</label>';
+  li.querySelector('input').addEventListener('change',function(){f.p=this.checked;drawFacts()});
+  ul.appendChild(li);
+ });
+ document.getElementById('pcount').textContent=FACTS.length+' facts confirmed, '+np+' published.';
+ var h=document.getElementById('phint');
+ h.className='hint'+(owned?' ok':'');
+ h.textContent=owned?(np>=5?'Page is visible to search.':'Page stays hidden from search until 5 facts are published ('+np+' now).'):'Publish switches are locked until you prove you own this business.';
+ document.getElementById('own').textContent=owned?'proven (meta tag found)':'not proven yet';
+}
+document.getElementById('prove').addEventListener('click',function(){owned=true;this.classList.add('hidden');drawFacts()});
+drawFacts();
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+ document.getElementById('tab-list').classList.toggle('hidden',b.dataset.tab!=='list');
+ document.getElementById('tab-done').classList.toggle('hidden',b.dataset.tab!=='done');
+})});
+</script>
+</body>
+</html>

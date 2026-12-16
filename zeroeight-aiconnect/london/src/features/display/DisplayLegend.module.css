@@ -1,0 +1,66 @@
+/* The key under a Display row (L-2c §2.2, §2.3): 12/16 --ink-3 words, each after its mark, wrapping as a row of
+   short items under the row's explanation. The Walks samples use the map's --walk, as drawn. */
+
+.legend {
+  composes: service from '../../styles/type.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding-block-start: var(--space-1);
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* A fixed slot, so the words line up whatever the mark's size. */
+.mark {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-inline-size: 16px;
+}
+
+.line {
+  inline-size: 24px;
+  block-size: 8px;
+  fill: none;
+}
+
+/* The Thames Path: 1.5 px --walk dashed 4 × 3 line widths (map/style/walks.ts). */
+.path {
+  stroke: var(--walk);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4.5;
+}
+
+/* A shared-use street: the 4 px --walk casing at 25 % under the 0.5 px street line. */
+.sharedCasing {
+  stroke: var(--walk);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.25;
+}
+
+.sharedStreet {
+  stroke: var(--base-line);
+  stroke-width: 1;
+}
+
+/* A town centre (L-2d §3.5): --town-centre fill at the z13–15 opacity under its 1 px dotted outline. */
+.swatch {
+  inline-size: 20px;
+  block-size: 12px;
+}
+
+.centre {
+  fill: color-mix(in srgb, var(--town-centre) 14%, transparent);
+  stroke: var(--town-centre);
+  stroke-width: 1;
+  stroke-dasharray: 0.5 2;
+  stroke-linecap: round;
+}

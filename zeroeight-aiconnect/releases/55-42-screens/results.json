@@ -1,0 +1,519 @@
+[
+  {
+    "name": "1280: analytics header has Back to start, Map ↗, Sign out",
+    "ok": true,
+    "detail": [
+      "Back to start",
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "1280: Map ↗ link is a new tab to /ai-connect/london/",
+    "ok": true,
+    "detail": {
+      "text": "Map ↗",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "Open the London map (new tab)",
+      "h": 44,
+      "dataNav": false
+    }
+  },
+  {
+    "name": "1280: Map ↗ target ≥ 44px",
+    "ok": true,
+    "detail": 44
+  },
+  {
+    "name": "1280: brand and every link on one line each, links in one row, nothing past the edge",
+    "ok": true,
+    "detail": {
+      "navTexts": [
+        "Back to start",
+        "Map ↗",
+        "Sign out"
+      ],
+      "map": {
+        "text": "Map ↗",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "label": "Open the London map (new tab)",
+        "h": 44,
+        "dataNav": false
+      },
+      "linksOneLine": true,
+      "navInRow": true,
+      "brandOneLine": true,
+      "headerH": 56,
+      "headerFits": true,
+      "pageFits": true,
+      "maxRight": 1264,
+      "width": 1280
+    }
+  },
+  {
+    "name": "1280: start header has Map ↗ and Sign out",
+    "ok": true,
+    "detail": [
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "1280: no console errors in AI check",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "375: analytics header has Back to start, Map ↗, Sign out",
+    "ok": true,
+    "detail": [
+      "Back to start",
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "375: Map ↗ link is a new tab to /ai-connect/london/",
+    "ok": true,
+    "detail": {
+      "text": "Map ↗",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "Open the London map (new tab)",
+      "h": 44,
+      "dataNav": false
+    }
+  },
+  {
+    "name": "375: Map ↗ target ≥ 44px",
+    "ok": true,
+    "detail": 44
+  },
+  {
+    "name": "375: brand and every link on one line each, links in one row, nothing past the edge",
+    "ok": true,
+    "detail": {
+      "navTexts": [
+        "Back to start",
+        "Map ↗",
+        "Sign out"
+      ],
+      "map": {
+        "text": "Map ↗",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "label": "Open the London map (new tab)",
+        "h": 44,
+        "dataNav": false
+      },
+      "linksOneLine": true,
+      "navInRow": true,
+      "brandOneLine": true,
+      "headerH": 65,
+      "headerFits": true,
+      "pageFits": true,
+      "maxRight": 234,
+      "width": 375
+    }
+  },
+  {
+    "name": "375: start header has Map ↗ and Sign out",
+    "ok": true,
+    "detail": [
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "375: no console errors in AI check",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "320: analytics header has Back to start, Map ↗, Sign out",
+    "ok": true,
+    "detail": [
+      "Back to start",
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "320: Map ↗ link is a new tab to /ai-connect/london/",
+    "ok": true,
+    "detail": {
+      "text": "Map ↗",
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "label": "Open the London map (new tab)",
+      "h": 44,
+      "dataNav": false
+    }
+  },
+  {
+    "name": "320: Map ↗ target ≥ 44px",
+    "ok": true,
+    "detail": 44
+  },
+  {
+    "name": "320: brand and every link on one line each, links in one row, nothing past the edge",
+    "ok": true,
+    "detail": {
+      "navTexts": [
+        "Back to start",
+        "Map ↗",
+        "Sign out"
+      ],
+      "map": {
+        "text": "Map ↗",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "label": "Open the London map (new tab)",
+        "h": 44,
+        "dataNav": false
+      },
+      "linksOneLine": true,
+      "navInRow": true,
+      "brandOneLine": true,
+      "headerH": 65,
+      "headerFits": true,
+      "pageFits": true,
+      "maxRight": 234,
+      "width": 320
+    }
+  },
+  {
+    "name": "320: start header has Map ↗ and Sign out",
+    "ok": true,
+    "detail": [
+      "Map ↗",
+      "Sign out"
+    ]
+  },
+  {
+    "name": "320: no console errors in AI check",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "click opens a new tab; AI check stays on its page",
+    "ok": true,
+    "detail": {
+      "opened": "",
+      "stayed": "/ai-connect/analytics"
+    }
+  },
+  {
+    "name": "london-1280: London page (not AI check) at /ai-connect/london/",
+    "ok": true,
+    "detail": "London Through AI Eyes"
+  },
+  {
+    "name": "london-1280: worker file served as text/javascript",
+    "ok": true,
+    "detail": [
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js"
+    ]
+  },
+  {
+    "name": "london-1280: basemap GeoJSON served",
+    "ok": true,
+    "detail": [
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson"
+    ]
+  },
+  {
+    "name": "london-1280: no 404 on the stand-in so far",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-1280: glyphs load",
+    "ok": true,
+    "detail": {
+      "url": "http://localhost:57441/ai-connect/london/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "mime": "application/octet-stream"
+    }
+  },
+  {
+    "name": "london-1280: API answered",
+    "ok": true,
+    "detail": [
+      "200 /api/air/v1/places",
+      "200 /api/air/v1/offerings",
+      "200 /api/air/v1/questions",
+      "200 /api/air/v1/llms",
+      "200 /api/air/v1/points",
+      "200 /api/air/v1/point_categories",
+      "200 /api/air/v1/districts"
+    ]
+  },
+  {
+    "name": "london-1280: requests only to /ai-connect/ and /api/air/v1/",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-1280: no errors (console, CSP, loads)",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-1280: storage holds only air_jwt",
+    "ok": true,
+    "detail": {
+      "local": 0,
+      "session": 0,
+      "cookies": [
+        "air_jwt"
+      ]
+    }
+  },
+  {
+    "name": "london-landmark-1280: London page (not AI check) at /ai-connect/london/",
+    "ok": true,
+    "detail": "London Through AI Eyes"
+  },
+  {
+    "name": "london-landmark-1280: worker file served as text/javascript",
+    "ok": true,
+    "detail": [
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js"
+    ]
+  },
+  {
+    "name": "london-landmark-1280: basemap GeoJSON served",
+    "ok": true,
+    "detail": [
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-b.geojson"
+    ]
+  },
+  {
+    "name": "london-landmark-1280: no 404 on the stand-in so far",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-landmark-1280: glyphs load",
+    "ok": true,
+    "detail": {
+      "url": "http://localhost:57441/ai-connect/london/fonts/Noto%20Sans%20SemiBold/0-255.pbf",
+      "status": 200,
+      "mime": "application/octet-stream"
+    }
+  },
+  {
+    "name": "london-landmark-1280: API answered",
+    "ok": true,
+    "detail": [
+      "200 /api/air/v1/places",
+      "200 /api/air/v1/points",
+      "200 /api/air/v1/point_categories",
+      "200 /api/air/v1/llms",
+      "200 /api/air/v1/districts",
+      "200 /api/air/v1/questions",
+      "200 /api/air/v1/responses",
+      "200 /api/air/v1/analytics_data/23.json",
+      "200 /api/air/v1/analytics_data/31.json",
+      "200 /api/air/v1/analytics_data/13.json",
+      "200 /api/air/v1/analytics_data/30.json",
+      "200 /api/air/v1/analytics_data/12.json",
+      "200 /api/air/v1/analytics_data/21.json",
+      "200 /api/air/v1/analytics_data/22.json",
+      "200 /api/air/v1/analytics_data/29.json",
+      "200 /api/air/v1/analytics_data/20.json",
+      "200 /api/air/v1/analytics_data/19.json",
+      "200 /api/air/v1/analytics_data/11.json",
+      "200 /api/air/v1/analytics_data/28.json",
+      "200 /api/air/v1/analytics_data/18.json",
+      "200 /api/air/v1/analytics_data/27.json",
+      "200 /api/air/v1/analytics_data/10.json",
+      "200 /api/air/v1/analytics_data/17.json"
+    ]
+  },
+  {
+    "name": "london-landmark-1280: requests only to /ai-connect/ and /api/air/v1/",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-landmark-1280: no errors (console, CSP, loads)",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-landmark-1280: landmark drawer shows Trafalgar Square",
+    "ok": true,
+    "detail": "08 zeroeight\nLondon Through AI Eyes\nSign out\nLondon Through AI Eyes\n·\nAbout\n\nNo ads, no paid placements. Nobody can pay to appear here or to rank higher.\n\nFILTERS\n1 day\n7 days\n30 days\nUp to: 19 Nov 2026\nNEIGHBOURHOOD\ncity\n\nNot affiliated with or endorsed by OpenAI, Anthropic, Google or DeepSeek.\n\nMa"
+  },
+  {
+    "name": "london-landmark-1280: storage holds only air_jwt",
+    "ok": true,
+    "detail": {
+      "local": 0,
+      "session": 0,
+      "cookies": [
+        "air_jwt"
+      ]
+    }
+  },
+  {
+    "name": "london-375: London page (not AI check) at /ai-connect/london/",
+    "ok": true,
+    "detail": "London Through AI Eyes"
+  },
+  {
+    "name": "london-375: worker file served as text/javascript",
+    "ok": true,
+    "detail": [
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js",
+      "200 text/javascript; charset=utf-8 ai-connect/london/assets/maplibre-gl-worker-BZdkatZW.js"
+    ]
+  },
+  {
+    "name": "london-375: basemap GeoJSON served",
+    "ok": true,
+    "detail": [
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-b.geojson",
+      "200 application/json ai-connect/london/geo/manifest.json",
+      "200 application/octet-stream ai-connect/london/geo/borough-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/boroughs.geojson",
+      "200 application/octet-stream ai-connect/london/geo/park-labels.geojson",
+      "200 application/octet-stream ai-connect/london/geo/parks.geojson",
+      "200 application/octet-stream ai-connect/london/geo/water.geojson",
+      "200 application/octet-stream ai-connect/london/geo/rail.geojson",
+      "200 application/octet-stream ai-connect/london/geo/roads-main.geojson"
+    ]
+  },
+  {
+    "name": "london-375: no 404 on the stand-in so far",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-375: glyphs load",
+    "ok": true,
+    "detail": {
+      "url": "http://localhost:57441/ai-connect/london/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "mime": "application/octet-stream"
+    }
+  },
+  {
+    "name": "london-375: API answered",
+    "ok": true,
+    "detail": [
+      "200 /api/air/v1/places",
+      "200 /api/air/v1/offerings",
+      "200 /api/air/v1/llms",
+      "200 /api/air/v1/points",
+      "200 /api/air/v1/point_categories",
+      "200 /api/air/v1/districts"
+    ]
+  },
+  {
+    "name": "london-375: requests only to /ai-connect/ and /api/air/v1/",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-375: no errors (console, CSP, loads)",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "london-375: storage holds only air_jwt",
+    "ok": true,
+    "detail": {
+      "local": 0,
+      "session": 0,
+      "cookies": [
+        "air_jwt"
+      ]
+    }
+  },
+  {
+    "name": "/ai-connect/london (no slash) opens the map",
+    "ok": true,
+    "detail": {
+      "title": "London Through AI Eyes",
+      "path": "/ai-connect/london"
+    }
+  },
+  {
+    "name": "/ai-connect/london: no errors",
+    "ok": true,
+    "detail": []
+  }
+]

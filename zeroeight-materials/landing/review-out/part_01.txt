@@ -1,0 +1,7 @@
+1. **Отели: одна гостиница в трёх районах**
+- **Где**: ## Отели — карточки 01, 03; From finding to action.
+- **Сейчас**: «Quiet small hotel near King's Cross under £150?» → «2. **Your hotel**: quiet side street, breakfast included»; FtA «(Sussex Gardens, Paddington)», ««Breakfast costs extra.»», «14 of 36 guests» при Hidden strengths «17 / 2»; отзыв «Breakfast was simple».
+- **Стало**: карточка 01 — `Quiet hotel near Paddington with breakfast included?` → 1. Hotel A: quiet mews, breakfast included · 2. **Your hotel**: two minutes from the Heathrow Express · 3. Hotel C: bigger rooms, no lift. FtA — `17 of 36 guests mention them.` Отзыв — `Room at the back was quiet, slept really well. Cooked breakfast was included and the coffee was decent.`
+- **Почему**: по FtA ИИ не знает о тишине и ошибается в завтраке — назвать вас за них не может; 14 ≠ 17.
+- **Вес**: блокер.
+

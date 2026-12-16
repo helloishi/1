@@ -1,0 +1,25 @@
+/* L-2h: the `Language` and `Time of day` chip rows, styled as the `Model` chips (ModelChips.module.css): the label
+   13/16 --ink-2, then the chips, which wrap. */
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block-end: var(--space-2);
+}
+
+.label {
+  composes: control from '../../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  min-block-size: var(--chip-h);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}

@@ -1,0 +1,15 @@
+/* The nearest landmarks with questions (L-2 spec §2.10): body text like the sentence above it, the landmarks as text
+   buttons in the same size, so the line reads as one sentence and wraps between them. 8 px under the sentence, whose
+   paragraph (LandmarkLevel.module.css `.notAsked`) ends with 16 px of padding. Ours: the TZ gives no style. */
+
+.line {
+  composes: text from '../../../styles/type.module.css';
+  margin-block-start: calc(var(--space-2) - var(--space-4));
+  padding: 0 var(--gutter) var(--space-4);
+}
+
+/* Inside the line, so it outranks the button's composed `control` role whichever stylesheet loads last. */
+.line .landmark {
+  font-size: inherit;
+  line-height: inherit;
+}

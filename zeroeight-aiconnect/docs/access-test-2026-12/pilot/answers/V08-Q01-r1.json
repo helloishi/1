@@ -1,0 +1,11 @@
+{
+ "venue": "V08",
+ "question": "Q01",
+ "repeat": 1,
+ "asked": "Is there step-free access into Hackney Empire in London?",
+ "askedAt": "2026-12-01T23:51:39+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Broadly yes, but I can't check live information, so please confirm the details with the theatre before you go.\n\n**What I understand to be the case**\n- **Entrance:** The Mare Street entrance has level or near-level access into the foyer.\n- **Auditorium:** There are wheelchair spaces in the stalls, and I believe in some other levels too.\n- **Lift:** There is a lift to some upper levels, but the highest tiers (such as the gallery) probably aren't step-free.\n- **Other facilities:** Accessible toilets, a hearing loop or infrared system, and a companion ticket scheme are usually available. Assistance dogs are welcome.\n\n**What to check**\n- Which levels the lift serves, and where the wheelchair spaces are.\n- How to book wheelchair spaces. These often have to be booked through the box office rather than the online seat map.\n- Step-free routes to the bar, toilets and any studio or secondary spaces.\n- Whether a particular show or event has a different layout.\n\n**How to confirm**\n- The Access page on hackneyempire.co.uk\n- The box office, by phone or email, who can usually answer specific questions and book accessible seats.\n- AccessAble (accessable.co.uk), which has detailed access guides for many UK venues.\n\nIf you tell me which show or seating area you have in mind, I can help you work out what to ask them.",
+ "stderr": ""
+}

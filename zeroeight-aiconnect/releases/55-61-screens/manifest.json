@@ -1,0 +1,10 @@
+{"build":"55-61","date":"2026-12-06","mock":"tests/helpers/mock.js, company 2 (The Ned), Chrome","design":"docs/design-facts-55-60/v4","shots":{
+"01-check-1440.png":"This check: 10 small checks — steps 01/02/03, AI says group, Send panel on the right",
+"02a-edit-open-1440.png":"My fact has changed — field open on an AI card",
+"02-marked-1440.png":"Marked: Right / fact changed / website Wrong with What's right? and Also fix it on your website / Skipped",
+"03-ticked-1440.png":"Owner box ticked: Send 1 answer and 1 fact change",
+"04-leave-1440.png":"Close with marks not sent: Stay and send / Close anyway",
+"05-after-send-1440.png":"After Send: Sent. Thank you! ...",
+"06-check-390.png":"Phone 390: cards",
+"07-marked-390.png":"Phone 390: bottom bar 1 of 10 done, segments, Send 1 answer",
+"08-sheet-390.png":"Phone 390: sheet with the owner box"}}

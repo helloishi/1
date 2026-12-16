@@ -1,0 +1,92 @@
+/* The map's controls and credit (spec §2.1, §6.6; L-2 spec §2.8): the control row, then the credit, which wraps from
+   the right, both at the bottom of the visible map. Only the controls and the credit take pointer events: everything
+   else still drags the map. */
+
+/* The corner covers the visible map inside a 12 px margin, keeping clear of the drawer, whose measured width the
+   layout sets as --drawer-inset, so the credit stays visible while the drawer is open. Its layer is above the other
+   overlays on the map, so the signed-out card or the banner never covers the Display popover. */
+.corner {
+  position: absolute;
+  z-index: var(--z-map-controls);
+  inset-block: var(--space-3);
+  inset-inline: var(--space-3) calc(var(--drawer-inset, 0px) + var(--space-3));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+/* The control row (t:225 `Display ▾ … Whole London · + / −`): stretched across the corner and up to its top, with the
+   controls along its bottom edge, `Display` at the start and the rest at the end. It is the containing block of the
+   Display popover, which opens upwards into the room above the controls (DisplayControl.module.css). */
+.buttons {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.display {
+  margin-inline-end: auto;
+}
+
+/* Over the map the controls sit on --surface, so they read over roads and parks. */
+.wholeLondon,
+.zoom {
+  min-block-size: var(--control-h);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-max);
+  pointer-events: auto;
+}
+
+.wholeLondon {
+  padding-inline: var(--space-3);
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: auto;
+}
+
+.scaleAndNorth {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* MapLibre's scale bar in our service type and colours, like the credit beside it. MapLibre sets the bar's width
+   itself, through the CSSOM, and its own stylesheet sets a font size that this one replaces. The slot keeps the bar's
+   widest size (SCALE_MAX_WIDTH_PX in useScaleBar.ts) with the bar at its end, beside the N: the credit then wraps the
+   same way at every zoom, so the control row above it never moves under the pointer. */
+.scale {
+  composes: service from '../styles/type.module.css';
+  display: flex;
+  justify-content: flex-end;
+  min-inline-size: 100px;
+}
+
+.scale :global(.maplibregl-ctrl-scale) {
+  padding-inline: var(--space-1);
+  border: 1px solid var(--ink-3);
+  border-block-start: 0;
+  background: var(--surface-over-map);
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.north {
+  composes: groupLabel from '../styles/type.module.css';
+}

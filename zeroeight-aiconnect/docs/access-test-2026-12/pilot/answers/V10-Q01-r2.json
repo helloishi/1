@@ -1,0 +1,11 @@
+{
+ "venue": "V10",
+ "question": "Q01",
+ "repeat": 2,
+ "asked": "Is there step-free access into Battersea Arts Centre in London?",
+ "askedAt": "2026-12-01T23:51:52+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Battersea Arts Centre (176 Lavender Hill, SW11 5TN) has step-free access at its main entrance, and lifts serve the public floors, including the Grand Hall and the other performance spaces. It also has accessible toilets, and its website has detailed access information for each space.\n\nI'm going from memory and can't check live information, so layouts and lift availability may have changed. Before you go, it's worth confirming with BAC's box office or access team, especially if you use a powered wheelchair or have specific needs such as accessible seating, a companion ticket, or step-free routes to a particular room. They can also tell you about any temporary lift outages or event-specific arrangements. Their access page is on batterseaartscentre.org.\n\nFor getting there, Clapham Junction station is about a 10-15 minute walk, and several bus routes stop on Lavender Hill nearby. The station has step-free access, but check Transport for London or National Rail for current details.",
+ "stderr": ""
+}

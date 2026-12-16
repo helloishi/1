@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://127.0.0.1:8840/start/?view=full', { waitUntil: 'load' });
+const order = await p.evaluate(() => [...document.querySelectorAll('main > section')].map(s => s.id));
+const f = p.locator('#findings-sec'); await f.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+await p.click('[data-fd-btn="1"]'); await p.waitForTimeout(500);
+const open = await p.isVisible('#fd-body-1');
+await f.screenshot({ path: 'out/r27/r27d-findings.png' });
+console.log(order.join(' > '), '| opens:', open, '| errors:', errs.length);
+process.exit(0);

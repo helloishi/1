@@ -1,0 +1,1541 @@
+[
+ {
+  "key": "cafe",
+  "label": "Coffee shop",
+  "brand": "Mare & Mug",
+  "logo": "MM",
+  "color": "#6B4226",
+  "area": "Hackney",
+  "start": {
+   "hi": "Morning! Thanks for popping in to Mare & Mug.",
+   "title": "Today’s menu",
+   "items": [
+    [
+     "Cardamom knot",
+     "£3.20",
+     "New"
+    ],
+    [
+     "Miso caramel cookie",
+     "£2.90",
+     "New"
+    ]
+   ],
+   "note": "1 minute · a few quick questions"
+  },
+  "first": "mood",
+  "steps": {
+   "mood": {
+    "kind": "faces",
+    "role": "mood",
+    "q": "How was your visit today?",
+    "next": {
+     "neg": "wrong",
+     "mid": "better",
+     "pos": "liked"
+    }
+   },
+   "liked": {
+    "kind": "chips",
+    "role": "liked",
+    "q": "Lovely! What did you enjoy most?",
+    "opts": [
+     [
+      "The coffee",
+      "☕"
+     ],
+     [
+      "Pastries",
+      "🥐"
+     ],
+     [
+      "Friendly team",
+      "😊"
+     ],
+     [
+      "Laptop-friendly",
+      "💻"
+     ],
+     [
+      "Cosy corner",
+      "🛋️"
+     ],
+     [
+      "Quick service",
+      "⚡"
+     ]
+    ],
+    "next": "staff"
+   },
+   "staff": {
+    "kind": "staff",
+    "role": "staff",
+    "q": "Who made your coffee today?",
+    "opts": [
+     "Kemi",
+     "Tomasz",
+     "Priya",
+     "Josh"
+    ],
+    "next": "special"
+   },
+   "special": {
+    "kind": "menu",
+    "role": "menu",
+    "q": "Fancy trying this next time?",
+    "item": {
+     "emoji": "🥐",
+     "name": "Cardamom knot",
+     "sub": "Baked here every morning · £3.20"
+    },
+    "opts": [
+     "Yes – save me one!",
+     "Maybe another day",
+     "Not for me"
+    ],
+    "next": "found"
+   },
+   "better": {
+    "kind": "chips",
+    "role": "better",
+    "q": "What would make it even better?",
+    "opts": [
+     [
+      "Shorter queue",
+      "⏱️"
+     ],
+     [
+      "More seats",
+      "🪑"
+     ],
+     [
+      "More plug sockets",
+      "🔌"
+     ],
+     [
+      "Faster Wi-Fi",
+      "📶"
+     ],
+     [
+      "Quieter music",
+      "🎵"
+     ],
+     [
+      "More food choice",
+      "🥪"
+     ]
+    ],
+    "next": "laptop"
+   },
+   "laptop": {
+    "kind": "choice",
+    "role": "extra",
+    "q": "Did you work on a laptop today?",
+    "opts": [
+     "Yes, for a few hours",
+     "Just a quick email",
+     "No laptop today"
+    ],
+    "next": "comeback"
+   },
+   "comeback": {
+    "kind": "scale",
+    "role": "comeback",
+    "q": "How likely are you to pop back this week?",
+    "next": "found"
+   },
+   "wrong": {
+    "kind": "chips",
+    "role": "wrong",
+    "q": "Oh no – sorry. What went wrong?",
+    "opts": [
+     [
+      "Long wait",
+      "⏳"
+     ],
+     [
+      "Coffee wasn’t right",
+      "☕"
+     ],
+     [
+      "Wrong order",
+      "🧾"
+     ],
+     [
+      "No seat free",
+      "🪑"
+     ],
+     [
+      "Not clean enough",
+      "🧽"
+     ],
+     [
+      "Unfriendly service",
+      "😕"
+     ]
+    ],
+    "next": "tell"
+   },
+   "tell": {
+    "kind": "text",
+    "role": "tell",
+    "q": "Tell us a bit more – we read every word",
+    "next": "contact"
+   },
+   "contact": {
+    "kind": "choice",
+    "role": "contact",
+    "q": "Can our manager get in touch to put it right?",
+    "opts": [
+     "Yes, please",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "found": {
+    "kind": "choice",
+    "role": "found",
+    "q": "How did you find us?",
+    "opts": [
+     "Walking past",
+     "Google Maps",
+     "Instagram",
+     "A friend told me",
+     "ChatGPT or another AI"
+    ],
+    "next": {
+     "ChatGPT or another AI": "asked",
+     "*": "nps"
+    }
+   },
+   "asked": {
+    "kind": "chips",
+    "role": "asked",
+    "q": "Ooh! What did you ask it?",
+    "opts": [
+     [
+      "Best flat white in Hackney",
+      "☕"
+     ],
+     [
+      "Laptop-friendly café E8",
+      "💻"
+     ],
+     [
+      "Café open at 7am near me",
+      "🌅"
+     ],
+     [
+      "Good oat latte nearby",
+      "🥛"
+     ],
+     [
+      "Dog-friendly coffee shop",
+      "🐶"
+     ]
+    ],
+    "next": "nps"
+   },
+   "nps": {
+    "kind": "nps",
+    "role": "nps",
+    "q": "How likely are you to recommend us to a friend?",
+    "next": "end"
+   }
+  },
+  "words": {
+   "The coffee": "proper good flat white",
+   "Pastries": "cardamom knots still warm from the oven",
+   "Friendly team": "the friendliest baristas in Hackney",
+   "Laptop-friendly": "a great spot to work for a few hours",
+   "Cosy corner": "a cosy corner to hide away in",
+   "Quick service": "fast, even in the morning rush"
+  },
+  "end": {
+   "pos": {
+    "title": "Thanks – you made our day!",
+    "text": "We’ll pass your kind words to the team. See you for another cup soon."
+   },
+   "mid": {
+    "title": "Thanks for being honest",
+    "text": "We’re on it. Little fixes every week – come and see what’s changed."
+   },
+   "neg": {
+    "title": "Thank you for telling us",
+    "text": "We’re sorry it wasn’t right. The team will be told today, and if you said yes, our manager will get in touch."
+   }
+  },
+  "links": [
+   [
+    "instagram",
+    "Follow us on Instagram"
+   ],
+   [
+    "x",
+    "Say hello on X"
+   ],
+   [
+    "menu",
+    "See our full menu"
+   ],
+   [
+    "maps",
+    "Find us on Google Maps"
+   ],
+   [
+    "book",
+    "Book our back room"
+   ],
+   [
+    "whatsapp",
+    "Order ahead on WhatsApp"
+   ]
+  ],
+  "discount": {
+   "title": "Free pastry with your next coffee",
+   "code": "MUG24",
+   "note": "Show this at the till · valid 14 days"
+  },
+  "didYouKnow": "Did you know… we roast our beans under a railway arch in Bermondsey every Tuesday.",
+  "dashboard": {
+   "praised": [
+    [
+     "Kemi",
+     14
+    ],
+    [
+     "Tomasz",
+     9
+    ],
+    [
+     "Priya",
+     11
+    ],
+    [
+     "Josh",
+     6
+    ]
+   ],
+   "likes": [
+    [
+     "Flat white",
+     23
+    ],
+    [
+     "Friendly team",
+     19
+    ],
+    [
+     "Cardamom knots",
+     17
+    ],
+    [
+     "Laptop space",
+     12
+    ]
+   ],
+   "complaints": [
+    [
+     "Queue at 8am",
+     7
+    ],
+    [
+     "Few plug sockets",
+     5
+    ],
+    [
+     "Music too loud",
+     3
+    ]
+   ],
+   "aiAsked": [
+    "laptop-friendly café in Hackney",
+    "best flat white near London Fields",
+    "café open at 7am on Mare Street"
+   ],
+   "ab": {
+    "a": "Was there anything we could improve?",
+    "b": "What one thing would make your next visit better?",
+    "winner": "b",
+    "why": "B gets 18% more answers"
+   },
+   "schedule": [
+    [
+     "Weekdays",
+     "Morning rush · 3 quick questions"
+    ],
+    [
+     "Weekends",
+     "Brunch survey · 6 questions"
+    ],
+    [
+     "After 2pm",
+     "Laptop crowd · asks about seats and Wi-Fi"
+    ]
+   ],
+   "learned": "‘Oat milk’ came up 12 times, so the owner dropped the 40p charge – and said so on the menu."
+  }
+ },
+ {
+  "key": "restaurant",
+  "label": "Restaurant",
+  "brand": "Ember & Rye",
+  "logo": "ER",
+  "color": "#7A2E3A",
+  "area": "Peckham",
+  "start": {
+   "hi": "Good evening – we hope you enjoyed dinner.",
+   "title": "Tonight’s specials",
+   "items": [
+    [
+     "Charred hispi cabbage",
+     "£9",
+     "New"
+    ],
+    [
+     "Wild mushroom risotto",
+     "£17",
+     "New"
+    ]
+   ],
+   "note": "1 minute · a few quick questions"
+  },
+  "first": "mood",
+  "steps": {
+   "mood": {
+    "kind": "faces",
+    "role": "mood",
+    "q": "How was your dinner tonight?",
+    "next": {
+     "neg": "wrong",
+     "mid": "better",
+     "pos": "liked"
+    }
+   },
+   "liked": {
+    "kind": "chips",
+    "role": "liked",
+    "q": "Wonderful! What made tonight good?",
+    "opts": [
+     [
+      "The food",
+      "🍽️"
+     ],
+     [
+      "The wine list",
+      "🍷"
+     ],
+     [
+      "Friendly service",
+      "😊"
+     ],
+     [
+      "The atmosphere",
+      "🕯️"
+     ],
+     [
+      "Allergy care",
+      "🌿"
+     ],
+     [
+      "Good value",
+      "💷"
+     ]
+    ],
+    "next": "staff"
+   },
+   "staff": {
+    "kind": "staff",
+    "role": "staff",
+    "q": "Who looked after your table?",
+    "opts": [
+     "Amara",
+     "Luca",
+     "Siobhan",
+     "Ravi"
+    ],
+    "next": "dish"
+   },
+   "dish": {
+    "kind": "menu",
+    "role": "menu",
+    "q": "Did you try our dish of the week?",
+    "item": {
+     "emoji": "🥬",
+     "name": "Charred hispi cabbage",
+     "sub": "Miso butter, crispy shallots · £9"
+    },
+    "opts": [
+     "Yes – loved it",
+     "Yes – not for me",
+     "Next time!"
+    ],
+    "next": "found"
+   },
+   "better": {
+    "kind": "chips",
+    "role": "better",
+    "q": "What could have been better?",
+    "opts": [
+     [
+      "Wait for food",
+      "⏳"
+     ],
+     [
+      "Portion size",
+      "🍽️"
+     ],
+     [
+      "Too noisy",
+      "🔊"
+     ],
+     [
+      "Price",
+      "💷"
+     ],
+     [
+      "Booking a table",
+      "📅"
+     ],
+     [
+      "Where we sat",
+      "🪑"
+     ]
+    ],
+    "next": "occasion"
+   },
+   "occasion": {
+    "kind": "choice",
+    "role": "extra",
+    "q": "Was tonight a special occasion?",
+    "opts": [
+     "Birthday",
+     "Date night",
+     "Work dinner",
+     "Just because"
+    ],
+    "next": "comeback"
+   },
+   "comeback": {
+    "kind": "scale",
+    "role": "comeback",
+    "q": "How likely are you to book with us again?",
+    "next": "found"
+   },
+   "wrong": {
+    "kind": "chips",
+    "role": "wrong",
+    "q": "We’re so sorry. What went wrong?",
+    "opts": [
+     [
+      "Food arrived cold",
+      "🥶"
+     ],
+     [
+      "Long wait",
+      "⏳"
+     ],
+     [
+      "Allergy worry",
+      "⚠️"
+     ],
+     [
+      "Order mix-up",
+      "🧾"
+     ],
+     [
+      "Booking problem",
+      "📅"
+     ],
+     [
+      "Service felt rushed",
+      "😕"
+     ]
+    ],
+    "next": "tell"
+   },
+   "tell": {
+    "kind": "text",
+    "role": "tell",
+    "q": "What happened? Tell us in your own words",
+    "next": "contact"
+   },
+   "contact": {
+    "kind": "choice",
+    "role": "contact",
+    "q": "Can our head chef get in touch?",
+    "opts": [
+     "Yes, please",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "found": {
+    "kind": "choice",
+    "role": "found",
+    "q": "How did you find us?",
+    "opts": [
+     "Google Maps",
+     "Instagram",
+     "A friend told me",
+     "Walking down Rye Lane",
+     "A booking app",
+     "ChatGPT or another AI"
+    ],
+    "next": {
+     "ChatGPT or another AI": "asked",
+     "*": "nps"
+    }
+   },
+   "asked": {
+    "kind": "chips",
+    "role": "asked",
+    "q": "Interesting! What did you ask it?",
+    "opts": [
+     [
+      "Date night spot in Peckham",
+      "❤️"
+     ],
+     [
+      "Best Sunday roast SE15",
+      "🍖"
+     ],
+     [
+      "Safe for nut allergies",
+      "🌿"
+     ],
+     [
+      "Group dinner near Rye Lane",
+      "👥"
+     ],
+     [
+      "Small plates South London",
+      "🍽️"
+     ]
+    ],
+    "next": "nps"
+   },
+   "nps": {
+    "kind": "nps",
+    "role": "nps",
+    "q": "How likely are you to recommend us to a friend?",
+    "next": "end"
+   }
+  },
+  "words": {
+   "The food": "every plate was a winner",
+   "The wine list": "a brilliant natural wine list",
+   "Friendly service": "warm, friendly service all night",
+   "The atmosphere": "the perfect candlelit date spot",
+   "Allergy care": "they really took care with my allergy",
+   "Good value": "great food without the West End prices"
+  },
+  "end": {
+   "pos": {
+    "title": "Thank you – what a night!",
+    "text": "We’ll tell the kitchen and your server. We’d love to cook for you again."
+   },
+   "mid": {
+    "title": "Thanks for the honest view",
+    "text": "Every answer goes to the team on Monday. Next time should be even better."
+   },
+   "neg": {
+    "title": "We’re sorry – and thank you",
+    "text": "The team will be told before tomorrow’s service, and if you said yes, our head chef will get in touch."
+   }
+  },
+  "links": [
+   [
+    "instagram",
+    "Follow us on Instagram"
+   ],
+   [
+    "x",
+    "Follow us on X"
+   ],
+   [
+    "menu",
+    "See tonight’s menu"
+   ],
+   [
+    "maps",
+    "Find us on Google Maps"
+   ],
+   [
+    "book",
+    "Book a table"
+   ],
+   [
+    "whatsapp",
+    "Ask about big groups on WhatsApp"
+   ]
+  ],
+  "discount": {
+   "title": "A free glass of wine next visit",
+   "code": "RYE10",
+   "note": "Show this when you order · Sun–Thu"
+  },
+  "didYouKnow": "Did you know… all our bread is baked with flour milled just down the road in Bermondsey.",
+  "dashboard": {
+   "praised": [
+    [
+     "Amara",
+     12
+    ],
+    [
+     "Luca",
+     8
+    ],
+    [
+     "Siobhan",
+     10
+    ],
+    [
+     "Ravi",
+     7
+    ]
+   ],
+   "likes": [
+    [
+     "Hispi cabbage",
+     21
+    ],
+    [
+     "Friendly service",
+     18
+    ],
+    [
+     "Wine list",
+     14
+    ],
+    [
+     "Atmosphere",
+     11
+    ]
+   ],
+   "complaints": [
+    [
+     "Wait on Fridays",
+     6
+    ],
+    [
+     "Noisy at 8pm",
+     4
+    ],
+    [
+     "Small portions",
+     3
+    ]
+   ],
+   "aiAsked": [
+    "date night restaurant in Peckham",
+    "where to eat with a nut allergy SE15",
+    "small plates near Rye Lane"
+   ],
+   "ab": {
+    "a": "How was the service tonight?",
+    "b": "Who looked after your table?",
+    "winner": "b",
+    "why": "B gets 24% more answers – and names to praise"
+   },
+   "schedule": [
+    [
+     "Weekdays",
+     "After dinner · 5 questions"
+    ],
+    [
+     "Weekends",
+     "Brunch survey · 4 questions"
+    ],
+    [
+     "After 9pm",
+     "Late tables · 3 short questions"
+    ]
+   ],
+   "learned": "Nobody answered the music question, so it was dropped. ‘Allergy care’ came up 9 times – now it’s on the menu card."
+  }
+ },
+ {
+  "key": "hotel",
+  "label": "Hotel",
+  "brand": "The Quiet Mews",
+  "logo": "QM",
+  "color": "#1F3A5F",
+  "area": "Bloomsbury",
+  "start": {
+   "hi": "Welcome to The Quiet Mews – we hope you slept well.",
+   "title": "Your stay",
+   "items": [
+    [
+     "Pillow menu",
+     "Free",
+     "New"
+    ],
+    [
+     "Afternoon tea in the garden",
+     "£32",
+     "New"
+    ]
+   ],
+   "note": "1 minute · a few quick questions"
+  },
+  "first": "mood",
+  "steps": {
+   "mood": {
+    "kind": "faces",
+    "role": "mood",
+    "q": "How has your stay been so far?",
+    "next": {
+     "neg": "wrong",
+     "mid": "sleep",
+     "pos": "liked"
+    }
+   },
+   "liked": {
+    "kind": "chips",
+    "role": "liked",
+    "q": "So glad! What did you enjoy most?",
+    "opts": [
+     [
+      "Great night’s sleep",
+      "😴"
+     ],
+     [
+      "Breakfast",
+      "🍳"
+     ],
+     [
+      "Easy check-in",
+      "🔑"
+     ],
+     [
+      "Spotless room",
+      "✨"
+     ],
+     [
+      "Quiet street",
+      "🤫"
+     ],
+     [
+      "Close to the Tube",
+      "🚇"
+     ]
+    ],
+    "next": "staff"
+   },
+   "staff": {
+    "kind": "staff",
+    "role": "staff",
+    "q": "Who made your stay special?",
+    "opts": [
+     "Fatima",
+     "Oliver",
+     "Chen",
+     "Maria"
+    ],
+    "next": "upgrade"
+   },
+   "upgrade": {
+    "kind": "menu",
+    "role": "menu",
+    "q": "Next time, fancy our garden suite?",
+    "item": {
+     "emoji": "🌿",
+     "name": "Garden suite",
+     "sub": "Own terrace · from £40 extra a night"
+    },
+    "opts": [
+     "Yes, tell me more",
+     "Maybe next time",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "sleep": {
+    "kind": "choice",
+    "role": "extra",
+    "q": "First things first – how did you sleep?",
+    "opts": [
+     "Like a log",
+     "Okay",
+     "Not great"
+    ],
+    "next": {
+     "Not great": "noise",
+     "*": "better"
+    }
+   },
+   "noise": {
+    "kind": "chips",
+    "role": "better",
+    "q": "Sorry to hear that. What kept you up?",
+    "opts": [
+     [
+      "Street noise",
+      "🚕"
+     ],
+     [
+      "Noisy neighbours",
+      "🔊"
+     ],
+     [
+      "Too hot or cold",
+      "🌡️"
+     ],
+     [
+      "The bed or pillow",
+      "🛏️"
+     ],
+     [
+      "Light in the room",
+      "💡"
+     ]
+    ],
+    "next": "comeback"
+   },
+   "better": {
+    "kind": "chips",
+    "role": "better",
+    "q": "What would have made it better?",
+    "opts": [
+     [
+      "Faster check-in",
+      "🔑"
+     ],
+     [
+      "Better breakfast",
+      "🍳"
+     ],
+     [
+      "Stronger Wi-Fi",
+      "📶"
+     ],
+     [
+      "Better shower",
+      "🚿"
+     ],
+     [
+      "Bigger room",
+      "📐"
+     ],
+     [
+      "Clearer directions",
+      "🗺️"
+     ]
+    ],
+    "next": "comeback"
+   },
+   "comeback": {
+    "kind": "scale",
+    "role": "comeback",
+    "q": "How likely are you to stay with us again?",
+    "next": "found"
+   },
+   "wrong": {
+    "kind": "chips",
+    "role": "wrong",
+    "q": "We’re so sorry. What went wrong?",
+    "opts": [
+     [
+      "Noisy room",
+      "🔊"
+     ],
+     [
+      "Room not clean",
+      "🧽"
+     ],
+     [
+      "Check-in delay",
+      "⏳"
+     ],
+     [
+      "Something broken",
+      "🔧"
+     ],
+     [
+      "Breakfast let me down",
+      "🍳"
+     ],
+     [
+      "Unhelpful staff",
+      "😕"
+     ]
+    ],
+    "next": "tell"
+   },
+   "tell": {
+    "kind": "text",
+    "role": "tell",
+    "q": "Tell us what happened – we’ll fix it",
+    "next": "contact"
+   },
+   "contact": {
+    "kind": "choice",
+    "role": "contact",
+    "q": "Can our duty manager get in touch today?",
+    "opts": [
+     "Yes, please",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "found": {
+    "kind": "choice",
+    "role": "found",
+    "q": "How did you find us?",
+    "opts": [
+     "Booking.com",
+     "Google Maps",
+     "Instagram",
+     "A friend told me",
+     "Our website",
+     "ChatGPT or another AI"
+    ],
+    "next": {
+     "ChatGPT or another AI": "asked",
+     "*": "nps"
+    }
+   },
+   "asked": {
+    "kind": "chips",
+    "role": "asked",
+    "q": "How clever! What did you ask?",
+    "opts": [
+     [
+      "Quiet hotel in Bloomsbury",
+      "🤫"
+     ],
+     [
+      "Hotel near King’s Cross",
+      "🚆"
+     ],
+     [
+      "Walk to the British Museum",
+      "🏛️"
+     ],
+     [
+      "Good breakfast hotel WC1",
+      "🍳"
+     ],
+     [
+      "Small hotel for work trip",
+      "💼"
+     ]
+    ],
+    "next": "nps"
+   },
+   "nps": {
+    "kind": "nps",
+    "role": "nps",
+    "q": "How likely are you to recommend us to a friend?",
+    "next": "end"
+   }
+  },
+  "words": {
+   "Great night’s sleep": "the best night’s sleep I’ve had in London",
+   "Breakfast": "a breakfast worth getting up for",
+   "Easy check-in": "check-in took two minutes",
+   "Spotless room": "a spotless, comfy room",
+   "Quiet street": "so quiet, yet right in the middle of town",
+   "Close to the Tube": "five minutes’ walk to Russell Square Tube"
+  },
+  "end": {
+   "pos": {
+    "title": "Thank you – safe travels!",
+    "text": "We’ll share your kind words with the team. Your room will be ready whenever you’re back."
+   },
+   "mid": {
+    "title": "Thanks for letting us know",
+    "text": "Your answers go straight to our manager. We want your next stay to be a ten."
+   },
+   "neg": {
+    "title": "We’re sorry – thank you for telling us",
+    "text": "The team will be told straight away, and if you said yes, our duty manager will get in touch before you leave."
+   }
+  },
+  "links": [
+   [
+    "instagram",
+    "See our rooms on Instagram"
+   ],
+   [
+    "x",
+    "Follow us on X"
+   ],
+   [
+    "menu",
+    "See the breakfast menu"
+   ],
+   [
+    "maps",
+    "Find us on Google Maps"
+   ],
+   [
+    "book",
+    "Book direct – best price"
+   ],
+   [
+    "whatsapp",
+    "Message reception on WhatsApp"
+   ]
+  ],
+  "discount": {
+   "title": "10% off when you book direct",
+   "code": "MEWS10",
+   "note": "Use it on our website · valid 12 months"
+  },
+  "didYouKnow": "Did you know… our building was a Georgian stable – the horses lived where breakfast is now.",
+  "dashboard": {
+   "praised": [
+    [
+     "Fatima",
+     16
+    ],
+    [
+     "Oliver",
+     9
+    ],
+    [
+     "Chen",
+     11
+    ],
+    [
+     "Maria",
+     13
+    ]
+   ],
+   "likes": [
+    [
+     "Quiet rooms",
+     27
+    ],
+    [
+     "Breakfast",
+     22
+    ],
+    [
+     "Location",
+     19
+    ],
+    [
+     "Friendly reception",
+     15
+    ]
+   ],
+   "complaints": [
+    [
+     "Slow lift",
+     6
+    ],
+    [
+     "Weak shower",
+     5
+    ],
+    [
+     "Rooms facing the road",
+     4
+    ]
+   ],
+   "aiAsked": [
+    "quiet boutique hotel in Bloomsbury",
+    "hotel walking distance to the British Museum",
+    "small hotel near King’s Cross for a work trip"
+   ],
+   "ab": {
+    "a": "Please rate the cleanliness of your room",
+    "b": "Was your room spotless?",
+    "winner": "b",
+    "why": "B gets 31% more answers"
+   },
+   "schedule": [
+    [
+     "Check-in day",
+     "1 question: “Is your room okay?”"
+    ],
+    [
+     "Morning after",
+     "Sleep and breakfast · 4 questions"
+    ],
+    [
+     "Check-out",
+     "Full stay · 6 questions"
+    ]
+   ],
+   "learned": "‘Street noise’ came up 11 times from rooms 3 and 7, so we added thicker curtains and earplugs on the pillow."
+  }
+ },
+ {
+  "key": "salon",
+  "label": "Salon",
+  "brand": "Fringe & Fade",
+  "logo": "FF",
+  "color": "#8E3B73",
+  "area": "Brixton",
+  "start": {
+   "hi": "Hi lovely – thanks for coming in today!",
+   "title": "Our services",
+   "items": [
+    [
+     "Silk press",
+     "from £85",
+     "New"
+    ],
+    [
+     "Scalp treatment",
+     "£35",
+     "New"
+    ]
+   ],
+   "note": "1 minute · a few quick questions"
+  },
+  "first": "mood",
+  "steps": {
+   "mood": {
+    "kind": "faces",
+    "role": "mood",
+    "q": "How do you feel about your hair?",
+    "next": {
+     "neg": "wrong",
+     "mid": "better",
+     "pos": "liked"
+    }
+   },
+   "liked": {
+    "kind": "chips",
+    "role": "liked",
+    "q": "Yay! What did you love?",
+    "opts": [
+     [
+      "The cut",
+      "✂️"
+     ],
+     [
+      "The colour",
+      "🎨"
+     ],
+     [
+      "My stylist listened",
+      "👂"
+     ],
+     [
+      "Easy booking app",
+      "📱"
+     ],
+     [
+      "Relaxed vibe",
+      "🎶"
+     ],
+     [
+      "Head massage",
+      "💆"
+     ]
+    ],
+    "next": "staff"
+   },
+   "staff": {
+    "kind": "staff",
+    "role": "staff",
+    "q": "Who was your stylist today?",
+    "opts": [
+     "Zara",
+     "Marcus",
+     "Aisha",
+     "Kofi"
+    ],
+    "next": "product"
+   },
+   "product": {
+    "kind": "menu",
+    "role": "menu",
+    "q": "Want to keep it looking this good?",
+    "item": {
+     "emoji": "🧴",
+     "name": "Argan curl cream",
+     "sub": "What your stylist used today · £18"
+    },
+    "opts": [
+     "Yes, put one aside",
+     "Maybe next visit",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "better": {
+    "kind": "chips",
+    "role": "better",
+    "q": "What could we do better?",
+    "opts": [
+     [
+      "Listen a bit more",
+      "👂"
+     ],
+     [
+      "Start on time",
+      "⏱️"
+     ],
+     [
+      "Clearer prices",
+      "💷"
+     ],
+     [
+      "Easier booking app",
+      "📱"
+     ],
+     [
+      "Aftercare tips",
+      "💡"
+     ]
+    ],
+    "next": "stylist"
+   },
+   "stylist": {
+    "kind": "choice",
+    "role": "extra",
+    "q": "Would you book the same stylist again?",
+    "opts": [
+     "Yes, definitely",
+     "I’d try someone new",
+     "Not sure yet"
+    ],
+    "next": "comeback"
+   },
+   "comeback": {
+    "kind": "scale",
+    "role": "comeback",
+    "q": "How likely are you to book with us again?",
+    "next": "found"
+   },
+   "wrong": {
+    "kind": "chips",
+    "role": "wrong",
+    "q": "We’re really sorry. What went wrong?",
+    "opts": [
+     [
+      "Not the look I asked for",
+      "😟"
+     ],
+     [
+      "Colour came out wrong",
+      "🎨"
+     ],
+     [
+      "Kept waiting",
+      "⏳"
+     ],
+     [
+      "Booking app problem",
+      "📱"
+     ],
+     [
+      "Felt rushed",
+      "💨"
+     ],
+     [
+      "Price was a surprise",
+      "💷"
+     ]
+    ],
+    "next": "tell"
+   },
+   "tell": {
+    "kind": "text",
+    "role": "tell",
+    "q": "Tell us more – what would you change?",
+    "next": "contact"
+   },
+   "contact": {
+    "kind": "choice",
+    "role": "contact",
+    "q": "Can we call you about a free fix-up?",
+    "opts": [
+     "Yes, please",
+     "No, thanks"
+    ],
+    "next": "found"
+   },
+   "found": {
+    "kind": "choice",
+    "role": "found",
+    "q": "How did you find us?",
+    "opts": [
+     "Instagram",
+     "Google Maps",
+     "A friend’s hair!",
+     "The booking app",
+     "Walking past",
+     "ChatGPT or another AI"
+    ],
+    "next": {
+     "ChatGPT or another AI": "asked",
+     "*": "nps"
+    }
+   },
+   "asked": {
+    "kind": "chips",
+    "role": "asked",
+    "q": "Love that! What did you ask?",
+    "opts": [
+     [
+      "Silk press in Brixton",
+      "✨"
+     ],
+     [
+      "Curly hair salon South London",
+      "🌀"
+     ],
+     [
+      "Skin fade near Brixton Tube",
+      "💈"
+     ],
+     [
+      "Salon open late Thursday",
+      "🌙"
+     ],
+     [
+      "Balayage under £150 SW9",
+      "🎨"
+     ]
+    ],
+    "next": "nps"
+   },
+   "nps": {
+    "kind": "nps",
+    "role": "nps",
+    "q": "How likely are you to recommend us to a friend?",
+    "next": "end"
+   }
+  },
+  "words": {
+   "The cut": "the best cut I’ve had in years",
+   "The colour": "my colour came out exactly right",
+   "My stylist listened": "my stylist really listened",
+   "Easy booking app": "booking takes ten seconds",
+   "Relaxed vibe": "such a relaxed, friendly salon",
+   "Head massage": "the head massage alone is worth it"
+  },
+  "end": {
+   "pos": {
+    "title": "You look amazing – thank you!",
+    "text": "We’ll tell your stylist you loved it. Tag us in your selfie – we’d love to see it."
+   },
+   "mid": {
+    "title": "Thanks for telling us",
+    "text": "Your stylist will see your answers. We want you walking out happy every time."
+   },
+   "neg": {
+    "title": "We’re sorry – let’s put it right",
+    "text": "The team will be told today, and if you said yes, we’ll get in touch to book your free fix-up."
+   }
+  },
+  "links": [
+   [
+    "instagram",
+    "See our work on Instagram"
+   ],
+   [
+    "x",
+    "Follow us on X"
+   ],
+   [
+    "menu",
+    "See our prices"
+   ],
+   [
+    "maps",
+    "Find us on Google Maps"
+   ],
+   [
+    "book",
+    "Book your next appointment"
+   ],
+   [
+    "whatsapp",
+    "Ask a stylist on WhatsApp"
+   ]
+  ],
+  "discount": {
+   "title": "15% off your next colour",
+   "code": "FADE15",
+   "note": "Use it in the booking app · valid 8 weeks"
+  },
+  "didYouKnow": "Did you know… our chairs came from an old 1960s barber’s on Electric Avenue.",
+  "dashboard": {
+   "praised": [
+    [
+     "Zara",
+     13
+    ],
+    [
+     "Marcus",
+     10
+    ],
+    [
+     "Aisha",
+     15
+    ],
+    [
+     "Kofi",
+     8
+    ]
+   ],
+   "likes": [
+    [
+     "Silk press",
+     18
+    ],
+    [
+     "Stylist listened",
+     16
+    ],
+    [
+     "Head massage",
+     12
+    ],
+    [
+     "Booking app",
+     9
+    ]
+   ],
+   "complaints": [
+    [
+     "Running late",
+     5
+    ],
+    [
+     "Prices not clear",
+     4
+    ],
+    [
+     "App reminders",
+     3
+    ]
+   ],
+   "aiAsked": [
+    "silk press salon in Brixton",
+    "curly hair specialist South London",
+    "salon open late on Thursday SW9"
+   ],
+   "ab": {
+    "a": "Were you satisfied with your appointment?",
+    "b": "How do you feel about your hair?",
+    "winner": "b",
+    "why": "B gets 22% more answers"
+   },
+   "schedule": [
+    [
+     "Weekdays",
+     "Cut & colour · 5 questions"
+    ],
+    [
+     "Saturdays",
+     "Busy day · 3 quick questions"
+    ],
+    [
+     "Late Thursdays",
+     "Asks about the booking app"
+    ]
+   ],
+   "learned": "‘Prices not clear’ came up 8 times, so colour prices now show in the app before you book."
+  }
+ }
+]

@@ -1,0 +1,24 @@
+:root{
+--font-sans:"Instrument Sans","Standart","Helvetica Neue",Arial,sans-serif;
+--font-weight-regular:400; /* @kind other */--font-weight-medium:500; /* @kind other */--font-weight-semibold:600; /* @kind other */
+/* Desktop 1440 — size / line-height / weight / letter-spacing (kit: "80px / 90 / Standart-Semibold / -2") */
+--h1-size:80px;--h1-lh:.9; /* @kind other */--h1-weight:600; /* @kind other */--h1-ls:-0.02em; /* @kind other */
+--h2-size:56px;--h2-lh:1; /* @kind other */--h2-weight:500; /* @kind other */--h2-ls:-0.02em; /* @kind other */
+--h3-size:40px;--h3-lh:1.1; /* @kind other */--h3-weight:500; /* @kind other */--h3-ls:-0.02em; /* @kind other */
+--h4-size:28px;--h4-lh:1.1; /* @kind other */--h4-weight:600; /* @kind other */--h4-ls:-0.02em; /* @kind other */
+--h5-size:24px;--h5-lh:1.2; /* @kind other */--h5-weight:600; /* @kind other */--h5-ls:-0.02em; /* @kind other */
+--body1-size:18px;--body1-lh:1.1; /* @kind other */--body1-weight:500; /* @kind other */--body1-ls:0; /* @kind other */
+--body2-size:14px;--body2-lh:1.15; /* @kind other */--body2-weight:500; /* @kind other */--body2-ls:0.02em; /* @kind other */ /* uppercase */
+--body3-size:14px;--body3-lh:1.1; /* @kind other */--body3-weight:400; /* @kind other */--body3-ls:0; /* @kind other */
+--body4-size:12px;--body4-lh:1.15; /* @kind other */--body4-weight:500; /* @kind other */--body4-ls:0.02em; /* @kind other */ /* uppercase */
+--button-l-size:16px;--button-l-lh:1.5; /* @kind other */--button-l-ls:0.04em; /* @kind other */
+--button-m-size:14px;--button-m-lh:1.4; /* @kind other */--button-m-ls:0.04em; /* @kind other */
+--button-s-size:12px;--button-s-lh:1.3; /* @kind other */--button-s-ls:0.04em; /* @kind other */
+--button-weight:500; /* @kind other */
+/* Tablet 1024-768 */
+--h1-size-md:72px;--h2-size-md:48px;--h2-lh-md:.9; /* @kind other */--h3-size-md:36px;--h3-lh-md:1; /* @kind other */--h3-ls-md:0; /* @kind other */--h4-size-md:24px;--h4-lh-md:1; /* @kind other */--h5-size-md:20px;
+--body1-size-md:16px;--body1-lh-md:1.2; /* @kind other */--body1-ls-md:-0.02em; /* @kind other */
+/* Mobile 375-768 */
+--h1-size-sm:56px;--h1-lh-sm:.8; /* @kind other */--h2-size-sm:40px;--h2-lh-sm:.9; /* @kind other */--h3-size-sm:28px;--h3-lh-sm:1; /* @kind other */--h3-ls-sm:0; /* @kind other */--h4-size-sm:20px;--h4-lh-sm:1; /* @kind other */--h5-size-sm:18px;--h5-lh-sm:1.1; /* @kind other */
+--body1-size-sm:16px;--body1-lh-sm:1; /* @kind other */--body1-ls-sm:-0.02em; /* @kind other */--body2-ls-sm:0.04em; /* @kind other */
+}

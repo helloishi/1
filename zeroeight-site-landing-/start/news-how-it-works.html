@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How it works, Part 1 — Zero Eight</title>
+  <meta name="description" content="How Zero Eight turns scattered online feedback — reviews, mentions, messages — into one clear pattern worth acting on.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #F2EFE9; --ink: #0F0E0C; --ink-mid: rgba(15,14,12,.5); --ink-faint: rgba(15,14,12,.28); --border: rgba(15,14,12,.1); --serif: 'Domine', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --mono: 'Courier New', monospace; }
+    html { font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+    .nav__logo { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+    .nav__back { font-size: 13px; color: var(--ink-mid); transition: color .18s; }
+    .nav__back:hover { color: var(--ink); }
+    .article-wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 96px; }
+    .article__meta { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .article__tag { font-size: 10px; letter-spacing: 0.9px; text-transform: uppercase; background: rgba(15,14,12,.08); padding: 4px 11px; border-radius: 20px; font-weight: 600; }
+    .article__date, .article__readtime { font-size: 12px; color: var(--ink-faint); }
+    .article__title { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 24px; }
+    .article__lead { font-family: var(--serif); font-size: 19px; line-height: 1.65; margin-bottom: 8px; letter-spacing: -0.1px; }
+    .article__body { font-size: 16px; line-height: 1.78; }
+    .article__body p + p { margin-top: 20px; }
+    .article__body h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 44px 0 14px; letter-spacing: -0.3px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-mid); margin-bottom: 48px; transition: color .18s; }
+    .back-link:hover { color: var(--ink); }
+
+    /* ── Illustrations ── */
+    .il-fig { background: #F8F6F0; border: 1px solid var(--border); border-radius: 14px; padding: 30px 26px; margin: 34px -8px; }
+    .il-cap { text-align: center; font-size: 13px; line-height: 1.5; color: var(--ink-mid); margin-top: 22px; }
+    .il-card { background: #F5F1E8; border: 1px solid rgba(15,14,12,.14); border-radius: 9px; padding: 13px 15px; }
+    .il-card--strong { border: 2px solid var(--ink); }
+    .il-card--muted { background: transparent; border: 1px dashed rgba(15,14,12,.28); }
+    .il-src { font: 600 10px/1.3 var(--mono); letter-spacing: .5px; text-transform: uppercase; color: var(--ink-mid); }
+    .il-quote { font-size: 13.5px; line-height: 1.5; color: var(--ink); margin-top: 8px; }
+    .il-n { font-family: var(--serif); font-weight: 700; line-height: 1; letter-spacing: -1px; }
+    .il-serif { font-family: var(--serif); font-weight: 700; letter-spacing: -0.4px; }
+
+    .il-cluster { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+    .il-cluster .il-card { width: 178px; }
+    .il-cluster .il-card:nth-child(1){ transform: rotate(-3deg); }
+    .il-cluster .il-card:nth-child(2){ transform: rotate(2.5deg); }
+    .il-cluster .il-card:nth-child(3){ transform: rotate(-2deg); }
+    .il-cluster .il-card:nth-child(4){ transform: rotate(3deg); }
+    .il-cluster .il-card:nth-child(5){ transform: rotate(-2.5deg); }
+    .il-cluster .il-card:nth-child(6){ transform: rotate(2deg); }
+
+    .il-flow { text-align: center; font: 600 12px/1.4 var(--mono); letter-spacing: .4px; text-transform: uppercase; color: var(--ink-mid); margin: 20px 0; }
+    .il-flow span { display: block; font-size: 20px; color: var(--ink-faint); margin-top: 2px; }
+
+    .il-bars { display: flex; gap: 5px; margin-top: 14px; }
+    .il-bar { width: 30px; height: 6px; border-radius: 3px; background: var(--ink); }
+    .il-bar--off { background: rgba(15,14,12,.18); }
+
+    .il-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .il-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .il-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 8px; }
+    .il-stat { text-align: center; padding: 18px 10px; }
+
+    .il-q { width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; margin: 0 auto; background: var(--bg); }
+    .il-q span { font-family: var(--serif); font-size: 46px; font-weight: 700; }
+    .il-ask { max-width: 440px; margin: 22px auto 0; text-align: center; font-family: var(--serif); font-size: 18px; font-style: italic; line-height: 1.45; color: rgba(15,14,12,.62); }
+    .il-outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 24px; }
+    .il-center { text-align: center; }
+
+    .part-nav { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .part-nav__label { font: 600 10px/1 var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+    .part-nav__link { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 32px; max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer__logo { font-family: var(--serif); font-size: 15px; font-weight: 700; }
+    .footer__links { display: flex; gap: 18px; font-size: 13px; color: var(--ink-mid); }
+    .footer__links a:hover { color: var(--ink); }
+
+    @media (max-width: 600px) {
+      .nav { padding: 16px 20px; }
+      .article-wrap { padding: 40px 20px 72px; }
+      .il-fig { margin: 30px 0; padding: 24px 18px; }
+      .il-grid3 { grid-template-columns: 1fr 1fr; }
+      .il-cluster .il-card { width: 100%; transform: none !important; }
+      .il-outcomes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav__logo" href="/start/index.html">zero eight</a>
+    <a class="nav__back" href="/start/news.html">← News</a>
+  </nav>
+
+  <div class="article-wrap">
+
+    <a class="back-link" href="/start/news.html">← All news</a>
+
+    <div class="article__meta">
+      <span class="article__tag">How it works · Part 1</span>
+      <span class="article__date">April 2026</span>
+      <span class="article__readtime">3 min read</span>
+    </div>
+
+    <h1 class="article__title">How it works, Part 1 — from scattered feedback to a clear pattern</h1>
+
+    <p class="article__lead">Your guests are already talking. On Google, on Instagram, in a passing comment on the way out. Most of it you never see — and the bit you do see is scattered across five places and often contradicts itself. This is how that noise becomes a clear pattern.</p>
+
+    <!-- HERO ILLUSTRATION -->
+    <div class="il-fig">
+      <div class="il-cluster">
+        <div class="il-card"><div class="il-src">Google · ★★★★☆</div><div class="il-quote">"The flat white was a bit bitter today."</div></div>
+        <div class="il-card"><div class="il-src">Instagram · tag</div><div class="il-quote">"Loved the oat flat white! ☕"</div></div>
+        <div class="il-card"><div class="il-src">TripAdvisor</div><div class="il-quote">"Coffee's great, a touch bitter."</div></div>
+        <div class="il-card"><div class="il-src">Email · inbox</div><div class="il-quote">"Service felt slow around 1pm."</div></div>
+        <div class="il-card"><div class="il-src">Facebook · group</div><div class="il-quote">"Pricier lately?"</div></div>
+        <div class="il-card"><div class="il-src">Reddit · r/coffee</div><div class="il-quote">"Their oat flat white is slept on."</div></div>
+      </div>
+      <div class="il-flow">Zero Eight reads it all, every night<span>↓</span></div>
+      <div class="il-card il-card--strong" style="max-width:340px;margin:0 auto">
+        <div class="il-src">Pattern found</div>
+        <div class="il-serif" style="font-size:28px;margin-top:8px">Coffee: too bitter</div>
+        <div style="font-size:14px;color:var(--ink-mid);margin-top:8px">4 mentions · 3 platforms · this week</div>
+        <div class="il-bars">
+          <div class="il-bar"></div><div class="il-bar"></div><div class="il-bar"></div><div class="il-bar"></div><div class="il-bar il-bar--off"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article__body">
+
+      <h3>1 · The feedback you already have</h3>
+      <p>Every venue leaves a trail. A Google review here. A TripAdvisor rating there. A tag on Instagram, a grumble in a local Facebook group, a one-line message forgotten by lunchtime.</p>
+      <p>On its own, each is just one person's opinion. Together, they become data — but only if something can read all of it, in one place, at the same time. That's where Zero Eight begins: not by asking you to do more, but by listening to what's already being said.</p>
+    </div>
+
+    <!-- SECTION 1 ILLUSTRATION -->
+    <div class="il-fig">
+      <div class="il-grid2">
+        <div class="il-card"><div class="il-src">Google review</div><div class="il-quote">"★★★★☆ Great coffee, slow service."</div></div>
+        <div class="il-card"><div class="il-src">Instagram mention</div><div class="il-quote">"best oat flat white in town"</div></div>
+        <div class="il-card"><div class="il-src">Facebook group</div><div class="il-quote">"Anyone else find it pricier lately?"</div></div>
+        <div class="il-card"><div class="il-src">Inbox message</div><div class="il-quote">"Just wanted to say thanks for today!"</div></div>
+      </div>
+      <div class="il-flow"><span>↓</span></div>
+      <div class="il-card il-card--strong il-center" style="max-width:360px;margin:0 auto">
+        <div class="il-src">Zero Eight</div>
+        <div class="il-serif" style="font-size:22px;margin-top:6px">Reads everything, every night</div>
+        <div style="font-size:13.5px;color:var(--ink-mid);margin-top:6px">Nothing hidden, nothing bought. Your data stays yours.</div>
+      </div>
+      <p class="il-cap">All your channels, in one place.</p>
+    </div>
+
+    <div class="article__body">
+      <h3>2 · Patterns, not opinions</h3>
+      <p>One person calling your flat white "bitter" is noise — a bad morning, an off batch, or simply a matter of taste. Four people saying the same thing, across three platforms, in a fortnight — that's a pattern.</p>
+      <p>The AI reads everything and groups it by theme. It isn't interested in any single opinion; it looks for what repeats. The problems that keep surfacing — and, just as importantly, the praise that keeps surfacing.</p>
+    </div>
+
+    <!-- SECTION 2 ILLUSTRATION -->
+    <div class="il-fig">
+      <div style="max-width:220px;margin:0 auto 4px">
+        <div class="il-card il-card--muted"><div class="il-src" style="color:var(--ink-faint)">Google · Tue</div><div class="il-quote" style="color:var(--ink-mid)">"A bit bitter today."</div></div>
+      </div>
+      <div class="il-flow">1 mention — could be noise. Repeats?<span>↓</span></div>
+      <div class="il-grid3">
+        <div class="il-card"><div class="il-src">Google</div><div class="il-quote">"Bitter."</div></div>
+        <div class="il-card"><div class="il-src">Instagram</div><div class="il-quote">"Too bitter."</div></div>
+        <div class="il-card"><div class="il-src">Email</div><div class="il-quote">"Bitter lately."</div></div>
+        <div class="il-card"><div class="il-src">TripAdvisor</div><div class="il-quote">"Bitter aftertaste."</div></div>
+        <div class="il-card"><div class="il-src">Facebook</div><div class="il-quote">"Turned bitter?"</div></div>
+        <div class="il-card"><div class="il-src">Yelp</div><div class="il-quote">"Bitter last visits."</div></div>
+      </div>
+      <div class="il-card il-card--strong" style="margin-top:14px">
+        <div class="il-src">Pattern confirmed</div>
+        <div class="il-serif" style="font-size:20px;margin-top:8px">12× across 5 platforms</div>
+      </div>
+      <div class="il-stats">
+        <div class="il-card il-stat"><div class="il-n" style="font-size:40px">12</div><div class="il-src" style="margin-top:8px">mentions found</div></div>
+        <div class="il-card il-stat"><div class="il-n" style="font-size:40px">5</div><div class="il-src" style="margin-top:8px">platforms</div></div>
+        <div class="il-card il-stat il-card--strong"><div class="il-n" style="font-size:40px">200+</div><div class="il-src" style="margin-top:8px">signals / week</div></div>
+      </div>
+      <p class="il-cap">No owner has time to read every review — the AI does, every night.</p>
+    </div>
+
+    <div class="article__body">
+      <h3>3 · Why a pattern is only a question</h3>
+      <p>Here's the part most tools get wrong. Online reviews are loud, but not always true — one bad night, one unhappy competitor, one guest who misread the menu. A pattern online can still be a mirage.</p>
+      <p>So Zero Eight doesn't hand you a pattern as if it were a fact. It treats it as a question worth answering. That single shift — from claim to question — is what separates a hunch from something you can confidently act on.</p>
+    </div>
+
+    <!-- SECTION 3 ILLUSTRATION -->
+    <div class="il-fig">
+      <div class="il-card il-card--strong il-center" style="max-width:460px;margin:0 auto">
+        <div class="il-src">Pattern</div>
+        <div class="il-serif" style="font-size:19px;margin-top:8px">"Service is slow at lunch" — 4 mentions this month</div>
+      </div>
+      <div class="il-flow"><span>↓</span></div>
+      <div class="il-q"><span>?</span></div>
+      <p class="il-ask">"Is it really slow at lunch — or was last Tuesday just unusually busy?"</p>
+      <div class="il-outcomes">
+        <div class="il-card il-card--strong"><div class="il-src">✓ Confirmed</div><div style="font-size:14px;color:var(--ink-mid);margin-top:9px">Real pattern — worth fixing.</div></div>
+        <div class="il-card il-card--muted"><div class="il-src" style="color:var(--ink-mid)">↻ Not yet</div><div style="font-size:14px;color:var(--ink-mid);margin-top:9px">One busy Tuesday — needs more data.</div></div>
+      </div>
+    </div>
+
+    <div class="article__body">
+      <p>Answering that question is exactly where the second part begins: how a confirmed pattern becomes a survey your guests actually enjoy — and, from there, one clear thing to fix.</p>
+    </div>
+
+    <div class="part-nav">
+      <p class="part-nav__label">Next in this series</p>
+      <p class="part-nav__link">Part 2 — From a pattern to a fix your guests will feel</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="site-footer">
+      <span class="footer__logo">zero eight</span>
+      <div class="footer__links">
+        <a href="/start/news.html">← All news</a>
+        <a href="/start/index.html">Home</a>
+        <a href="mailto:hello@zeroeight.app">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

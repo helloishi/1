@@ -1,0 +1,11 @@
+{
+ "venue": "V11",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does the Painted Hall at the Old Royal Naval College in Greenwich, London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:58+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, I believe so, but I can't check live information from here, so confirm before your visit.\n\n- **Location:** The Painted Hall itself is a historic building, so the accessible toilets are generally in the nearby Visitor Centre (Pepys Building) rather than in the Hall. Both are on the Old Royal Naval College site.\n- **Step-free access:** The Painted Hall is generally described as step-free, with level or ramped access and lift access where needed.\n- **Changing Places:** I'm not certain whether there is a Changing Places toilet on site. If you need one, check this specifically.\n\nFor current details, the Old Royal Naval College website has an accessibility page, or you can contact their visitor team directly. They can also tell you about any closures or works that might affect the facilities on your date.",
+ "stderr": ""
+}

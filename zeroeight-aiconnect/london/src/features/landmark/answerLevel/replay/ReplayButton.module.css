@@ -1,0 +1,5 @@
+/* Answer Replay's button: a quiet text button at the end of the service line (L-2e §4.1). */
+
+.button {
+  flex: none;
+}

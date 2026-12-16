@@ -1,0 +1,110 @@
+/* Type scale as role classes (t:1469-1480, t:1716-1717; spec §7.3). Components take a role with
+   `composes: text from './type.module.css'` instead of repeating sizes. Nothing is smaller than 11 px
+   (t:1489). Sizes are written longhand so font-variant-numeric is never reset. */
+
+.h1 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.drawerTitle {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* L-2: numbers inside it take weight 500. */
+.drawerSummary {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.blockHeading {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Body text and AI quotes. */
+.text {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* Buttons, chips, segments, tabs: sentence case, never ALL CAPS (t:1524). */
+.control {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.input {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* Table cells: rows are 32 px; numbers right-aligned by the table itself. */
+.cell {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.columnHead {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* Meta lines, service lines, attribution. */
+.service {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* The line above the map. */
+.phrase {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* Group labels such as FILTERS: the copy is sentence case, the capitals come from CSS (t:1480). */
+.groupLabel {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+/* The no-ads line under the H1. */
+.noAds {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* The intro subtitle (L-3, needs map/meta). */
+.subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink-2);
+}

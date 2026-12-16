@@ -1,0 +1,77 @@
+{
+ "format": "kickoff",
+ "slug": "crispy-town-w11",
+ "name": "Crispy Town",
+ "word": "CRISPY",
+ "for": "For Ali at Crispy Town &middot; Portobello Road W11",
+ "quick_win": [
+  "Week 1, the first thing you will see",
+  "The same opening hours everywhere",
+  "I check your hours on Google, Just Eat, your website and Tripadvisor, so AI gives guests the same times you do. You confirm the right ones, I prepare the rest."
+ ],
+ "weeks": [
+  [
+   "Week 1",
+   "One set of hours",
+   "Google, Just Eat, your website and Tripadvisor, all the same."
+  ],
+  [
+   "Week 2",
+   "Survey card",
+   "On the counter: happy guests leave a Google review, anyone less happy leaves a contact."
+  ],
+  [
+   "Week 3",
+   "AI check",
+   "ChatGPT, Gemini and Claude, in English and in Italian for the visitors to Portobello Market."
+  ],
+  [
+   "Week 4",
+   "First fixes",
+   "Halal, smash burgers, crispy chicken, wraps made to order: written where AI reads."
+  ]
+ ],
+ "monthly": [
+  "What guests said in the survey",
+  "New Google reviews from happy guests",
+  "Contacts of anyone to welcome back",
+  "What AI says about Crispy Town, and the next fix"
+ ],
+ "see": "One short page each month, on WhatsApp or your dashboard: <b>what AI says now next to month one</b>, the reviews you gained, and what guests loved most.",
+ "time": "A little of your time in week 1, then one short report to read each month.",
+ "cost": "Setup £149, once. Then £139 a month.",
+ "q_come": "What do people come back for?",
+ "come_for": [
+  "Smash burgers",
+  "Crispy chicken",
+  "Wraps made to order",
+  "Wings",
+  "Fries and sides",
+  "Good value",
+  "Quick service",
+  "Halal"
+ ],
+ "ai_say": [
+  "The best smash burger around",
+  "Halal, and made to order",
+  "Great value for the area",
+  "Quick and friendly",
+  "The bite to grab after the market"
+ ],
+ "guests": [
+  "Locals and regulars",
+  "Market visitors",
+  "Tourists",
+  "Students",
+  "Families",
+  "Office lunch",
+  "Late-night guests",
+  "Delivery customers"
+ ],
+ "slots": [
+  "Morning",
+  "Lunch",
+  "Evening",
+  "Late"
+ ]
+}

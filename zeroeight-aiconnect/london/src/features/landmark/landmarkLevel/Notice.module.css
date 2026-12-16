@@ -1,0 +1,8 @@
+/* A notice line: --notice-bg, --ink text 13/18 (t:1507). */
+
+.notice {
+  composes: phrase from '../../../styles/type.module.css';
+  padding: var(--space-2) var(--gutter);
+  background: var(--notice-bg);
+  color: var(--ink);
+}

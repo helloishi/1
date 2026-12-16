@@ -1,0 +1,1 @@
+event_id,property_id,stay_pseudonym,case_id,event_type,occurred_at_utc,channel,test_event,within_staffed_hours,category,owner_role,delivery_status,first_human_response_at_utc,action_at_utc,guest_confirmed_at_utc,departure_at_utc,guest_outcome,staff_minutes,zeroeight_minutes,direct_cost_gbp,evidence_reference

@@ -1,0 +1,11 @@
+{
+ "venue": "V04",
+ "question": "Q02",
+ "repeat": 1,
+ "asked": "Does Southwark Cathedral in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:14+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Southwark Cathedral has step-free access and an accessible toilet for wheelchair users, in the modern visitor facilities near the caf\u00e9 and shop (the Refectory area) on the cathedral's south side. The main entrance is step-free, and the cathedral has also offered ramps and a hearing loop.\n\nI can't check live information from here, so I'd confirm before you go, especially if you're attending a service or event, as facilities can change or be restricted at certain times. You can:\n\n- Check the Accessibility page on the cathedral's website (cathedral.southwark.anglican.org).\n- Call the cathedral office or visitor team and ask where the accessible toilet is and whether it's open on your visit day.\n\nIf you tell me when you're going and what you need (for example a Radar key or a hoist), I can help you work out what to ask them.",
+ "stderr": ""
+}

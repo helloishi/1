@@ -1,0 +1,13 @@
+/* The `Question` dropdown (L-2 spec §2.2): the 11/16 group label, then the field (ui/FilterCombobox), as Neighbourhood
+   in the left panel. It is the first child of the tab panel, so the tab's heading and body follow below it. */
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+.label {
+  composes: groupLabel from '../../../styles/type.module.css';
+}

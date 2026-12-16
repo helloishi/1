@@ -1,0 +1,8 @@
+{
+  "name": "08-icebreaker-tools",
+  "private": true,
+  "description": "Node-инструменты Icebreaker: снимки сайтов (site_shot.js) и проверка Gemini в браузере (ask_gemini.js)",
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}

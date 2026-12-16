@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+await p.goto('http://127.0.0.1:8840/start/?view=short', { waitUntil: 'load' });
+await p.locator('.svhome a.btn').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+const y0 = await p.evaluate(() => scrollY);
+await p.click('.svhome a.btn'); await p.waitForLoadState('load'); await p.waitForTimeout(500);
+await p.screenshot({ path: 'out/r27/r27-header-390.png', clip: { x: 0, y: 0, width: 390, height: 120 } });
+await p.click('.notes__home'); await p.waitForLoadState('load'); await p.waitForTimeout(800);
+console.log('back to', p.url(), 'scroll', y0, '→', await p.evaluate(() => scrollY));
+const q = await b.newPage({ viewport: { width: 390, height: 800 } });
+await q.goto('http://127.0.0.1:8840/start/surveys', { waitUntil: 'load' });
+await q.click('.notes__home'); await q.waitForLoadState('load'); console.log('direct visit →', q.url());
+process.exit(0);

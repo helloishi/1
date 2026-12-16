@@ -1,0 +1,11 @@
+{
+ "venue": "V04",
+ "question": "Q02",
+ "repeat": 2,
+ "asked": "Does Southwark Cathedral in London have an accessible toilet for wheelchair users?",
+ "askedAt": "2026-12-01T23:51:15+00:00",
+ "model": "claude -p --model sonnet (Claude Code 2.1.332), no tools, no web search",
+ "exit": 0,
+ "answer": "Yes, as far as I know. Southwark Cathedral has an accessible toilet for visitors, and the building is generally step-free, with level or ramped access at the main entrances. The toilets are in the visitor facilities area near the Refectory caf\u00e9, on the south side of the cathedral.\n\nI'm working from memory and can't check the cathedral's website, so I can't confirm the exact location, opening hours, or whether it's a full Changing Places facility. Facilities can also change, and access can be affected by services or events. Before you go, you could:\n\n- Check the Accessibility page at cathedral.southwark.anglican.org.\n- Call or email the cathedral's visitor team, who can tell you the current arrangements and the best entrance.\n- Ask about radar key requirements, if that matters to you.\n\nIf you need a Changing Places toilet with a hoist and adult-sized changing bench, ask about that specifically. There are also nearby options around Borough Market and London Bridge station.",
+ "stderr": ""
+}

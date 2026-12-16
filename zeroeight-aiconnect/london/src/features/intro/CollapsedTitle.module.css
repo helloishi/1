@@ -1,0 +1,18 @@
+/* The collapsed title line (t:1719): the app title as a 13/18 block heading, a middle dot in --ink-3, the `About`
+   text button. */
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  /* The Separator brings its own room, as in the phrase line (spec §7.4). */
+  column-gap: var(--space-1);
+}
+
+.title {
+  composes: blockHeading from '../../styles/type.module.css';
+}
+
+.separator {
+  color: var(--ink-3);
+}

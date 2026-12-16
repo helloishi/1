@@ -1,0 +1,19 @@
+/* A feed item: the question as a block heading 13/18 600, the quote, `Read full answer`; 24 px below each item and a
+   --rule line between items. The spacing sits inside the item, so the virtualiser measures it. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-6);
+  border-block-end: 1px solid var(--rule);
+}
+
+.question {
+  composes: blockHeading from '../../../styles/type.module.css';
+  overflow-wrap: anywhere;
+}
+
+.readFull {
+  align-self: flex-start;
+}

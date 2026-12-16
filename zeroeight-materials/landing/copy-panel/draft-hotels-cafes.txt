@@ -1,0 +1,109 @@
+### HOTELS
+
+**1. Hero**
+- Eyebrow: Independent hotels in London · pilot open
+- H1: Does AI mention your brand? · предложение: Does AI mention your hotel?
+- Sub: We ask ChatGPT and Claude the questions people ask about hotels near you, and show who they name. We ask your guests while they're still with you. We read your reviews. You get one list of what to fix.
+- Under the button: Free, no card. I check every snapshot by hand before it goes out.
+
+**2. Step cards**
+- 01 AI check — We ask ChatGPT and Claude 12 questions people ask about hotels near you, and see who they name.
+  ASK AI · HOTEL: "Quiet small hotel near King's Cross under £150?" Picks: 1. Hotel A: two minutes from St Pancras. 2. Your hotel: quiet side street, breakfast included. 3. Hotel C: bigger rooms, no lift. ASKED IN: ChatGPT, Claude, Gemini (soon).
+- 02 Guest surveys — Five short questions by QR in the room or at the desk, while the guest is still here.
+  Q1 OF 5: "How did you sleep last night?" Well, thanks; So-so; Badly.
+- 03 Reviews by theme — Google, Tripadvisor and Booking.com, every review read and sorted by theme.
+  BOOKING.COM, Hanna K., 8.0: "Room at the back was quiet, slept really well. Breakfast was simple but the coffee was decent." THEMES: QUIET, SLEEP, BREAKFAST.
+- 04 Your business passport — Your business passport: one page of facts you've confirmed. From it, Monday's email: one 10-minute job.
+  3 OF 19 FACTS: Lift to all floors: CONFIRMED. Late check-out until 13:00: ON YOUR SITE. Breakfast from 7:00: NEEDS CHECKING (Google says 7:30).
+
+**3. From finding to action** (Illustrative example, Sussex Gardens, Paddington)
+- GETS WRONG: "Breakfast costs extra." It's included in every rate. → Correct it on Booking.com and Google; text ready. → The sites AI reads stop saying it.
+- DOESN'T FIND: Quiet rooms at the back; 14 of 36 guests mention them. → Add to your site, Google and the passport. → Gives AI a fact to find for "quiet hotel, Paddington".
+- DOESN'T FIND: Free luggage storage after check-out; not on your site. → Add to your site FAQ and the passport. → What guests with a late flight search for.
+- FINDS: Two minutes from Paddington and the Heathrow Express. → Keep it; use it in review replies. → The reason AI already names you stays current.
+
+**4. What lands in your inbox**
+- 01 One PDF a month: what AI says and what moved.
+- 02 Each Monday, one 10-minute job: link, field, text ready.
+- 03 Guest alerts to reception while the guest is still here.
+- Hidden strengths (Illustrative example): "Guests praise your quiet rooms, breakfast and luggage room. AI barely mentions them." Guests / AI: Quiet rooms at the back 17 / 2; Cooked breakfast included 13 / 3; Luggage storage after check-out 9 / 0; Family rooms for four 6 / 1. (Chip вместо «+6–9 answers»: Add these to Google, your site and the passport.)
+
+**5. Pilot / CTA**
+- 10 independent London hotels, 15–80 rooms, 90 days. First 30 days free, then £149 a month + VAT. Cancel by email.
+- Not a hotel? Cafés, salons and shops are next. Start with the free AI check.
+
+**6. FAQ**
+- Will this get me more bookings? — We don't know, and won't pretend to. We show what AI says, what guests say, and what moved by day 90.
+- 24 rooms, no marketing person. How much of my time? — About ten minutes a week. Monday's email has one job, the link to the right field and the text.
+- Do you hide bad reviews or pay for good ones? — No. An unhappy answer goes to reception as an alert. Then every guest gets the same Google review link.
+- Which AI do you actually ask? — ChatGPT and Claude, 12 questions each, run twice: 48 answers. Gemini next. We count who gets named instead of you and which sites they quote.
+
+**7. 12 questions to AI**
+- Lists: best small hotels near King's Cross · quiet hotel in Bloomsbury under £150 · boutique hotels in Shoreditch · hotels on Sussex Gardens with good reviews
+- Situations: hotel near St Pancras for a 6am Eurostar · family hotel near Paddington, room for four · riverside hotel in Richmond for a weekend · cheap hotel near Victoria coach station
+- Facts: does [your hotel] have a lift · is breakfast included at [your hotel] Cartwright Gardens · what time is check-out at [your hotel] · is [your hotel] on Norfolk Square noisy
+
+**8. Guest survey** (QR in the room, morning after)
+1. How did you sleep? Well; So-so; Badly. (So-so/Badly → 2a; Well → 2b.)
+2a. What got in the way? Street noise; noise inside; bed; too hot or cold; other. → Alert to reception, "Resolved" button.
+2b. What helped? Quiet; the bed; dark room; nothing special.
+3. How was breakfast? Didn't have it; good; fine; not great (one more tap: coffee, choice, wait).
+4. How did you find us? Booking.com; Google; a friend; asked an AI; been before.
+5. Anything to sort before check-out? All good; yes (text → alert).
+Last screen: "Thanks. If you've a minute, here's our Google page. Same link for every guest." [Leave a review]
+
+### CAFÉS AND RESTAURANTS
+
+**1. Hero**
+- Eyebrow: Independent cafés and restaurants in London · next
+- H1: Does AI mention your brand? · предложение: Does AI mention your place?
+- Sub: We ask ChatGPT and Claude the questions people ask about cafés and restaurants near you, and show who they name. We ask your guests at the table. We read your reviews. You get one list of what to fix.
+- Under the button: Free, no card. Your snapshot comes as a PDF, read by hand first.
+
+**2. Step cards**
+- 01 AI check — We ask ChatGPT and Claude 12 questions people ask about where to eat near you. Who gets named?
+  ASK AI · CAFÉ: "Café near Broadway Market to work from, open early?" Picks: 1. Café A: plugs at every table. 2. Your café: opens 7:30, quiet upstairs. 3. Café C: big tables, packed by ten. ASKED IN: ChatGPT, Claude, Gemini (soon).
+- 02 Guest surveys — Five quick questions by QR on the table or with the bill, while the guest is still there.
+  Q1 OF 5: "How was the food?" Loved it; Fine; Something was off.
+- 03 Reviews by theme — Google and Tripadvisor, every review read and sorted by theme.
+  GOOGLE, Priya S., 5 stars: "Best flat white on Northcote Road, and they remembered my order on the second visit. Rammed on Saturdays, so go early." THEMES: COFFEE, STAFF, BUSY.
+- 04 Your business passport — Your business passport: one page of facts you've confirmed. From it, Monday's email: one 10-minute job.
+  3 OF 22 FACTS: Oat milk, no extra charge: CONFIRMED. Open from 7:30 on weekdays: ON YOUR SITE. Dogs welcome inside: NEEDS CHECKING (Google says no).
+
+**3. From finding to action** (Illustrative example, Northcote Road, Clapham Junction)
+- GETS WRONG: "Closed on Mondays." You've opened Mondays since March. → Correct it on Google and Tripadvisor; text ready. → The sites AI reads stop saying you're shut.
+- DOESN'T FIND: Sunday roast until 17:00; 19 of 44 guests mention it. → Add to Google, your site and the passport. → Gives AI a fact to find for "roast near Clapham Junction".
+- DOESN'T FIND: Step-free entrance, room for pushchairs; not on your site. → Add to your site FAQ and the passport. → Parents on Northcote Road search for exactly this.
+- FINDS: Garden at the back, tables for eight. → Keep it; use it in review replies. → The reason AI already names you stays current.
+
+**4. What lands in your inbox**
+- 01 One PDF a month: what AI says and what moved.
+- 02 Each Monday, one 10-minute job: link, field, text ready.
+- 03 Alerts to whoever's on shift while the guest's still seated.
+- Hidden strengths (Illustrative example): "Guests praise your coffee, roast, garden and staff. AI barely mentions them." Guests / AI: Flat white 24 / 3; Sunday roast 19 / 1; Garden at the back 11 / 0; Staff who remember your order 9 / 0.
+
+**5. Pilot / CTA**
+- Hotels go first: 10 places, 90 days, first 30 days free, then £149 a month + VAT.
+- Cafés and restaurants next. Start with the free check; it's open to you now.
+
+**6. FAQ**
+- 30 seats, no marketing budget. Is this for me? — The free check costs nothing. The full service opens to cafés and restaurants after the hotel pilot.
+- Does anyone actually ask ChatGPT where to eat in Hackney? — Some do; we don't guess how many. We show whether you get named when they do, and who gets named instead.
+- My reviews are mostly on Google. Do I need Tripadvisor? — No. We read what you've got; we don't ask you to add any sites.
+- Will the survey annoy people at the table? — Five taps, about a minute. A bad answer goes to whoever's on shift as an alert. Everyone then gets the same review link.
+
+**7. 12 questions to AI**
+- Lists: best coffee near Broadway Market · brunch in Dalston without a massive queue · restaurants on Redchurch Street for a date · where to eat near Clapham Junction tonight
+- Situations: café near Hackney Wick to work from · Sunday lunch in Richmond by the river with kids · pre-theatre dinner Covent Garden, done by 7 · birthday dinner for ten in Soho, not too loud
+- Facts: does [your café] have oat milk · is [your restaurant] on Northcote Road open on Mondays · can I bring a dog to [your café] · does [your restaurant] take walk-ins on Saturday
+
+**8. Guest survey** (QR on the table or with the bill)
+1. How was the food? Loved it; Fine; Something was off. (Something was off → 2a; else → 2b.)
+2a. What was it? Cold or late; not what I ordered; taste; other. → Alert to whoever's on shift, "Resolved" button.
+2b. What stood out? Coffee; food; staff; the room.
+3. How was the wait? Quick; about right; too long.
+4. How did you find us? Walked past; a friend; Google; Instagram; asked an AI.
+5. Would you come back? Yes; Maybe; No. (Maybe/No ask one line: what would change your mind?)
+Last screen: "Thanks. Here's our Google page if you'd leave a line. Same link for every guest." [Leave a review]
+
+Вне структуры: плашка «more visibility in AI answers» под карточками — обещание; замена: Result: one list of what to fix, and what moved after the next check.

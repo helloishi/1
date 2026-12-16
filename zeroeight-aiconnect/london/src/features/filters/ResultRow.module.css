@@ -1,0 +1,30 @@
+/* A result row: at least 32 px tall, the name in 14/20, the type 12/16 --ink-3 at the end (t:1429). Names wrap,
+   never cut. `.row` is composed by the elements that hold a ResultRow (search options, `Outside the map` rows). */
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--control-h);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  text-align: start;
+}
+
+.title {
+  composes: input from '../../styles/type.module.css';
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.type {
+  composes: service from '../../styles/type.module.css';
+  flex: none;
+  max-inline-size: 45%;
+  overflow-wrap: anywhere;
+  text-align: end;
+}

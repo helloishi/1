@@ -1,0 +1,52 @@
+{
+ "_note": "Образец полей. Место выдуманное: данные не брать, новое место начинать с этого файла и заменить всё.",
+ "format": "short",
+ "slug": "demo-kitchen-e8",
+ "name": "Demo Kitchen",
+ "word": "DEMOKITCHEN",
+ "area": "Hackney E8",
+ "pages": 4,
+ "checked": "3 December 2026",
+ "checked_ru": "3 декабря 2026",
+ "found_ai": "ChatGPT",
+ "shot": "",
+ "answers_live": true,
+ "answers": [["yes", "yes", "no"], ["no", "no", "no"], ["wrong", "no", "no"], ["yes", "no", "no"]],
+ "show_price": "month",
+ "promise_line": true,
+ "owner_first": "",
+ "owner_whatsapp": "",
+ "owner_email": "",
+ "en": {
+  "met": "Following our chat on Tuesday: what AI tells your guests, and what I'd fix first.",
+  "found": {
+   "question": "where can I get breakfast late on a Sunday in Hackney",
+   "says": "Demo Kitchen closes at 3pm on Sundays.",
+   "truth": "You serve until 5pm on Sundays.",
+   "guest_sees": "A guest who wants a late Sunday breakfast goes somewhere else."
+  },
+  "questions": ["brunch near London Fields", "where to eat late on a Sunday in Hackney", "breakfast open now in E8", "good coffee and eggs in Hackney"],
+  "strong": "<b>Strong:</b> for brunch near London Fields, ChatGPT and Gemini name you.",
+  "gap": "<b>Gap:</b> for Sunday afternoons AI doesn't name you, or uses the old hours.",
+  "need": "Tell me who looks after your Google profile. That's all I need to start.",
+  "gift": "Sunday hours for your Google profile, ready to paste: <b>Sunday 9am to 5pm, breakfast served all day.</b>",
+  "ideas": ["Where can I get breakfast late on a Sunday in Hackney?", "Brunch near London Fields for a group of six?", "Good coffee and eggs near Mare Street?"],
+  "after_yes": ""
+ },
+ "ru": {
+  "met": "После нашего разговора во вторник: что ИИ говорит вашим гостям и что я бы исправил первым.",
+  "found": {
+   "question": "где позавтракать поздно в воскресенье в Хакни",
+   "says": "Demo Kitchen по воскресеньям закрывается в 15:00.",
+   "truth": "По воскресеньям вы работаете до 17:00.",
+   "guest_sees": "Гость, который хочет поздний воскресный завтрак, идёт в другое место."
+  },
+  "questions": ["бранч рядом с London Fields", "где поесть поздно в воскресенье в Хакни", "завтрак, открыто сейчас, E8", "хороший кофе и яйца в Хакни"],
+  "strong": "<b>Сильная сторона:</b> на «бранч рядом с London Fields» ChatGPT и Gemini называют вас.",
+  "gap": "<b>Пробел:</b> на воскресный день ИИ вас не называет или берёт старые часы.",
+  "need": "Скажите, кто ведёт ваш профиль Google. Больше для старта ничего не нужно.",
+  "gift": "Воскресные часы для профиля Google, готовые к вставке: <b>воскресенье с 9:00 до 17:00, завтраки весь день.</b>",
+  "ideas": ["Где позавтракать поздно в воскресенье в Хакни?", "Бранч рядом с London Fields на шестерых?", "Хороший кофе и яйца рядом с Mare Street?"],
+  "after_yes": ""
+ }
+}

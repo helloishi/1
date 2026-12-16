@@ -1,0 +1,211 @@
+/* r29: design system — one calm look on every page.
+   Figtree (geometric, like the reference apps) instead of Instrument Sans; sentence case everywhere (no capitals
+   with letter-spacing); one button system: primary = grey-blue pill with a black round arrow badge, secondary =
+   soft fill, text link; tags and chips are soft fills, not outlines; no glows, gradients or outlined "ghost" numbers;
+   big numbers light; short calm transitions. The hub diagram (.hub*) is not touched. */
+:root {
+  --font: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --acc: #AFC4D6;          /* the one accent: soft grey-blue */
+  --acc-hover: #A1B9CD;
+  --acc-ink: #0D0D0D;      /* text and badge on the accent */
+  --soft: rgba(43, 43, 43, .06);    /* soft fill on the page */
+  --soft-2: rgba(43, 43, 43, .1);   /* soft fill, hover */
+  --soft-inv: rgba(255, 255, 255, .12);
+  --soft-inv-2: rgba(255, 255, 255, .2);
+  --line: rgba(43, 43, 43, .12);
+  --t-fast: 180ms;
+  --ease-calm: cubic-bezier(.2, 0, 0, 1);
+  --ease-pop: cubic-bezier(.2, .7, .2, 1); /* no overshoot: chips settle, they don't bounce */
+}
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'ss01' 0; }
+
+/* ---------- 1. Sentence case: no capitals with letter-spacing anywhere ---------- */
+body :not(.hub):not(.hub *):not(.sv[data-theme="bold"]):not(.sv[data-theme="bold"] *) { text-transform: none; }
+.t-label, .t-label-s, .btn, .tag-ex, .pill-ex, .pill-made, .field__err, .nav, .mnav, .mnav__type, .hero__sample, .morph__btn, .morph__n, .morph__lhead, .morph__row .morph__you, .morph__ctitle, .type-tab__label, .mini__lead, .mini__foot, .mchat__sit, .msurv__thanks, .msurv__foot, .mrev__src, .mrev__k, .mrev__chip, .mpass__lead, .mpass__st, .tbl__head, .tbl__cols, .an__chip, .step__when, .step-plaque, .opt, .opt-note__title, .ctab, .chat__region, .chat__date, .chat__tag, .chat__k, .chat__status, .chat__tagpill, .lang, .model__region, .chat__all > summary, .ais__chk, .use__tab, .use__chk, .faq__cta, .faq__cta:hover, .faq__tab, .preview-flag, .plan__badge, .plan__flag, .car__tab, .car__count, .founder__wa, .gal__sample, .run__l, .qa__tag, .qa__meta, .qa__fix > b, .phone__bar, .phone__opt > b, .rev__top, .rev__tag, .fpanel__biz, .nm__title, .nm__tab, .frows__head, .frow__tag, .fcard__k, .hs__ex, .hs__row--head, .hs__tag, .footer__nav, .kv__k, .modal__more, .modal__more:hover, .view-switch__btn, .qv__more, .ph__lang, .ph__src b, .ph__tag, .qs__res, .qs__k, .sv__ex, .sv__k, .sv__new, .sv-themes__k, .sv-owner__k, .svp__k, .svgain__k, .svbiz__k { letter-spacing: 0; }
+
+/* micro-labels: small, calm, muted */
+.t-label { font-size: 13px; font-weight: 500; }
+.t-label-s { font-size: 12.5px; font-weight: 500; }
+.svhero__k, .notes__updated, .sol__block > .t-label { color: rgba(43, 43, 43, .62); }
+.check .check__eyebrow { color: rgba(255, 255, 255, .62); }
+
+/* ---------- 2. Type scale: lighter display weights, gentler tracking ---------- */
+.hero__title, .svhero__title, .notes__title { font-weight: 500; letter-spacing: -.035em; line-height: .98; }
+.notes__title { text-decoration: none; }
+.sec-title, .faq__title, .prices__title, .check__title, .talk__title, .svsec__h, .sol__h, .pilot__title, .month__title, .article__title, .modal__title { font-weight: 500; letter-spacing: -.025em; }
+.note__title { font-weight: 500; letter-spacing: -.02em; }
+.sec-sub, .notes__lead, .svhero__lead, .hero__sub { font-weight: 400; }
+.hero__panel { border-radius: 24px; }
+/* big numbers: light, like a dashboard (+350%) */
+.qv__n, .sol__n, .plan__amount, .tile__n, .aic__n, .nm__n, .stat__v, .db__v, .svhome__stats b, .ncard__img--none, .sv__val { font-weight: 300; letter-spacing: -.035em; }
+.plan__amount--custom { font-weight: 400; }
+.svsteps span { font-weight: 500; }
+
+/* ---------- 3. Buttons: one system ---------- */
+.btn {
+  gap: 14px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.1;
+  transition: background-color var(--t-fast) var(--ease-calm), color var(--t-fast) var(--ease-calm), box-shadow var(--t-fast) var(--ease-calm);
+}
+.btn--l { height: auto; min-height: 52px; padding: 6px 22px; font-size: 16px; }
+.btn--m { height: auto; min-height: 44px; padding: 4px 18px; font-size: 15px; }
+.btn--s { height: auto; min-height: 36px; padding: 3px 14px; font-size: 14px; }
+.btn .ico { transition: transform var(--t-fast) var(--ease-calm); }
+
+/* primary: grey-blue pill, dark text, black round badge with a white arrow (like "Take the survey") */
+.btn--filled, .btn--filled.btn--inv, .header .btn--outline, .header__mob .btn--outline {
+  border-color: transparent;
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+.btn--filled .ico, .header .btn--outline .ico, .header__mob .btn--outline .ico {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--acc-ink);
+  color: var(--white);
+}
+.btn--l.btn--filled { padding-right: 6px; }
+.btn--l.btn--filled .ico { width: 40px; height: 40px; padding: 11px; }
+.btn--m.btn--filled, .header .btn--m.btn--outline { padding-right: 5px; }
+.btn--m.btn--filled .ico, .header .btn--m.btn--outline .ico { width: 34px; height: 34px; padding: 9px; }
+.btn--s.btn--filled, .header__mob .btn--s.btn--outline { padding-right: 4px; }
+.btn--s.btn--filled .ico, .header__mob .btn--s.btn--outline .ico { width: 28px; height: 28px; padding: 7px; }
+.btn--full { padding-left: 24px; }
+.btn:has(> .ico) { justify-content: space-between; }
+
+/* secondary: soft fill, no outline */
+.btn--outline { border-color: transparent; background: var(--soft); color: var(--ink); }
+.btn--outline.btn--inv { border-color: transparent; background: var(--soft-inv); color: var(--white); }
+
+@media (hover: hover) {
+  .btn--filled:hover, .btn--filled.btn--inv:hover, .header .btn--outline:hover, .header__mob .btn--outline:hover { background: var(--acc-hover); color: var(--acc-ink); }
+  .btn--outline:hover { background: var(--soft-2); color: var(--ink); }
+  .btn--outline.btn--inv:hover { background: var(--soft-inv-2); color: var(--white); }
+  .btn:hover .ico use[href="#i-arrow"], .btn:hover .ico { transform: translateX(2px); }
+  .btn:hover .ico:has(use[href="#i-chev"]) { transform: none; }
+}
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn--inv:focus-visible, .btn--filled.btn--inv:focus-visible { outline-color: var(--white); }
+@media (max-width: 759.98px) {
+  .btn--l { min-height: 52px; padding-block: 6px; }
+  .btn--m { min-height: 44px; padding-block: 4px; }
+  .btn--s { min-height: 36px; padding-block: 3px; }
+}
+
+/* text links that were capitals: calm underlined links */
+.hero__sample, .faq__cta, .qv__more, .modal__more, .find__pilot, .next-row__cta, .ncard__all, .ncar__all, .notes__nav .t-label { font-weight: 500; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ---------- 4. Header, menu, footer ---------- */
+.nav { gap: 26px; font-size: 15px; font-weight: 500; }
+.menu-btn { border-color: transparent; background: var(--soft); }
+.menu-btn[aria-expanded="true"] { background: var(--ink); }
+.mnav { border: 0; background: var(--white); box-shadow: 0 16px 40px -12px rgba(13, 13, 13, .22); }
+.mnav__type { border-color: transparent; background: var(--soft); font-size: 14px; }
+.mnav__type[aria-current="true"] { background: var(--ink); }
+.dd { border-color: transparent; box-shadow: 0 16px 40px -12px rgba(13, 13, 13, .22); }
+.footer__nav { font-size: 14px; font-weight: 500; }
+.footer__sep { opacity: .35; }
+.notes__home { border-color: transparent; background: var(--soft); font-weight: 500; }
+.notes__home:hover { border-color: transparent; background: var(--soft-2); }
+
+/* ---------- 5. Segmented tabs and filter chips: soft fill, the picked one in ink ---------- */
+.view-switch { border: 0; background: var(--soft); }
+.view-switch__btn { font-size: 14px; font-weight: 500; }
+.type-tab, .faq__tab, .car__tab, .nm__tab, .lang, .qs__lang, .sv-theme, .svp__o, .an__chip, .msurv__opt, .asst__pill, .plat, .car__arrow, .founder__wa, .job__n {
+  border-color: transparent;
+}
+.type-tab, .faq__tab, .car__tab, .nm__tab, .lang, .qs__lang, .sv-theme, .an__chip, .asst__pill, .founder__wa { background: var(--soft); }
+.type-tab__label { font-size: 15px; font-weight: 500; }
+.faq__tab { font-weight: 500; }
+.type-tab[aria-selected="true"], .faq__tab[aria-selected="true"], .car__tab[aria-selected="true"], .nm__tab[aria-selected="true"], .lang[aria-pressed="true"], .qs__lang[aria-pressed="true"], .sv-theme[aria-pressed="true"], .svp__o[aria-pressed="true"], .an__chip.is-moving, .plat.is-first { border-color: transparent; background: var(--ink); color: var(--white); }
+.svp__o { background: var(--white); box-shadow: 0 0 0 1px rgba(43, 43, 43, .08); }
+.svp__o[aria-pressed="true"] { box-shadow: none; }
+.car__arrow { background: var(--soft); }
+.car__arrow--next { background: var(--ink); color: var(--white); }
+@media (hover: hover) {
+  .type-tab:not([aria-selected="true"]):hover, .faq__tab:not([aria-selected="true"]):hover, .car__tab:not([aria-selected="true"]):hover, .nm__tab:not([aria-selected="true"]):hover, .lang:not([aria-pressed="true"]):hover, .qs__lang:not([aria-pressed="true"]):hover, .sv-theme:not([aria-pressed="true"]):hover, .founder__wa:hover { border-color: transparent; background: var(--soft-2); color: var(--ink); }
+  .svp__o:not([aria-pressed="true"]):hover { border-color: transparent; box-shadow: 0 0 0 1px rgba(43, 43, 43, .2); }
+  .car__arrow:not(.car__arrow--next):hover { background: var(--soft-2); color: var(--ink); }
+}
+.type-tab, .faq__tab, .car__tab, .nm__tab, .lang, .qs__lang, .sv-theme, .svp__o, .round-toggle, .car__arrow, .founder__wa, .view-switch__btn, .mnav__type, .notes__home, .menu-btn, .modal__close {
+  transition: background-color var(--t-fast) var(--ease-calm), color var(--t-fast) var(--ease-calm), box-shadow var(--t-fast) var(--ease-calm);
+}
+
+/* ---------- 6. Tags and status chips: soft fills, never outlines ---------- */
+.tag-ex, .pill-made, .pill-ex, .pill-ex--soft, .pill-ex--ink, .hs__ex, .chat__region, .ph__lang, .mchat__sit, .mrev__chip, .step__when, .opt, .chat__tagpill, .rev__tag, .qa__tag, .frow__tag, .tag--plain, .qs__res, .ph__tag, .chat__status, .svgain__k, .sv-owner__k, .db__k, .db__h, .mpass__chk, .mpass__ok--n, .mpass__ok--s, .together__n, .opt__icon {
+  border-color: transparent;
+  border-style: solid;
+}
+.tag-ex, .pill-made, .pill-ex, .hs__ex, .chat__region, .ph__lang, .mchat__sit, .mrev__chip, .step__when, .opt, .chat__tagpill, .rev__tag, .qa__tag, .tag--plain, .qs__res, .ph__tag, .chat__status, .svgain__k, .sv-owner__k, .db__k, .db__h, .mpass__chk, .mpass__ok--n, .mpass__ok--s, .together__n {
+  background: rgba(43, 43, 43, .07);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.tag-ex, .pill-made, .pill-ex { height: auto; padding: 3px 10px; font-size: 12px; font-weight: 500; line-height: 1.3; opacity: 1; }
+.pill-ex--ink { padding: 3px 10px; }
+.qs__res, .qa__tag, .frow__tag, .rev__tag, .ph__tag, .chat__status, .step__when, .opt { font-weight: 600; }
+/* the "good" states stay ink, the "check this" state is sand */
+.qs__res--yes, .qa__tag.is-named, .tag--right, .rev__tag.is-good, .ph__tag--you, .chat__status.is-you { background: var(--ink); color: var(--white); }
+.qs__res--old, .ph__tag--old, .tag--wrong { background: var(--sand); color: var(--ink); }
+.mpass__ok--c { border-color: transparent; }
+.opt[aria-expanded="true"] { background: var(--ink); color: var(--white); }
+.opt__icon { border-color: currentColor; }
+.svgain__k, .sv-owner__k, .db__k { padding: 5px 12px 5px 10px; }
+.db__h { min-height: 0; padding: 0; background: none; font-size: 16px; font-weight: 600; }
+.plan__badge, .plan__flag { letter-spacing: 0; font-weight: 600; }
+
+/* ---------- 7. Surfaces: soft fills or quiet white cards, no 1px outlines ---------- */
+.gain__item, .fcard, .sol__more a, .strip--free, .tbl, .mini, .rev, .chat, .opt-note, .prices__group { border-color: transparent; }
+.gain__item, .sol__more a, .strip--free, .prices__group { background: var(--soft); }
+.gain__item::after { background: var(--ink); }
+.fcard, .mini, .rev, .tbl { background: var(--white); box-shadow: 0 1px 2px rgba(13, 13, 13, .04), 0 0 0 1px rgba(43, 43, 43, .06); }
+.mini--dark { background: rgba(255, 255, 255, .06); box-shadow: none; }
+.chat { background: var(--white); box-shadow: 0 0 0 1px rgba(43, 43, 43, .08); }
+.chat__input { border-color: transparent; background: var(--soft); }
+.ph__input { border-color: transparent; background: var(--white); box-shadow: 0 1px 3px rgba(13, 13, 13, .08); }
+.opt-note { box-shadow: 0 16px 40px -16px rgba(13, 13, 13, .25); }
+.ncard__link { border-color: transparent; background: var(--white); box-shadow: 0 0 0 1px rgba(43, 43, 43, .06); transition: box-shadow var(--t-fast) var(--ease-calm); }
+@media (hover: hover) {
+  .ncard__link:hover { transform: none; box-shadow: 0 0 0 1px rgba(43, 43, 43, .12), 0 10px 28px -14px rgba(13, 13, 13, .2); }
+  .sol__more a:hover { background: var(--soft-2); }
+}
+.step__base { border-color: transparent; }
+.qcard { border-color: transparent; }
+.modal__card { border: 0; box-shadow: 0 24px 64px -16px rgba(13, 13, 13, .3); }
+.modal__close { border-color: transparent; background: var(--soft); }
+.modal__close:hover { background: var(--soft-2); color: var(--ink); }
+.modal__close--inv { border-color: transparent; background: var(--soft-inv); color: var(--white); }
+.modal__close--inv:hover { background: var(--soft-inv-2); color: var(--white); }
+.kv__k { font-size: 12.5px; font-weight: 600; color: rgba(43, 43, 43, .7); }
+
+/* inputs: soft filled fields, a clear ring on focus */
+.input { border-color: transparent; font-weight: 400; transition: box-shadow var(--t-fast) var(--ease-calm), background-color var(--t-fast) var(--ease-calm); }
+.input--light, .input--white { background: var(--white); box-shadow: inset 0 0 0 1px rgba(43, 43, 43, .16); }
+.input--light.has-value, .input--white.has-value { border-color: transparent; box-shadow: inset 0 0 0 1px rgba(43, 43, 43, .4); }
+.input--light:focus, .input--white:focus { border-color: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.input--light[aria-invalid="true"], .input--white[aria-invalid="true"] { border-color: transparent; box-shadow: inset 0 0 0 2px var(--err); }
+.input--dark { border-color: transparent; background: rgba(255, 255, 255, .09); }
+.input--dark:focus { border-color: transparent; box-shadow: inset 0 0 0 2px var(--acc); }
+.input--dark[aria-invalid="true"] { border-color: transparent; box-shadow: inset 0 0 0 2px var(--err-dark); }
+
+/* the survey's information pill (opening hours): a quiet filled pill, not a dashed outline */
+.sv .sv__pill--info { border-style: solid; border-color: transparent; background: var(--sv-soft); }
+.chat__fu { border-top-style: solid; border-top-color: var(--line); }
+
+/* ---------- 8. No glows, gradients, ghost numbers or corner brackets ---------- */
+.hero__glow, .check__glow, .check__mark, .prices__corner { display: none; }
+.prices { padding-inline: 0; } /* the frame was there for the corner brackets */
+.pilot { background: var(--sand); }
+.step__bg { background: var(--ink); background-size: auto; transition: opacity 300ms var(--ease-calm); }
+.step__num { color: rgba(43, 43, 43, .14); -webkit-text-stroke: 0; font-weight: 300; letter-spacing: -.04em; transform: none; transition: color 300ms var(--ease-calm); }
+.step.is-act .step__num { color: rgba(255, 255, 255, .32); -webkit-text-stroke: 0; transform: none; }
+.step.is-act { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgba(43, 43, 43, .55); }
+.svlive i { background: #6F8FAD; box-shadow: none; animation: none; }
+
+/* ---------- 9. Calm motion ---------- */
+.sticky-cta { border-top: 0; background: rgba(255, 252, 247, .94); box-shadow: 0 -8px 24px -16px rgba(13, 13, 13, .25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .btn .ico, .btn:hover .ico { transition: none; transform: none; }
+}
