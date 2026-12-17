@@ -39,7 +39,7 @@
     },
     "facts": {
       "type": "object",
-      "description": "Keys come from data/registry.txt (source of truth: 142 fields = 137 content + 5 verification fields, 13 groups, extensible to 300). data/field-registry.json is generated from it.",
+      "description": "Keys come from data/registry.txt (source of truth: 150 fields = 145 content + 5 verification fields, 14 groups, extensible to 300). data/field-registry.json is generated from it.",
       "additionalProperties": {
         "$ref": "#/$defs/fact"
       }

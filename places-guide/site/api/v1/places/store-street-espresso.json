@@ -3,14 +3,14 @@
  "slug": "store-street-espresso",
  "status": "external",
  "passport_version": 1,
- "completeness_pct": 33,
+ "completeness_pct": 31,
  "filled_fields": 45,
- "total_fields": 137,
+ "total_fields": 145,
  "groups": [
   {
    "name": "Basics",
    "filled": 24,
-   "total": 70
+   "total": 78
   },
   {
    "name": "Work",

@@ -15,9 +15,9 @@ updated: 2026-12-05
 status: owner
 owner_verified: 2026-12-05
 last_visit: null
-passport_completeness: 68
+passport_completeness: 64
 passport_fields_filled: 93
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Prufrock Coffee
@@ -28,7 +28,7 @@ Good for gluten-free options, step-free access and private hire.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-05. 93 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-05. 93 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Prufrock Coffee _[owner, 2026-12-05]_

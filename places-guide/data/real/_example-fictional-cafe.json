@@ -1,0 +1,20 @@
+{
+  "id": "pl_example01",
+  "slug": "example-cafe-fictional",
+  "passport_version": 1,
+  "status": "visit",
+  "modified": "2026-12-17",
+  "demo": true,
+  "facts": {
+    "name": {"value": "Example Café (fictional)", "layer": "visit", "date": "2026-12-17", "source": "iMPACS visit by Example Collector"},
+    "type": {"value": "CafeOrCoffeeShop", "layer": "visit", "date": "2026-12-17", "source": "iMPACS visit by Example Collector"},
+    "address": {"value": "1 Example Street", "layer": "external", "date": "2026-12-17", "source": "example listing, accessed 17 Dec 2026"},
+    "postcode": {"value": "EC1M 6AN", "layer": "external", "date": "2026-12-17", "source": "example listing, accessed 17 Dec 2026"},
+    "hours_mon": {"value": "08:00–17:00", "layer": "external", "date": "2026-12-17", "source": "example listing, accessed 17 Dec 2026"},
+    "hours_sun": {"value": "closed", "layer": "external", "date": "2026-12-17", "source": "example listing, accessed 17 Dec 2026"},
+    "sockets": {"value": "few", "layer": "visit", "date": "2026-12-17", "source": "iMPACS visit by Example Collector"},
+    "step_free": {"value": "yes", "layer": "visit", "date": "2026-12-17", "source": "iMPACS visit by Example Collector"},
+    "oat_milk": {"value": "yes", "layer": "external", "date": "2026-12-17", "source": "told by manager by email, 14 Dec 2026, not yet signed"},
+    "not_for_you_if": {"value": ["you need a window seat; we have none", "you are in a hurry at 8:30"], "layer": "external", "date": "2026-12-17", "source": "told by manager by email, 14 Dec 2026, not yet signed"}
+  }
+}

@@ -15,9 +15,9 @@ updated: 2026-11-12
 status: visit
 owner_verified: null
 last_visit: 2026-11-12
-passport_completeness: 37
+passport_completeness: 35
 passport_fields_filled: 51
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Nordic Bakery, Golden Square
@@ -28,7 +28,7 @@ Good for sitting outside and step-free access.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: NOT confirmed by owner. 51 of 137 content fields filled.
+Facts: NOT confirmed by owner. 51 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Nordic Bakery, Golden Square _[external, 2026-11-30, source: public listing, accessed 30 Nov 2026]_

@@ -31,7 +31,7 @@ for line in (ROOT / "data/registry.txt").read_text().splitlines():
 GROUP_LABEL = dict(identity="Identity", location="Location", hours="Opening hours", money="Money",
                    menu="Menu", diet="Dietary & allergens", work="Working & laptops",
                    atmosphere="Atmosphere", access="Access", events="Events & hire",
-                   services="Services", sustain="Sustainability", meta="Verification")
+                   services="Services", sustain="Sustainability", house="House rules & promises", meta="Verification")
 CONTENT_FIELDS = [k for k, v in REG.items() if v["group"] != "meta"]
 
 LAYER_LABEL = {"owner": "Confirmed by owner", "visit": "Our visit", "external": "Unconfirmed (external source)"}
@@ -48,7 +48,7 @@ VISIT_SOURCE = "iMPACS editorial visit"
 SUBJECTIVE = {"quiet_level", "vibe_tags", "best_time", "music", "lighting", "queue_typical", "busiest_time", "crowd"}
 
 # Completeness meter: registry groups folded into five reader-facing groups. meta (5 fields) is not content.
-METER = [("Basics", ["identity", "location", "hours", "money", "services", "atmosphere", "sustain"]),
+METER = [("Basics", ["identity", "location", "hours", "money", "services", "atmosphere", "sustain", "house"]),
          ("Work", ["work"]), ("Access", ["access"]), ("Menu", ["menu", "diet"]), ("Events", ["events"])]
 
 def build_passport(p):
@@ -946,7 +946,7 @@ def trust_page():
 <p class="lead">One passport per place. Every fact keeps who said it and when.</p>
 <p class="legend-line">{badge("owner")}{badge("visit")}{badge("external")}<span class="unk">Not confirmed yet</span></p></div>
 <section class="sec"><div class="wrap"><div class="layers">
-<div class="layer"><h3>1. {badge("owner")}</h3><p>The venue fills a passport of up to 137 content facts (plus 5 verification fields, 142 in the registry) in a separate tool, reviews what AI assistants and other sites say about it, corrects mistakes and signs. Only then do facts show the lime tick with a date.</p></div>
+<div class="layer"><h3>1. {badge("owner")}</h3><p>The venue fills a passport of up to {len(CONTENT_FIELDS)} content facts (plus {len(REG) - len(CONTENT_FIELDS)} verification fields, {len(REG)} in the registry) in a separate tool, reviews what AI assistants and other sites say about it, corrects mistakes and signs. Only then do facts show the lime tick with a date.</p></div>
 <div class="layer"><h3>2. {badge("visit")}</h3><p>Scores and impressions come from our own visits, with date and author. Venues cannot edit or pay to change this layer.</p></div>
 <div class="layer"><h3>3. {badge("external")}</h3><p>Public listings fill gaps but stay marked as unconfirmed. We do not copy third-party reviews or star ratings into our pages or markup.</p></div></div>
 <h2 class="h2s">Rules</h2><ul class="rules"><li>Venues do not pay for the passport or for visibility. Exchange of data is free.</li><li>The owner cannot influence editorial scores.</li><li>Each page exposes the same facts to people, search engines and AI agents: HTML, JSON-LD, markdown and an open JSON API.</li><li>Missing facts are shown as <span class="unk">Not confirmed yet</span>, never guessed and never shown as “No”. “Some” and “Partly” are shown as such, not rounded up or down.</li></ul>

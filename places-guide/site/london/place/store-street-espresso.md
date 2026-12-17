@@ -15,9 +15,9 @@ updated: 2026-11-30
 status: external
 owner_verified: null
 last_visit: null
-passport_completeness: 33
+passport_completeness: 31
 passport_fields_filled: 45
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Store Street Espresso
@@ -28,7 +28,7 @@ Good for step-free access.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: NOT confirmed by owner. 45 of 137 content fields filled.
+Facts: NOT confirmed by owner. 45 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Store Street Espresso _[external, 2026-11-30, source: public listing, accessed 30 Nov 2026]_

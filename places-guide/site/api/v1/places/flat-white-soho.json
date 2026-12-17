@@ -3,14 +3,14 @@
  "slug": "flat-white-soho",
  "status": "visit",
  "passport_version": 1,
- "completeness_pct": 36,
+ "completeness_pct": 34,
  "filled_fields": 49,
- "total_fields": 137,
+ "total_fields": 145,
  "groups": [
   {
    "name": "Basics",
    "filled": 29,
-   "total": 70
+   "total": 78
   },
   {
    "name": "Work",

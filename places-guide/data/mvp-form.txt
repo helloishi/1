@@ -1,0 +1,86 @@
+# MVP collection spec. Subset of data/registry.txt (keys must exist there). Source of truth for the collector form and the validator.
+# key|tier|visit_ok|question|help|options
+# tier: must = needed before a passport can be published; should = ask if possible; later = hidden under "More" in the form
+# visit_ok: y = our own visit may record it (observable); n = only the venue (owner) or a cited public source may supply it
+# options: semicolon list for enum (e) and suggested chips for list (l) fields; for b fields the form offers yes / partial / no
+name|must|y|Venue name as it appears on the door|Trading name, not the company name|
+type|must|y|Type of venue||CafeOrCoffeeShop;Bakery;FoodEstablishment
+short_description|must|y|One plain sentence: what is this place?|No superlatives. What a stranger would see and get.|
+website|should|y|Website||
+instagram|later|y|Instagram||
+phone|later|y|Public phone number||
+chain_status|should|y|Independent or part of a group?||independent;small_group;chain
+opened_year|later|y|Year opened||
+address|must|y|Street address|Number and street, no postcode|
+postcode|must|y|Postcode|e.g. EC1M 6AN|
+borough|must|y|London borough||
+area|must|y|Neighbourhood|The name locals use|
+lat|must|y|Latitude|Decimal, e.g. 51.5203|
+lng|must|y|Longitude|Decimal, e.g. -0.1056|
+station|should|y|Nearest station||
+walk_minutes|should|y|Minutes walk from that station||
+entrance_description|should|y|How to find the entrance|Door colour, steps, market gate...|
+inside_market_or_building|later|y|Inside a market or building?||
+hours_mon|must|y|Monday opening hours|Use 08:00-17:00, or the word closed. Split shifts: 08:00-12:00, 13:00-17:00|
+hours_tue|must|y|Tuesday opening hours||
+hours_wed|must|y|Wednesday opening hours||
+hours_thu|must|y|Thursday opening hours||
+hours_fri|must|y|Friday opening hours||
+hours_sat|must|y|Saturday opening hours||
+hours_sun|must|y|Sunday opening hours||
+hours_bank_holidays|should|y|Bank holiday hours||
+kitchen_closes|later|y|Kitchen closes at||
+price_level|must|y|Price level|Flat white and a pastry: under 6 is £, 6-10 ££, 10-15 £££|£;££;£££;££££
+avg_spend|should|y|Typical spend per person in £|Number only|
+cash_accepted|should|n|Cash accepted?||
+contactless|later|n|Contactless accepted?||
+menu_url|should|y|Link to the menu||
+menu_items|should|n|Menu items|One per line: name, price in £, size, allergens, tags separated by semicolons. Allergens only from the venue, never guessed.|
+roaster|later|y|Roaster or coffee supplier||
+filter_coffee|later|y|Filter coffee?||
+vegan_options|must|n|Vegan options?|Ask the venue. Do not infer from the menu.|
+vegetarian_options|should|n|Vegetarian options?||
+gluten_free_options|must|n|Gluten-free options?|Options exist is not the same as safe for coeliacs. See the preparation question.|
+gluten_free_dedicated_prep|should|n|Separate preparation for gluten-free?||
+dairy_free_options|should|n|Dairy-free options?||
+oat_milk|must|n|Oat milk?||
+nut_free_options|later|n|Nut-free options?||
+allergen_policy|should|n|What do you tell guests about allergens?|The venue's own words|
+wifi|must|y|Wi-Fi for guests?||
+wifi_free|later|y|Is the Wi-Fi free?||
+sockets|must|y|Power sockets for guests|Count only sockets guests may use|none;few;many
+sockets_count|later|y|Seats with a socket|Number|
+laptop_policy|must|y|Laptop policy||welcome;limited;no
+laptop_time_limit|later|n|Laptop time limit||
+laptop_free_hours|later|n|Hours when laptops are not allowed|e.g. Sat 09:00-15:00|
+quiet_level|must|y|Noise level|Our visit may record this; say when|quiet;moderate;lively
+calls_ok|should|n|Phone or video calls OK?||
+communal_table|later|y|Communal table?||
+seats_total|must|y|Indoor seats|Number|
+outdoor_seating|should|y|Outdoor seating?||
+outdoor_seats|later|y|Outdoor seats|Number|
+vibe_tags|later|y|Vibe in a few words|One per line, 3 at most|
+best_time|later|y|Best time to visit||
+busiest_time|later|y|Busiest time||
+step_free|must|y|Step-free entrance?|Measure by eye: no step at all, or a ramp|
+accessible_wc|should|n|Accessible toilet?||
+pram_friendly|should|y|Pram friendly?||
+dogs_allowed|must|n|Dogs allowed?||
+baby_changing|later|y|Baby changing?||
+wheelchair_table_space|later|y|Tables a wheelchair can use?||
+quiet_hours|later|n|Low-sensory or quiet hours||
+private_hire|must|n|Private hire?||
+hire_capacity_seated|later|n|Hire capacity, seated|Number|
+hire_capacity_standing|later|n|Hire capacity, standing|Number|
+min_spend|later|n|Minimum spend for hire in £||
+takeaway|should|y|Takeaway?||
+reservations|should|n|Reservations|Answer no if walk-ins only|no;optional;required
+walk_ins|later|n|Walk-ins welcome?||
+for_you_if|should|n|Come if... (one line)|What kind of person will love this place today?|
+not_for_you_if|should|n|Please don't come if...|Up to 3. About the experience (loud, standing only, no plug), never about kinds of people.|
+service_style|should|y|How does ordering work?||counter;table;mixed
+tipping_norm|should|n|Tipping||not_expected;optional;service_charge_added
+queue_style|should|y|Queue and seating||queue_at_counter;seat_yourself;wait_to_be_seated;no_queue
+quiet_corner_promise|later|n|Quiet-corner promises|Only promise what staff will really do. Leave empty if none.|No one will ask how you are;An untouched drink is fine for two hours;A wall table can be held;Staff can show you the back door if you ask
+buggy_parking|should|y|Space for prams and buggies?||
+event_day_policy|later|n|What changes on match, event or strike days?||

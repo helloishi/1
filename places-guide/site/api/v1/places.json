@@ -22,7 +22,7 @@
    ],
    "good_for": "Good for visiting with a dog, sitting outside and step-free access.",
    "status": "owner",
-   "completeness_pct": 67,
+   "completeness_pct": 63,
    "modified": "2026-12-09"
   },
   {
@@ -43,7 +43,7 @@
    ],
    "good_for": "Good for working on a laptop, a quiet coffee and gluten-free options.",
    "status": "owner",
-   "completeness_pct": 68,
+   "completeness_pct": 64,
    "modified": "2026-12-12"
   },
   {
@@ -60,7 +60,7 @@
    ],
    "good_for": null,
    "status": "owner",
-   "completeness_pct": 66,
+   "completeness_pct": 62,
    "modified": "2026-12-03"
   },
   {
@@ -83,7 +83,7 @@
    ],
    "good_for": "Good for working on a laptop, gluten-free options and visiting with a dog.",
    "status": "owner",
-   "completeness_pct": 69,
+   "completeness_pct": 65,
    "modified": "2026-12-10"
   },
   {
@@ -102,7 +102,7 @@
    ],
    "good_for": "Good for gluten-free options, step-free access and private hire.",
    "status": "owner",
-   "completeness_pct": 68,
+   "completeness_pct": 64,
    "modified": "2026-12-05"
   },
   {
@@ -120,7 +120,7 @@
    ],
    "good_for": "Good for private hire.",
    "status": "owner",
-   "completeness_pct": 66,
+   "completeness_pct": 63,
    "modified": "2026-12-11"
   },
   {
@@ -139,7 +139,7 @@
    ],
    "good_for": "Good for working on a laptop, gluten-free options and step-free access.",
    "status": "owner",
-   "completeness_pct": 67,
+   "completeness_pct": 63,
    "modified": "2026-12-08"
   },
   {
@@ -156,7 +156,7 @@
    ],
    "good_for": "Good for step-free access.",
    "status": "visit",
-   "completeness_pct": 36,
+   "completeness_pct": 34,
    "modified": "2026-11-15"
   },
   {
@@ -175,7 +175,7 @@
    ],
    "good_for": "Good for sitting outside and step-free access.",
    "status": "visit",
-   "completeness_pct": 37,
+   "completeness_pct": 35,
    "modified": "2026-11-12"
   },
   {
@@ -194,7 +194,7 @@
    ],
    "good_for": "Good for gluten-free options, step-free access and private hire.",
    "status": "visit",
-   "completeness_pct": 39,
+   "completeness_pct": 37,
    "modified": "2026-11-28"
   },
   {
@@ -213,7 +213,7 @@
    ],
    "good_for": "Good for visiting with a dog and sitting outside.",
    "status": "external",
-   "completeness_pct": 31,
+   "completeness_pct": 30,
    "modified": "2026-11-30"
   },
   {
@@ -234,7 +234,7 @@
    ],
    "good_for": "Good for a quiet coffee, gluten-free options and visiting with a dog.",
    "status": "external",
-   "completeness_pct": 33,
+   "completeness_pct": 31,
    "modified": "2026-11-30"
   },
   {
@@ -254,7 +254,7 @@
    ],
    "good_for": "Good for visiting with a dog, sitting outside and step-free access.",
    "status": "external",
-   "completeness_pct": 31,
+   "completeness_pct": 30,
    "modified": "2026-11-30"
   },
   {
@@ -275,7 +275,7 @@
    ],
    "good_for": "Good for gluten-free options, sitting outside and step-free access.",
    "status": "external",
-   "completeness_pct": 34,
+   "completeness_pct": 32,
    "modified": "2026-11-30"
   },
   {
@@ -292,7 +292,7 @@
    ],
    "good_for": "Good for step-free access.",
    "status": "external",
-   "completeness_pct": 33,
+   "completeness_pct": 31,
    "modified": "2026-11-30"
   }
  ]

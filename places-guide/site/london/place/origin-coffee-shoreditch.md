@@ -15,9 +15,9 @@ updated: 2026-12-10
 status: owner
 owner_verified: 2026-12-10
 last_visit: null
-passport_completeness: 69
+passport_completeness: 65
 passport_fields_filled: 94
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Origin Coffee, Shoreditch
@@ -28,7 +28,7 @@ Good for working on a laptop, gluten-free options and visiting with a dog.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-10. 94 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-10. 94 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Origin Coffee, Shoreditch _[owner, 2026-12-10]_

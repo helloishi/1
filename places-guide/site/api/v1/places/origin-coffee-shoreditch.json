@@ -3,14 +3,14 @@
  "slug": "origin-coffee-shoreditch",
  "status": "owner",
  "passport_version": 1,
- "completeness_pct": 69,
+ "completeness_pct": 65,
  "filled_fields": 94,
- "total_fields": 137,
+ "total_fields": 145,
  "groups": [
   {
    "name": "Basics",
    "filled": 47,
-   "total": 70
+   "total": 78
   },
   {
    "name": "Work",

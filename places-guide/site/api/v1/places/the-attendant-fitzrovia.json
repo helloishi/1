@@ -3,14 +3,14 @@
  "slug": "the-attendant-fitzrovia",
  "status": "owner",
  "passport_version": 1,
- "completeness_pct": 66,
+ "completeness_pct": 63,
  "filled_fields": 91,
- "total_fields": 137,
+ "total_fields": 145,
  "groups": [
   {
    "name": "Basics",
    "filled": 45,
-   "total": 70
+   "total": 78
   },
   {
    "name": "Work",

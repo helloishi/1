@@ -15,9 +15,9 @@ updated: 2026-12-08
 status: owner
 owner_verified: 2026-12-08
 last_visit: 2026-12-01
-passport_completeness: 67
+passport_completeness: 63
 passport_fields_filled: 92
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Workshop Coffee, Clerkenwell
@@ -28,7 +28,7 @@ Good for working on a laptop, gluten-free options and step-free access.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-08. 92 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-08. 92 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Workshop Coffee, Clerkenwell _[owner, 2026-12-08]_

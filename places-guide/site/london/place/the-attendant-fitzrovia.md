@@ -15,9 +15,9 @@ updated: 2026-12-11
 status: owner
 owner_verified: 2026-12-11
 last_visit: null
-passport_completeness: 66
+passport_completeness: 63
 passport_fields_filled: 91
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # The Attendant
@@ -28,7 +28,7 @@ Good for private hire.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-11. 91 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-11. 91 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): The Attendant _[owner, 2026-12-11]_

@@ -15,9 +15,9 @@ updated: 2026-12-03
 status: owner
 owner_verified: 2026-12-03
 last_visit: 2026-11-20
-passport_completeness: 66
+passport_completeness: 62
 passport_fields_filled: 90
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Monmouth Coffee, Borough
@@ -26,7 +26,7 @@ Roastery café beside Borough Market: filter and espresso, takeaway focus, no la
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-03. 90 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-03. 90 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Monmouth Coffee, Borough _[owner, 2026-12-03]_

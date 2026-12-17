@@ -15,9 +15,9 @@ updated: 2026-12-12
 status: owner
 owner_verified: 2026-12-12
 last_visit: 2026-12-02
-passport_completeness: 68
+passport_completeness: 64
 passport_fields_filled: 93
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Fleet River Bakery
@@ -28,7 +28,7 @@ Good for working on a laptop, a quiet coffee and gluten-free options.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-12. 93 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-12. 93 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Fleet River Bakery _[owner, 2026-12-12]_

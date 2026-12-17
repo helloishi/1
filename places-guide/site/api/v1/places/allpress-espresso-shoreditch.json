@@ -3,14 +3,14 @@
  "slug": "allpress-espresso-shoreditch",
  "status": "external",
  "passport_version": 1,
- "completeness_pct": 31,
+ "completeness_pct": 30,
  "filled_fields": 43,
- "total_fields": 137,
+ "total_fields": 145,
  "groups": [
   {
    "name": "Basics",
    "filled": 23,
-   "total": 70
+   "total": 78
   },
   {
    "name": "Work",

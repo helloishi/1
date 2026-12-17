@@ -1,6 +1,6 @@
 {
- "count": 142,
- "content_fields": 137,
+ "count": 150,
+ "content_fields": 145,
  "meta_fields": 5,
  "groups": [
   "identity",
@@ -15,6 +15,7 @@
   "events",
   "services",
   "sustain",
+  "house",
   "meta"
  ],
  "fields": [
@@ -975,6 +976,62 @@
    "key": "food_waste_policy",
    "type": "s",
    "label": "Food waste policy",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "for_you_if",
+   "type": "s",
+   "label": "Come if... (one line from the venue)",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "not_for_you_if",
+   "type": "l",
+   "label": "Please don't come if... (honest, about the experience, never about people)",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "service_style",
+   "type": "e",
+   "label": "How ordering works (counter / table / mixed)",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "tipping_norm",
+   "type": "e",
+   "label": "Tipping norm",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "queue_style",
+   "type": "e",
+   "label": "Queue and seating style",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "quiet_corner_promise",
+   "type": "l",
+   "label": "Quiet-corner promises (behaviours the venue commits to)",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "buggy_parking",
+   "type": "b",
+   "label": "Space for prams / buggies",
+   "schema_org": "-"
+  },
+  {
+   "group": "house",
+   "key": "event_day_policy",
+   "type": "s",
+   "label": "What changes on match, event or strike days",
    "schema_org": "-"
   },
   {

@@ -15,9 +15,9 @@ updated: 2026-11-15
 status: visit
 owner_verified: null
 last_visit: 2026-11-15
-passport_completeness: 36
+passport_completeness: 34
 passport_fields_filled: 49
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Flat White
@@ -28,7 +28,7 @@ Good for step-free access.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: NOT confirmed by owner. 49 of 137 content fields filled.
+Facts: NOT confirmed by owner. 49 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Flat White _[external, 2026-11-30, source: public listing, accessed 30 Nov 2026]_

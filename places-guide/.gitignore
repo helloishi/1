@@ -1,2 +1,4 @@
 # generated bundle, rebuilt from site/
 impacs-prototype-site.zip
+__pycache__/
+*.pyc

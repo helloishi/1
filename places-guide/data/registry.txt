@@ -137,6 +137,14 @@ sustain|reusable_cup_discount|s|Reusable cup discount|-
 sustain|compostable_packaging|b|Compostable packaging|-
 sustain|ethical_sourcing|s|Sourcing / certifications|-
 sustain|food_waste_policy|s|Food waste policy|-
+house|for_you_if|s|Come if... (one line from the venue)|-
+house|not_for_you_if|l|Please don't come if... (honest, about the experience, never about people)|-
+house|service_style|e|How ordering works (counter / table / mixed)|-
+house|tipping_norm|e|Tipping norm|-
+house|queue_style|e|Queue and seating style|-
+house|quiet_corner_promise|l|Quiet-corner promises (behaviours the venue commits to)|-
+house|buggy_parking|b|Space for prams / buggies|-
+house|event_day_policy|s|What changes on match, event or strike days|-
 meta|passport_version|n|Passport version|-
 meta|owner_confirmed_at|d|Owner confirmation date|dateModified
 meta|owner_confirmed_by|s|Confirmed by (name, role)|-

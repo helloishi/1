@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>iMPACS passport collector (internal)</title>
+<style>
+:root{--blue:#113082;--red:#E93D25;--ink:#2A2A2A;--grey:#F2F2F2;--lime:#BBFF16;--line:#d9d9d9}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--lime);padding:10px 16px;font-size:13px}
+header b{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
+h1{font-size:24px;margin:0 0 4px;color:var(--blue)}
+h2{font-size:17px;margin:0;color:var(--blue)}
+.lede{margin:0 0 14px;color:#555}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+legend{font-weight:700;padding:0 6px}
+details{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;background:#fff}
+summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--blue)}
+summary small{font-weight:400;color:#666}
+.rows{padding:0 14px 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-top:1px solid var(--grey)}
+.row label.q{font-weight:600}
+.row .help{font-size:12.5px;color:#666}
+.tagreq{font-size:11px;font-weight:700;background:var(--blue);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tagask{font-size:11px;background:var(--grey);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px;color:#444}
+input[type=text],input[type=number],input[type=url],input[type=date],select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #bbb;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:76px}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.line{display:flex;gap:8px;align-items:center}
+.line select.lay{width:auto;min-width:150px;font-size:12.5px;padding:6px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.err{color:#b00020;font-size:12.5px;font-weight:600}
+.side{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.bar{height:10px;background:var(--grey);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--blue);width:0}
+button{font:inherit;font-weight:700;border-radius:99px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:9px 16px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#fff;color:var(--blue)}
+button.red{border-color:var(--red);background:var(--red)}
+ul.miss{margin:6px 0;padding-left:18px;font-size:13px;max-height:180px;overflow:auto}
+.ok{color:#0a6b2d;font-weight:700}
+.note{font-size:12.5px;color:#555}
+pre{background:var(--grey);border-radius:8px;padding:10px;font-size:12px;max-height:240px;overflow:auto;white-space:pre-wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>Internal tool.</b> Nothing leaves this browser. Your work is saved here automatically; download the JSON when a venue is done. Blank means <b>unknown</b>, never “no”.</header>
+<div class="wrap">
+<main>
+<h1>Passport collector</h1>
+<p class="lede">Record one venue. Every fact you enter gets a layer, a date and a source note, so the guide can say who vouches for it.</p>
+
+<fieldset>
+<legend>1. How do you know these facts?</legend>
+<p class="note">Facts never become “Confirmed by the venue” here. That happens only when the owner signs. Facts the venue tells you by email or phone are recorded as <i>public/other source</i> with a note, until they sign.</p>
+<div class="row" style="border:0">
+<label class="q" for="layer-default">Default layer for facts you enter</label>
+<select id="layer-default"><option value="visit">Our visit: I saw it in person</option><option value="external">Other source: website, listing, or the venue told us</option></select>
+</div>
+<div class="row"><label class="q" for="src-visit">Source note for “our visit”</label>
+<input type="text" id="src-visit" placeholder="iMPACS visit by &lt;your name&gt;">
+<span class="help">Required if any fact uses “our visit”. Visits may record only things you can see (seats, sockets, entrance). Allergens, diets, payments, hire and policies must come from the venue or a cited source.</span></div>
+<div class="row"><label class="q" for="src-ext">Source note for “other source”</label>
+<input type="text" id="src-ext" placeholder="e.g. venue website, accessed 17 Dec 2026  /  told by manager by email, 14 Dec 2026, not yet signed">
+<span class="help">Required if any fact uses “other source”. Be specific: where and when.</span></div>
+<div class="row"><label class="q" for="fact-date">Date these facts are true from</label>
+<input type="date" id="fact-date"></div>
+</fieldset>
+
+<fieldset>
+<legend>2. The venue record</legend>
+<div class="row" style="border:0"><label class="q" for="slug">Web address name (slug)</label>
+<input type="text" id="slug" placeholder="auto from the venue name">
+<span class="help">Lowercase letters, digits and dashes. Can change later; the internal id never changes.</span></div>
+<div class="note">Internal id: <code id="rec-id"></code></div>
+</fieldset>
+
+<label class="note" style="display:block;margin:0 0 10px"><input type="checkbox" id="show-later"> Show optional (“later”) questions too</label>
+<div id="groups"></div>
+</main>
+
+<aside class="side" aria-live="polite">
+<h2>Progress</h2>
+<div class="note"><span id="p-must">0</span> of <span id="p-mustn">0</span> required answered · <span id="p-all">0</span> facts in total</div>
+<div class="bar"><i id="p-bar"></i></div>
+<div id="p-status"></div>
+<div class="note" style="margin-top:8px">Still missing (required):</div>
+<ul class="miss" id="p-missing"></ul>
+<div id="p-errors"></div>
+<div style="margin-top:10px">
+<button id="btn-dl">Download JSON</button><button id="btn-copy" class="alt">Copy JSON</button>
+<button id="btn-load" class="alt">Load JSON…</button><button id="btn-new" class="alt red" style="color:var(--red);background:#fff">New venue</button>
+<input type="file" id="file" accept="application/json,.json" hidden>
+</div>
+<p class="note">After download, check it with<br><code>python3 -I tools/validate_passport.py data/real/&lt;slug&gt;.json</code></p>
+<details><summary>Preview JSON</summary><pre id="preview"></pre></details>
+</aside>
+</div>
+
+<script type="application/json" id="spec">__SPEC__</script>
+<script>
+(function(){
+'use strict';
+var SPEC=JSON.parse(document.getElementById('spec').textContent);
+var KEY='impacs-collector-v1';
+var $=function(s,r){return (r||document).querySelector(s)};
+var HOURS=/^(closed|\d{2}:\d{2}[–-]\d{2}:\d{2}(, ?\d{2}:\d{2}[–-]\d{2}:\d{2})*)$/;
+var POSTCODE=/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/;
+var F={};SPEC.fields.forEach(function(f){F[f.key]=f});
+var recId=null;
+
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function newId(){var a=new Uint8Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256)}}).getRandomValues(a);return 'pl_'+Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function slugify(s){return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function el(t,a,c){var e=document.createElement(t);for(var k in (a||{}))e.setAttribute(k,a[k]);(c||[]).forEach(function(x){e.appendChild(typeof x==='string'?document.createTextNode(x):x)});return e}
+
+/* ---------- build the form ---------- */
+var box=$('#groups');
+SPEC.groups.forEach(function(g){
+  var fs=SPEC.fields.filter(function(f){return f.group===g});
+  var det=el('details',{'data-group':g});if(fs.some(function(f){return f.tier==='must'}))det.open=true;
+  var must=fs.filter(function(f){return f.tier==='must'}).length;
+  det.appendChild(el('summary',{},[SPEC.group_label[g]||g,el('small',{'data-gcount':g},[''])]));
+  var rows=el('div',{'class':'rows'});
+  fs.forEach(function(f){rows.appendChild(buildRow(f))});
+  det.appendChild(rows);box.appendChild(det);
+});
+function buildRow(f){
+  var id='f-'+f.key;
+  var row=el('div',{'class':'row','data-key':f.key,'data-tier':f.tier});
+  var q=el('label',{'class':'q','for':id},[f.q]);
+  if(f.tier==='must')q.appendChild(el('span',{'class':'tagreq'},['required']));
+  if(!f.visit_ok)q.appendChild(el('span',{'class':'tagask','title':'Our own visit cannot record this. Ask the venue or cite a public source.'},['ask venue / cite source']));
+  row.appendChild(q);
+  var line=el('div',{'class':'line'}),inp;
+  if(f.type==='b'){inp=el('select',{id:id},[el('option',{value:''},['— unknown —']),el('option',{value:'yes'},['yes']),el('option',{value:'partial'},['partly']),el('option',{value:'no'},['no'])])}
+  else if(f.type==='e'){inp=el('select',{id:id},[el('option',{value:''},['— unknown —'])].concat(f.options.map(function(o){return el('option',{value:o},[o.replace(/_/g,' ')])})))}
+  else if(f.type==='n'||f.type==='m'){inp=el('input',{id:id,type:'number',step:'any',inputmode:'decimal'})}
+  else if(f.type==='u'){inp=el('input',{id:id,type:'url',placeholder:'https://'})}
+  else if(f.type==='l'){inp=el('textarea',{id:id,placeholder:f.key==='menu_items'?'Flat white; 3.8; 8 oz; milk; vegetarian':'One per line'})}
+  else if(f.key==='short_description'||f.key==='allergen_policy'||f.key==='event_day_policy'||f.key==='entrance_description'){inp=el('textarea',{id:id,style:'min-height:60px'})}
+  else{inp=el('input',{id:id,type:'text'})}
+  if(f.type==='h')inp.setAttribute('placeholder','08:00–17:00 or closed');
+  inp.setAttribute('data-input',f.key);
+  line.appendChild(inp);
+  var lay=el('select',{'class':'lay','aria-label':'Layer for '+f.q,'data-lay':f.key},[el('option',{value:''},['default layer']),el('option',{value:'visit'},['our visit']),el('option',{value:'external'},['other source'])]);
+  line.appendChild(lay);
+  row.appendChild(line);
+  if(f.type==='l'&&f.options.length){
+    var chips=el('div',{'class':'chips'});
+    f.options.forEach(function(o){var c=el('button',{type:'button','class':'chip','aria-pressed':'false'},[o]);c.addEventListener('click',function(){
+      var lines=inp.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);var i=lines.indexOf(o);
+      if(i>=0)lines.splice(i,1);else lines.push(o);inp.value=lines.join('\n');refresh()});chips.appendChild(c)});
+    row.appendChild(chips);
+  }
+  if(f.help)row.appendChild(el('span',{'class':'help'},[f.help]));
+  row.appendChild(el('span',{'class':'err','data-err':f.key,hidden:''}));
+  if(f.tier==='later')row.setAttribute('data-later','1');
+  return row;
+}
+
+/* ---------- read / write ---------- */
+function parseValue(f,raw){
+  raw=(raw||'').trim();if(raw==='')return {empty:true};
+  if(f.type==='b'||f.type==='e'||f.type==='s'||f.type==='h'||f.type==='u'||f.type==='d')return {v:raw};
+  if(f.type==='n'||f.type==='m'){var n=Number(raw);return isNaN(n)?{bad:'must be a number'}:{v:n}}
+  if(f.type==='l'){
+    var lines=raw.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+    if(f.key==='menu_items'){
+      var items=[];for(var i=0;i<lines.length;i++){
+        var p=lines[i].split(';').map(function(x){return x.trim()});
+        if(!p[0])return {bad:'line '+(i+1)+' needs a name'};
+        var it={name:p[0]};
+        if(p[1]){var pr=Number(p[1].replace(/^£/,''));if(isNaN(pr))return {bad:'line '+(i+1)+': price must be a number'};it.price=pr}
+        if(p[2])it.size=p[2];
+        it.allergens=p[3]||'';
+        it.tags=(p[4]||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
+        items.push(it)}
+      return {v:items};
+    }
+    return {v:lines};
+  }
+  return {v:raw};
+}
+function effLayer(f,row){
+  var sel=$('[data-lay]',row).value;var def=$('#layer-default').value;
+  var l=sel||def;
+  if(l==='visit'&&!f.visit_ok){return sel==='visit'?'visit':'external'} /* explicit visit on a non-visit field stays and is flagged */
+  return l;
+}
+function collect(){
+  var facts={},errs=[],date=$('#fact-date').value||today();
+  var srcV=$('#src-visit').value.trim(),srcE=$('#src-ext').value.trim();
+  document.querySelectorAll('.err[data-err]').forEach(function(e){e.hidden=true;e.textContent=''});
+  SPEC.fields.forEach(function(f){
+    var row=$('[data-key="'+f.key+'"]');var inp=$('[data-input="'+f.key+'"]',row);
+    var r=parseValue(f,inp.value);if(r.empty)return;
+    var fieldErr=function(m){errs.push(f.q+': '+m);var e=$('[data-err="'+f.key+'"]');e.textContent=m;e.hidden=false};
+    if(r.bad){fieldErr(r.bad);return}
+    var v=r.v,m=null;
+    if(f.type==='h'&&!HOURS.test(v))m='use 08:00–17:00 (or closed; split shifts 08:00–12:00, 13:00–17:00)';
+    if(f.key==='postcode'&&!POSTCODE.test(v))m='use a UK postcode like EC1M 6AN (capitals, one space)';
+    if(f.type==='u'&&!/^https?:\/\/\S+$/.test(v))m='must start with http:// or https://';
+    if((f.type==='n'||f.type==='m')&&v<0&&f.key!=='lng')m='cannot be negative';
+    if(f.key==='lat'&&!(v>=51.2&&v<=51.8))m='latitude should be near 51.5 for London';
+    if(f.key==='lng'&&!(v>=-0.6&&v<=0.35))m='longitude should be near -0.1 (note the minus sign west of Greenwich)';
+    if(m){fieldErr(m);return}
+    var lay=effLayer(f,row);
+    var src=lay==='visit'?srcV:srcE;
+    if(lay==='visit'&&!f.visit_ok){fieldErr('our visit cannot record this; choose “other source” and cite where it came from');return}
+    if(!src){fieldErr('needs a '+(lay==='visit'?'“our visit”':'“other source”')+' note in step 1');return}
+    facts[f.key]={value:v,layer:lay,date:date,source:src};
+  });
+  return {facts:facts,errs:errs,date:date};
+}
+function record(c){
+  var layers={};Object.keys(c.facts).forEach(function(k){layers[c.facts[k].layer]=1});
+  var status=layers.owner?'owner':layers.visit?'visit':'external';
+  return {id:recId,slug:$('#slug').value.trim(),passport_version:1,status:status,modified:c.date,facts:c.facts,demo:false};
+}
+
+/* ---------- refresh / progress ---------- */
+function refresh(){
+  var c=collect();var must=SPEC.fields.filter(function(f){return f.tier==='must'});
+  var missing=must.filter(function(f){return !c.facts[f.key]});
+  var miss=$('#p-missing');miss.textContent='';
+  missing.forEach(function(f){miss.appendChild(el('li',{},[f.q]))});
+  $('#p-must').textContent=must.length-missing.length;$('#p-mustn').textContent=must.length;
+  $('#p-all').textContent=Object.keys(c.facts).length;
+  $('#p-bar').style.width=Math.round(100*(must.length-missing.length)/must.length)+'%';
+  var errs=c.errs.slice();
+  if(!$('#slug').value.trim())errs.push('Slug is empty (type the venue name first)');
+  else if(!/^[a-z0-9-]+$/.test($('#slug').value.trim()))errs.push('Slug may contain only a–z, 0–9 and dashes');
+  var pe=$('#p-errors');pe.textContent='';
+  if(errs.length){pe.appendChild(el('div',{'class':'err'},[errs.length+' problem'+(errs.length>1?'s':'')+' to fix:']));var ul=el('ul',{'class':'miss'});errs.slice(0,12).forEach(function(e){ul.appendChild(el('li',{'class':'err'},[e]))});pe.appendChild(ul)}
+  $('#p-status').innerHTML='';
+  var ps=$('#p-status');
+  if(!missing.length&&!errs.length)ps.appendChild(el('div',{'class':'ok'},['Ready to publish-check: all required answered.']));
+  else if(!errs.length)ps.appendChild(el('div',{'class':'note'},['Draft is valid. Not publishable until the required list is empty.']));
+  SPEC.groups.forEach(function(g){var fs=SPEC.fields.filter(function(f){return f.group===g});var n=fs.filter(function(f){return c.facts[f.key]}).length;var s=$('[data-gcount="'+g+'"]');if(s)s.textContent=n+' / '+fs.length});
+  document.querySelectorAll('.chip').forEach(function(ch){var ta=ch.closest('.row').querySelector('textarea');var lines=ta.value.split('\n').map(function(x){return x.trim()});ch.setAttribute('aria-pressed',lines.indexOf(ch.textContent)>=0?'true':'false')});
+  var rec=record(c);$('#preview').textContent=JSON.stringify(rec,null,2);
+  save();
+  return {c:c,errs:errs,rec:rec};
+}
+function applyLater(){document.querySelectorAll('[data-later]').forEach(function(r){r.hidden=!$('#show-later').checked})}
+
+/* ---------- persistence ---------- */
+function state(){var st={recId:recId,layer:$('#layer-default').value,sv:$('#src-visit').value,se:$('#src-ext').value,date:$('#fact-date').value,slug:$('#slug').value,slugTouched:slugTouched,later:$('#show-later').checked,vals:{},lays:{}};
+  SPEC.fields.forEach(function(f){var row=$('[data-key="'+f.key+'"]');st.vals[f.key]=$('[data-input="'+f.key+'"]',row).value;st.lays[f.key]=$('[data-lay]',row).value});return st}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+function restore(st){
+  recId=st.recId||newId();$('#rec-id').textContent=recId;$('#layer-default').value=st.layer||'visit';$('#src-visit').value=st.sv||'';$('#src-ext').value=st.se||'';
+  $('#fact-date').value=st.date||today();$('#slug').value=st.slug||'';slugTouched=!!st.slugTouched;$('#show-later').checked=!!st.later;
+  SPEC.fields.forEach(function(f){var row=$('[data-key="'+f.key+'"]');$('[data-input="'+f.key+'"]',row).value=(st.vals||{})[f.key]||'';$('[data-lay]',row).value=(st.lays||{})[f.key]||''});
+  applyLater();refresh();
+}
+var slugTouched=false;
+function fresh(){restore({recId:newId(),layer:'visit',date:today(),vals:{},lays:{}});}
+
+/* ---------- load a JSON file back into the form ---------- */
+function fromRecord(rec){
+  var st={recId:rec.id||newId(),layer:'visit',sv:'',se:'',date:rec.modified||today(),slug:rec.slug||'',slugTouched:true,later:true,vals:{},lays:{}};
+  Object.keys(rec.facts||{}).forEach(function(k){
+    var f=F[k];if(!f)return;var fact=rec.facts[k];var v=fact.value;
+    if(f.type==='l'){
+      if(k==='menu_items')v=(v||[]).map(function(it){return [it.name,it.price==null?'':it.price,it.size||'',it.allergens||'',(it.tags||[]).join(', ')].join('; ')}).join('\n');
+      else v=(v||[]).join('\n');
+    }
+    st.vals[k]=String(v);st.lays[k]=fact.layer==='owner'?'external':fact.layer;
+    if(fact.layer==='visit'&&fact.source)st.sv=fact.source;
+    if(fact.layer!=='visit'&&fact.source)st.se=fact.source;
+  });
+  return st;
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener('input',function(e){
+  if(e.target.id==='slug')slugTouched=true;
+  if(e.target.dataset&&e.target.dataset.input==='name'&&!slugTouched)$('#slug').value=slugify(e.target.value);
+  refresh();
+});
+document.addEventListener('change',function(e){if(e.target.id==='show-later')applyLater();refresh()});
+$('#btn-dl').addEventListener('click',function(){
+  var r=refresh();
+  if(r.errs.length&&!confirm('There are problems listed on the right. Download the draft anyway?'))return;
+  var blob=new Blob([JSON.stringify(r.rec,null,2)+'\n'],{type:'application/json'});
+  var a=el('a',{href:URL.createObjectURL(blob),download:(r.rec.slug||'venue')+'.json'});document.body.appendChild(a);a.click();a.remove();
+});
+$('#btn-copy').addEventListener('click',function(){var t=JSON.stringify(refresh().rec,null,2);if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('Copied')},function(){alert('Copy failed; use Download')});else alert('Copy is not available; use Download')});
+$('#btn-load').addEventListener('click',function(){$('#file').click()});
+$('#file').addEventListener('change',function(e){var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var rec=JSON.parse(rd.result);if(!rec.facts)throw new Error('no facts');restore(fromRecord(rec))}catch(err){alert('Could not read that file: '+err.message)}};rd.readAsText(fl);e.target.value=''});
+$('#btn-new').addEventListener('click',function(){if(confirm('Clear the form and start a new venue? Download the current one first.'))fresh()});
+
+var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(saved)restore(saved);else fresh();
+})();
+</script>
+</body>
+</html>

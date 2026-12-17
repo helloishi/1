@@ -4,14 +4,14 @@
   "slug": "climpson-and-sons",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 67,
+  "completeness_pct": 63,
   "filled_fields": 92,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 47,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -575,14 +575,14 @@
   "slug": "fleet-river-bakery",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 68,
+  "completeness_pct": 64,
   "filled_fields": 93,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 47,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -1154,14 +1154,14 @@
   "slug": "monmouth-coffee-borough",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 66,
+  "completeness_pct": 62,
   "filled_fields": 90,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 45,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -1714,14 +1714,14 @@
   "slug": "origin-coffee-shoreditch",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 69,
+  "completeness_pct": 65,
   "filled_fields": 94,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 47,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -2274,14 +2274,14 @@
   "slug": "prufrock-coffee",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 68,
+  "completeness_pct": 64,
   "filled_fields": 93,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 45,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -2829,14 +2829,14 @@
   "slug": "the-attendant-fitzrovia",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 66,
+  "completeness_pct": 63,
   "filled_fields": 91,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 45,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -3376,14 +3376,14 @@
   "slug": "workshop-coffee-clerkenwell",
   "status": "owner",
   "passport_version": 1,
-  "completeness_pct": 67,
+  "completeness_pct": 63,
   "filled_fields": 92,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 45,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -3940,14 +3940,14 @@
   "slug": "flat-white-soho",
   "status": "visit",
   "passport_version": 1,
-  "completeness_pct": 36,
+  "completeness_pct": 34,
   "filled_fields": 49,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 29,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -4286,14 +4286,14 @@
   "slug": "nordic-bakery-golden-square",
   "status": "visit",
   "passport_version": 1,
-  "completeness_pct": 37,
+  "completeness_pct": 35,
   "filled_fields": 51,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 30,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -4693,14 +4693,14 @@
   "slug": "ozone-coffee-roasters",
   "status": "visit",
   "passport_version": 1,
-  "completeness_pct": 39,
+  "completeness_pct": 37,
   "filled_fields": 53,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 30,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -5121,14 +5121,14 @@
   "slug": "allpress-espresso-shoreditch",
   "status": "external",
   "passport_version": 1,
-  "completeness_pct": 31,
+  "completeness_pct": 30,
   "filled_fields": 43,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 23,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -5425,14 +5425,14 @@
   "slug": "ginger-and-white-hampstead",
   "status": "external",
   "passport_version": 1,
-  "completeness_pct": 33,
+  "completeness_pct": 31,
   "filled_fields": 45,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 24,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -5799,14 +5799,14 @@
   "slug": "kaffeine-fitzrovia",
   "status": "external",
   "passport_version": 1,
-  "completeness_pct": 31,
+  "completeness_pct": 30,
   "filled_fields": 43,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 23,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -6103,14 +6103,14 @@
   "slug": "lantana-fitzrovia",
   "status": "external",
   "passport_version": 1,
-  "completeness_pct": 34,
+  "completeness_pct": 32,
   "filled_fields": 46,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 24,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",
@@ -6483,14 +6483,14 @@
   "slug": "store-street-espresso",
   "status": "external",
   "passport_version": 1,
-  "completeness_pct": 33,
+  "completeness_pct": 31,
   "filled_fields": 45,
-  "total_fields": 137,
+  "total_fields": 145,
   "groups": [
    {
     "name": "Basics",
     "filled": 24,
-    "total": 70
+    "total": 78
    },
    {
     "name": "Work",

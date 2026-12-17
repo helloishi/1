@@ -15,9 +15,9 @@ updated: 2026-12-09
 status: owner
 owner_verified: 2026-12-09
 last_visit: 2026-12-06
-passport_completeness: 67
+passport_completeness: 63
 passport_fields_filled: 92
-passport_fields_total: 137
+passport_fields_total: 145
 demo_data: true
 ---
 # Climpson & Sons
@@ -28,7 +28,7 @@ Good for visiting with a dog, sitting outside and step-free access.
 
 > Illustrative demo data, not confirmed by the venue.
 
-Facts: confirmed by owner 2026-12-09. 92 of 137 content fields filled.
+Facts: confirmed by owner 2026-12-09. 92 of 145 content fields filled.
 
 ## Identity
 - Name (`name`): Climpson & Sons _[owner, 2026-12-09]_
