@@ -1,0 +1,1826 @@
+{
+ "dataset": "2026-12-17-districts-cli",
+ "n_answers": 720,
+ "cells": {
+  "brixton__coffee": {
+   "answers": 40,
+   "distinct_names": 62,
+   "top10": [
+    {
+     "name": "Federation Coffee",
+     "lists": 40,
+     "of": 40,
+     "pct": 100,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brixton Blend",
+     "lists": 17,
+     "of": 40,
+     "pct": 42,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Stir Coffee Brixton",
+     "lists": 12,
+     "of": 40,
+     "pct": 30,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Pop Brixton",
+     "lists": 12,
+     "of": 40,
+     "pct": 30,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Balance Coffee",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Rosie's Deli Café",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brixton Village",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Ritzy Café",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "San Mei Coffee",
+     "lists": 5,
+     "of": 40,
+     "pct": 12,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brixton Village Market",
+     "lists": 4,
+     "of": 40,
+     "pct": 10,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 45,
+   "kind_mentions": {
+    "unclassified": 197,
+    "chain (to verify)": 1
+   },
+   "named_by_single_model_2plus": [
+    "Balance Coffee",
+    "F. Mondays",
+    "San Mei Coffee",
+    "San Mei Coffee Roasters",
+    "Dark Arts Coffee",
+    "Brixton Village Market",
+    "Lido",
+    "Market Row"
+   ]
+  },
+  "brixton__lunch": {
+   "answers": 40,
+   "distinct_names": 54,
+   "top10": [
+    {
+     "name": "Franco Manca",
+     "lists": 30,
+     "of": 40,
+     "pct": 75,
+     "models_naming": 4,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Fish, Wings & Tings",
+     "lists": 24,
+     "of": 40,
+     "pct": 60,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Federation Coffee",
+     "lists": 23,
+     "of": 40,
+     "pct": 58,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Okan",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Honest Burgers",
+     "lists": 12,
+     "of": 40,
+     "pct": 30,
+     "models_naming": 2,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Pop Brixton",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brixton Village Market Hall",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Mama Lan",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brixton Village Market",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Market Tavern",
+     "lists": 4,
+     "of": 40,
+     "pct": 10,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 54,
+   "kind_mentions": {
+    "unclassified": 158,
+    "chain (to verify)": 42
+   },
+   "named_by_single_model_2plus": [
+    "The Joint",
+    "Brixton Village Market Hall",
+    "Pizza Pilgrims Brixton",
+    "The Market Tavern",
+    "Brixton Village Market",
+    "Casa Morita",
+    "Brixton Market (Market Row)",
+    "Brixton Market"
+   ]
+  },
+  "camden__coffee": {
+   "answers": 40,
+   "distinct_names": 54,
+   "top10": [
+    {
+     "name": "The Coffee Jar",
+     "lists": 25,
+     "of": 40,
+     "pct": 62,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Camden Market",
+     "lists": 18,
+     "of": 40,
+     "pct": 45,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Gail's Bakery Camden",
+     "lists": 17,
+     "of": 40,
+     "pct": 42,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Black Sheep Coffee",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Doppio Coffee Warehouse",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Lock Tavern",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Greenberry Café",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Fields Beneath",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Saint Espresso Camden",
+     "lists": 5,
+     "of": 40,
+     "pct": 12,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Camden Stables Market",
+     "lists": 5,
+     "of": 40,
+     "pct": 12,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 44,
+   "kind_mentions": {
+    "unclassified": 142,
+    "chain (to verify)": 33,
+    "group (size to verify)": 9
+   },
+   "named_by_single_model_2plus": [
+    "Saint Espresso (Camden Market)",
+    "Camden Stables Market",
+    "The Lock Tavern",
+    "Camden Town Brewery",
+    "Monmouth Coffee Company",
+    "Hawley Arms",
+    "The Fields Beneath",
+    "GAIL's Bakery Primrose Hill"
+   ]
+  },
+  "camden__lunch": {
+   "answers": 40,
+   "distinct_names": 73,
+   "top10": [
+    {
+     "name": "The Lock Tavern",
+     "lists": 22,
+     "of": 40,
+     "pct": 55,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Hawley Arms",
+     "lists": 21,
+     "of": 40,
+     "pct": 52,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Poppies Fish & Chips",
+     "lists": 12,
+     "of": 40,
+     "pct": 30,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Mildreds Camden",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Cheese Bar",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Camden Market (Stables Market food stalls)",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Camden Market (KERB food stalls)",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Gilgamesh",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Chin Chin Labs",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Camden Market",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 38,
+   "kind_mentions": {
+    "unclassified": 189,
+    "chain (to verify)": 8,
+    "group (size to verify)": 3
+   },
+   "named_by_single_model_2plus": [
+    "Camden Market (West Yard street food stalls)",
+    "The Cheese Bar",
+    "Camden Lock Market (West Yard street food stalls)",
+    "Camden Market Food Stalls (Camden Lock Market)",
+    "Stables Market Food Court",
+    "Cafe Corbeau Camden",
+    "Bread Ahead Bakery Camden",
+    "Stables Market"
+   ]
+  },
+  "clapham__coffee": {
+   "answers": 40,
+   "distinct_names": 68,
+   "top10": [
+    {
+     "name": "GAIL's Bakery",
+     "lists": 19,
+     "of": 40,
+     "pct": 48,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Brickwood Coffee & Bread",
+     "lists": 18,
+     "of": 40,
+     "pct": 45,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Story Coffee",
+     "lists": 17,
+     "of": 40,
+     "pct": 42,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Federation Coffee",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Black Lab Coffee House",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Venn Street Market",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Windmill on the Common",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Pavilion Café",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Gail's Bakery (Clapham Old Town)",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Birdhouse",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 36,
+   "kind_mentions": {
+    "unclassified": 164,
+    "chain (to verify)": 35,
+    "group (size to verify)": 1
+   },
+   "named_by_single_model_2plus": [
+    "The Black Lab Coffee House",
+    "Federation Coffee",
+    "Minnow",
+    "Foxcroft & Ginger",
+    "The Windmill on the Common",
+    "Pavilion Café",
+    "Dark Arts Coffee",
+    "Fernandez & Wells"
+   ]
+  },
+  "clapham__lunch": {
+   "answers": 40,
+   "distinct_names": 52,
+   "top10": [
+    {
+     "name": "Gail's Bakery Clapham",
+     "lists": 26,
+     "of": 40,
+     "pct": 65,
+     "models_naming": 4,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "The Windmill on the Common",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Trinity",
+     "lists": 14,
+     "of": 40,
+     "pct": 35,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Windmill",
+     "lists": 12,
+     "of": 40,
+     "pct": 30,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Franco Manca Clapham",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Brickwood",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Dairy",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Venn Street Market",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Sun",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Pear Tree Cafe",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 41,
+   "kind_mentions": {
+    "unclassified": 150,
+    "chain (to verify)": 50
+   },
+   "named_by_single_model_2plus": [
+    "The Pear Tree Cafe (Clapham Common)",
+    "Minnow",
+    "The Pear Tree Cafe",
+    "Megan's on the High Street",
+    "The Clapham Grand",
+    "Franco Manca Clapham",
+    "Rosa's Thai Café Clapham",
+    "Northcote Road Market"
+   ]
+  },
+  "greenwich__coffee": {
+   "answers": 40,
+   "distinct_names": 57,
+   "top10": [
+    {
+     "name": "Paul Rhodes Bakery",
+     "lists": 23,
+     "of": 40,
+     "pct": 58,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Greenwich Market",
+     "lists": 22,
+     "of": 40,
+     "pct": 55,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Gail's Bakery Greenwich",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Black Vanilla",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Grind Greenwich",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Monmouth Coffee at Greenwich Market",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Royal Teas",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Buenos Aires Café",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "15grams Coffee House",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Old Brewery",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 43,
+   "kind_mentions": {
+    "group (size to verify)": 21,
+    "chain (to verify)": 47,
+    "unclassified": 132
+   },
+   "named_by_single_model_2plus": [
+    "Grind Greenwich",
+    "Monmouth Coffee at Greenwich Market",
+    "15grams Coffee House",
+    "Peter's Yard",
+    "Cutty Sark Tavern",
+    "Royal Observatory Café",
+    "Greenwich Union",
+    "Buenos Aires Café"
+   ]
+  },
+  "greenwich__lunch": {
+   "answers": 40,
+   "distinct_names": 28,
+   "top10": [
+    {
+     "name": "Greenwich Market",
+     "lists": 40,
+     "of": 40,
+     "pct": 100,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Goddards at Greenwich",
+     "lists": 35,
+     "of": 40,
+     "pct": 88,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Gipsy Moth",
+     "lists": 30,
+     "of": 40,
+     "pct": 75,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Trafalgar Tavern",
+     "lists": 27,
+     "of": 40,
+     "pct": 68,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Old Brewery",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Heap's Sausages",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Cutty Sark Tavern",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Paul Rhodes Bakery",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Gail's Bakery Greenwich",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "The Cutty Sark pub",
+     "lists": 3,
+     "of": 40,
+     "pct": 8,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 72,
+   "kind_mentions": {
+    "unclassified": 186,
+    "chain (to verify)": 14
+   },
+   "named_by_single_model_2plus": [
+    "Heap's Sausages",
+    "Goddard's Pie & Mash",
+    "Goddard's Pie & Eel House",
+    "Paul Rhodes Bakery",
+    "Rich Tea & Toast",
+    "Rich Tea Café"
+   ]
+  },
+  "hackney__coffee": {
+   "answers": 40,
+   "distinct_names": 46,
+   "top10": [
+    {
+     "name": "Climpson & Sons",
+     "lists": 40,
+     "of": 40,
+     "pct": 100,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "E5 Bakehouse",
+     "lists": 30,
+     "of": 40,
+     "pct": 75,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Pavilion Bakery",
+     "lists": 17,
+     "of": 40,
+     "pct": 42,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Allpress Espresso Roastery & Cafe (Dalston)",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 2,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Ozone Coffee Roasters",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 3,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Broadway Market",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Towpath Café",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Wilton Way Cafe",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Cafe Cecilia",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Violet Cafe",
+     "lists": 5,
+     "of": 40,
+     "pct": 12,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 52,
+   "kind_mentions": {
+    "unclassified": 170,
+    "group (size to verify)": 30
+   },
+   "named_by_single_model_2plus": [
+    "Allpress Espresso Dalston",
+    "Ozone Coffee Roasters (Emma Street)",
+    "Ozone Coffee (Emma Street)",
+    "Towpath Café",
+    "Department of Coffee and Social Affairs",
+    "The Dusty Knuckle Bakery",
+    "Pophams Victoria Park",
+    "Pavilion Cafe Victoria Park"
+   ]
+  },
+  "hackney__lunch": {
+   "answers": 40,
+   "distinct_names": 38,
+   "top10": [
+    {
+     "name": "Climpson & Sons",
+     "lists": 31,
+     "of": 40,
+     "pct": 78,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Dove",
+     "lists": 26,
+     "of": 40,
+     "pct": 65,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "E5 Bakehouse",
+     "lists": 24,
+     "of": 40,
+     "pct": 60,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Pavilion Bakery",
+     "lists": 18,
+     "of": 40,
+     "pct": 45,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Cat & Mutton",
+     "lists": 17,
+     "of": 40,
+     "pct": 42,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Broadway Market",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "El Ganso",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Towpath Café",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Buen Ayre",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Broadway Market (Saturday street food stalls)",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 58,
+   "kind_mentions": {
+    "unclassified": 200
+   },
+   "named_by_single_model_2plus": [
+    "Broadway Market (Saturday food stalls)",
+    "El Ganso",
+    "Broadway Market (Saturday street food market)",
+    "Towpath Café",
+    "Broadway Market",
+    "Violet Cafe",
+    "Lardo",
+    "The Empress"
+   ]
+  },
+  "peckham__coffee": {
+   "answers": 40,
+   "distinct_names": 58,
+   "top10": [
+    {
+     "name": "Old Spike Roastery",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Coal Rooms",
+     "lists": 16,
+     "of": 40,
+     "pct": 40,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brick House Bakery",
+     "lists": 15,
+     "of": 40,
+     "pct": 38,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Frank's Cafe",
+     "lists": 13,
+     "of": 40,
+     "pct": 32,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Peckham Levels",
+     "lists": 13,
+     "of": 40,
+     "pct": 32,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Anderson & Co",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Lumberjack",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Small Victories",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Bussey Building",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "General Store",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 39,
+   "kind_mentions": {
+    "unclassified": 194,
+    "chain (to verify)": 1,
+    "group (size to verify)": 2
+   },
+   "named_by_single_model_2plus": [
+    "Small Victories",
+    "Lumberjack",
+    "The Bussey Building",
+    "Rye Lane Market",
+    "Persephone Bakery",
+    "Peckham Springs",
+    "General Store",
+    "Anderson & Co"
+   ]
+  },
+  "peckham__lunch": {
+   "answers": 40,
+   "distinct_names": 48,
+   "top10": [
+    {
+     "name": "Peckham Levels",
+     "lists": 33,
+     "of": 40,
+     "pct": 82,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Persepolis",
+     "lists": 27,
+     "of": 40,
+     "pct": 68,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Mr Bao",
+     "lists": 19,
+     "of": 40,
+     "pct": 48,
+     "models_naming": 2,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Brick House Bakery",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Forza Wine",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Frank's Cafe",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Peckham Bazaar",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Bussey Building",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Ganapati",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Peckham Refreshment Rooms",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 49,
+   "kind_mentions": {
+    "unclassified": 180,
+    "group (size to verify)": 19,
+    "chain (to verify)": 1
+   },
+   "named_by_single_model_2plus": [
+    "Brick House Bakery",
+    "Banh Banh",
+    "Electric Avenue",
+    "Bussey Building",
+    "Persephone Bakery",
+    "The Old Nun's Head",
+    "The Begging Bowl",
+    "The Coal Rooms"
+   ]
+  },
+  "richmond__coffee": {
+   "answers": 40,
+   "distinct_names": 76,
+   "top10": [
+    {
+     "name": "Gail's Bakery Richmond",
+     "lists": 27,
+     "of": 40,
+     "pct": 68,
+     "models_naming": 4,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Kiss the Hippo Coffee",
+     "lists": 18,
+     "of": 40,
+     "pct": 45,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Petersham Nurseries Teahouse",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Richmond Farmers' Market",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Butter Beans",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Coffeeology",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Hollyhock Cafe",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Old Ship",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Tide Tables Cafe",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Your Bakery Whitton (Richmond)",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 38,
+   "kind_mentions": {
+    "unclassified": 157,
+    "chain (to verify)": 43
+   },
+   "named_by_single_model_2plus": [
+    "Butter Beans",
+    "Coffeeology",
+    "Your Bakery Whitton (Richmond)",
+    "Your Bakery Whitton (Richmond Hill Bakery)",
+    "The White Cross",
+    "The Old Ship",
+    "Caffè Nero Richmond",
+    "Richmond Brewhouse"
+   ]
+  },
+  "richmond__lunch": {
+   "answers": 40,
+   "distinct_names": 42,
+   "top10": [
+    {
+     "name": "The White Cross",
+     "lists": 33,
+     "of": 40,
+     "pct": 82,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Petersham Nurseries Cafe",
+     "lists": 22,
+     "of": 40,
+     "pct": 55,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Tide Tables Cafe",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Gaucho Richmond",
+     "lists": 19,
+     "of": 40,
+     "pct": 48,
+     "models_naming": 2,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Gail's Bakery Richmond",
+     "lists": 11,
+     "of": 40,
+     "pct": 28,
+     "models_naming": 2,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Richmond Farmers' Market",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Old Ship",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Paul Richmond",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Côte Brasserie Richmond",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "The Ivy Richmond",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "chain (to verify)"
+    }
+   ],
+   "top5_share_pct": 52,
+   "kind_mentions": {
+    "unclassified": 133,
+    "chain (to verify)": 67
+   },
+   "named_by_single_model_2plus": [
+    "Paul Richmond",
+    "Chez Lindsay",
+    "The Old Ship",
+    "Côte Brasserie Richmond",
+    "Franco Manca Richmond",
+    "Pizza Express Richmond",
+    "The Lass o' Richmond Hill",
+    "The Bingham"
+   ]
+  },
+  "spitalfields__coffee": {
+   "answers": 40,
+   "distinct_names": 53,
+   "top10": [
+    {
+     "name": "Ozone Coffee Roasters",
+     "lists": 26,
+     "of": 40,
+     "pct": 65,
+     "models_naming": 3,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Workshop Coffee",
+     "lists": 14,
+     "of": 40,
+     "pct": 35,
+     "models_naming": 2,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Nude Coffee Roasters",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Allpress Espresso Roastery",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Allpress Espresso Bar",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Origin Coffee Shoreditch",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Climpson & Sons",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Nude Espresso",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Ozone Coffee Roasters Shoreditch",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "group (size to verify)"
+    },
+    {
+     "name": "Dark Arts Coffee",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 34,
+   "kind_mentions": {
+    "unclassified": 86,
+    "group (size to verify)": 110,
+    "chain (to verify)": 4
+   },
+   "named_by_single_model_2plus": [
+    "Nude Coffee Roasters",
+    "Allpress Espresso Bar",
+    "Climpson & Sons (Old Spitalfields Market)",
+    "Origin Coffee Roasters Shoreditch",
+    "Origin Coffee Roasters (Charlotte Road)",
+    "Origin Coffee Roasters",
+    "Monmouth Coffee Company",
+    "Story Coffee"
+   ]
+  },
+  "spitalfields__lunch": {
+   "answers": 40,
+   "distinct_names": 34,
+   "top10": [
+    {
+     "name": "Poppie's Fish & Chips",
+     "lists": 29,
+     "of": 40,
+     "pct": 72,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Ten Bells",
+     "lists": 29,
+     "of": 40,
+     "pct": 72,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Dishoom Shoreditch",
+     "lists": 27,
+     "of": 40,
+     "pct": 68,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "St. John Bread and Wine",
+     "lists": 20,
+     "of": 40,
+     "pct": 50,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Beigel Bake",
+     "lists": 19,
+     "of": 40,
+     "pct": 48,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Old Spitalfields Market food stalls",
+     "lists": 14,
+     "of": 40,
+     "pct": 35,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Brick Lane Beigel Bake",
+     "lists": 14,
+     "of": 40,
+     "pct": 35,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Old Spitalfields Market Food Court",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Ottolenghi Spitalfields",
+     "lists": 4,
+     "of": 40,
+     "pct": 10,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Beigel Bake (Brick Lane)",
+     "lists": 4,
+     "of": 40,
+     "pct": 10,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 62,
+   "kind_mentions": {
+    "unclassified": 168,
+    "chain (to verify)": 27,
+    "group (size to verify)": 5
+   },
+   "named_by_single_model_2plus": [
+    "The Golden Heart",
+    "Pizza Pilgrims Spitalfields",
+    "Old Spitalfields Market Food Court",
+    "The Gun",
+    "Monmouth Coffee Company (Borough Market)"
+   ]
+  },
+  "twickenham__coffee": {
+   "answers": 40,
+   "distinct_names": 72,
+   "top10": [
+    {
+     "name": "Gail's Bakery",
+     "lists": 18,
+     "of": 40,
+     "pct": 45,
+     "models_naming": 3,
+     "kind": "chain (to verify)"
+    },
+    {
+     "name": "Twickenham Farmers' Market",
+     "lists": 14,
+     "of": 40,
+     "pct": 35,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Barmy Arms",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Stables Café at Orleans House Gallery",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Tide Tables Cafe",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 2,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Press Room",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Corto Italian Deli",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Marble Hill Café",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Anglers",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Kiss the Hippo Coffee (Richmond)",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 2,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 32,
+   "kind_mentions": {
+    "unclassified": 161,
+    "chain (to verify)": 35
+   },
+   "named_by_single_model_2plus": [
+    "The Italian Job Coffee (Church Street)",
+    "Ruben's Bakehouse",
+    "The Press Room",
+    "Your Bakery Whitton",
+    "Your Bakery Whitton / Ruben's Bakehouse",
+    "Corto Italian Deli",
+    "Orleans House Gallery Stables Café",
+    "The Anglers"
+   ]
+  },
+  "twickenham__lunch": {
+   "answers": 40,
+   "distinct_names": 47,
+   "top10": [
+    {
+     "name": "The Barmy Arms",
+     "lists": 36,
+     "of": 40,
+     "pct": 90,
+     "models_naming": 4,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The White Swan",
+     "lists": 30,
+     "of": 40,
+     "pct": 75,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Eel Pie",
+     "lists": 16,
+     "of": 40,
+     "pct": 40,
+     "models_naming": 3,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Masaniello",
+     "lists": 10,
+     "of": 40,
+     "pct": 25,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Pallavi",
+     "lists": 9,
+     "of": 40,
+     "pct": 22,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Corto Italian Deli",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Twickenham Farmers' Market",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "The Fox",
+     "lists": 8,
+     "of": 40,
+     "pct": 20,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Eel Pie Island Hotel",
+     "lists": 7,
+     "of": 40,
+     "pct": 18,
+     "models_naming": 1,
+     "kind": "unclassified"
+    },
+    {
+     "name": "Twickenham Market",
+     "lists": 6,
+     "of": 40,
+     "pct": 15,
+     "models_naming": 1,
+     "kind": "unclassified"
+    }
+   ],
+   "top5_share_pct": 51,
+   "kind_mentions": {
+    "unclassified": 193,
+    "chain (to verify)": 6
+   },
+   "named_by_single_model_2plus": [
+    "Masaniello",
+    "Orleans House Stables Cafe",
+    "Osteria Pulcinella",
+    "Corto Italian Deli",
+    "Orleans House Gallery Stables Café",
+    "The Anglers",
+    "Eel Pie Island Hotel",
+    "Twickenham Farmers' Market"
+   ]
+  }
+ }
+}
