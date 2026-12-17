@@ -173,8 +173,6 @@
       "type": "object",
       "required": [
         "id",
-        "signer_name",
-        "signer_role",
         "signed_at",
         "facts_hash_sha256"
       ],
@@ -183,14 +181,16 @@
           "type": "string"
         },
         "signer_name": {
-          "type": "string"
+          "type": "string",
+          "description": "PRIVATE, optional in the public record."
         },
         "signer_role": {
           "enum": [
             "Owner",
             "Manager",
             "Authorised staff"
-          ]
+          ],
+          "description": "PRIVATE, optional in the public record."
         },
         "signed_at": {
           "type": "string",
@@ -199,11 +199,11 @@
         "facts_hash_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 over canonical JSON of the confirmed facts"
+          "description": "SHA-256 over canonical JSON (sorted keys, no spaces) of {venue_id, attestation_id, signed_at, facts:{key:value}} for the facts confirmed in this attestation. Recomputable from the public record: tools/verify_attestation.py"
         },
         "signature_strokes_ref": {
           "type": "string",
-          "description": "Private storage key of the stroke data / PNG; never published"
+          "description": "Private storage key of the stroke data / PNG; never published PRIVATE, optional in the public record."
         },
         "verification_method": {
           "enum": [
@@ -215,7 +215,7 @@
           ]
         }
       },
-      "description": "PRIVATE: stored by the passport service, never published. The public record exposes only 'confirmed by the venue' and the date; signer_name and signer_role must not appear in the public API."
+      "description": "Public part: id, signed_at, facts_hash_sha256, verification_method (written into the public record). signer_name, signer_role and signature_strokes_ref are PRIVATE: stored by the signing service (signing/private/), never in the public repository or API."
     }
   }
 }

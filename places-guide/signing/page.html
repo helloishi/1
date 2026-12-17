@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Confirm your venue facts</title>
+<style>
+:root{--blue:#113082;--red:#E93D25;--ink:#2A2A2A;--grey:#F2F2F2;--lime:#BBFF16;--line:#d6d6d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+.bar{background:var(--lime);padding:10px 16px;font-size:13px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:26px;line-height:1.2;margin:8px 0;color:var(--blue)}
+h2{font-size:18px;margin:26px 0 8px;color:var(--blue)}
+.lede{color:#444;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.card.done{border-color:var(--blue)}
+.lab{font-size:13px;color:#555;margin:0}
+.val{font-weight:700;font-size:17px;margin:2px 0 4px;word-break:break-word}
+.src{font-size:12.5px;color:#666;margin:0 0 8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;flex:1 1 30%}
+.acts button[aria-pressed=true]{background:var(--blue);color:#fff}
+.acts button.rm[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.acts button.rm{border-color:var(--red);color:var(--red)}
+.edit{margin-top:8px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #aaa;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+button.big{font:inherit;font-weight:700;font-size:17px;min-height:52px;width:100%;border-radius:99px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;margin:8px 0}
+button.big:disabled{opacity:.4;cursor:not-allowed}
+button.alt{background:#fff;color:var(--blue)}
+.pad{border:2px dashed var(--blue);border-radius:14px;background:#fafafa;touch-action:none;width:100%;height:190px;display:block}
+.note{font-size:13px;color:#555}
+.err{color:#b00020;font-weight:600;margin:8px 0}
+.consent{background:var(--grey);border-radius:12px;padding:12px 14px;font-size:14px}
+.consent label{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 16px;z-index:5}
+.sticky .in{max-width:640px;margin:0 auto}
+.sticky p{margin:0 0 4px;font-size:13px}
+.receipt{border:2px solid var(--blue);border-radius:14px;padding:14px;background:#f7fbe9}
+code{word-break:break-all;font-size:12.5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">Private link for the venue. Please do not forward it.</div>
+<main id="app"><p>Loading…</p></main>
+<div class="sticky" id="sticky" hidden><div class="in"><p id="prog"></p><button class="big" id="btn-go" disabled>Sign and confirm</button></div></div>
+
+<script nonce="__NONCE__">
+(function(){
+'use strict';
+var tok=location.pathname.split('/')[2];var app=document.getElementById('app');
+var D=null,dec={},mode='draw',strokes=[],cur=null,hasPad=false;
+function el(t,a,c){var e=document.createElement(t);for(var k in (a||{})){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k])}(c||[]).forEach(function(x){e.appendChild(typeof x==='string'?document.createTextNode(x):x)});return e}
+function api(path,opts){return fetch('/s/'+tok+path,opts).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');return j})})}
+api('/data.json').then(function(d){D=d;render()},function(e){app.textContent='';app.appendChild(el('p',{'class':'err',text:e.message}))});
+
+function inputFor(f){
+  var i;
+  if(f.type==='b'){i=el('select',{},[el('option',{value:'yes',text:'Yes'}),el('option',{value:'partial',text:'Partly'}),el('option',{value:'no',text:'No'})])}
+  else if(f.type==='e'&&f.options.length){i=el('select',{},f.options.map(function(o){return el('option',{value:o,text:o.replace(/_/g,' ')})}))}
+  else if(f.type==='n'||f.type==='m'){i=el('input',{type:'number',step:'any',inputmode:'decimal'})}
+  else if(f.type==='l'){i=el('textarea',{placeholder:f.key==='menu_items'?'One per line: name; price; size; allergens; tags':'One per line'})}
+  else{i=el('input',{type:'text'})}
+  var v=f.value;
+  if(f.type==='l'){v=f.key==='menu_items'?(v||[]).map(function(it){return [it.name,it.price==null?'':it.price,it.size||'',it.allergens||'',(it.tags||[]).join(', ')].join('; ')}).join('\n'):(v||[]).join('\n')}
+  i.value=String(v);return i;
+}
+function parse(f,raw){
+  raw=(raw||'').trim();
+  if(f.type==='n'||f.type==='m'){var n=Number(raw);if(raw===''||isNaN(n))return null;return n}
+  if(f.type==='l'){var lines=raw.split('\n').map(function(x){return x.trim()}).filter(Boolean);if(!lines.length)return null;
+    if(f.key==='menu_items'){return lines.map(function(l){var p=l.split(';').map(function(x){return x.trim()});var it={name:p[0]};if(p[1]){var pr=Number(p[1].replace(/^£/,''));if(!isNaN(pr))it.price=pr}if(p[2])it.size=p[2];it.allergens=p[3]||'';it.tags=(p[4]||'').split(',').map(function(x){return x.trim()}).filter(Boolean);return it})}
+    return lines}
+  return raw===''?null:raw;
+}
+function render(){
+  app.textContent='';
+  app.appendChild(el('h1',{text:'Is this right for '+D.venue+'?'}));
+  app.appendChild(el('p',{'class':'lede',text:'Please check each fact below. Tap “Correct” if it is right, “Change” to fix it, or “Remove” if we should not say it. Then sign with your finger at the bottom. It takes about five minutes.'}));
+  app.appendChild(el('p',{'class':'note',text:'Only the facts you confirm will be shown as “confirmed by the venue”, with today’s date. Your name is never published.'}));
+  var all=el('button',{'class':'big alt',type:'button',text:'Mark every undecided fact as correct'});
+  all.addEventListener('click',function(){D.facts.forEach(function(f){if(!dec[f.key])setDec(f,'confirm')});update()});
+  app.appendChild(all);
+  var grp='';
+  D.facts.forEach(function(f){
+    if(f.group!==grp){grp=f.group;app.appendChild(el('h2',{text:grp}))}
+    var card=el('div',{'class':'card','data-key':f.key});
+    card.appendChild(el('p',{'class':'lab',text:f.label}));
+    card.appendChild(el('p',{'class':'val',text:f.display}));
+    var s=f.source?f.source+' ('+f.date+')':'';card.appendChild(el('p',{'class':'src',text:s}));
+    var acts=el('div',{'class':'acts'});
+    [['confirm','✓ Correct',''],['change','✎ Change',''],['remove','✕ Remove','rm']].forEach(function(a){
+      var b=el('button',{type:'button','aria-pressed':'false','data-act':a[0],'class':a[2],text:a[1]});
+      b.addEventListener('click',function(){setDec(f,a[0]);update()});acts.appendChild(b)});
+    card.appendChild(acts);
+    var ed=el('div',{'class':'edit',hidden:''});ed.appendChild(inputFor(f));ed.firstChild.addEventListener('input',update);card.appendChild(ed);
+    app.appendChild(card);
+  });
+  app.appendChild(el('h2',{text:'Anything missing or wrong that we did not list?'}));
+  app.appendChild(el('textarea',{id:'note',placeholder:'Optional. Only we see this.'}));
+  app.appendChild(el('h2',{text:'Who is signing?'}));
+  app.appendChild(el('label',{'class':'f','for':'nm',text:'Your full name'}));app.appendChild(el('input',{type:'text',id:'nm',autocomplete:'name'}));
+  app.appendChild(el('label',{'class':'f','for':'rl',text:'Your role at the venue'}));
+  var rl=el('select',{id:'rl'},[el('option',{value:'',text:'Choose…'})].concat(D.roles.map(function(r){return el('option',{value:r,text:r})})));app.appendChild(rl);
+  app.appendChild(el('h2',{text:'Sign with your finger'}));
+  var canvas=el('canvas',{'class':'pad',id:'pad','aria-label':'Signature box. Draw your signature with your finger or mouse.'});app.appendChild(canvas);
+  var row=el('div',{'class':'acts'});
+  var clr=el('button',{type:'button','class':'alt',text:'Clear',style:'flex:1;min-height:44px;border-radius:99px;border:2px solid #113082;background:#fff;color:#113082;font:inherit'});
+  var typed=el('button',{type:'button','class':'alt',id:'typed',text:'I can’t draw: use my typed name',style:'flex:2;min-height:44px;border-radius:99px;border:2px solid #113082;background:#fff;color:#113082;font:inherit'});
+  row.appendChild(clr);row.appendChild(typed);app.appendChild(row);
+  var cons=el('div',{'class':'consent'});
+  cons.appendChild(el('p',{text:'By signing I confirm that I am authorised to speak for this venue and that the facts I marked “correct” or “change” are true today. I understand they will be published with today’s date as confirmed by the venue, and that I can ask for any fact to be changed or removed at any time.'}));
+  cons.appendChild(el('p',{'class':'note',text:'We keep your name, role, signature and the time of signing privately, to prove who confirmed what. We do not publish them. (Draft wording, version '+D.consent_version+'.)'}));
+  var lab=el('label',{},[el('input',{type:'checkbox',id:'ok'}),el('span',{text:'I agree'})]);cons.appendChild(lab);app.appendChild(cons);
+  app.appendChild(el('div',{'class':'err',id:'err',hidden:''}));
+  setupPad(canvas,clr,typed);
+  ['nm','rl','ok'].forEach(function(id){document.getElementById(id).addEventListener('input',update);document.getElementById(id).addEventListener('change',update)});
+  document.getElementById('sticky').hidden=false;
+  document.getElementById('btn-go').addEventListener('click',submit);
+  update();
+}
+function setDec(f,a){
+  var card=document.querySelector('[data-key="'+f.key+'"]');dec[f.key]={action:a};
+  card.querySelectorAll('[data-act]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.act===a?'true':'false')});
+  card.classList.add('done');card.querySelector('.edit').hidden=(a!=='change');
+}
+function setupPad(c,clr,typed){
+  var ctx;function fit(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);ctx=c.getContext('2d');ctx.scale(d,d);ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';redraw()}
+  function redraw(){if(!ctx)return;ctx.clearRect(0,0,c.width,c.height);strokes.forEach(function(s){ctx.beginPath();s.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.stroke()})}
+  function pos(e){var r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10,Math.round(e.timeStamp)]}
+  c.addEventListener('pointerdown',function(e){if(mode!=='draw')return;c.setPointerCapture(e.pointerId);cur=[pos(e)];strokes.push(cur);e.preventDefault()});
+  c.addEventListener('pointermove',function(e){if(!cur)return;var p=pos(e),q=cur[cur.length-1];cur.push(p);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();e.preventDefault()});
+  function end(){if(cur){cur=null;hasPad=strokes.reduce(function(a,s){return a+s.length},0)>=15;update()}}
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  clr.addEventListener('click',function(){strokes=[];hasPad=false;redraw();update()});
+  typed.addEventListener('click',function(){mode=mode==='draw'?'typed':'draw';c.style.opacity=mode==='typed'?'.35':'1';typed.textContent=mode==='typed'?'Draw my signature instead':'I can’t draw: use my typed name';update()});
+  window.addEventListener('resize',fit);fit();
+}
+function update(){
+  var n=D.facts.length,done=Object.keys(dec).length,ok=true,why=[];
+  D.facts.forEach(function(f){if(dec[f.key]&&dec[f.key].action==='change'){var v=parse(f,document.querySelector('[data-key="'+f.key+'"] .edit').firstChild.value);if(v==null)ok=false}});
+  if(done<n){ok=false;why.push((n-done)+' fact'+(n-done>1?'s':'')+' left to check')}
+  if(document.getElementById('nm').value.trim().length<2){ok=false;why.push('your name')}
+  if(!document.getElementById('rl').value){ok=false;why.push('your role')}
+  if(mode==='draw'&&!hasPad){ok=false;why.push('your signature')}
+  if(!document.getElementById('ok').checked){ok=false;why.push('the “I agree” box')}
+  document.getElementById('prog').textContent=ok?'Ready to sign.':'Still needed: '+why.join(', ')+'.';
+  document.getElementById('btn-go').disabled=!ok;
+}
+function submit(){
+  var btn=document.getElementById('btn-go');btn.disabled=true;var err=document.getElementById('err');err.hidden=true;
+  var out={};D.facts.forEach(function(f){var d=dec[f.key];if(d.action==='change'){out[f.key]={action:'change',value:parse(f,document.querySelector('[data-key="'+f.key+'"] .edit').firstChild.value)}}else out[f.key]={action:d.action}});
+  var body={decisions:out,signer_name:document.getElementById('nm').value.trim(),signer_role:document.getElementById('rl').value,consent:document.getElementById('ok').checked,mode:mode,note:document.getElementById('note').value};
+  if(mode==='draw'){body.strokes=strokes;body.png=document.getElementById('pad').toDataURL('image/png')}
+  api('/sign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+    document.getElementById('sticky').hidden=true;app.textContent='';
+    var box=el('div',{'class':'receipt'});
+    box.appendChild(el('h1',{text:'Thank you. It is signed.'}));
+    box.appendChild(el('p',{text:r.confirmed+' fact'+(r.confirmed===1?'':'s')+' confirmed'+(r.changed?', '+r.changed+' corrected':'')+(r.removed?', '+r.removed+' removed':'')+'.'}));
+    box.appendChild(el('p',{'class':'note',text:'Receipt (keep it): '+r.attestation_id}));
+    box.appendChild(el('p',{},[el('code',{text:r.facts_hash_sha256})]));
+    box.appendChild(el('p',{'class':'note',text:'Signed at '+r.signed_at+'. Write to the person who sent you this link if anything needs to change.'}));
+    app.appendChild(box);scrollTo(0,0);
+  },function(e){err.textContent=e.message;err.hidden=false;btn.disabled=false;update()});
+}
+})();
+</script>
+</body>
+</html>

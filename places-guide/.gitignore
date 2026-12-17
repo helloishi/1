@@ -2,3 +2,4 @@
 impacs-prototype-site.zip
 __pycache__/
 *.pyc
+signing/private/
