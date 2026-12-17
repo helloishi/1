@@ -15,26 +15,26 @@
 6. **Подпись пальцем** будет, когда сделаем серверный кусок. До этого факты остаются «other source: venue told us by email, date, not yet signed».
 7. Обновить статус в CSV и записать время в минутах.
 
-## Что нужно решить до первого письма
-- От чьего имени пишем (бренд, домен, почта отправителя).
-- Кто оператор данных (имя в политике конфиденциальности).
-- Показываем ли мы публично, что владелец «подтвердил», пока подписи нет: нет, не показываем.
-- Можно ли использовать имя подписавшего публично: пока нет.
-
-Без этих четырёх пунктов письма отправлять не стоит.
+## Что решено и что осталось до первого письма
+- **Решено:** пишем от имени **Zero Eight** (домен zeroeight.app, адрес отправителя `hello@zeroeight.app`: так он указан в материалах Zero Eight, подтвердите, что он ваш рабочий).
+- **Осталось:** кто юридически оператор данных в политике конфиденциальности (юрлицо Zero Eight или другое).
+- **Предложено, ждёт вашего согласия:** пока нет реальной подписи, публично не показываем «подтверждено владельцем»; имя подписавшего публично не показываем.
+- **Не смешивать с платным предложением.** Zero Eight сейчас продаёт отельный пилот. Письмо про бесплатный гид iMPACS не должно ничего продавать, иначе владелец решит, что это воронка.
 
 ## Шаблон письма (English, заполнить скобки)
 **Subject:** A free, honest page for [Venue] that AI assistants can read
 
 Hi [Name],
 
-I'm [Your name] from [Brand], a small independent guide to London coffee shops. Many people now ask ChatGPT, Google or Perplexity "where can I work with a laptop near X?" and the answers about places like yours are often wrong or out of date.
+I'm [Your name] from Zero Eight (zeroeight.app), where we work with independent London hospitality venues. Separately, we are building iMPACS, a free guide to independent London coffee shops, and I'd like [Venue] to be in it.
 
-We're building a page for each independent venue with facts that **you** confirm: opening hours, seats, sockets, dietary options, access, house rules. Every fact shows who said it and when. No stars, no reviews, no paid ranking, and it's free.
+More and more people ask ChatGPT, Google or Perplexity "where can I work with a laptop near X?" and the answers about places like yours are often wrong or out of date.
 
-I've prepared a draft for [Venue] from public sources and a short visit. Could I send it to you to correct? It takes about 5 minutes, and nothing is published as "confirmed by the venue" unless you sign it off.
+Each venue gets a page with facts that **you** confirm: opening hours, seats, sockets, dietary options, access, house rules. Every fact shows who said it and when. No stars, no reviews, no paid ranking, no fee, and nothing in this email is a sales pitch.
 
-[Your name], [Brand], [contact]
+I've prepared a draft for [Venue] from public sources and a short visit. Could I send it to you to correct? It takes about 5 minutes, and nothing is shown as "confirmed by the venue" unless you sign it off.
+
+[Your name], Zero Eight, hello@zeroeight.app
 
 ## Что отвечать на частые вопросы
 - **Сколько стоит?** Ничего. Платного ранжирования не будет.
