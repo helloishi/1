@@ -34,7 +34,7 @@
 
 | Район | Издание из списка | Угол |
 |---|---|---|
-| Ричмонд, Туикенхэм | Richmond and Twickenham Times, Twickenham & Richmond Tribune, Twickenham Nub News, Be Richmond | «Что ИИ советует приезжим в Ричмонде: Gail's в 68% списков про кофе, а местное кафе Tide Tables Cafe в списке есть, но реже»; нужно проверить Tide Tables |
+| Ричмонд, Туикенхэм | Richmond and Twickenham Times, Twickenham & Richmond Tribune, Twickenham Nub News, Be Richmond | «Что ИИ советует приезжим в Ричмонде: Gail's в 68% списков про кофе»; для упоминания местных заведений (например, Tide Tables Cafe, 50% списков про обед) сначала проверить владельца и адрес |
 | Хакни | Hackney Citizen | «ИИ называет Climpson & Sons в каждом ответе про кофе на Broadway Market: местные независимые заметны» |
 | Гринвич | 853 | «Гринвич по версии ИИ: рынок и четыре заведения набирают 72% упоминаний» |
 | Клэпхэм | городские издания (Londonist, MyLondon) | «В Клэпхэме ИИ отправляет на обед почти всех в одну сеть» |
