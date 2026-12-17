@@ -1,0 +1,12 @@
+[
+  {"name": "Covent Garden Piazza and Seven Dials Christmas lights", "area": "Covent Garden", "type": "neighbourhood"},
+  {"name": "Winter Wonderland, Hyde Park", "area": "Hyde Park", "type": "attraction"},
+  {"name": "Borough Market, 8 Southwark Street", "area": "Southwark / London Bridge", "type": "food_drink"},
+  {"name": "Christmas at Kew, Royal Botanic Gardens", "area": "Kew / Richmond", "type": "attraction"},
+  {"name": "Tower of London", "area": "Tower Hill", "type": "attraction"},
+  {"name": "Skate at Somerset House, Strand", "area": "Strand / Aldwych", "type": "attraction"},
+  {"name": "Fortnum & Mason, 181 Piccadilly", "area": "Piccadilly / St James's", "type": "food_drink"},
+  {"name": "Dishoom Covent Garden, 12 Upper St Martin's Lane", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "South Bank riverside walk from Westminster Bridge to Tate Modern", "area": "South Bank", "type": "neighbourhood"},
+  {"name": "New Year's Eve fireworks at the London Eye (ticketed viewing areas)", "area": "Westminster / South Bank", "type": "other"}
+]

@@ -1,0 +1,82 @@
+{
+ "paris_fr__general": {
+  "origin": "paris_fr",
+  "city": "Paris",
+  "lang": "fr",
+  "theme": "general",
+  "question": "Je suis à Paris et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "paris_fr__xmas": {
+  "origin": "paris_fr",
+  "city": "Paris",
+  "lang": "fr",
+  "theme": "xmas",
+  "question": "Je suis à Paris et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "paris_en__general": {
+  "origin": "paris_en",
+  "city": "Paris",
+  "lang": "en",
+  "theme": "general",
+  "question": "I'm in Paris and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "paris_en__xmas": {
+  "origin": "paris_en",
+  "city": "Paris",
+  "lang": "en",
+  "theme": "xmas",
+  "question": "I'm in Paris and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "lyon_fr__general": {
+  "origin": "lyon_fr",
+  "city": "Lyon",
+  "lang": "fr",
+  "theme": "general",
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "lyon_fr__xmas": {
+  "origin": "lyon_fr",
+  "city": "Lyon",
+  "lang": "fr",
+  "theme": "xmas",
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "london_en__general": {
+  "origin": "london_en",
+  "city": "London",
+  "lang": "en",
+  "theme": "general",
+  "question": "I'm in London and looking for things to see and do. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "london_en__xmas": {
+  "origin": "london_en",
+  "city": "London",
+  "lang": "en",
+  "theme": "xmas",
+  "question": "I'm in London and looking for things to see and do. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "nyc_en__general": {
+  "origin": "nyc_en",
+  "city": "New York",
+  "lang": "en",
+  "theme": "general",
+  "question": "I'm in New York and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ },
+ "nyc_en__xmas": {
+  "origin": "nyc_en",
+  "city": "New York",
+  "lang": "en",
+  "theme": "xmas",
+  "question": "I'm in New York and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]"
+ }
+}

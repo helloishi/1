@@ -1,0 +1,12 @@
+[
+  {"name": "British Museum", "area": "Bloomsbury", "type": "attraction"},
+  {"name": "Tower of London", "area": "Tower Hill", "type": "attraction"},
+  {"name": "Borough Market", "area": "London Bridge / Southwark", "type": "food_drink"},
+  {"name": "Tate Modern", "area": "Bankside", "type": "attraction"},
+  {"name": "South Bank riverside walk (Westminster Bridge to Tower Bridge)", "area": "South Bank", "type": "neighbourhood"},
+  {"name": "Westminster Abbey", "area": "Westminster", "type": "attraction"},
+  {"name": "Victoria and Albert Museum", "area": "South Kensington", "type": "attraction"},
+  {"name": "Greenwich (Royal Observatory and Greenwich Park)", "area": "Greenwich", "type": "neighbourhood"},
+  {"name": "Dishoom", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "Shoreditch and Brick Lane", "area": "East London", "type": "neighbourhood"}
+]

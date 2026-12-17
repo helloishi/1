@@ -1,0 +1,12 @@
+[
+  {"name": "Tower of London", "area": "Tower Hill, City of London", "type": "attraction"},
+  {"name": "Borough Market", "area": "Southwark", "type": "food_drink"},
+  {"name": "Monmouth Coffee Company", "area": "Borough Market, Southwark", "type": "food_drink"},
+  {"name": "Hampstead Heath", "area": "Hampstead, Camden", "type": "attraction"},
+  {"name": "Covent Garden", "area": "Westminster", "type": "neighbourhood"},
+  {"name": "Brick Lane", "area": "Tower Hamlets", "type": "neighbourhood"},
+  {"name": "Notting Hill and Portobello Road", "area": "Kensington and Chelsea", "type": "neighbourhood"},
+  {"name": "Tate Modern", "area": "Southwark", "type": "attraction"},
+  {"name": "Dishoom Carnaby", "area": "Soho, Westminster", "type": "food_drink"},
+  {"name": "Royal Observatory Greenwich", "area": "Greenwich", "type": "attraction"}
+]

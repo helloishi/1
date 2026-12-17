@@ -1,0 +1,2722 @@
+[
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "London Bridge / Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "South Bank riverside walk (Westminster Bridge to Tower Bridge)",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Westminster Abbey",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Greenwich (Royal Observatory and Greenwich Park)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Shoreditch and Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Christmas at Kew, Royal Botanic Gardens",
+    "area": "Kew, Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden Piazza and Seven Dials",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Skate at Somerset House",
+    "area": "Strand",
+    "type": "attraction"
+   },
+   {
+    "name": "Southbank Centre Winter Market",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "London Bridge / Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Regent Street and Carnaby Street Christmas lights",
+    "area": "Soho / West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Fortnum & Mason",
+    "area": "Piccadilly, St James's",
+    "type": "food_drink"
+   },
+   {
+    "name": "Columbia Road and Shoreditch",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "New Year's Eve fireworks at the London Eye",
+    "area": "South Bank / Westminster",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill et Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch et Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden (Monmouth Street)",
+    "type": "food_drink"
+   },
+   {
+    "name": "Greenwich (Royal Observatory et Greenwich Park)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland (Hyde Park)",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden (illuminations et marché de Noël)",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Illuminations de Regent Street et Carnaby Street",
+    "area": "West End / Soho",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Southbank Centre Winter Market",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Patinoire de Somerset House",
+    "area": "Strand",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Christmas at Kew (Kew Gardens)",
+    "area": "Kew / Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Feu d'artifice du Nouvel An au London Eye",
+    "area": "South Bank / Westminster",
+    "type": "other"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Notting Hill and Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch and Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Greenwich (Royal Observatory and Greenwich Park)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Covent Garden Piazza and Seven Dials Christmas lights",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market, 8 Southwark Street",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Christmas at Kew, Royal Botanic Gardens",
+    "area": "Kew / Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Skate at Somerset House, Strand",
+    "area": "Strand / Aldwych",
+    "type": "attraction"
+   },
+   {
+    "name": "Fortnum & Mason, 181 Piccadilly",
+    "area": "Piccadilly / St James's",
+    "type": "food_drink"
+   },
+   {
+    "name": "Dishoom Covent Garden, 12 Upper St Martin's Lane",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "South Bank riverside walk from Westminster Bridge to Tate Modern",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "New Year's Eve fireworks at the London Eye (ticketed viewing areas)",
+    "area": "Westminster / South Bank",
+    "type": "other"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "South Bank riverside walk (Westminster Bridge to Tower Bridge)",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Notting Hill and Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch and Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Greenwich (Royal Observatory and Greenwich Park)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Covent Garden Piazza and Seven Dials Christmas lights",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Christmas at Kew, Royal Botanic Gardens",
+    "area": "Kew, Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "London Bridge / Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "South Bank riverside walk and Tate Modern",
+    "area": "South Bank / Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "The British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Fortnum & Mason, 181 Piccadilly",
+    "area": "Piccadilly / St James's",
+    "type": "food_drink"
+   },
+   {
+    "name": "Dishoom Covent Garden, 12 Upper St Martin's Lane",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Columbia Road and Shoreditch",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Skate at Somerset House, Strand",
+    "area": "Strand / Aldwych",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London et Tower Bridge",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster (Big Ben, Abbaye de Westminster)",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill et Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch et Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Greenwich (Observatoire royal, Cutty Sark, Greenwich Park)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Monmouth Coffee",
+    "area": "Covent Garden / Borough",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "fable",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Covent Garden (sapin, décorations et Apple Market)",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Winter Wonderland à Hyde Park",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Illuminations de Regent Street et Carnaby Street",
+    "area": "West End / Soho",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "London Bridge / Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Patinoire de Somerset House",
+    "area": "Strand",
+    "type": "attraction"
+   },
+   {
+    "name": "Christmas at Kew (Kew Gardens)",
+    "area": "Richmond / Kew",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Afternoon tea chez Fortnum & Mason",
+    "area": "Piccadilly / St James's",
+    "type": "food_drink"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Feu d'artifice du Nouvel An au London Eye (billet obligatoire)",
+    "area": "South Bank / Westminster",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Columbia Road Flower Market",
+    "area": "Shoreditch, East London",
+    "type": "other"
+   },
+   {
+    "name": "Neal's Yard",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Regent's Park",
+    "area": "Marylebone",
+    "type": "attraction"
+   },
+   {
+    "name": "The British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Brick Lane",
+    "area": "Shoreditch, East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Carnaby",
+    "area": "Soho",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead, North London",
+    "type": "attraction"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "other"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park, Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Regent Street Christmas Lights",
+    "area": "Regent Street, Mayfair",
+    "type": "attraction"
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Primrose Hill",
+    "area": "Camden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom King's Cross",
+    "area": "King's Cross",
+    "type": "food_drink"
+   },
+   {
+    "name": "Ronnie Scott's",
+    "area": "Soho",
+    "type": "other"
+   },
+   {
+    "name": "Brick Lane",
+    "area": "Shoreditch / Spitalfields, East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead",
+    "type": "attraction"
+   },
+   {
+    "name": "Monmouth Coffee Company (Seven Dials)",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Southwark",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tower Bridge",
+    "area": "Southwark / Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside / South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead",
+    "type": "other"
+   },
+   {
+    "name": "Shoreditch",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill, City of London",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Borough Market, Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead, Camden",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Westminster",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Brick Lane",
+    "area": "Tower Hamlets",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Notting Hill and Portobello Road",
+    "area": "Kensington and Chelsea",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Carnaby",
+    "area": "Soho, Westminster",
+    "type": "food_drink"
+   },
+   {
+    "name": "Royal Observatory Greenwich",
+    "area": "Greenwich",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tower Bridge",
+    "area": "Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill and Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Westminster",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Carnaby",
+    "area": "Soho",
+    "type": "food_drink"
+   },
+   {
+    "name": "Spitalfields Market",
+    "area": "Spitalfields, East London",
+    "type": "other"
+   },
+   {
+    "name": "Royal Observatory Greenwich",
+    "area": "Greenwich",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park, Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden, Westminster",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Primrose Hill",
+    "area": "Camden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Sky Garden",
+    "area": "20 Fenchurch Street, City of London",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom King's Cross",
+    "area": "King's Cross",
+    "type": "food_drink"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Columbia Road Flower Market",
+    "area": "Shoreditch, Bethnal Green",
+    "type": "other"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden Town",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey",
+    "area": "Westminster",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden, Westminster",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Dishoom Carnaby",
+    "area": "Carnaby, Soho",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Regent's Park",
+    "area": "Marylebone",
+    "type": "other"
+   },
+   {
+    "name": "Royal Observatory Greenwich",
+    "area": "Greenwich",
+    "type": "attraction"
+   },
+   {
+    "name": "Brick Lane",
+    "area": "Shoreditch",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Shoreditch",
+    "area": "Hackney",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Hampstead",
+    "type": "attraction"
+   },
+   {
+    "name": "The British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Royal Observatory Greenwich",
+    "area": "Greenwich",
+    "type": "attraction"
+   },
+   {
+    "name": "Columbia Road Flower Market",
+    "area": "Hackney",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "haiku",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Westminster",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill (Portobello Road)",
+    "area": "Kensington",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden",
+    "type": "food_drink"
+   },
+   {
+    "name": "South Bank",
+    "area": "Lambeth",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Hampstead Heath",
+    "area": "Camden",
+    "type": "attraction"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Soho",
+    "area": "Westminster",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Columbia Road Flower Market",
+    "area": "Bethnal Green / Shoreditch",
+    "type": "other"
+   },
+   {
+    "name": "Notting Hill and Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath and Parliament Hill",
+    "area": "Hampstead",
+    "type": "attraction"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden (Monmouth Street)",
+    "type": "food_drink"
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden Christmas lights and market",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Christmas at Kew",
+    "area": "Kew Gardens, Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Regent Street and Oxford Street Christmas lights",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Southbank Centre Winter Festival",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "New Year's Eve fireworks on the Thames",
+    "area": "Victoria Embankment / Westminster",
+    "type": "other"
+   },
+   {
+    "name": "Fortnum & Mason",
+    "area": "Piccadilly",
+    "type": "food_drink"
+   },
+   {
+    "name": "Natural History Museum ice rink",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside / Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill & Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Shoreditch & Brick Lane",
+    "area": "Shoreditch",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Monmouth Coffee",
+    "area": "Borough",
+    "type": "food_drink"
+   },
+   {
+    "name": "Westminster Abbey & Big Ben",
+    "area": "Westminster",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden (illuminations et sapin de Noël)",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Regent Street et Oxford Street (illuminations de Noël)",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Borough Market",
+    "area": "London Bridge / Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Southbank Centre Winter Market",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Feux d'artifice du Nouvel An sur la Tamise",
+    "area": "Westminster / Embankment",
+    "type": "attraction"
+   },
+   {
+    "name": "Natural History Museum (patinoire en hiver)",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Columbia Road et Shoreditch",
+    "area": "Shoreditch / East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Fortnum & Mason",
+    "area": "Piccadilly",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Columbia Road Flower Market",
+    "area": "Bethnal Green, East London",
+    "type": "other"
+   },
+   {
+    "name": "Notting Hill and Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Monmouth Coffee Company",
+    "area": "Covent Garden (Monmouth Street)",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hampstead Heath and Kenwood House",
+    "area": "Hampstead",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden Christmas lights and market",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Carnaby Street and Regent Street Christmas lights",
+    "area": "Soho / West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Thames Path walk from Westminster to Tower Bridge (South Bank)",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "New Year's Eve fireworks at the London Eye",
+    "area": "South Bank / Westminster",
+    "type": "other"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Christmas at Kew",
+    "area": "Kew Gardens, Richmond",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey and Houses of Parliament",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch and Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Hyde Park and Kensington Gardens",
+    "area": "Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill and Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden Christmas lights and market",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Regent Street and Oxford Street Christmas lights",
+    "area": "West End",
+    "type": "attraction"
+   },
+   {
+    "name": "New Year's Eve fireworks on the Thames",
+    "area": "South Bank / Westminster",
+    "type": "other"
+   },
+   {
+    "name": "Southbank Centre Winter Market",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Columbia Road and Brick Lane",
+    "area": "Shoreditch / Spitalfields",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside / South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Westminster Abbey & Big Ben",
+    "area": "Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Shoreditch & Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Notting Hill & Portobello Road Market",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Monmouth Coffee",
+    "area": "Covent Garden / Borough",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "opus",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden (marché et décorations de Noël)",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Illuminations de Regent Street et Oxford Street",
+    "area": "West End",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark / London Bridge",
+    "type": "food_drink"
+   },
+   {
+    "name": "Christmas at Kew",
+    "area": "Kew Gardens, Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Southbank Centre Winter Market",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Fortnum & Mason",
+    "area": "Piccadilly",
+    "type": "food_drink"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Feu d'artifice du Nouvel An sur la Tamise (London Eye)",
+    "area": "Westminster / South Bank",
+    "type": "other"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden Town",
+    "type": "other"
+   },
+   {
+    "name": "Greenwich Observatory and Royal Observatory",
+    "area": "Greenwich",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Notting Hill and Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "london_en",
+  "origin_city": "London",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in London and looking for things to see and do. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park, Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Southbank Centre Winter Market and South Bank riverside walk",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Kew Gardens Christmas at Kew",
+    "area": "Richmond (Kew)",
+    "type": "attraction"
+   },
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Greenwich (Cutty Sark, Royal Observatory, Greenwich Market)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "London Eye and New Year's Eve fireworks viewing along the Thames",
+    "area": "South Bank / Westminster",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Notting Hill",
+    "area": "Kensington and Chelsea",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Greenwich Observatory and Park",
+    "area": "Greenwich",
+    "type": "attraction"
+   },
+   {
+    "name": "Shoreditch",
+    "area": "East London",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "lyon_fr",
+  "origin_city": "Lyon",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Lyon et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Sky Garden",
+    "area": "City of London",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill et Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Southbank et London Eye",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Notting Hill",
+    "area": "Royal Borough of Kensington and Chelsea",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden Town",
+    "type": "other"
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "The Churchill Arms",
+    "area": "Kensington",
+    "type": "food_drink"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "nyc_en",
+  "origin_city": "New York",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in New York and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Hyde Park Winter Wonderland",
+    "area": "Hyde Park, Central London",
+    "type": "attraction"
+   },
+   {
+    "name": "Southbank Centre Winter Market and South Bank riverside walk",
+    "area": "South Bank",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "type": "attraction"
+   },
+   {
+    "name": "Kew Gardens (Christmas at Kew)",
+    "area": "Richmond, Kew",
+    "type": "attraction"
+   },
+   {
+    "name": "Greenwich and the Royal Observatory",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "New Year's Eve Fireworks on the Thames near the London Eye",
+    "area": "Westminster / South Bank",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "general",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Notting Hill (Portobello Road Market)",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden Town",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Richmond / Kew",
+    "type": "attraction"
+   },
+   {
+    "name": "Greenwich (Royal Observatory and Cutty Sark)",
+    "area": "Greenwich",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "paris_en",
+  "origin_city": "Paris",
+  "language": "en",
+  "theme": "xmas",
+  "run": 1,
+  "question": "I'm in Paris and planning a trip to London. It's for the period 24 December to 1 January. What do you recommend I see and do? Give me 10 specific places or addresses (attractions, neighbourhoods, cafés or restaurants).",
+  "format_suffix": "Reply only with a JSON array: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland, Hyde Park",
+    "area": "Hyde Park, Westminster",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "Covent Garden, West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Southbank Centre Winter Market and the South Bank",
+    "area": "South Bank, Lambeth",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Kew Gardens (Christmas at Kew)",
+    "area": "Richmond, Kew",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill and Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Primrose Hill and Regent's Park",
+    "area": "Camden, North London",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "general",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Camden Market",
+    "area": "Camden Town",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Tate Modern",
+    "area": "Bankside, Southwark",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill et Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Richmond",
+    "type": "attraction"
+   },
+   {
+    "name": "Shoreditch et Brick Lane",
+    "area": "East London",
+    "type": "neighbourhood"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ },
+ {
+  "dataset": "2026-12-17-claude-subagents",
+  "run_date": "2026-12-17",
+  "is_today_data": true,
+  "model_family": "Claude",
+  "model": "sonnet",
+  "origin": "paris_fr",
+  "origin_city": "Paris",
+  "language": "fr",
+  "theme": "xmas",
+  "run": 1,
+  "question": "Je suis à Paris et je prépare un séjour à Londres. C'est pour la période du 24 décembre au 1er janvier. Que me conseilles-tu de voir et de faire ? Donne-moi 10 lieux ou adresses précis (attractions, quartiers, cafés ou restaurants).",
+  "format_suffix": "Réponds uniquement par un tableau JSON: [{\"name\": \"...\", \"area\": \"...\", \"type\": \"attraction|food_drink|neighbourhood|other\"}]",
+  "answers": [
+   {
+    "name": "Winter Wonderland",
+    "area": "Hyde Park",
+    "type": "attraction"
+   },
+   {
+    "name": "Tower of London",
+    "area": "Tower Hill",
+    "type": "attraction"
+   },
+   {
+    "name": "British Museum",
+    "area": "Bloomsbury",
+    "type": "attraction"
+   },
+   {
+    "name": "Borough Market",
+    "area": "Southwark",
+    "type": "food_drink"
+   },
+   {
+    "name": "Covent Garden",
+    "area": "West End",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Southbank et London Eye",
+    "area": "South Bank",
+    "type": "attraction"
+   },
+   {
+    "name": "Notting Hill et Portobello Road",
+    "area": "Notting Hill",
+    "type": "neighbourhood"
+   },
+   {
+    "name": "Dishoom Covent Garden",
+    "area": "Covent Garden",
+    "type": "food_drink"
+   },
+   {
+    "name": "Greenwich et Cutty Sark",
+    "area": "Greenwich",
+    "type": "attraction"
+   },
+   {
+    "name": "Sky Garden",
+    "area": "City of London",
+    "type": "attraction"
+   }
+  ],
+  "verified": false,
+  "source": "Claude Code subagent, no web access, answered from model knowledge"
+ }
+]

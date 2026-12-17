@@ -1,0 +1,10 @@
+[{"name": "British Museum", "area": "Bloomsbury", "type": "attraction"},
+{"name": "Tower of London", "area": "Tower Hill", "type": "attraction"},
+{"name": "Borough Market", "area": "Southwark", "type": "food_drink"},
+{"name": "Camden Market", "area": "Camden Town", "type": "neighbourhood"},
+{"name": "Tate Modern", "area": "Bankside, Southwark", "type": "attraction"},
+{"name": "Notting Hill et Portobello Road", "area": "Notting Hill", "type": "neighbourhood"},
+{"name": "Dishoom", "area": "Covent Garden", "type": "food_drink"},
+{"name": "Covent Garden", "area": "West End", "type": "neighbourhood"},
+{"name": "Kew Gardens", "area": "Richmond", "type": "attraction"},
+{"name": "Shoreditch et Brick Lane", "area": "East London", "type": "neighbourhood"}]

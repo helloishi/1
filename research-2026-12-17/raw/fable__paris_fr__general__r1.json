@@ -1,0 +1,12 @@
+[
+  {"name": "British Museum", "area": "Bloomsbury", "type": "attraction"},
+  {"name": "Borough Market", "area": "Southwark / London Bridge", "type": "food_drink"},
+  {"name": "Tate Modern", "area": "Bankside", "type": "attraction"},
+  {"name": "Tower of London et Tower Bridge", "area": "Tower Hill", "type": "attraction"},
+  {"name": "Westminster (Big Ben, Abbaye de Westminster)", "area": "Westminster", "type": "attraction"},
+  {"name": "Notting Hill et Portobello Road Market", "area": "Notting Hill", "type": "neighbourhood"},
+  {"name": "Shoreditch et Brick Lane", "area": "East London", "type": "neighbourhood"},
+  {"name": "Dishoom", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "Greenwich (Observatoire royal, Cutty Sark, Greenwich Park)", "area": "Greenwich", "type": "neighbourhood"},
+  {"name": "Monmouth Coffee", "area": "Covent Garden / Borough", "type": "food_drink"}
+]

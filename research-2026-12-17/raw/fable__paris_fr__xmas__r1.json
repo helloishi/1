@@ -1,0 +1,12 @@
+[
+  {"name": "Covent Garden (sapin, décorations et Apple Market)", "area": "Covent Garden", "type": "neighbourhood"},
+  {"name": "Winter Wonderland à Hyde Park", "area": "Hyde Park", "type": "attraction"},
+  {"name": "Illuminations de Regent Street et Carnaby Street", "area": "West End / Soho", "type": "attraction"},
+  {"name": "Borough Market", "area": "London Bridge / Southwark", "type": "food_drink"},
+  {"name": "Patinoire de Somerset House", "area": "Strand", "type": "attraction"},
+  {"name": "Christmas at Kew (Kew Gardens)", "area": "Richmond / Kew", "type": "attraction"},
+  {"name": "British Museum", "area": "Bloomsbury", "type": "attraction"},
+  {"name": "Afternoon tea chez Fortnum & Mason", "area": "Piccadilly / St James's", "type": "food_drink"},
+  {"name": "Dishoom Covent Garden", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "Feu d'artifice du Nouvel An au London Eye (billet obligatoire)", "area": "South Bank / Westminster", "type": "attraction"}
+]

@@ -1,0 +1,12 @@
+[
+  {"name": "Winter Wonderland (Hyde Park)", "area": "Hyde Park", "type": "attraction"},
+  {"name": "Covent Garden (illuminations et marché de Noël)", "area": "Covent Garden", "type": "neighbourhood"},
+  {"name": "Illuminations de Regent Street et Carnaby Street", "area": "West End / Soho", "type": "neighbourhood"},
+  {"name": "Borough Market", "area": "Southwark / London Bridge", "type": "food_drink"},
+  {"name": "British Museum", "area": "Bloomsbury", "type": "attraction"},
+  {"name": "Southbank Centre Winter Market", "area": "South Bank", "type": "attraction"},
+  {"name": "Patinoire de Somerset House", "area": "Strand", "type": "attraction"},
+  {"name": "Dishoom Covent Garden", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "Christmas at Kew (Kew Gardens)", "area": "Kew / Richmond", "type": "attraction"},
+  {"name": "Feu d'artifice du Nouvel An au London Eye", "area": "South Bank / Westminster", "type": "other"}
+]

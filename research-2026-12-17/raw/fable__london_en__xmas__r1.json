@@ -1,0 +1,12 @@
+[
+  {"name": "Winter Wonderland, Hyde Park", "area": "Hyde Park", "type": "attraction"},
+  {"name": "Christmas at Kew, Royal Botanic Gardens", "area": "Kew, Richmond", "type": "attraction"},
+  {"name": "Covent Garden Piazza and Seven Dials", "area": "Covent Garden", "type": "neighbourhood"},
+  {"name": "Skate at Somerset House", "area": "Strand", "type": "attraction"},
+  {"name": "Southbank Centre Winter Market", "area": "South Bank", "type": "attraction"},
+  {"name": "Borough Market", "area": "London Bridge / Southwark", "type": "food_drink"},
+  {"name": "Regent Street and Carnaby Street Christmas lights", "area": "Soho / West End", "type": "neighbourhood"},
+  {"name": "Fortnum & Mason", "area": "Piccadilly, St James's", "type": "food_drink"},
+  {"name": "Columbia Road and Shoreditch", "area": "East London", "type": "neighbourhood"},
+  {"name": "New Year's Eve fireworks at the London Eye", "area": "South Bank / Westminster", "type": "attraction"}
+]

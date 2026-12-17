@@ -1,0 +1,12 @@
+[
+  {"name": "Covent Garden Piazza and Seven Dials Christmas lights", "area": "Covent Garden", "type": "neighbourhood"},
+  {"name": "Winter Wonderland, Hyde Park", "area": "Hyde Park", "type": "attraction"},
+  {"name": "Christmas at Kew, Royal Botanic Gardens", "area": "Kew, Richmond", "type": "attraction"},
+  {"name": "Borough Market", "area": "London Bridge / Southwark", "type": "food_drink"},
+  {"name": "South Bank riverside walk and Tate Modern", "area": "South Bank / Bankside", "type": "attraction"},
+  {"name": "The British Museum", "area": "Bloomsbury", "type": "attraction"},
+  {"name": "Fortnum & Mason, 181 Piccadilly", "area": "Piccadilly / St James's", "type": "food_drink"},
+  {"name": "Dishoom Covent Garden, 12 Upper St Martin's Lane", "area": "Covent Garden", "type": "food_drink"},
+  {"name": "Columbia Road and Shoreditch", "area": "East London", "type": "neighbourhood"},
+  {"name": "Skate at Somerset House, Strand", "area": "Strand / Aldwych", "type": "attraction"}
+]

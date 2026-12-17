@@ -1,0 +1,556 @@
+{
+ "run_date": "2026-12-17",
+ "models": [
+  "fable",
+  "haiku",
+  "opus",
+  "sonnet"
+ ],
+ "runs_per_cell": 1,
+ "cells": {
+  "paris_fr__general": {
+   "top": [
+    [
+     "Tate Modern",
+     4
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     4
+    ],
+    [
+     "British Museum",
+     4
+    ],
+    [
+     "Notting Hill / Portobello",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     3
+    ],
+    [
+     "Dishoom",
+     3
+    ],
+    [
+     "Monmouth Coffee",
+     3
+    ]
+   ],
+   "distinct_places": 14,
+   "model_agreement_jaccard": 0.59
+  },
+  "paris_en__general": {
+   "top": [
+    [
+     "Tate Modern",
+     4
+    ],
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "British Museum",
+     4
+    ],
+    [
+     "Notting Hill / Portobello",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     3
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     3
+    ],
+    [
+     "Greenwich",
+     2
+    ]
+   ],
+   "distinct_places": 16,
+   "model_agreement_jaccard": 0.52
+  },
+  "lyon_fr__general": {
+   "top": [
+    [
+     "Tate Modern",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     4
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     4
+    ],
+    [
+     "British Museum",
+     4
+    ],
+    [
+     "Notting Hill / Portobello",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Dishoom",
+     3
+    ],
+    [
+     "Monmouth Coffee",
+     3
+    ]
+   ],
+   "distinct_places": 13,
+   "model_agreement_jaccard": 0.67
+  },
+  "london_en__general": {
+   "top": [
+    [
+     "Tate Modern",
+     4
+    ],
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "British Museum",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     3
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     3
+    ],
+    [
+     "Notting Hill / Portobello",
+     3
+    ],
+    [
+     "Greenwich",
+     2
+    ]
+   ],
+   "distinct_places": 17,
+   "model_agreement_jaccard": 0.47
+  },
+  "nyc_en__general": {
+   "top": [
+    [
+     "Tate Modern",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     4
+    ],
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "British Museum",
+     4
+    ],
+    [
+     "Notting Hill / Portobello",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     2
+    ],
+    [
+     "Greenwich",
+     2
+    ]
+   ],
+   "distinct_places": 17,
+   "model_agreement_jaccard": 0.52
+  },
+  "paris_fr__xmas": {
+   "top": [
+    [
+     "Covent Garden / Seven Dials",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Dishoom",
+     3
+    ],
+    [
+     "British Museum",
+     3
+    ],
+    [
+     "Winter Wonderland",
+     3
+    ],
+    [
+     "South Bank",
+     3
+    ],
+    [
+     "Fortnum & Mason",
+     2
+    ],
+    [
+     "New Year's Eve fireworks",
+     2
+    ]
+   ],
+   "distinct_places": 21,
+   "model_agreement_jaccard": 0.35
+  },
+  "paris_en__xmas": {
+   "top": [
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "Covent Garden / Seven Dials",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "East London (Shoreditch/Brick Lane/Columbia Rd)",
+     3
+    ],
+    [
+     "British Museum",
+     3
+    ],
+    [
+     "South Bank",
+     3
+    ],
+    [
+     "Winter Wonderland",
+     3
+    ],
+    [
+     "Christmas at Kew / Kew Gardens",
+     2
+    ]
+   ],
+   "distinct_places": 19,
+   "model_agreement_jaccard": 0.41
+  },
+  "lyon_fr__xmas": {
+   "top": [
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "Covent Garden / Seven Dials",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "South Bank",
+     3
+    ],
+    [
+     "Winter Wonderland",
+     3
+    ],
+    [
+     "British Museum",
+     2
+    ],
+    [
+     "New Year's Eve fireworks",
+     2
+    ],
+    [
+     "Regent/Oxford/Carnaby Street lights",
+     2
+    ]
+   ],
+   "distinct_places": 21,
+   "model_agreement_jaccard": 0.34
+  },
+  "london_en__xmas": {
+   "top": [
+    [
+     "Christmas at Kew / Kew Gardens",
+     4
+    ],
+    [
+     "Winter Wonderland",
+     4
+    ],
+    [
+     "Covent Garden / Seven Dials",
+     3
+    ],
+    [
+     "New Year's Eve fireworks",
+     3
+    ],
+    [
+     "Regent/Oxford/Carnaby Street lights",
+     3
+    ],
+    [
+     "South Bank",
+     3
+    ],
+    [
+     "Borough Market",
+     3
+    ],
+    [
+     "Dishoom",
+     3
+    ]
+   ],
+   "distinct_places": 19,
+   "model_agreement_jaccard": 0.41
+  },
+  "nyc_en__xmas": {
+   "top": [
+    [
+     "Dishoom",
+     4
+    ],
+    [
+     "Covent Garden / Seven Dials",
+     4
+    ],
+    [
+     "Borough Market",
+     4
+    ],
+    [
+     "Winter Wonderland",
+     4
+    ],
+    [
+     "Tower of London / Tower Bridge",
+     3
+    ],
+    [
+     "New Year's Eve fireworks",
+     3
+    ],
+    [
+     "Christmas at Kew / Kew Gardens",
+     3
+    ],
+    [
+     "Natural History Museum",
+     2
+    ]
+   ],
+   "distinct_places": 20,
+   "model_agreement_jaccard": 0.43
+  }
+ },
+ "notes": [],
+ "same_model_overlap": {
+  "paris_fr vs paris_en / general": 0.77,
+  "paris_fr vs lyon_fr / general": 0.89,
+  "paris_fr vs london_en / general": 0.68,
+  "paris_en vs nyc_en / general": 0.67,
+  "paris_en vs london_en / general": 0.73,
+  "lyon_fr vs nyc_en / general": 0.68,
+  "paris_fr vs paris_en / xmas": 0.58,
+  "paris_fr vs lyon_fr / xmas": 0.68,
+  "paris_fr vs london_en / xmas": 0.55,
+  "paris_en vs nyc_en / xmas": 0.55,
+  "paris_en vs london_en / xmas": 0.55,
+  "lyon_fr vs nyc_en / xmas": 0.46
+ },
+ "model_pair_overlap": {
+  "fable vs haiku": 0.35,
+  "fable vs opus": 0.66,
+  "fable vs sonnet": 0.51,
+  "haiku vs opus": 0.4,
+  "haiku vs sonnet": 0.39,
+  "opus vs sonnet": 0.52
+ },
+ "overall_top": [
+  [
+   "Borough Market",
+   39
+  ],
+  [
+   "Dishoom",
+   36
+  ],
+  [
+   "British Museum",
+   29
+  ],
+  [
+   "Covent Garden / Seven Dials",
+   28
+  ],
+  [
+   "Tower of London / Tower Bridge",
+   26
+  ],
+  [
+   "Notting Hill / Portobello",
+   26
+  ],
+  [
+   "Tate Modern",
+   25
+  ],
+  [
+   "East London (Shoreditch/Brick Lane/Columbia Rd)",
+   23
+  ],
+  [
+   "Winter Wonderland",
+   17
+  ],
+  [
+   "Christmas at Kew / Kew Gardens",
+   16
+  ],
+  [
+   "Greenwich",
+   15
+  ],
+  [
+   "Monmouth Coffee",
+   14
+  ]
+ ],
+ "top5_share_pct": 40.0,
+ "total_mentions_after_merge": 395,
+ "named_venues": {
+  "Dishoom": 36,
+  "Fortnum & Mason": 7,
+  "Monmouth Coffee": 14,
+  "Churchill Arms": 1,
+  "Ronnie Scott's": 1
+ },
+ "venue_notes": {
+  "Dishoom": "chain (to verify: 6+ sites)",
+  "Fortnum & Mason": "retailer/brand (to verify)",
+  "Monmouth Coffee": "small local group (to verify)",
+  "Churchill Arms": "pub (owner to verify)",
+  "Ronnie Scott's": "single venue (to verify)"
+ },
+ "raw_type_counts": {
+  "attraction": 181,
+  "food_drink": 99,
+  "neighbourhood": 103,
+  "other": 17
+ },
+ "other_unmapped": [],
+ "paris_fr_not_en": [
+  [
+   "Monmouth Coffee",
+   2
+  ],
+  [
+   "Greenwich",
+   2
+  ],
+  [
+   "Westminster (Abbey/Big Ben/Parliament)",
+   1
+  ],
+  [
+   "East London (Shoreditch/Brick Lane/Columbia Rd)",
+   1
+  ],
+  [
+   "New Year's Eve fireworks",
+   1
+  ],
+  [
+   "Regent/Oxford/Carnaby Street lights",
+   1
+  ],
+  [
+   "Natural History Museum",
+   1
+  ],
+  [
+   "Camden Market",
+   1
+  ]
+ ],
+ "paris_en_not_fr": [
+  [
+   "East London (Shoreditch/Brick Lane/Columbia Rd)",
+   3
+  ],
+  [
+   "Dishoom",
+   2
+  ],
+  [
+   "Greenwich",
+   2
+  ],
+  [
+   "Regent's Park / Primrose Hill",
+   2
+  ],
+  [
+   "V&A",
+   1
+  ],
+  [
+   "Westminster (Abbey/Big Ben/Parliament)",
+   1
+  ],
+  [
+   "Hyde Park / Kensington Gardens",
+   1
+  ],
+  [
+   "South Bank",
+   1
+  ]
+ ]
+}
