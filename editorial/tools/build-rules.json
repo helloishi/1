@@ -1,0 +1,620 @@
+{
+  "about": "Text rules the aimpex.co build enforces on news posts. Lists are taken from the code itself.",
+  "repoCommit": "8240756",
+  "fields": {
+    "body": "sections[].text",
+    "heading": "sections[].heading"
+  },
+  "matching": "Whole words: a letter or digit right next to the word stops the match; a hyphen or a full stop does not.",
+  "rules": [
+    {
+      "id": "headline-length",
+      "applies": [
+        "headline"
+      ],
+      "rule": "At most 70 characters after the tokens are filled in; must not be empty.",
+      "values": {
+        "max": 70
+      },
+      "source": [
+        "london/scripts/site/news.mjs:49",
+        "london/scripts/site/news.mjs:692"
+      ]
+    },
+    {
+      "id": "lead-length",
+      "applies": [
+        "lead"
+      ],
+      "rule": "70 to 155 characters after the tokens are filled in. It is also the meta description, the feed text and the llms.txt line.",
+      "values": {
+        "min": 70,
+        "max": 155,
+        "metaDescriptionPageCheck": [
+          70,
+          160
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:50",
+        "london/scripts/site/news.mjs:693",
+        "london/scripts/site/checks.mjs:274"
+      ]
+    },
+    {
+      "id": "digits",
+      "applies": [
+        "headline",
+        "lead",
+        "heading",
+        "alt",
+        "caption",
+        "correction",
+        "body",
+        "takeaway"
+      ],
+      "rule": "No digit 0-9 typed by hand. Exempt: inside {{...}}, inside a link target (/path), and the exact text \"Top 3\" (capital T; \"Top 30\" fails). Numbers written as words are fine. Slug and quote are not checked.",
+      "values": {
+        "exemptText": "Top 3",
+        "regex": "\\d"
+      },
+      "source": [
+        "london/scripts/site/news.mjs:533"
+      ]
+    },
+    {
+      "id": "invisible-characters",
+      "applies": [
+        "headline",
+        "lead",
+        "heading",
+        "alt",
+        "caption",
+        "correction",
+        "body",
+        "takeaway"
+      ],
+      "rule": "No control or invisible characters; only the line break U+000A is allowed (so tabs and Windows CRLF fail). Compound emoji joined with U+200D fail; simple emoji, flags and U+FE0F pass. Keycap emoji fail the digit rule.",
+      "values": {
+        "refused": [
+          "U+0000-U+0009",
+          "U+000B-U+001F",
+          "U+007F-U+009F",
+          "U+00AD",
+          "U+200B-U+200F",
+          "U+202A-U+202E",
+          "U+2060-U+2064",
+          "U+2066-U+2069",
+          "U+FEFF"
+        ],
+        "allowedExamples": [
+          "U+000A",
+          "U+00A0",
+          "U+FE0F"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:78"
+      ]
+    },
+    {
+      "id": "guard-words",
+      "applies": [
+        "headline",
+        "lead",
+        "heading",
+        "alt",
+        "caption",
+        "correction",
+        "slug"
+      ],
+      "rule": "None of these words, whole word, any case, tokens filled in first. No exception, \"legalChecked\" does not help. In a slug hyphens are read as spaces. Only the exact form is caught: \"closes\", \"avoids\", \"recommend\" pass.",
+      "values": {
+        "words": [
+          "best",
+          "worst",
+          "avoid",
+          "closed",
+          "closing",
+          "shut",
+          "shut down",
+          "permanently",
+          "no longer",
+          "dirty",
+          "hygiene",
+          "hygiene rating",
+          "health inspection",
+          "unsafe",
+          "dangerous",
+          "crime",
+          "scam",
+          "fraud",
+          "sued",
+          "bankrupt",
+          "racist",
+          "rip-off",
+          "overpriced",
+          "expensive",
+          "pricey",
+          "tourist trap",
+          "mediocre",
+          "disappointing",
+          "terrible",
+          "awful",
+          "rude",
+          "bad service",
+          "fake",
+          "illegal",
+          "poison",
+          "poisoning",
+          "rats",
+          "mice",
+          "infestation",
+          "cockroach",
+          "halal",
+          "kosher",
+          "gluten",
+          "allergy",
+          "allergen",
+          "recommends",
+          "#1",
+          "top-rated"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:98",
+        "london/scripts/site/news.mjs:687",
+        "london/scripts/site/news.mjs:663"
+      ]
+    },
+    {
+      "id": "guard-words-body",
+      "applies": [
+        "body",
+        "takeaway"
+      ],
+      "rule": "The same words, allowed only when \"legalChecked\" holds a date (the owner's yes). The site-wide banned words still apply, so \"best\", \"#1\" and \"top-rated\" stay refused. Words inside {{...}} are skipped.",
+      "values": {
+        "words": "same list as guard-words",
+        "liftedBy": "legalChecked: \"YYYY-MM-DD\"",
+        "neverLifted": [
+          "best",
+          "#1",
+          "top-rated"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:717"
+      ]
+    },
+    {
+      "id": "banned-words",
+      "applies": [
+        "all"
+      ],
+      "rule": "Refused anywhere on a finished page, whole word, any case, with no exception for \"legalChecked\". Also applies to the quote and to the slug (the address is in the page's metadata). Exempt: the question printed by {{question:<id>}} in body text, approved legal copy, and names of places from the AI answers.",
+      "values": {
+        "phrases": [
+          "verbatim",
+          "only pass on",
+          "no liability",
+          "nobody can pay",
+          "paying doesn't",
+          "paying doesn’t",
+          "OpenStreetMap",
+          "OSM",
+          "#1",
+          "top-rated",
+          "unbiased",
+          "neutral",
+          "ChatGPT",
+          "independent",
+          "best",
+          "favourite"
+        ]
+      },
+      "source": [
+        "london/scripts/site/checks.mjs:373",
+        "london/scripts/site/checks.mjs:409",
+        "london/scripts/site/build.mjs:657",
+        "london/scripts/site/build.mjs:597"
+      ]
+    },
+    {
+      "id": "contact-and-llms",
+      "applies": [
+        "headline",
+        "lead"
+      ],
+      "rule": "No WhatsApp or phone contact, no API address, no \"through their APIs\": headline and lead go into JSON-LD and llms.txt.",
+      "values": {
+        "jsonLdRegex": "wa\\.me|whatsapp|\\+?44\\s?7586|447586",
+        "llmsRegex": "wa\\.me|whatsapp|447586|\\/api\\/|ChatGPT|through their APIs"
+      },
+      "source": [
+        "london/scripts/site/checks.mjs:205",
+        "london/scripts/site/build.mjs:678"
+      ]
+    },
+    {
+      "id": "place-names",
+      "applies": [
+        "headline",
+        "lead",
+        "heading",
+        "alt",
+        "caption",
+        "correction",
+        "slug"
+      ],
+      "rule": "No name of a place from the post's own answers (3+ characters, whole words, case and accents ignored). A place called exactly like the post's landmark is allowed. Names in body text are allowed. {{sharedNames}}, {{commonNames}} and {{acrossLandmarksNames}} therefore fail in these fields unless they come out as \"none\".",
+      "values": {
+        "minLength": 3
+      },
+      "source": [
+        "london/scripts/site/news.mjs:649",
+        "london/scripts/site/news.mjs:682",
+        "london/scripts/site/news.mjs:658"
+      ]
+    },
+    {
+      "id": "place-names-sitewide",
+      "applies": [
+        "headline",
+        "lead"
+      ],
+      "rule": "On the finished page, title, description and H1 must hold no place name from ANY answer loaded by the build; landmark titles are removed first. Needs live data.",
+      "values": {
+        "minLength": 3
+      },
+      "source": [
+        "london/scripts/site/checks.mjs:421",
+        "london/scripts/site/checks.mjs:445",
+        "london/scripts/site/build.mjs:658"
+      ]
+    },
+    {
+      "id": "client-names",
+      "applies": [
+        "all"
+      ],
+      "rule": "No client business name anywhere, body text included. The names are confidential and are not copied here.",
+      "values": {
+        "listIn": "london/seo/questions.json -> clientBusinessNames",
+        "count": 6
+      },
+      "source": [
+        "london/scripts/site/news.mjs:661",
+        "london/scripts/site/news.mjs:723",
+        "london/scripts/site/checks.mjs:438"
+      ]
+    },
+    {
+      "id": "links",
+      "applies": [
+        "body",
+        "takeaway"
+      ],
+      "rule": "Only [text](/path) to a page of this list, another published post or a map link. No external sites, no #anchor, no trailing slash, no query except on map links. Any other \"[\" or \"]\" fails. Links in headline, lead, headings, alt, caption, correction fail. /guide and /check exist but are refused.",
+      "values": {
+        "pages": [
+          "/",
+          "/london",
+          "/how-we-count",
+          "/about",
+          "/news"
+        ],
+        "landmarkPages": [
+          "/london/angel-station",
+          "/london/borough-market",
+          "/london/brixton-village",
+          "/london/broadway-market",
+          "/london/camden-market",
+          "/london/carnaby-street",
+          "/london/coal-drops-yard",
+          "/london/exmouth-market",
+          "/london/greenwich-market",
+          "/london/marylebone-high-street",
+          "/london/notting-hill-gate-station",
+          "/london/portobello-road",
+          "/london/seven-dials",
+          "/london/shoreditch-high-street-station",
+          "/london/soho-square"
+        ],
+        "posts": "/news/<slug of a published post>",
+        "mapLink": "/?anchor=<number>[&answer=<number>][&tab=<letters>][&period=1d|7d|30d&to=YYYY-MM-DD]",
+        "targetRegex": "^\\/(?!\\/)[A-Za-z0-9/_\\-.?=&%]*$",
+        "refusedExamples": [
+          "https://...",
+          "/guide",
+          "/check",
+          "/at/...",
+          "/news/feed.xml",
+          "/london/",
+          "/about#contact"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:363",
+        "london/scripts/site/news.mjs:830",
+        "london/scripts/site/news.mjs:488",
+        "london/scripts/site/news.mjs:518",
+        "london/scripts/site/checks.mjs:324"
+      ]
+    },
+    {
+      "id": "markdown",
+      "applies": [
+        "body",
+        "takeaway"
+      ],
+      "rule": "No Markdown or HTML except [text](/path). * _ # > ` and list marks are printed as they are (no error). An empty line starts a paragraph; a single line break becomes a space.",
+      "values": {
+        "paragraphSeparator": "empty line"
+      },
+      "source": [
+        "london/scripts/site/news.mjs:497",
+        "london/scripts/site/news.mjs:523"
+      ]
+    },
+    {
+      "id": "tokens",
+      "applies": [
+        "headline",
+        "lead",
+        "heading",
+        "alt",
+        "caption",
+        "correction",
+        "body",
+        "takeaway"
+      ],
+      "rule": "The only way to put a number, model name or date into the text. Unknown names fail. <id> must be in the post's \"answers\". Number tokens may carry two forms: {{places:<id>|name|names}}.",
+      "values": {
+        "number": [
+          "answers",
+          "models",
+          "distinct",
+          "shared",
+          "once",
+          "days",
+          "acrossLandmarks",
+          "compareMin",
+          "common:<id>,<id>",
+          "places:<id>",
+          "alsoNamed:<id>"
+        ],
+        "text": [
+          "sharedNames",
+          "acrossLandmarksNames",
+          "commonNames:<id>,<id>",
+          "date",
+          "year",
+          "day:<id>",
+          "landmark",
+          "landmark:<id>",
+          "landmarks",
+          "model:<id>",
+          "maker:<id>",
+          "language:<id>",
+          "question:<id>"
+        ],
+        "fixed": {
+          "compareMin": 24
+        },
+        "inServicePost": {
+          "works": [
+            "compareMin"
+          ],
+          "showsZero": [
+            "answers",
+            "models",
+            "distinct",
+            "shared",
+            "once",
+            "days",
+            "acrossLandmarks"
+          ],
+          "showsNone": [
+            "sharedNames",
+            "acrossLandmarksNames"
+          ],
+          "showsNothing": [
+            "landmarks"
+          ],
+          "fails": [
+            "date",
+            "year",
+            "landmark",
+            "every token with an id"
+          ]
+        }
+      },
+      "source": [
+        "london/scripts/site/news.mjs:369-471"
+      ]
+    },
+    {
+      "id": "slug-format",
+      "applies": [
+        "slug"
+      ],
+      "rule": "Lowercase Latin words and digits joined by \"-\", at most 60 characters, equal to the folder name, not reserved, not ending like a picture size.",
+      "values": {
+        "regex": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "max": 60,
+        "reserved": [
+          "img",
+          "feed",
+          "index"
+        ],
+        "forbiddenEndings": [
+          "-16x9",
+          "-4x3",
+          "-1x1"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:48",
+        "london/scripts/site/news.mjs:562",
+        "london/scripts/site/news.mjs:62",
+        "london/scripts/site/news.mjs:72"
+      ]
+    },
+    {
+      "id": "slug-words",
+      "applies": [
+        "slug"
+      ],
+      "rule": "Hyphens read as spaces: no guard word, place name from the post's answers or client name. The site-wide banned words are refused too (see banned-words).",
+      "values": {},
+      "source": [
+        "london/scripts/site/news.mjs:655"
+      ]
+    },
+    {
+      "id": "alt-length",
+      "applies": [
+        "alt"
+      ],
+      "rule": "20 to 200 characters, required with an image.",
+      "values": {
+        "min": 20,
+        "max": 200
+      },
+      "source": [
+        "london/scripts/site/news.mjs:57",
+        "london/scripts/site/news.mjs:760"
+      ]
+    },
+    {
+      "id": "images",
+      "applies": [
+        "caption",
+        "image"
+      ],
+      "rule": "File card-<n>.png, .jpg or .jpeg; PNG or JPEG, at most 1200 px wide and 600 KB; needs a caption and a \"cardsChecked\" date. Without an image, alt and caption are ignored.",
+      "values": {
+        "nameRegex": "^card-(\\d+)\\.(png|jpe?g)$",
+        "maxWidth": 1200,
+        "maxKB": 600
+      },
+      "source": [
+        "london/scripts/site/news.mjs:55",
+        "london/scripts/site/news.mjs:741",
+        "london/scripts/site/news.mjs:762",
+        "london/scripts/site/news.mjs:763"
+      ]
+    },
+    {
+      "id": "correction",
+      "applies": [
+        "correction"
+      ],
+      "rule": "Only what changed; must not start with \"Corrected\"; needs an \"updated\" date. The build writes \"Corrected on <updated>: \" before it.",
+      "values": {
+        "forbiddenStart": "corrected",
+        "prefix": "Corrected on <updated>: "
+      },
+      "source": [
+        "london/scripts/site/news.mjs:700",
+        "london/scripts/site/news.mjs:703"
+      ]
+    },
+    {
+      "id": "quote",
+      "applies": [
+        "quote"
+      ],
+      "rule": "Data posts only. An exact part of the answer's shown text, at most 25 words, always needs a \"legalChecked\" date, never a guard word; site-wide banned words apply. Digits are allowed.",
+      "values": {
+        "maxWords": 25
+      },
+      "source": [
+        "london/scripts/site/news.mjs:52",
+        "london/scripts/site/news.mjs:789"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "applies": [
+        "takeaway"
+      ],
+      "rule": "Required in a data post, forbidden in a service post. Checked as body text.",
+      "values": {},
+      "source": [
+        "london/scripts/site/news.mjs:576",
+        "london/scripts/site/news.mjs:601"
+      ]
+    },
+    {
+      "id": "sections",
+      "applies": [
+        "heading",
+        "body"
+      ],
+      "rule": "1 to 10 sections, each with \"heading\" and \"text\" (empty strings pass). There is no limit on the length of the text.",
+      "values": {
+        "min": 1,
+        "max": 10
+      },
+      "source": [
+        "london/scripts/site/news.mjs:60",
+        "london/scripts/site/news.mjs:588"
+      ]
+    },
+    {
+      "id": "kind",
+      "applies": [
+        "post"
+      ],
+      "rule": "\"data\" (default: about AI answers, needs \"answers\") or \"service\" (about the map: no answers, quote or takeaway).",
+      "values": {
+        "allowed": [
+          "data",
+          "service"
+        ]
+      },
+      "source": [
+        "london/scripts/site/news.mjs:63",
+        "london/scripts/site/news.mjs:599"
+      ]
+    },
+    {
+      "id": "legal-checked",
+      "applies": [
+        "post"
+      ],
+      "rule": "\"legalChecked\" and \"cardsChecked\" are a date YYYY-MM-DD or null; true is refused.",
+      "values": {},
+      "source": [
+        "london/scripts/site/news.mjs:573"
+      ]
+    },
+    {
+      "id": "question-translation",
+      "applies": [
+        "questionTranslation"
+      ],
+      "rule": "Required for each non-English question of the answers, refused for any other. The text follows the headline rules (digits, invisible characters, guard words, names).",
+      "values": {},
+      "source": [
+        "london/scripts/site/news.mjs:625",
+        "london/scripts/site/news.mjs:709"
+      ]
+    },
+    {
+      "id": "instagram",
+      "applies": [
+        "instagram"
+      ],
+      "rule": "null or a post link; the only external link a post can carry.",
+      "values": {
+        "regex": "^https://www\\.instagram\\.com/p/[A-Za-z0-9_-]+/?$"
+      },
+      "source": [
+        "london/scripts/site/news.mjs:584"
+      ]
+    }
+  ]
+}

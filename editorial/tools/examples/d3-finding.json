@@ -1,0 +1,39 @@
+{
+  "kind": "data",
+  "slug": "one-question-models-where-lists-meet",
+  "landmark": "Seven Dials",
+  "headline": "One question, {{models}} AI models: where their lists meet",
+  "lead": "We asked {{models}} AI models one everyday question at {{landmark}}. {{shared|name|names}} appeared in every answer.",
+  "sections": [
+    {
+      "heading": "What we asked",
+      "text": "London Through AI Eyes is made by zeroeight, which also sells AI check, a paid service for business owners. You can read more about us on the [About](/about) page.\n\nThe question was set at {{landmark}}: {{question:101}} In total we collected {{answers}} answers over {{days|day|days}}.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Where the lists meet",
+      "text": "Names that appeared in every answer: {{sharedNames}}. One place can appear under more than one name, so a place written two ways may not show here. Each model gave its own list.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "A small test",
+      "text": "{{answers}} answers are a small test. They show what these models named on these days. They do not rank the places, and they say nothing about the quality of the places they name. You can read how the map counts answers on the [How we count](/how-we-count) page.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": "In this small test the lists shared {{shared|name|names}}. This is not a ranking.",
+  "correction": null,
+  "quote": null,
+  "legalChecked": null,
+  "answers": [
+    101,
+    102,
+    103
+  ]
+}

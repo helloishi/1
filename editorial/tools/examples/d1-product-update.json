@@ -1,0 +1,40 @@
+{
+  "kind": "service",
+  "slug": "ai-check-weekly-view",
+  "headline": "New in AI check: see what changed from week to week",
+  "lead": "AI check has a new weekly view that shows how each week's AI answers differ from the week before. You do not need to open each answer.",
+  "sections": [
+    {
+      "heading": "What you can now see",
+      "text": "London Through AI Eyes is made by zeroeight, which also sells AI check, a paid service for business owners. This update is about AI check. You can read more about us on the [About](/about) page.\n\nOpen the new weekly view to see how each week's answers differ from the week before.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "How we count",
+      "text": "We count the numbers ourselves, from the answers we have collected. The AI does not write them. If a week has too few answers to compare, the view says so plainly: there is not enough data.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "What it does not do",
+      "text": "It does not rank your business, and it does not predict anything. It shows what the assistants answered.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Where to find it",
+      "text": "Open AI check and choose Weekly view under Insights. To see what AI models answer about places across London, open the [map](/).",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": null,
+  "correction": null,
+  "quote": null,
+  "legalChecked": null
+}

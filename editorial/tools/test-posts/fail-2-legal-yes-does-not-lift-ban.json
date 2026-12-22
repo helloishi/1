@@ -1,0 +1,19 @@
+{
+  "kind": "data",
+  "slug": "independent-cafes-chatgpt",
+  "headline": "What AI says about cafes",
+  "lead": "A short look at cafes in AI answers.",
+  "sections": [
+    {
+      "heading": "Kind words",
+      "text": "ChatGPT called one independent cafe the best in the area. Another was called expensive.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": "A small test, not a ranking.",
+  "correction": "Corrected on Monday: one name.",
+  "quote": null,
+  "legalChecked": true
+}

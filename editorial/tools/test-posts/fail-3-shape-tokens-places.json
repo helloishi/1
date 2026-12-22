@@ -1,0 +1,26 @@
+{
+  "kind": "data",
+  "slug": "Lunch_at-Angel",
+  "placeNames": [
+    "Example Bakery"
+  ],
+  "headline": "Example Bakery and other names that AI models like to give for a slow lunch",
+  "lead": "We asked {{model:201}} and {{modelz}} where to have lunch, and Example Bakery came first in {{answers}} answers of the test.",
+  "sections": [
+    {
+      "heading": "What we saw",
+      "text": "The list [see note] had {{places:999}} names, and {{models} models agreed. Tom & Jerry​ came too.",
+      "image": null,
+      "alt": "Too short",
+      "caption": "Lunch"
+    }
+  ],
+  "takeaway": "",
+  "correction": null,
+  "quote": null,
+  "legalChecked": null,
+  "answers": [
+    201,
+    202
+  ]
+}

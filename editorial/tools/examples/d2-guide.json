@@ -1,0 +1,40 @@
+{
+  "kind": "service",
+  "slug": "not-named-in-ai-answers-what-to-check",
+  "headline": "Not named in AI answers? Here is what to check first",
+  "lead": "Learn how to check what AI assistants say about your business, with three free checks and no special tools.",
+  "sections": [
+    {
+      "heading": "What it means if you are not named",
+      "text": "London Through AI Eyes is made by zeroeight, which also sells AI check, a paid service for business owners. You can do everything in this post without it.\n\nAn AI answer names only some of the places that fit a question. Not being named says nothing about how good your café is. Assistants build answers from what they can find, and sometimes the answer is wrong.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Ask the way a customer would",
+      "text": "Open an assistant and type a question a customer might ask, such as where to find a quiet place for coffee near your street. Try more than one assistant. Write down the date, because answers change from day to day. You can see what AI models answered about places in London on [the map](/).",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Check what is written about you",
+      "text": "Look at the places an assistant might read: your website, your listing on maps, your social pages. Are your opening hours the same everywhere? Is your address right? If a fact is not written down, an assistant may miss it or return an old detail.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Fix it at the source, then ask again later",
+      "text": "If you find an old or wrong detail, change it where it lives. Then wait a while and ask again. We cannot promise that a correction will change an answer. We do not know whether more reviews or more facts make an assistant name you more often. Correct details do help the people who find you in any other way, too.\n\nIf you think an answer is wrong or unfair, please tell us. The [About](/about) page says how.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": null,
+  "correction": null,
+  "quote": null,
+  "legalChecked": null
+}

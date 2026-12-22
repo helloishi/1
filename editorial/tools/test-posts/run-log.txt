@@ -1,0 +1,53 @@
+$ node lint-post.mjs test-posts/fail-1-typed-numbers-emoji-links.json
+FAIL  test-posts/fail-1-typed-numbers-emoji-links.json  (6 build errors, 8 guide warnings)
+  build-error   [invisible-characters] headline: an invisible or control character (U+200D); retype the text
+  build-error   [digits] headline: a digit typed by hand; numbers come only from {{tokens}}
+  build-error   [guard-words] section 1 heading: section 1 heading has the word "avoid", never allowed there
+  build-error   [digits] section 1 text: a digit typed by hand; numbers come only from {{tokens}}
+  build-error   [links] section 1 text: link target "https://www.gov.uk/" is not a site path
+  build-error   [links] section 1 text: link target "/guide" is not a generated page or a map link
+  guide-warning [markdown] section 1 text: "*": there is no Markdown except [text](/path), it shows literally
+  guide-warning [markdown] section 1 text: a list marker at the start of a line: there is no Markdown except [text](/path), it shows literally
+  guide-warning [line-break] section 1 text: a single line break becomes a space; paragraphs need an empty line between them
+  guide-warning [guide-emoji] headline: emoji (compound, with U+200D: also a build error)
+  guide-warning [guide-exclamation] lead: exclamation mark
+  guide-warning [guide-long-dash] lead: long dash
+  guide-warning [guide-word] lead: the word "unfortunately"
+  guide-warning [guide-word] lead: the word "unlock"
+
+$ node lint-post.mjs test-posts/fail-2-legal-yes-does-not-lift-ban.json
+FAIL  test-posts/fail-2-legal-yes-does-not-lift-ban.json  (9 build errors, 1 guide warnings)
+  build-error   [lead-length] lead: lead is 36 characters, not 70–155: "A short look at cafes in AI answers."
+  build-error   [correction] correction: write only what was corrected; the build adds "Corrected on <updated>: " itself
+  build-error   [banned-words] section 1 text: site-wide banned phrase "ChatGPT": refused in every field, "legalChecked" does not lift it
+  build-error   [banned-words] section 1 text: site-wide banned phrase "independent": refused in every field, "legalChecked" does not lift it
+  build-error   [banned-words] section 1 text: site-wide banned phrase "best": refused in every field, "legalChecked" does not lift it
+  build-error   [banned-words] slug: site-wide banned phrase "ChatGPT": refused in every field, "legalChecked" does not lift it
+  build-error   [banned-words] slug: site-wide banned phrase "independent": refused in every field, "legalChecked" does not lift it
+  build-error   [legalChecked-value] post: "legalChecked": true is refused by the build: use null (not checked) or a date "YYYY-MM-DD" (the site owner has said yes)
+  build-error   [correction] correction: post.json needs "updated" with a date next to a correction, or the build fails
+  guide-warning [guide-word] section 1 text: the word "best"
+
+$ node lint-post.mjs test-posts/fail-3-shape-tokens-places.json
+FAIL  test-posts/fail-3-shape-tokens-places.json  (10 build errors, 2 guide warnings)
+  build-error   [slug-format] slug: slug "Lunch_at-Angel" must be lowercase words joined by "-", at most 60 characters
+  build-error   [takeaway] post: "takeaway" is missing
+  build-error   [place-names] headline: headline names a place ("Example Bakery"): "Example Bakery and other names that AI models like to give for a slow lunch"
+  build-error   [tokens] lead: unknown token {{modelz}}
+  build-error   [headline-length] headline: headline is 75 characters, over 70: "Example Bakery and other names that AI models like to give for a slow lunch"
+  build-error   [invisible-characters] section 1 text: an invisible or control character (U+200B); retype the text
+  build-error   [tokens] section 1 text: token {{places:999}} names Answer ID 999, which is not in this post's "answers"
+  build-error   [alt-length] section 1: alt must be 20–200 characters (now 9) [checked as if the card were attached]
+  build-error   [place-names] lead: lead names a place ("Example Bakery"): "We asked Model A and word where to have lunch, and Example Bakery came first in 2 answers of the test."
+  build-error   [links] section 1 text: a "[" or "]" that is not a [text](/path) link
+  guide-warning [stray-braces] section 1 text: a "{" or "}" outside a {{token}}: the build does not notice, readers would see it
+  guide-warning [images] post: alt/caption without "image" (section 1): the build ignores them until a card is attached
+
+$ node lint-post.mjs test-posts/pass-1-service.json
+PASS  test-posts/pass-1-service.json  (0 build errors, 0 guide warnings)
+
+$ node lint-post.mjs test-posts/pass-2-data.json
+PASS  test-posts/pass-2-data.json  (0 build errors, 0 guide warnings)
+
+$ node lint-post.mjs test-posts/pass-3-data-card-quote.json
+PASS  test-posts/pass-3-data-card-quote.json  (0 build errors, 0 guide warnings)

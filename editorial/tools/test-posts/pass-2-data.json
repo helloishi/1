@@ -1,0 +1,27 @@
+{
+  "kind": "data",
+  "slug": "seven-dials-lunch-two-models",
+  "landmark": "Seven Dials",
+  "headline": "{{models}} AI models, one lunch question at Seven Dials",
+  "lead": "On {{date}} we asked {{models}} AI models where to have lunch near Seven Dials. Here is what they had in common.",
+  "sections": [
+    {
+      "heading": "What {{model:101}} named",
+      "text": "{{model:101}}, made by {{maker:101}}, gave {{places:101|place name|place names}}. The full list is in the facts above.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Where the answers agreed",
+      "text": "{{common:101,102|name was|names were}} in both answers: {{commonNames:101,102}}. See the [Seven Dials page](/london/seven-dials).",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": "Two answers are a small test, not a ranking.\n\nOpen [this point on the map](/?anchor=1) to see more.",
+  "correction": null,
+  "quote": null,
+  "legalChecked": null
+}

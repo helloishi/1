@@ -1,0 +1,26 @@
+{
+  "kind": "service",
+  "slug": "how-to-read-a-landmark-page",
+  "headline": "How to read a landmark page",
+  "lead": "Every landmark has its own page. Here is what each part of it shows, and how it can help you look after your business.",
+  "sections": [
+    {
+      "heading": "Start with the list",
+      "text": "Open any [landmark](/london). You will see the names AI models gave there, and how often.\n\nWe compare models only when each has {{compareMin}} answers or more.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Check your own details",
+      "text": "Look at your address and opening hours on your own website. Clear, current details help people find you. The rules are in [How we count](/how-we-count).",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": null,
+  "correction": null,
+  "quote": null,
+  "legalChecked": null
+}

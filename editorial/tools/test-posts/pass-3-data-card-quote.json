@@ -1,0 +1,28 @@
+{
+  "kind": "data",
+  "slug": "borough-market-one-question-again",
+  "landmark": "Borough Market",
+  "placeNames": [
+    "Example Bakery"
+  ],
+  "headline": "One question, asked again at Borough Market",
+  "lead": "We asked the same question on different days and kept every answer. The lists were close, but they were not the same.",
+  "sections": [
+    {
+      "heading": "What the card shows",
+      "text": "The answer mentioned Example Bakery and said another place had closed. Those are the words of the AI, not ours.",
+      "image": "card-1.png",
+      "alt": "A blue card with the question and the number of answers",
+      "caption": "The question as we sent it"
+    }
+  ],
+  "takeaway": "An answer can be out of date. A quick look at your own details is a good first step.",
+  "correction": "The first version left out one of the answers.",
+  "quote": {
+    "text": "A friendly place for a morning coffee."
+  },
+  "legalChecked": "2026-12-22",
+  "cardsChecked": "2026-12-22",
+  "published": "2026-12-22",
+  "updated": "2026-12-22"
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "service",
+  "slug": "five-tips-for-owners",
+  "headline": "5 tips for owners 👩‍🍳",
+  "lead": "Unfortunately, many cafes are hard to find! These tips unlock better answers — and they take only a few minutes each day.",
+  "sections": [
+    {
+      "heading": "Avoid old menus",
+      "text": "Update your page by 2026. Read [this guide](https://www.gov.uk/) and [our guide](/guide).\n- check your hours\n- check your **address**",
+      "image": null,
+      "alt": null,
+      "caption": null
+    },
+    {
+      "heading": "Top 3 steps",
+      "text": "The Top 3 steps are here.",
+      "image": null,
+      "alt": null,
+      "caption": null
+    }
+  ],
+  "takeaway": null,
+  "correction": null,
+  "quote": null,
+  "legalChecked": null
+}
